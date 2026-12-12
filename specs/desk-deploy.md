@@ -49,3 +49,26 @@ sources; non-zero exit blocks desk publish, git sync and pre-delivery
   deploy-desk-live.py fails closed if Access Ani-only app/policy missing,
   verifies route + unauthenticated /api/live = 302 Access login.
 - Local test: node desk-live/test-worker.mjs (mock Yahoo + mock cache).
+
+## Shared dashboard clone (Ani, Dec 12 2026 evening)
+Desk replaced entirely with the stock dashboard: ONE shared UI source
+(`dashboard/shared/DashboardApp.tsx` + `shared/theme.css` + `shared/api.ts`
+contract) rendered by both hosts. Artifact host
+(`dashboard/client/src/App.tsx`) injects server-action adapter +
+editable settings; desk host (`dashboard/desk/src/main.tsx`) injects
+snapshot/live-worker adapter + read-only capability. Pure composition
+(decision strips, status pill, action queue, catalyst timeline,
+rotation, Today, strategy/desk-doc/grades/zones parsing) lives in
+`dashboard/shared/compose/` and is imported by artifact server AND
+desk builder/adapter — no duplicated rendering or data logic; the old
+Python desk page is deleted (`scripts/build-desk-site.py` is a thin
+wrapper invoking `dashboard/desk/build-snapshot.ts` + `build.mjs`).
+Desk data: snapshot.json (schemaVersion 2) composed from the same
+source files; live prices/history/intraday/live-session via desk-live
+worker `/api/*` (tickers only, Access-gated, workers_dev=false).
+Known desk-only gaps vs artifact DB: valuation/peer bars, buy
+candidates, news catalysts, scenario sims, settings entry/note and
+level editing (read-only) — sections render only when data exists,
+never fabricated. Parity checker verifies dashboard payload fields,
+bundle freshness hash vs shared source, shared-source wiring, and
+worker endpoints; mismatch blocks publish.

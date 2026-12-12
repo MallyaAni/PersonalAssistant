@@ -1,0 +1,103 @@
+// ET calendar/session helpers shared by artifact server and desk.
+import type { ExtSession } from "./types";
+
+export const ET_DATE_FMT = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+export function todayET(now: Date = new Date()): string {
+  return ET_DATE_FMT.format(now);
+}
+export function daysUntil(dateStr: string, now: Date = new Date()): number {
+  const a = new Date(`${todayET(now)}T00:00:00`);
+  const b = new Date(`${dateStr}T00:00:00`);
+  return Math.round((b.getTime() - a.getTime()) / 86400000);
+}
+// A major_events row arms the catalyst guard only when its scope is
+// "all" (elections / major policy). Rows scoped "context" — the FOMC
+// meetings since the 2026-12-02 test #89 verdict removed the FOMC leg
+// (FOMC is context only, never a guard event) — stay on the Catalysts
+// calendar but never block entries.
+export function isGuardEvent(m: { scope: string }): boolean {
+  return m.scope === "all";
+}
+export function shiftDateStr(dateStr: string, days: number): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+// Trading days (Mon–Fri) from today ET to dateStr: positive when the
+// date is ahead, negative when past, 0 when today. The catalyst guard
+// window is stated in trading days (Ani's rule: no new buy in the 5
+// trading days before a guarded event, the day of, or the day after),
+// so the window is measured in trading days, never calendar days —
+// a calendar count would arm the guard early across a weekend.
+export function tradingDaysUntil(dateStr: string, now: Date = new Date()): number {
+  const today = todayET(now);
+  if (dateStr === today) return 0;
+  const step = dateStr > today ? 1 : -1;
+  let count = 0;
+  let cur = today;
+  for (let i = 0; i < 3700 && cur !== dateStr; i++) {
+    cur = shiftDateStr(cur, step);
+    const dow = new Date(`${cur}T12:00:00Z`).getUTCDay();
+    if (dow !== 0 && dow !== 6) count += step;
+  }
+  return count;
+}
+// The guard window: from 5 trading days before the event's first day
+// through the trading day after its last day (endDate covers
+// multi-day events whose results land after the event day).
+export function guardWindowArmed(eventDate: string, endDate: string, now: Date = new Date()): boolean {
+  return tradingDaysUntil(eventDate, now) <= 5 && tradingDaysUntil(endDate, now) >= -1;
+}
+export function fmtDateShort(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${weekdays[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+export function fmtDateFull(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${weekdays[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+// "Dec 9" — month + day only, for the scenario basis stamp
+// ("as of close Dec 9").
+export function fmtMonDay(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${months[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
+export const ET_PARTS_FMT = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+
+export function etParts(d: Date): { wd: string; minutes: number; key: string } {
+  const parts = ET_PARTS_FMT.formatToParts(d);
+  const wd = parts.find((p) => p.type === "weekday")?.value ?? "";
+  const hh = Number(parts.find((p) => p.type === "hour")?.value ?? 0) % 24;
+  const mm = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
+  return { wd, minutes: hh * 60 + mm, key: ET_DATE_FMT.format(d) };
+}
+
+// The ET session in progress at `d`. Overnight sessions run
+// 20:00–04:00 ET starting Sunday–Thursday evenings (Blue Ocean);
+// Friday night and the weekend are closed.
+export function extSessionOf(d: Date): ExtSession {
+  const { wd, minutes: t } = etParts(d);
+  const weekday = wd !== "Sat" && wd !== "Sun";
+  if (weekday && t >= 570 && t < 960) return "regular";
+  if (weekday && t >= 240 && t < 570) return "pre";
+  if (weekday && t >= 960 && t < 1200) return "post";
+  if ((wd === "Sun" || wd === "Mon" || wd === "Tue" || wd === "Wed" || wd === "Thu") && t >= 1200) return "overnight";
+  if (weekday && t < 240) return "overnight";
+  return "closed";
+}
+

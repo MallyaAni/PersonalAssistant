@@ -1,4 +1,4 @@
-# desk-live worker: live quotes for desk.deep-matter.com/api/live
+# desk-live worker: live quotes/history for desk.deep-matter.com/api/*
 # Access: same Cloudflare Access Ani-only app as desk.deep-matter.com covers
 # this hostname/path. workers_dev=false — no ungated *.workers.dev bypass.
 name = "desk-live"
@@ -7,6 +7,6 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 
 routes = [
-  { pattern = "desk.deep-matter.com/api/live*", zone_name = "deep-matter.com" },
+  { pattern = "desk.deep-matter.com/api/*", zone_name = "deep-matter.com" },
   { pattern = "deep-matter.com/desk*", zone_name = "deep-matter.com" },
 ]

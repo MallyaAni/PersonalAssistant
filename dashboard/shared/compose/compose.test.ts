@@ -1,0 +1,175 @@
+// Shared composition tests: the artifact server and the desk run this
+// exact code, so these fixtures pin both surfaces at once.
+// Run: bun test shared/compose/compose.test.ts (from dashboard/)
+import { describe, expect, test } from "bun:test";
+import {
+  buildBrakeOverride,
+  buildCatalystTimeline,
+  buildDecisionStrip,
+  buildDeskDoc,
+  buildRotation,
+  buildStatusPill,
+  buildToday,
+  buildZonesTrendlinesPayload,
+  parseDailyGrades,
+  parseStrategyTrack,
+  parseZonesFile,
+} from "./index";
+
+const zonesContent = JSON.stringify({
+  generated_at: "2026-12-11T21:00:00Z",
+  tickers: {
+    IREN: {
+      as_of: "2026-12-11",
+      targets: [21],
+      last_close: 11.0,
+      atr14: 1.8,
+      support_zones: [{ lo: 11.21, hi: 11.34, touches: 7, last_touch: "2026-12-10" }],
+      resistance_zones: [{ lo: 12.4, hi: 13.62, touches: 8, last_touch: "2026-12-09" }],
+      inside_zone: [],
+    },
+    QQQ: {
+      as_of: "2026-12-11",
+      targets: [],
+      last_close: 640.57,
+      atr14: 18.23,
+      support_zones: [{ lo: 605.59, hi: 614.71, touches: 3, last_touch: "2026-12-01" }],
+      resistance_zones: [{ lo: 670.91, hi: 680.03, touches: 3, last_touch: "2026-12-01" }],
+      inside_zone: [],
+    },
+  },
+});
+
+describe("decision strip", () => {
+  test("confirmed close below support trims; intraday dip alone waits", () => {
+    const zonesFile = parseZonesFile(zonesContent);
+    const zt = buildZonesTrendlinesPayload("IREN", [], zonesFile, {
+      now: new Date("2026-12-12T15:00:00Z"),
+    });
+    const snap = { ticker: "IREN", price: 11.0, extPrice: null, extSession: null, extAsOf: null };
+    expect(buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"))?.classification).toBe(
+      "TRIM_ON_CONFIRMED_CLOSE",
+    );
+    const ztAbove = { ...zt!, lastClose: 12.06 };
+    expect(buildDecisionStrip(ztAbove, snap, new Date("2026-12-12T15:00:00Z"))?.classification).toBe("WAIT");
+    const inStrength = { ...snap, price: 12.5 };
+    expect(buildDecisionStrip(ztAbove, inStrength, new Date("2026-12-12T15:00:00Z"))?.classification).toBe(
+      "TRIM_INTO_STRENGTH",
+    );
+  });
+});
+
+describe("status pill", () => {
+  const now = new Date("2026-12-12T15:00:00Z"); // Sat Dec 12 ET
+  test("transfer beats vwap beats brake beats wait", () => {
+    const risk = { asOf: "2026-12-12", brakeOn: true, leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "SNDK", pct: 15 }] };
+    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, null, now).kind).toBe("transfer");
+    expect(
+      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, null, now).kind,
+    ).toBe("vwap");
+    expect(buildStatusPill({ ...risk, transfers: [] }, null, null, now).kind).toBe("brake");
+    expect(buildStatusPill(null, null, null, now)).toEqual({ kind: "wait", label: "Wait", stale: false, asOf: null });
+  });
+  test("brake override only when QQQ close below 200d and state older", () => {
+    const risk = { asOf: "2026-12-10", brakeOn: false, leader: null, gateOn: false, transfers: [] };
+    expect(buildBrakeOverride(risk, { as_of: "2026-12-11", last_close: 640.57 }, 686.11)).toEqual({
+      asOf: "2026-12-11",
+    });
+    expect(buildBrakeOverride(risk, { as_of: "2026-12-11", last_close: 700 }, 686.11)).toBeNull();
+  });
+});
+
+describe("catalyst timeline", () => {
+  test("future only, soonest first, capped at 8", () => {
+    const now = new Date("2026-12-12T15:00:00Z");
+    const timeline = buildCatalystTimeline(
+      [
+        { ticker: "ORCL", date: "2026-12-14", timing: "AMC", source: "oracle" },
+        { ticker: "AVGO", date: "2026-12-09", timing: "AMC", source: "past" },
+      ],
+      { fomc: ["2027-01-27"], cpi: ["2027-01-13"], jobs: ["2027-01-08"], ppi: ["2026-12-15"] },
+      now,
+    );
+    expect(timeline.map((c) => c.label)).toEqual(["ORCL earnings", "PPI", "Jobs", "CPI", "FOMC"]);
+  });
+});
+
+describe("rotation", () => {
+  test("excludes AVAV/one-share, folds small into Other, sums to 100", () => {
+    const zonesFile = parseZonesFile(zonesContent);
+    const byTicker = new Map([
+      ["IREN", { ticker: "IREN", price: 10, extPrice: null, extSession: null, extAsOf: null }],
+      ["SNDK", { ticker: "SNDK", price: 100, extPrice: null, extSession: null, extAsOf: null }],
+      ["AVAV", { ticker: "AVAV", price: 100, extPrice: null, extSession: null, extAsOf: null }],
+      ["MU", { ticker: "MU", price: 10, extPrice: null, extSession: null, extAsOf: null }],
+    ]);
+    const rotation = buildRotation({
+      positions: new Map([
+        ["IREN", 100],
+        ["SNDK", 10],
+        ["AVAV", 1],
+        ["MU", 5],
+      ]),
+      cash: null,
+      byTicker,
+      zonesFile,
+      riskDoc: null,
+      track: null,
+      now: new Date("2026-12-12T15:00:00Z"),
+    });
+    expect(rotation?.segments.map((s) => s.ticker)).toEqual(["IREN", "SNDK", "OTHER"]);
+    expect(rotation?.segments.reduce((a, s) => a + s.pct, 0)).toBeCloseTo(100, 1);
+  });
+});
+
+describe("today + desk doc + strategy", () => {
+  test("today regime/position/rule changes", () => {
+    const today = buildToday({
+      desk: { latestChanges: [{ ticker: "IREN", from: "C", to: "B" }], deskAsOf: "2026-12-09" },
+      strategyTrack: { lastRegime: "INDEX", lastW: 0 },
+      irenSettings: { shares: 8514, note: null, noteUntil: null },
+      now: new Date("2026-12-12T15:00:00Z"),
+    });
+    expect(today.regimeLine).toContain("RISK-OFF");
+    expect(today.positionShares).toBe("IREN 8,514 sh");
+    expect(today.ruleChanges.length).toBeGreaterThan(0);
+  });
+  test("desk doc completes grades from daily run", () => {
+    const latest = JSON.stringify({
+      captured_at: "2026-12-11T19:40:00",
+      desk_as_of: "2026-12-11",
+      grades: { IREN: "B" },
+    });
+    const daily = parseDailyGrades(
+      JSON.stringify({
+        latest_close: "2026-12-11",
+        daily_grades: [
+          { ticker: "IREN", grade: "B", prior_grade: "B" },
+          { ticker: "CLS", grade: "A+", prior_grade: "A" },
+        ],
+      }),
+    );
+    const doc = buildDeskDoc(latest, null, null, daily);
+    expect(doc?.grades).toEqual({ IREN: "B", CLS: "A+" });
+    expect(doc?.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11" });
+  });
+  test("strategy track parses ledger risk state", () => {
+    const track = parseStrategyTrack(
+      JSON.stringify({
+        total_value: 9517.35,
+        cash: 0,
+        peak_value: 10258,
+        drawdown: -0.072149,
+        last_regime: "INDEX",
+        last_w: 0,
+        sessions_since_start: 23,
+        holdings: { QQQ: 14.86 },
+      }),
+      "date,session,regime,w,total_value,cum_return,drawdown,spy_cum_return,qqq_cum_return,riskon,notes\n" +
+        "2026-12-11,23,INDEX,0,9517.35,-0.048265,-0.072149,-0.062956,-0.054579,false,risk-off\n",
+      null,
+    );
+    expect(track?.series[0]?.basket).toBe("QQQ");
+    expect(track?.holdings).toEqual([{ ticker: "QQQ", shares: 14.86 }]);
+  });
+});

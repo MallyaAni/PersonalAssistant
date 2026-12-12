@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "rootDir": "..",
+    "tsBuildInfoFile": "./.tsbuildinfo.desk",
+    "types": [
+      "bun-types",
+      "react",
+      "react-dom"
+    ],
+    "paths": {
+      "@space/privileged": [
+        "../server/.generated/privileged.contract"
+      ]
+    }
+  },
+  "extends": "../tsconfig.base.json",
+  "include": [
+    "src/**/*",
+    "build-snapshot.ts",
+    "../shared/**/*",
+    "../server/src/**/*"
+  ]
+}

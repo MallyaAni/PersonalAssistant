@@ -23,3 +23,5 @@ site/
 .wrangler/
 
 tests/test-102/cache/
+dashboard/node_modules
+dashboard/desk/.tsbuildinfo.desk

@@ -65,19 +65,75 @@ exp_chg = [{"ticker": d["ticker"], "from": d["prior_grade"], "to": d["grade"]}
            for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0))
            if d.get("prior_grade") and d["prior_grade"] != d["grade"]]
 chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
-# LIVE layer (Ani Dec 12 2026): prices poll desk-live worker; snapshot
-# parity above unchanged. Live layer must stay labelled and holdings-free.
+# DASHBOARD payload parity: desk renders the shared DashboardApp with
+# a dashboard payload composed by the same shared code as the artifact.
+# Independently verify its key fields against sources.
+dash = snap.get("dashboard") or {}
+chk(snap.get("schemaVersion") == 2, "snapshot schemaVersion != 2")
+snaps = {x["ticker"]: x for x in dash.get("snapshots", [])}
+chk(len(snaps) == 56, f"dashboard snapshots {len(snaps)} != 56")
+for tick, row in snaps.items():
+    entry = z["tickers"].get(tick, {})
+    chk(row.get("price") == entry.get("last_close"), f"dashboard {tick}.price mismatch")
+desk_doc = dash.get("desk") or {}
+for d in g["daily_grades"]:
+    chk((desk_doc.get("grades") or {}).get(d["ticker"]) == d["grade"],
+        f"desk doc grade {d['ticker']} mismatch")
+chk((dash.get("today") or {}).get("positionShares") ==
+    (f"IREN {exp_hold['IREN']['shares']:,} sh" if "IREN" in exp_hold else None),
+    "today positionShares mismatch")
+rot = dash.get("rotation") or {}
+rot_tickers = [seg.get("ticker") for seg in rot.get("segments", [])]
+chk("IRE" not in rot_tickers and "AVAV" not in rot_tickers,
+    f"rotation must exclude IRE/AVAV, got {rot_tickers}")
+chk(abs(sum(seg.get("pct", 0) for seg in rot.get("segments", [])) - 100) < 0.1,
+    "rotation pct does not sum to 100")
+strips = dash.get("decisionStrips") or {}
+for tick in exp_hold:
+    if tick in z["tickers"]:
+        chk(tick in strips, f"decision strip missing for held {tick}")
+        if tick in strips:
+            chk(strips[tick].get("price") == z["tickers"][tick].get("last_close"),
+                f"decision strip {tick}.price mismatch")
+timeline = dash.get("catalystTimeline") or []
+chk(all(c.get("date", "") > today for c in timeline), "catalyst timeline has non-future entry")
+chk([c["date"] for c in timeline] == sorted(c["date"] for c in timeline),
+    "catalyst timeline not soonest-first")
+chk(len(timeline) <= 8, "catalyst timeline over cap 8")
+track = dash.get("strategyTrack") or {}
+chk(bool(track.get("series")), "strategy track series missing")
+# Shared-source / bundle freshness: one DashboardApp for artifact+desk,
+# bundle built from current shared source, no duplicated desk rendering.
 ROOT = os.path.expanduser("~/workspace/stock-system")
+import hashlib
 try:
+    manifest = json.load(open(f"{ROOT}/site/bundle-manifest.json"))
     page = open(f"{ROOT}/site/index.html").read()
 except Exception as e:
-    page = ""; fails.append(f"index.html unreadable {e}")
-for needle, what in [("live-banner", "LIVE banner"), ("/api/live?tickers=", "live endpoint"),
-                     ("POLL_MS=30000", "30s poll"), ("close snapshot", "close-snapshot label"),
-                     ("marketHours", "market-hours gate")]:
-    chk(needle in page, f"live layer missing {what} ({needle})")
-for t in exp_dec:
-    chk(f'data-live="{t}"' in page, f"decision {t} has no LIVE cell")
+    manifest = {}; page = ""; fails.append(f"bundle manifest/index unreadable {e}")
+h = hashlib.sha256()
+for rel in ("dashboard/shared/DashboardApp.tsx", "dashboard/shared/api.ts",
+             "dashboard/shared/theme.css", "dashboard/desk/src/main.tsx",
+             "dashboard/desk/src/desk-api.ts", "dashboard/desk/index.html"):
+    h.update(open(f"{ROOT}/{rel}", "rb").read())
+chk(manifest.get("sharedSourceHash") == h.hexdigest(),
+    "bundle stale: shared source changed since desk build")
+for rel, needle in (("dashboard/client/src/App.tsx", "shared/DashboardApp"),
+                    ("dashboard/desk/src/main.tsx", "shared/DashboardApp")):
+    chk(needle in open(f"{ROOT}/{rel}").read(), f"{rel} does not render shared DashboardApp")
+builder = open(f"{ROOT}/scripts/build-desk-site.py").read()
+for bad in ("<html", "data-live", "live-banner", "innerHTML"):
+    chk(bad not in builder, f"duplicated desk rendering in builder: {bad}")
+bundle_js = ""
+for rel in manifest.get("outputs", []):
+    if rel.endswith(".js"):
+        bundle_js += open(f"{ROOT}/site/{rel}").read()
+for needle, what in (("/api/live?tickers=", "live endpoint"), ("/api/history", "history endpoint"),
+                     ("/api/intraday", "intraday endpoint"), ("snapshot.json", "snapshot fetch"),
+                     ("Desk grades", "desk grades section"), ("Rotation", "rotation section"),
+                     ("Catalysts", "catalysts section")):
+    chk(needle in bundle_js, f"bundle missing {what} ({needle})")
+chk("assets/" in page, "index.html does not reference bundled assets")
 try:
     worker = open(f"{ROOT}/desk-live/worker.js").read()
     wrangler = open(f"{ROOT}/desk-live/wrangler.toml").read()
@@ -85,13 +141,15 @@ except Exception as e:
     worker = wrangler = ""; fails.append(f"desk-live worker unreadable {e}")
 chk("CACHE_TTL_S = 15" in worker, "worker cache TTL != 15s")
 chk("query1.finance.yahoo.com/v8/finance/chart/" in worker, "worker not Yahoo chart source")
+for endpoint in ("/api/live", "/api/history", "/api/intraday", "/api/live-session"):
+    chk(endpoint in worker, f"worker missing {endpoint}")
 for bad in ("shares", "contracts", "current-holdings", "position"):
     chk(bad not in worker.lower().replace("no holdings/positions", ""),
         f"worker must be tickers-only, found {bad!r}")
 chk("workers_dev = false" in wrangler, "workers.dev bypass not disabled")
-chk("desk.deep-matter.com/api/live*" in wrangler, "worker route missing")
+chk("desk.deep-matter.com/api/*" in wrangler, "worker route missing")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
 print(f"PARITY PASS rows={len(rows)} holdings={len(desk_hold)} catalysts={len(exp_cats)} "
       f"decisions={len(exp_dec)} grades_as_of={snap['grades_as_of']} snapshot={snap['generated_at']} "
-      f"live=labelled-30s-poll-worker-tickers-only")
+      f"dashboard=shared-ui-bundle-fresh worker=tickers-only")

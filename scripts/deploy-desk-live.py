@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Deploy desk-live worker (live quotes for desk.deep-matter.com/api/live).
+"""Deploy desk-live worker (live quotes/history for desk.deep-matter.com/api/*).
 Token ONLY via CLOUDFLARE_API_TOKEN env; never logged/saved. Parent runs:
   python3 scripts/build-desk-site.py && python3 scripts/parity-check.py
   CLOUDFLARE_API_TOKEN=... python3 scripts/deploy-desk-live.py
   CLOUDFLARE_API_TOKEN=... python3 scripts/deploy-desk.py   # Pages snapshot
 Access: the existing Ani-only self-hosted app on desk.deep-matter.com covers
-all paths incl /api/live; this script verifies that app+policy exist and
+all paths incl /api/*; this script verifies that app+policy exist and
 fails closed if not. workers_dev=false in wrangler.toml (no ungated bypass).
 Worker is tickers-only; holdings stay in Access-gated snapshot.json."""
 import json, os, subprocess, sys
@@ -34,10 +34,10 @@ pols = api("GET", f"/accounts/{ACCT}/access/apps/{app['id']}/policies").get("res
 ani = any(p.get("decision") == "allow" and
           any(i.get("email", {}).get("email") == "ani96bob@gmail.com"
               for i in p.get("include", [])) for p in pols)
-print("access app covers desk.deep-matter.com incl /api/live; Ani-only policy:", ani)
+print("access app covers desk.deep-matter.com incl /api/*; Ani-only policy:", ani)
 if not ani: sys.exit(1)
 
-# 2) Deploy worker (route desk.deep-matter.com/api/live* from wrangler.toml).
+# 2) Deploy worker (route desk.deep-matter.com/api/* from wrangler.toml).
 env = dict(os.environ, CLOUDFLARE_ACCOUNT_ID=ACCT)
 r = subprocess.run(["npx", "-y", "wrangler@4", "deploy",
                     "--config", f"{ROOT}/desk-live/wrangler.toml"],
@@ -47,10 +47,10 @@ print("\n".join((r.stdout + r.stderr).splitlines()[-8:]))
 if r.returncode != 0: sys.exit(1)
 
 # 3) Verify route registered + unauthenticated request hits Access (302),
-#    never quotes. Authenticated check is Ani in browser (email PIN).
+#    never quotes. Authenticated check is Ani in browser (Cloudflare button).
 zones = api("GET", "/zones?name=deep-matter.com")["result"]; zone = zones[0]["id"]
 routes = api("GET", f"/zones/{zone}/workers/routes").get("result") or []
-live = [x for x in routes if x.get("pattern") == "desk.deep-matter.com/api/live*"]
+live = [x for x in routes if x.get("pattern") == "desk.deep-matter.com/api/*"]
 print("worker route registered:", bool(live), live[0].get("script") if live else "")
 r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
                     "--max-time", "20",

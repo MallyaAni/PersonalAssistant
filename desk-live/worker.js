@@ -1,6 +1,6 @@
 // desk-live — live quote proxy for desk.deep-matter.com (Ani, Dec 12 2026:
 // everything on DeepMatter desk updates live as per the stock system).
-// Route: desk.deep-matter.com/api/live* (Workers route beats Pages for this
+// Routes: desk.deep-matter.com/api/* (Workers route beats Pages for these
 // path). Gated by the same Cloudflare Access Ani-only app as the desk
 // hostname; workers.dev subdomain disabled in wrangler.toml so there is no
 // ungated bypass. Tickers ONLY — no holdings/positions ever pass through
@@ -9,6 +9,7 @@
 // 15s edge cache. Grades/zones/decisions are NOT computed here — they come
 // from the close snapshot (parity rule); this layer is labelled LIVE prices.
 const CACHE_TTL_S = 15;
+const HISTORY_TTL_S = 300;
 const MAX_TICKERS = 80;
 const TICKER_RE = /^[A-Z][A-Z0-9.\-]{0,9}$/;
 
@@ -48,6 +49,7 @@ export function parseYahoo(ticker, payload) {
     quote_time: ts ? new Date(ts * 1000).toISOString() : null,
     market_state: meta.marketState || null,
     currency: meta.currency || null,
+    name: meta.longName || meta.shortName || null,
   };
 }
 
@@ -65,6 +67,64 @@ async function fetchQuote(ticker, fetchFn) {
   return q;
 }
 
+// Yahoo chart payload -> OHLCV bars. Pure; unit-tested.
+export function parseYahooBars(payload) {
+  const r = payload?.chart?.result?.[0];
+  if (!r) return null;
+  const q = r.indicators?.quote?.[0] || {};
+  const stamps = r.timestamp || [];
+  const bars = [];
+  for (let i = 0; i < stamps.length; i++) {
+    bars.push({
+      ts: new Date(stamps[i] * 1000).toISOString(),
+      open: q.open?.[i] ?? null,
+      high: q.high?.[i] ?? null,
+      low: q.low?.[i] ?? null,
+      close: q.close?.[i] ?? null,
+      volume: q.volume?.[i] ?? null,
+    });
+  }
+  return {
+    name: r.meta?.longName || r.meta?.shortName || null,
+    price: r.meta?.regularMarketPrice ?? null,
+    bars,
+  };
+}
+
+async function fetchBars(ticker, range, interval, fetchFn, ttl) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}` +
+    `?range=${range}&interval=${interval}&includePrePost=true`;
+  const res = await fetchFn(url, {
+    headers: { "user-agent": "Mozilla/5.0 (desk-live)" },
+    signal: AbortSignal.timeout(10000),
+    cf: { cacheTtl: ttl, cacheEverything: true },
+  });
+  if (!res.ok) throw new Error(`yahoo ${res.status}`);
+  const parsed = parseYahooBars(await res.json());
+  if (!parsed) throw new Error("no bars in payload");
+  return parsed;
+}
+
+function parseTicker(raw) {
+  const t = (raw || "").trim().toUpperCase();
+  return TICKER_RE.test(t) ? t : null;
+}
+
+async function cachedJson(request, cache, ttl, produce, ctx) {
+  const cacheKey = new Request(request.url);
+  if (cache) {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+  const body = await produce();
+  const res = json(body, 200, { "cache-control": `private, max-age=${ttl}` });
+  if (cache) {
+    const put = cache.put(cacheKey, res.clone());
+    if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+  }
+  return res;
+}
+
 export async function handleLive(request, deps = {}) {
   const fetchFn = deps.fetchFn || fetch;
   const cache = deps.cache !== undefined ? deps.cache
@@ -72,8 +132,37 @@ export async function handleLive(request, deps = {}) {
   const url = new URL(request.url);
   if (url.pathname === "/desk" || url.pathname.startsWith("/desk/"))
     return Response.redirect("https://desk.deep-matter.com/", 302);
-  if (url.pathname !== "/api/live") return json({ error: "not found" }, 404);
   if (request.method !== "GET") return json({ error: "GET only" }, 405);
+  if (url.pathname === "/api/history" || url.pathname === "/api/intraday" || url.pathname === "/api/live-session") {
+    const ticker = parseTicker(url.searchParams.get("ticker"));
+    if (!ticker) return json({ error: "bad ticker" }, 400);
+    try {
+      if (url.pathname === "/api/history") {
+        const interval = url.searchParams.get("interval") || "1d";
+        const ranges = { "1d": "2y", "1wk": "10y", "1mo": "10y" };
+        if (!ranges[interval]) return json({ error: "bad interval" }, 400);
+        return await cachedJson(request, cache, HISTORY_TTL_S, async () => ({
+          ticker, interval, ...(await fetchBars(ticker, ranges[interval], interval, fetchFn, HISTORY_TTL_S)),
+        }), deps.ctx);
+      }
+      if (url.pathname === "/api/intraday") {
+        return await cachedJson(request, cache, CACHE_TTL_S, async () => {
+          const [bars15, bars1] = await Promise.all([
+            fetchBars(ticker, "5d", "15m", fetchFn, CACHE_TTL_S),
+            fetchBars(ticker, "5d", "1m", fetchFn, CACHE_TTL_S),
+          ]);
+          return { ticker, name: bars15.name, bars15: bars15.bars, bars1: bars1.bars };
+        }, deps.ctx);
+      }
+      return await cachedJson(request, cache, CACHE_TTL_S, async () => {
+        const parsed = await fetchBars(ticker, "1d", "1m", fetchFn, CACHE_TTL_S);
+        return { ticker, name: parsed.name, bars: parsed.bars };
+      }, deps.ctx);
+    } catch (e) {
+      return json({ error: String(e?.message || e) }, 502);
+    }
+  }
+  if (url.pathname !== "/api/live") return json({ error: "not found" }, 404);
   const parsed = parseTickers(url.searchParams.get("tickers"));
   if (parsed.error) return json({ error: parsed.error }, 400);
   const tickers = parsed.tickers;

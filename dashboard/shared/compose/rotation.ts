@@ -1,0 +1,264 @@
+// Rotation donut + holdings/risk-state parsing, shared verbatim.
+import { z } from "zod";
+import { extSessionOf } from "./time";
+import type { PriceSnapshot } from "./types";
+import type { StrategyTrack } from "./strategy";
+import type { ZonesFileEntry } from "./zones";
+
+export const rotationSegmentSchema = z.object({
+  // Ticker, or "CASH" / "OTHER" for the folded slices.
+  ticker: z.string(),
+  value: z.number(),
+  // Share of total held equity, percent (0–100, 2dp).
+  pct: z.number(),
+});
+export const rotationSchema = z.object({
+  // The chart's account scope (Ani, 2026-12-07): the Individual
+  // account only — it holds no leveraged products, so the leveraged
+  // IRE (Roth / Rollover only) never enters the chart at all, and
+  // IREN counts at its Individual shares (8,405 of 8,514; 109 sit in
+  // the HSA). Segments and total are Individual-account equity only.
+  scope: z.literal("individual"),
+  segments: z.array(rotationSegmentSchema),
+  total: z.number(),
+  brakeOn: z.boolean(),
+  transfers: z.array(z.object({ source: z.string(), dest: z.string(), pct: z.number() })),
+  // The #72 rotation's active basket, e.g. "QQQ (risk-off)"; null
+  // when neither the track nor the state file names one.
+  basketLabel: z.string().nullable(),
+  // The risk-transfer state file's own as-of date (YYYY-MM-DD).
+  asOf: z.string().nullable(),
+});
+export type Rotation = z.infer<typeof rotationSchema>;
+
+// ---------------------------------------------------------------------------
+// Status pill (Ani, 2026-12-06: "will you be having a status indicator
+// that matches the alerts?") — ONE state at the very top of the main
+// board, composed from the SAME state files the alert system itself
+// runs on, never from a separate computation, so the board can never
+// disagree with an alert Ani received:
+//   1. armed transfer — risk-transfer-state.json's transfers list
+//      (the file the arm alerts read): "→ ORCL 15%".
+//   2. VWAP extension fired — the iren-vwap-fade-alerts hook's own
+//      state file, which records the ET times it actually sent an
+//      extension alert; shown only when its date IS today's ET session
+//      ("VWAP ext · fired 10:31"). An unreadable state file removes
+//      this state silently — no VWAP is ever computed here.
+//   3. brake on — the same state file's brake flag: "Brake on".
+//   4. otherwise the calm default: "Wait".
+// Staleness: a risk-transfer state whose as_of is before today's ET
+// date is not the live state — the pill carries stale=true with the
+// as_of date and renders muted + dated, never as live. The one
+// exception is the brake leg when a newer completed close makes it
+// decisive — see buildStatusPill's brake-override note.
+// ---------------------------------------------------------------------------
+
+export function parseHoldingsPositions(content: string): {
+  shares: Map<string, number>;
+  individual: Map<string, number>;
+  cash: number | null;
+} {
+  const shares = new Map<string, number>();
+  const individual = new Map<string, number>();
+  let cash: number | null = null;
+  try {
+    const raw = JSON.parse(content) as Record<string, unknown>;
+    const topCash = raw.cash_usd ?? raw.cash;
+    if (typeof topCash === "number" && Number.isFinite(topCash) && topCash > 0) cash = topCash;
+    const details = raw.position_details;
+    if (details && typeof details === "object" && !Array.isArray(details)) {
+      for (const [k, v] of Object.entries(details as Record<string, unknown>)) {
+        if (!v || typeof v !== "object") continue;
+        const e = v as Record<string, unknown>;
+        if (e.kind === "shares" && typeof e.shares === "number" && Number.isFinite(e.shares) && e.shares > 0) {
+          const ticker = k.toUpperCase();
+          shares.set(ticker, e.shares);
+          const accounts = e.accounts;
+          if (accounts && typeof accounts === "object" && !Array.isArray(accounts)) {
+            const ind = (accounts as Record<string, unknown>).individual;
+            if (typeof ind === "number" && Number.isFinite(ind) && ind > 0) individual.set(ticker, ind);
+          } else {
+            individual.set(ticker, e.shares);
+          }
+        } else if (e.kind === "cash") {
+          const amt = typeof e.value === "number" ? e.value : typeof e.amount === "number" ? e.amount : null;
+          if (amt != null && Number.isFinite(amt) && amt > 0) cash = amt;
+        }
+      }
+    }
+  } catch {
+    /* malformed holdings file → no positions, donut hidden */
+  }
+  return { shares, individual, cash };
+}
+
+export type RiskTransferDoc = {
+  brakeOn: boolean;
+  transfers: { source: string; dest: string; pct: number }[];
+  asOf: string | null;
+  leader: string | null;
+  gateOn: boolean | null;
+};
+
+// The risk-transfer state file as a whole doc (brake, armed transfers
+// as a LIST, regime) — the donut's flow overlay. Same tolerant rules
+// as parseRiskTransfers; a malformed doc contributes nothing.
+export function parseRiskTransferDoc(content: string): RiskTransferDoc | null {
+  try {
+    const raw = JSON.parse(content) as Record<string, unknown>;
+    if (!raw || typeof raw !== "object") return null;
+    const brake = raw.brake as Record<string, unknown> | null;
+    const brakeOn = brake != null && typeof brake === "object" ? brake.on === true : false;
+    const regime = raw.regime as Record<string, unknown> | null;
+    const leader =
+      regime != null && typeof regime === "object" && typeof regime.leader === "string" && regime.leader ? regime.leader : null;
+    const gateOn = regime != null && typeof regime === "object" && typeof regime.gate_on === "boolean" ? regime.gate_on : null;
+    const asOf = typeof raw.as_of === "string" ? raw.as_of : null;
+    const transfers: RiskTransferDoc["transfers"] = [];
+    if (Array.isArray(raw.transfers)) {
+      for (const item of raw.transfers) {
+        if (!item || typeof item !== "object") continue;
+        const e = item as Record<string, unknown>;
+        const source = typeof e.source === "string" ? e.source.trim().toUpperCase() : "";
+        const stepPct = typeof e.step_pct === "number" && Number.isFinite(e.step_pct) ? e.step_pct : null;
+        if (!source || stepPct == null) continue;
+        const pct = Math.round(stepPct * 100);
+        if (e.action === "transfer") {
+          const dest = typeof e.destination === "string" ? e.destination.trim().toUpperCase() : "";
+          if (!dest) continue;
+          transfers.push({ source, dest, pct });
+        } else if (e.action === "trim_to_cash") {
+          transfers.push({ source, dest: "CASH", pct });
+        }
+      }
+    }
+    return { brakeOn, transfers, asOf, leader, gateOn };
+  } catch {
+    return null;
+  }
+}
+
+// The price the board itself would show for a name right now — the
+// decision strip's resolution, verbatim: regular session → the live
+// regular price; an extended session → its stored trade only when
+// the stored session IS the live one; otherwise the regular close.
+export function livePriceOf(snap: PriceSnapshot, now: Date = new Date()): number | null {
+  const session = extSessionOf(now);
+  if (session === "pre" || session === "post" || session === "overnight") {
+    const label = session === "pre" ? "Pre-market" : session === "post" ? "After-hours" : "Overnight";
+    if (snap.extPrice != null && snap.extSession === label) return snap.extPrice;
+  }
+  return snap.price;
+}
+
+export function buildRotation(args: {
+  positions: Map<string, number>;
+  cash: number | null;
+  byTicker: Map<string, PriceSnapshot>;
+  zonesFile: { tickers: Map<string, ZonesFileEntry> } | null;
+  riskDoc: RiskTransferDoc | null;
+  track: StrategyTrack | null;
+  now?: Date;
+}): Rotation | null {
+  if (args.positions.size === 0) return null;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  const valued: { ticker: string; value: number }[] = [];
+  for (const [ticker, shares] of args.positions) {
+    // Never shown (Ani, restated 2026-12-07: "I told you not to show
+    // AVAV or things that are literally just one share"): AVAV is
+    // excluded outright, and any position of one share or fewer is
+    // excluded outright — skipped BEFORE pricing, so it is never a
+    // segment, never folded into "Other", never counted in the
+    // total, and an unpriceable one can never hide the whole donut.
+    if (ticker === "AVAV" || shares <= 1) continue;
+    const snap = args.byTicker.get(ticker);
+    let price: number | null = snap ? livePriceOf(snap, args.now ?? new Date()) : null;
+    if (price == null || !(price > 0)) {
+      const entry = args.zonesFile?.tickers.get(ticker);
+      price = entry && entry.last_close > 0 ? entry.last_close : null;
+    }
+    // One unpriceable position would falsify every weight — hide.
+    if (price == null || !(price > 0)) return null;
+    valued.push({ ticker, value: r2(shares * price) });
+  }
+  // IRE fold (Ani, 2026-12-06; mostly superseded by the
+  // Individual-account scope, 2026-12-07): positions here are
+  // Individual-account shares only, and IRE is held solely in the
+  // Roth / Rollover accounts, so IRE normally never reaches this
+  // loop. The fold stays as the guard for a position_details entry
+  // with no `accounts` split (the parse fallback counts its total
+  // shares): IRE is a leveraged product derived from IREN — the
+  // board keys off the non-leveraged reference name, so it never
+  // renders as its own segment; its value (priced at IRE's own
+  // last close above) merges into the IREN segment.
+  const ireIdx = valued.findIndex((v) => v.ticker === "IRE");
+  if (ireIdx >= 0) {
+    const ire = valued[ireIdx]!;
+    valued.splice(ireIdx, 1);
+    const iren = valued.find((v) => v.ticker === "IREN");
+    if (iren) iren.value = r2(iren.value + ire.value);
+    else valued.push({ ticker: "IREN", value: ire.value });
+  }
+  valued.sort((a, b) => b.value - a.value);
+  // Remaining micro positions (Ani's <$1,000 small-position line;
+  // one-share positions never reach here — they are excluded
+  // outright in the loop above) fold into "Other".
+  const MICRO_USD = 1000;
+  const main = valued.filter((v) => v.value >= MICRO_USD);
+  const microTotal = valued.filter((v) => v.value < MICRO_USD).reduce((s, v) => s + v.value, 0);
+  const slices: { ticker: string; value: number }[] = [...main];
+  if (args.cash != null && args.cash > 0) slices.push({ ticker: "CASH", value: r2(args.cash) });
+  slices.sort((a, b) => b.value - a.value);
+  if (microTotal > 0) slices.push({ ticker: "OTHER", value: r2(microTotal) });
+  const total = slices.reduce((s, v) => s + v.value, 0);
+  if (!(total > 0) || slices.length === 0) return null;
+  const segments = slices.map((s) => ({ ticker: s.ticker, value: s.value, pct: Math.round((s.value / total) * 10000) / 100 }));
+  // The #72 active basket: the track's own stance first (INDEX /
+  // RISK-OFF holds QQQ; RISK-ON leads with its named next leader),
+  // the risk-transfer state file's regime block as the fallback.
+  let basketLabel: string | null = null;
+  const track = args.track;
+  if (track && track.lastRegime != null) {
+    if (track.lastRegime === "INDEX" || track.lastRegime === "RISK-OFF") basketLabel = "QQQ (risk-off)";
+    else if (track.lastRegime === "RISK-ON") basketLabel = track.nextLeader ? `${track.nextLeader.group} (risk-on)` : null;
+  }
+  if (basketLabel == null && args.riskDoc) {
+    if (args.riskDoc.gateOn === false) basketLabel = "QQQ (risk-off)";
+    else if (args.riskDoc.leader) basketLabel = `${args.riskDoc.leader} (risk-on)`;
+  }
+  return {
+    scope: "individual" as const,
+    segments,
+    total: r2(total),
+    brakeOn: args.riskDoc?.brakeOn ?? false,
+    transfers: args.riskDoc?.transfers ?? [],
+    basketLabel,
+    asOf: args.riskDoc?.asOf ?? null,
+  };
+}
+
+// The board's "Today" strip: only what changed / matters today, each
+// line omitted when its data does not exist. Composed server-side from
+// payloads the board already serves (Desk tracker, #33 track state,
+// IREN settings) — no new computation of any strategy. Desk grades
+// only (Ani, 2026-11-11): there is deliberately no local-changes line.
+// Rule-change annotations (2026-12-09 audit fix): grade moves that
+// came from a grading-RULE change, not from the market. On
+// 2026-12-09 Ani adopted the SOFT veto (one bearish analyst caps at
+// A, two or more cap at B — tests #92/#93; completed_grades.py) and
+// the evening snapshot was rebuilt under it: SNDK, MU and CRWV moved
+// B → A on the rule change alone. The rebuild also re-baselined the
+// tracker, overwriting those names' prior grades to A in
+// grades.json — so the ordinary change detection (which anchors on
+// prior_grade / the previous snapshot) can no longer be relied on
+// to show or label the crossings, and where the tracker diff does
+// still surface them they read as market upgrades. The crossings
+// are therefore carried as an explicit annotation, keyed to the
+// Desk snapshot date they belong to: while the board's Desk doc is
+// the 2026-12-09 snapshot, the Today strip serves these moves
+// labelled as rule changes alongside (and merged with) the genuine
+// changes. A second block was added 2026-12-10 for the test #101
+// adoption (technical analyst removed) — ten more crossings on the
+// same Dec 9 close. Frozen history is never rewritten — this is an
+// added annotation on the serve, nothing in the tracker files or
+// grades.json changes.

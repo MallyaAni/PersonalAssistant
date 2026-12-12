@@ -1,5 +1,5 @@
 // Local mock test for desk-live worker. Run: node desk-live/test-worker.mjs
-import { handleLive, parseTickers, parseYahoo } from "./worker.js";
+import { handleLive, parseTickers, parseYahoo, parseYahooBars } from "./worker.js";
 import assert from "node:assert";
 
 // Mock Yahoo chart payload (IREN-like): last 1m close wins over meta price.
@@ -66,4 +66,25 @@ assert.equal((await handleLive(new Request(
   "https://desk.deep-matter.com/other"), { fetchFn, cache: null })).status, 404);
 assert.equal((await handleLive(new Request(
   "https://desk.deep-matter.com/api/live"), { fetchFn, cache: null })).status, 400);
+// History/intraday endpoints: bars parsed, bad ticker rejected.
+const barsPayload = { chart: { result: [{
+  meta: { regularMarketPrice: 12.5, longName: "IREN Limited" },
+  timestamp: [1797000000, 1797086400],
+  indicators: { quote: [{ open: [12, 12.4], high: [12.6, 12.5], low: [11.9, 12.1], close: [12.4, 12.45], volume: [100, 200] }] },
+}], error: null } };
+assert.equal(parseYahooBars(barsPayload).bars.length, 2);
+assert.equal(parseYahooBars(barsPayload).name, "IREN Limited");
+const barsFetch = async () => Response.json(barsPayload);
+res = await handleLive(new Request("https://desk.deep-matter.com/api/history?ticker=IREN&interval=1d"), { fetchFn: barsFetch, cache: null });
+assert.equal(res.status, 200);
+body = await res.json();
+assert.equal(body.bars[1].close, 12.45);
+res = await handleLive(new Request("https://desk.deep-matter.com/api/intraday?ticker=IREN"), { fetchFn: barsFetch, cache: null });
+body = await res.json();
+assert.equal(body.bars15.length, 2);
+assert.equal(body.bars1.length, 2);
+assert.equal((await handleLive(new Request("https://desk.deep-matter.com/api/history?ticker=BAD!"), { fetchFn: barsFetch, cache: null })).status, 400);
+assert.equal((await handleLive(new Request("https://desk.deep-matter.com/api/history?ticker=IREN&interval=3mo"), { fetchFn: barsFetch, cache: null })).status, 400);
+console.log("history/intraday ok");
+
 console.log("ALL desk-live worker tests PASS");
