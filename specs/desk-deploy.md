@@ -22,5 +22,30 @@ earnings_verified.json (same sources as dashboard), trader order
 (action/holdings/changes/catalysts/board), as-of timestamps labelled.
 scripts/parity-check.py compares desk snapshot.json field-by-field vs
 sources; non-zero exit blocks desk publish, git sync and pre-delivery
-(pre-delivery-check.py runs it). Static limitation: live prices/charts
-remain dashboard-only; desk shows labelled close-based snapshot.
+(pre-delivery-check.py runs it).
+
+## Live desk (Ani, Dec 12 2026 evening)
+"everything should update live as per what we have here."
+- desk-live/ Cloudflare Worker, route desk.deep-matter.com/api/live*,
+  workers_dev=false (no ungated bypass), gated by same Access Ani-only app
+  as the desk hostname. GET /api/live?tickers=A,B (max 80, validated)
+  proxies Yahoo chart API server-side, 15s edge cache (normalized key),
+  returns {generated_at, source, label, failed, quotes:{T:{price,
+  prev_close, pct, quote_time, market_state}}}. Tickers ONLY — no holdings
+  in worker; holdings stay in Access-gated snapshot.json.
+- Desk page polls /api/live every 30s Mon-Fri 09:00-16:30 ET (one fetch on
+  load anytime), updates LIVE price/%/distance-to-support-resistance and
+  holdings LIVE value, banner labelled LIVE vs close-snapshot grades.
+  Grades/zones/decisions never recomputed client/worker-side (parity).
+- Snapshot publish cron desk-deep-matter-publish tightened 30m -> 5m
+  market hours (grades/zones/holdings freshness; quotes need no publish).
+- Parity checker extended: live banner/endpoint/30s poll/market-hours
+  gate/decision LIVE cells present, worker 15s cache + Yahoo source +
+  tickers-only + workers.dev disabled + route; snapshot parity unchanged.
+- Deploy (parent, token transient env):
+    python3 scripts/build-desk-site.py && python3 scripts/parity-check.py
+    CLOUDFLARE_API_TOKEN=... python3 scripts/deploy-desk-live.py
+    CLOUDFLARE_API_TOKEN=... python3 scripts/deploy-desk.py
+  deploy-desk-live.py fails closed if Access Ani-only app/policy missing,
+  verifies route + unauthenticated /api/live = 302 Access login.
+- Local test: node desk-live/test-worker.mjs (mock Yahoo + mock cache).

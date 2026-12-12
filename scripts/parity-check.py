@@ -65,7 +65,33 @@ exp_chg = [{"ticker": d["ticker"], "from": d["prior_grade"], "to": d["grade"]}
            for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0))
            if d.get("prior_grade") and d["prior_grade"] != d["grade"]]
 chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
+# LIVE layer (Ani Dec 12 2026): prices poll desk-live worker; snapshot
+# parity above unchanged. Live layer must stay labelled and holdings-free.
+ROOT = os.path.expanduser("~/workspace/stock-system")
+try:
+    page = open(f"{ROOT}/site/index.html").read()
+except Exception as e:
+    page = ""; fails.append(f"index.html unreadable {e}")
+for needle, what in [("live-banner", "LIVE banner"), ("/api/live?tickers=", "live endpoint"),
+                     ("POLL_MS=30000", "30s poll"), ("close snapshot", "close-snapshot label"),
+                     ("marketHours", "market-hours gate")]:
+    chk(needle in page, f"live layer missing {what} ({needle})")
+for t in exp_dec:
+    chk(f'data-live="{t}"' in page, f"decision {t} has no LIVE cell")
+try:
+    worker = open(f"{ROOT}/desk-live/worker.js").read()
+    wrangler = open(f"{ROOT}/desk-live/wrangler.toml").read()
+except Exception as e:
+    worker = wrangler = ""; fails.append(f"desk-live worker unreadable {e}")
+chk("CACHE_TTL_S = 15" in worker, "worker cache TTL != 15s")
+chk("query1.finance.yahoo.com/v8/finance/chart/" in worker, "worker not Yahoo chart source")
+for bad in ("shares", "contracts", "current-holdings", "position"):
+    chk(bad not in worker.lower().replace("no holdings/positions", ""),
+        f"worker must be tickers-only, found {bad!r}")
+chk("workers_dev = false" in wrangler, "workers.dev bypass not disabled")
+chk("desk.deep-matter.com/api/live*" in wrangler, "worker route missing")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
 print(f"PARITY PASS rows={len(rows)} holdings={len(desk_hold)} catalysts={len(exp_cats)} "
-      f"decisions={len(exp_dec)} grades_as_of={snap['grades_as_of']} snapshot={snap['generated_at']}")
+      f"decisions={len(exp_dec)} grades_as_of={snap['grades_as_of']} snapshot={snap['generated_at']} "
+      f"live=labelled-30s-poll-worker-tickers-only")
