@@ -29,6 +29,10 @@ print("wrangler rc", r.returncode); print("\n".join((r.stdout + r.stderr).splitl
 dom = api("POST", f"/accounts/{acct}/pages/projects/desk-deep-matter/domains",
           {"name": "desk.deep-matter.com"})
 ok(dom, "custom domain attach (exists ok)")
+dns = api("POST", f"/zones/{zone}/dns_records",
+          {"type": "CNAME", "name": "desk", "content": "desk-deep-matter.pages.dev",
+           "proxied": True, "ttl": 1})
+ok(dns, "dns CNAME desk (exists ok)")
 # Access app + policy (email PIN is default IdP when no IdP configured)
 apps = api("GET", f"/accounts/{acct}/access/apps")["result"] or []
 app = next((a for a in apps if a.get("domain") == "desk.deep-matter.com"), None)
