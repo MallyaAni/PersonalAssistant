@@ -15,5 +15,5 @@ cp -f "$GOAL/test-102-delta-risk-analyst-registration.md" "$REPO/tests/test-102/
 for f in experiment-register.md risk-transfer-spec.md risk_transfer.py github-migration-plan-2026-12-12.md; do
   [ -f "$GOAL/$f" ] && cp -f "$GOAL/$f" "$REPO/specs/$f" || true
 done
-bash "$REPO/scripts/secret-scan.sh"
+(cd "$REPO" && bash scripts/secret-scan.sh)
 echo "sync-from-goal: done $(date -Is)"
