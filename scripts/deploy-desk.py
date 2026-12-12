@@ -14,8 +14,8 @@ def api(method, path, body=None):
 def ok(r, what):
     print(what, "success" if r.get("success") else f"FAILED {r.get('errors')}")
     return r.get("success")
-print("verify:", api("GET", "/user/tokens/verify")["result"]["status"])
-accts = api("GET", "/accounts")["result"]; acct = accts[0]["id"]; print("account ok")
+v = api("GET", "/user/tokens/verify"); print("verify:", v.get("success"), v.get("errors"))
+acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "953ec2fdc48d874ce86150d4f350b960"); print("account ok")
 zones = api("GET", "/zones?name=deep-matter.com")["result"]; zone = zones[0]["id"]; print("zone ok")
 proj = api("POST", f"/accounts/{acct}/pages/projects",
            {"name": "desk-deep-matter", "production_branch": "main"})
