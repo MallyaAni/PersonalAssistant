@@ -8,4 +8,5 @@ workers_dev = false
 
 routes = [
   { pattern = "desk.deep-matter.com/api/live*", zone_name = "deep-matter.com" },
+  { pattern = "deep-matter.com/desk*", zone_name = "deep-matter.com" },
 ]

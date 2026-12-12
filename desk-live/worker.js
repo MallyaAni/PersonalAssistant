@@ -70,6 +70,8 @@ export async function handleLive(request, deps = {}) {
   const cache = deps.cache !== undefined ? deps.cache
     : (typeof caches !== "undefined" ? caches.default : null);
   const url = new URL(request.url);
+  if (url.pathname === "/desk" || url.pathname.startsWith("/desk/"))
+    return Response.redirect("https://desk.deep-matter.com/", 302);
   if (url.pathname !== "/api/live") return json({ error: "not found" }, 404);
   if (request.method !== "GET") return json({ error: "GET only" }, 405);
   const parsed = parseTickers(url.searchParams.get("tickers"));
