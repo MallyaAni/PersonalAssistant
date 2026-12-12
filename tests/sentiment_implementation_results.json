@@ -1,0 +1,1311 @@
+{
+ "control_checks": {
+  "grade_panel_exact": true,
+  "conviction_allclose": true,
+  "costed_overall_pct": 270.3,
+  "costed_target_+270.3": true,
+  "priceonly_overall_pct": 270.97,
+  "priceonly_target_+271.0": true,
+  "priceonly_G1_pct": 44.73,
+  "priceonly_G2_pct": 81.68,
+  "priceonly_G3_pct": 40.73,
+  "closed_trades_match_csv": true,
+  "open_position": "MU"
+ },
+ "anchor": {
+  "reset": "2026-01-09",
+  "CTRL_no_sentiment": {
+   "grade": "C",
+   "votes": -1.0
+  },
+  "C5-EQ": {
+   "grade": "C",
+   "votes": 0.0
+  },
+  "C5-V3": {
+   "grade": "C",
+   "votes": -1.3846
+  },
+  "REC": {
+   "grade": "A",
+   "votes": 1.0
+  },
+  "stances_at_reset": {
+   "fundamental": 0,
+   "technical": 0,
+   "sentiment": 1,
+   "value": -1,
+   "rotation": 0
+  },
+  "sentiment_score_at_reset": 0.8112,
+  "iren_tone_in_force": {
+   "accession": "0001878848-25-000079",
+   "reaction_date": "2025-11-07",
+   "guidance": 0.9,
+   "demand": 0.9,
+   "pricing": 0.0,
+   "capex": 0.8,
+   "supply_constrained": 0.0,
+   "summary": "Outlook is for AI Cloud ARR to reach $3.4 billion by the end of 2026, driven by the $9.7 billion Microsoft contract and expansion to 140,000 GPUs."
+  },
+  "january_2026_daily": [
+   {
+    "date": "2026-01-02",
+    "REC": "A",
+    "C5-EQ": "A",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-05",
+    "REC": "A",
+    "C5-EQ": "A",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-06",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-07",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-08",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-09",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-12",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-13",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-14",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-15",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-16",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-20",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-21",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-22",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-23",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-26",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-27",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-28",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-29",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   },
+   {
+    "date": "2026-01-30",
+    "REC": "A",
+    "C5-EQ": "C",
+    "sent_st": 1,
+    "fund_st": 0,
+    "tech_st": 0
+   }
+  ],
+  "rec_january_A_or_Aplus_days": 20,
+  "rec_january_Aplus_days": 0
+ },
+ "tone_ic": {
+  "mean_ic": 0.009429574546302034,
+  "t_stat": 1.5404349373283712,
+  "n_sessions": 1009,
+  "mean_names_per_session": 46.62933597621407
+ },
+ "coverage_records_per_name": {
+  "IREN": 8,
+  "QQQ": 0,
+  "WULF": 22,
+  "CIFR": 20,
+  "CORZ": 16,
+  "APLD": 19,
+  "NBIS": 8,
+  "CRWV": 6,
+  "MSFT": 20,
+  "AAPL": 20,
+  "ANET": 20,
+  "SNPS": 19,
+  "CDNS": 20,
+  "GOOGL": 21,
+  "META": 20,
+  "TSM": 20,
+  "ETN": 20,
+  "COHR": 20,
+  "AMD": 21,
+  "AVGO": 19,
+  "NVDA": 20,
+  "MU": 19,
+  "STX": 22,
+  "WDC": 20,
+  "SNDK": 7,
+  "LRCX": 20,
+  "ASML": 20,
+  "PLTR": 20,
+  "ORCL": 20,
+  "AMAT": 18,
+  "KLAC": 20,
+  "CRDO": 18,
+  "CLS": 8,
+  "KO": 20,
+  "PG": 20,
+  "JNJ": 22,
+  "NEE": 20,
+  "HD": 19,
+  "WMT": 19,
+  "GE": 21,
+  "COST": 19,
+  "LIN": 19,
+  "LLY": 22,
+  "SCHD": 0,
+  "JPM": 20,
+  "UNH": 20,
+  "SLB": 20,
+  "COP": 20,
+  "EOG": 20,
+  "CVX": 21,
+  "XOM": 2,
+  "CAT": 21,
+  "XLE": 0,
+  "ARM": 13
+ },
+ "has_tone_share_window": 0.8650793650793651,
+ "sleeves": {
+  "CTRL_costed": {
+   "eval": {
+    "overall": {
+     "total": 2.702999292181727,
+     "final": 37029.99292181727,
+     "ann": 0.376910868793223,
+     "sharpe": 1.6011856728234382,
+     "maxDD": -0.21118917415185712,
+     "calmar": 1.7847073378969818
+    },
+    "G1": {
+     "total": 0.446453162011917,
+     "final": 14464.53162011917,
+     "ann": 0.34752860626764037,
+     "sharpe": 1.696709675269103,
+     "maxDD": -0.10488473123328423,
+     "calmar": 3.313433730355551
+    },
+    "G2": {
+     "total": 0.8145953635170793,
+     "final": 26041.71915196237,
+     "ann": 0.38993481711461975,
+     "sharpe": 1.6300327675847597,
+     "maxDD": -0.21118917415185712,
+     "calmar": 1.8463769209790757
+    },
+    "G3": {
+     "total": 0.407278975623097,
+     "final": 37029.99292181727,
+     "ann": 0.3948333230849883,
+     "sharpe": 1.4927045239774142,
+     "maxDD": -0.13384612333985424,
+     "calmar": 2.9499048103354526
+    }
+   },
+   "gate": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "open": "MU",
+   "top_name": "MU",
+   "eval_without_top": {
+    "overall": {
+     "total": 2.4633053517329286,
+     "final": 34633.05351732929,
+     "ann": 0.35458217712842877,
+     "sharpe": 1.4572799873183269,
+     "maxDD": -0.21118917415185712,
+     "calmar": 1.6789789464940275
+    },
+    "G1": {
+     "total": 0.446453162011917,
+     "final": 14464.53162011917,
+     "ann": 0.34752860626764037,
+     "sharpe": 1.696709675269103,
+     "maxDD": -0.10488473123328423,
+     "calmar": 3.313433730355551
+    },
+    "G2": {
+     "total": 0.8064341024043575,
+     "final": 25924.594819950744,
+     "ann": 0.38647702898714686,
+     "sharpe": 1.6200649965629714,
+     "maxDD": -0.21118917415185712,
+     "calmar": 1.830003978846225
+    },
+    "G3": {
+     "total": 0.3290394553584097,
+     "final": 34633.05351732929,
+     "ann": 0.319246313812122,
+     "sharpe": 1.1224650956626048,
+     "maxDD": -0.1847104223977093,
+     "calmar": 1.7283611269359598
+    }
+   },
+   "gate_without_top": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "trades": [
+    {
+     "ticker": "KLAC",
+     "in": "2022-10-03",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2022-10-03",
+     "out": "2023-04-25",
+     "net": 0.1369,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "net": 0.3337,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "net": 0.3933,
+     "entry_grade": null
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "net": 1.2007,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-05-21",
+     "net": 0.0139,
+     "entry_grade": null
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2025-05-21",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2025-05-21",
+     "out": "2025-10-14",
+     "net": 0.3187,
+     "entry_grade": null
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-10-14",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    }
+   ]
+  },
+  "CTRL_priceonly": {
+   "eval": {
+    "overall": {
+     "total": 2.709662846593868,
+     "final": 37096.62846593868,
+     "ann": 0.37751580851239575,
+     "sharpe": 1.6033294979830557,
+     "maxDD": -0.2109541256270766,
+     "calmar": 1.7895635242506034
+    },
+    "G1": {
+     "total": 0.4473121547833352,
+     "final": 14473.121547833352,
+     "ann": 0.34817522781518484,
+     "sharpe": 1.6995283586550631,
+     "maxDD": -0.10461664759272282,
+     "calmar": 3.3281053811879557
+    },
+    "G2": {
+     "total": 0.8167818147131478,
+     "final": 26088.581276111687,
+     "ann": 0.39085999698370766,
+     "sharpe": 1.63320410470208,
+     "maxDD": -0.2109541256270766,
+     "calmar": 1.8528198764629402
+    },
+    "G3": {
+     "total": 0.40727897562309323,
+     "final": 37096.62846593868,
+     "ann": 0.39483332308498453,
+     "sharpe": 1.4927045239774028,
+     "maxDD": -0.13384612333985457,
+     "calmar": 2.949904810335417
+    }
+   },
+   "gate": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "open": "MU",
+   "top_name": "MU",
+   "eval_without_top": {
+    "overall": {
+     "total": 2.472706650083464,
+     "final": 34727.06650083464,
+     "ann": 0.3554796193037453,
+     "sharpe": 1.460260156586147,
+     "maxDD": -0.2109541256270766,
+     "calmar": 1.685103897575153
+    },
+    "G1": {
+     "total": 0.4473121547833352,
+     "final": 14473.121547833352,
+     "ann": 0.34817522781518484,
+     "sharpe": 1.6995283586550631,
+     "maxDD": -0.10461664759272282,
+     "calmar": 3.3281053811879557
+    },
+    "G2": {
+     "total": 0.8086107198934298,
+     "final": 25971.246178637317,
+     "ann": 0.38739990725480133,
+     "sharpe": 1.6232390823252774,
+     "maxDD": -0.2109541256270766,
+     "calmar": 1.8364177808953805
+    },
+    "G3": {
+     "total": 0.33025339924117514,
+     "final": 34727.06650083464,
+     "ann": 0.32041996874329515,
+     "sharpe": 1.1255681076159512,
+     "maxDD": -0.18471042239770852,
+     "calmar": 1.734715153503272
+    }
+   },
+   "gate_without_top": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "trades": [
+    {
+     "ticker": "KLAC",
+     "in": "2022-10-03",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2022-10-03",
+     "out": "2023-04-25",
+     "net": 0.1378,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "net": 0.3347,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "net": 0.3944,
+     "entry_grade": null
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "net": 1.2023,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-05-21",
+     "net": 0.0147,
+     "entry_grade": null
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2025-05-21",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2025-05-21",
+     "out": "2025-10-14",
+     "net": 0.3197,
+     "entry_grade": null
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-10-14",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    }
+   ]
+  },
+  "C5-EQ_priceonly": {
+   "eval": {
+    "overall": {
+     "total": 2.185873382415694,
+     "final": 31858.73382415694,
+     "ann": 0.32722930543161244,
+     "sharpe": 1.4750863402417016,
+     "maxDD": -0.21095412562707616,
+     "calmar": 1.5511870386933653
+    },
+    "G1": {
+     "total": 0.45502090580656995,
+     "final": 14550.209058065699,
+     "ann": 0.3539748323081271,
+     "sharpe": 1.8036726213163397,
+     "maxDD": -0.11420309605624024,
+     "calmar": 3.0995204555033196
+    },
+    "G2": {
+     "total": 0.6356463631011144,
+     "final": 23654.499764638673,
+     "ann": 0.31243787867813566,
+     "sharpe": 1.4058235597530888,
+     "maxDD": -0.21095412562707616,
+     "calmar": 1.4810702457199727
+    },
+    "G3": {
+     "total": 0.32648521176605905,
+     "final": 31858.73382415694,
+     "ann": 0.3167767506270922,
+     "sharpe": 1.2860508052358965,
+     "maxDD": -0.13384612333985513,
+     "calmar": 2.3667233889378263
+    }
+   },
+   "gate": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "open": "MU",
+   "top_name": "MU",
+   "eval_without_top": {
+    "overall": {
+     "total": 2.524856557203275,
+     "final": 35248.56557203275,
+     "ann": 0.36042475001616103,
+     "sharpe": 1.5122981732815326,
+     "maxDD": -0.21095412562707616,
+     "calmar": 1.7085456325861028
+    },
+    "G1": {
+     "total": 0.45502090580656995,
+     "final": 14550.209058065699,
+     "ann": 0.3539748323081271,
+     "sharpe": 1.8036726213163397,
+     "maxDD": -0.11420309605624024,
+     "calmar": 3.0995204555033196
+    },
+    "G2": {
+     "total": 0.6356463631011144,
+     "final": 23654.499764638673,
+     "ann": 0.31243787867813566,
+     "sharpe": 1.4058235597530888,
+     "maxDD": -0.21095412562707616,
+     "calmar": 1.4810702457199727
+    },
+    "G3": {
+     "total": 0.4676258392860022,
+     "final": 35248.56557203275,
+     "ann": 0.45305933988784086,
+     "sharpe": 1.4791457472936782,
+     "maxDD": -0.18471042239770963,
+     "calmar": 2.4528087479131804
+    }
+   },
+   "gate_without_top": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "trades": [
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": "2023-08-18",
+     "net": 0.8459,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ETN",
+     "in": "2023-08-18",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "ETN",
+     "in": "2023-08-18",
+     "out": "2024-03-11",
+     "net": 0.3733,
+     "entry_grade": null
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-03-11",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-03-11",
+     "out": "2025-03-25",
+     "net": 0.4075,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-07-21",
+     "net": 0.1392,
+     "entry_grade": null
+    },
+    {
+     "ticker": "GE",
+     "in": "2025-07-21",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "GE",
+     "in": "2025-07-21",
+     "out": "2025-12-10",
+     "net": 0.0802,
+     "entry_grade": null
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-12-10",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    }
+   ]
+  },
+  "C5-EQ_costed": {
+   "eval": {
+    "overall": {
+     "total": 2.181120456535395,
+     "final": 31811.204565353954,
+     "ann": 0.3267452752098654,
+     "sharpe": 1.4733139280069352,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.5471686771923137
+    },
+    "G1": {
+     "total": 0.45458526301684077,
+     "final": 14545.852630168409,
+     "ann": 0.35364723814282306,
+     "sharpe": 1.802284806815219,
+     "maxDD": -0.11446830945133957,
+     "calmar": 3.0894772521573612
+    },
+    "G2": {
+     "total": 0.6341804623307228,
+     "final": 23626.224138167083,
+     "ann": 0.31178779421612335,
+     "sharpe": 1.4034364624268505,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.47634364056905
+    },
+    "G3": {
+     "total": 0.3260914169313627,
+     "final": 31811.204565353954,
+     "ann": 0.3163960002117918,
+     "sharpe": 1.284837518432061,
+     "maxDD": -0.13384612333985468,
+     "calmar": 2.363878701278606
+    }
+   },
+   "gate": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "open": "MU",
+   "top_name": "MU",
+   "eval_without_top": {
+    "overall": {
+     "total": 2.5195979106897126,
+     "final": 35195.979106897124,
+     "ann": 0.35992861367353646,
+     "sharpe": 1.510630543203851,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.7042948111285654
+    },
+    "G1": {
+     "total": 0.45458526301684077,
+     "final": 14545.852630168409,
+     "ann": 0.35364723814282306,
+     "sharpe": 1.802284806815219,
+     "maxDD": -0.11446830945133957,
+     "calmar": 3.0894772521573612
+    },
+    "G2": {
+     "total": 0.6341804623307228,
+     "final": 23626.224138167083,
+     "ann": 0.31178779421612335,
+     "sharpe": 1.4034364624268505,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.47634364056905
+    },
+    "G3": {
+     "total": 0.46719014390873403,
+     "final": 35195.979106897124,
+     "ann": 0.4526391829046179,
+     "sharpe": 1.4781183244522065,
+     "maxDD": -0.18471042239770885,
+     "calmar": 2.450534068565004
+    }
+   },
+   "gate_without_top": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "trades": [
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": "2023-08-18",
+     "net": 0.8446,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ETN",
+     "in": "2023-08-18",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "ETN",
+     "in": "2023-08-18",
+     "out": "2024-03-11",
+     "net": 0.3723,
+     "entry_grade": null
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-03-11",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-03-11",
+     "out": "2025-03-25",
+     "net": 0.4065,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-07-21",
+     "net": 0.1384,
+     "entry_grade": null
+    },
+    {
+     "ticker": "GE",
+     "in": "2025-07-21",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "GE",
+     "in": "2025-07-21",
+     "out": "2025-12-10",
+     "net": 0.0794,
+     "entry_grade": null
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-12-10",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    }
+   ]
+  },
+  "C5-V3_priceonly": {
+   "eval": {
+    "overall": {
+     "total": 2.5309925306210688,
+     "final": 35309.92530621069,
+     "ann": 0.36100295272546634,
+     "sharpe": 1.554544165222173,
+     "maxDD": -0.21095412562707683,
+     "calmar": 1.7112865256953766
+    },
+    "G1": {
+     "total": 0.5137531945121521,
+     "final": 15137.53194512152,
+     "ann": 0.3979706147708699,
+     "sharpe": 1.9511767338569312,
+     "maxDD": -0.09330978556164438,
+     "calmar": 4.265046933453231
+    },
+    "G2": {
+     "total": 0.749486889935848,
+     "final": 26217.87260132274,
+     "ann": 0.3621521283010585,
+     "sharpe": 1.5654769195030027,
+     "maxDD": -0.21095412562707683,
+     "calmar": 1.7167340398038404
+    },
+    "G3": {
+     "total": 0.3328938724328354,
+     "final": 35309.92530621069,
+     "ann": 0.32297271252179227,
+     "sharpe": 1.241592136789487,
+     "maxDD": -0.18471042239770852,
+     "calmar": 1.7485354011393295
+    }
+   },
+   "gate": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 3,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "open": "SNDK",
+   "top_name": "MU",
+   "eval_without_top": {
+    "overall": {
+     "total": 2.5107932121272696,
+     "final": 35107.93212127269,
+     "ann": 0.35909666315728006,
+     "sharpe": 1.5087853231461785,
+     "maxDD": -0.21095412562707683,
+     "calmar": 1.7022500133137408
+    },
+    "G1": {
+     "total": 0.5137531945121521,
+     "final": 15137.53194512152,
+     "ann": 0.3979706147708699,
+     "sharpe": 1.9511767338569312,
+     "maxDD": -0.09330978556164438,
+     "calmar": 4.265046933453231
+    },
+    "G2": {
+     "total": 0.5721385373778827,
+     "final": 23560.12389787878,
+     "ann": 0.28403036603713927,
+     "sharpe": 1.314073729981624,
+     "maxDD": -0.21095412562707683,
+     "calmar": 1.3464082069636605
+    },
+    "G3": {
+     "total": 0.4676258392860013,
+     "final": 35107.93212127269,
+     "ann": 0.45305933988784,
+     "sharpe": 1.4791457472936764,
+     "maxDD": -0.18471042239770874,
+     "calmar": 2.4528087479131875
+    }
+   },
+   "gate_without_top": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 3,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "trades": [
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": "2024-09-30",
+     "net": 2.9365,
+     "entry_grade": null
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-09-30",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-09-30",
+     "out": "2025-03-25",
+     "net": -0.006,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-04-23",
+     "net": -0.1693,
+     "entry_grade": null
+    },
+    {
+     "ticker": "GOOGL",
+     "in": "2025-04-23",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "GOOGL",
+     "in": "2025-04-23",
+     "out": "2025-07-21",
+     "net": 0.2252,
+     "entry_grade": null
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-07-21",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-07-21",
+     "out": "2026-08-31",
+     "net": 7.4807,
+     "entry_grade": null
+    },
+    {
+     "ticker": "SNDK",
+     "in": "2026-08-31",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    }
+   ]
+  },
+  "C5-V3_costed": {
+   "eval": {
+    "overall": {
+     "total": 2.52564507145639,
+     "final": 35256.4507145639,
+     "ann": 0.36049909556144755,
+     "sharpe": 1.552863631835895,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.7069960948956058
+    },
+    "G1": {
+     "total": 0.5137531945121541,
+     "final": 15137.53194512154,
+     "ann": 0.39797061477087126,
+     "sharpe": 1.9511767338569386,
+     "maxDD": -0.09330978556164393,
+     "calmar": 4.265046933453266
+    },
+    "G2": {
+     "total": 0.7473742595261774,
+     "final": 26186.21264705101,
+     "ann": 0.36124295936124584,
+     "sharpe": 1.5624511169385615,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.7105183578278118
+    },
+    "G3": {
+     "total": 0.3324843611795094,
+     "final": 35256.4507145639,
+     "ann": 0.3225768158530422,
+     "sharpe": 1.240406523522683,
+     "maxDD": -0.18471042239770863,
+     "calmar": 1.746392064214368
+    }
+   },
+   "gate": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 3,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "open": "SNDK",
+   "top_name": "MU",
+   "eval_without_top": {
+    "overall": {
+     "total": 2.50551268481596,
+     "final": 35055.1268481596,
+     "ann": 0.35859695276514536,
+     "sharpe": 1.5071634471844977,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.697989275280248
+    },
+    "G1": {
+     "total": 0.5137531945121541,
+     "final": 15137.53194512154,
+     "ann": 0.39797061477087126,
+     "sharpe": 1.9511767338569386,
+     "maxDD": -0.09330978556164393,
+     "calmar": 4.265046933453266
+    },
+    "G2": {
+     "total": 0.5702400677743762,
+     "final": 23531.67336504627,
+     "ann": 0.2831733394963285,
+     "sharpe": 1.310953490209522,
+     "maxDD": -0.21118917415185678,
+     "calmar": 1.3408515878409142
+    },
+    "G3": {
+     "total": 0.46719014390873603,
+     "final": 35055.1268481596,
+     "ann": 0.4526391829046199,
+     "sharpe": 1.4781183244522107,
+     "maxDD": -0.18471042239770874,
+     "calmar": 2.450534068565016
+    }
+   },
+   "gate_without_top": {
+    "beats_both_overall": true,
+    "subperiods_beaten": 3,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "PASS": true
+   },
+   "trades": [
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": "2024-09-30",
+     "net": 2.9336,
+     "entry_grade": null
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-09-30",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-09-30",
+     "out": "2025-03-25",
+     "net": -0.0068,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-04-23",
+     "net": -0.1699,
+     "entry_grade": null
+    },
+    {
+     "ticker": "GOOGL",
+     "in": "2025-04-23",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    },
+    {
+     "ticker": "GOOGL",
+     "in": "2025-04-23",
+     "out": "2025-07-21",
+     "net": 0.2243,
+     "entry_grade": null
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-07-21",
+     "out": null,
+     "net": null,
+     "entry_grade": "A+"
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-07-21",
+     "out": "2026-08-31",
+     "net": 7.4743,
+     "entry_grade": null
+    },
+    {
+     "ticker": "SNDK",
+     "in": "2026-08-31",
+     "out": null,
+     "net": null,
+     "entry_grade": "A"
+    }
+   ]
+  }
+ }
+}

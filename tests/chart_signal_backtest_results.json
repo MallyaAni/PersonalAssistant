@@ -1,0 +1,1165 @@
+{
+ "source": "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/h3-paper-trading/grade_actions_daily.json",
+ "window": [
+  "2022-10-03",
+  "2026-11-10"
+ ],
+ "file_counts": {
+  "Buy": 273,
+  "Hold": 6669,
+  "Sell": 269,
+  "Wait": 48463
+ },
+ "reconciliation": {
+  "file_buy_count": 273,
+  "audit_buy_count": 273,
+  "file_sell_count": 269,
+  "audit_sell_count": 269,
+  "file_open_implied": 4,
+  "audit_open_count": 4
+ },
+ "aggregate": {
+  "episodes_total": 273,
+  "closed": 269,
+  "open": 4,
+  "wins": 134,
+  "win_rate_pct": 49.814126394052046,
+  "mean_return_pct": 7.843850823529508,
+  "median_return_pct": -0.1412144442202945,
+  "mean_sessions_held": 24.412639405204462,
+  "names_with_episodes": 34,
+  "names_profitable_closed": 25,
+  "names_losing_closed": [
+   "ANET",
+   "ASML",
+   "CRWV",
+   "KO",
+   "NBIS",
+   "NEE",
+   "SNPS",
+   "UNH"
+  ],
+  "episodes_ever_up5_closed_neg": 22,
+  "mean_giveback_pp": 7.980344720740743,
+  "mean_trough_pct": -4.901163242883253,
+  "worst_episode_pct": -30.77889862741856,
+  "best_episode_pct": 755.3123956320837,
+  "episodes_never_profitable_closed_neg": 79,
+  "names_beating_buy_hold": [],
+  "names_trailing_buy_hold": 33,
+  "mean_exposure_pct": 21.291795445583997,
+  "top4_episode_returns_pct": [
+   755.3123956320837,
+   402.0559268689441,
+   149.15659257602675,
+   122.74384685505923
+  ]
+ },
+ "per_name": {
+  "AAPL": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 149.43422640391293,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "AMAT": {
+   "episodes": 4,
+   "closed": 4,
+   "open": 0,
+   "wins": 2,
+   "win_rate_pct": 50.0,
+   "mean_return_pct": 4.011226884829261,
+   "median_return_pct": 3.385292239998866,
+   "compounded_closed_pct": 16.248322087145127,
+   "compounded_incl_open_pct": 16.248322087145127,
+   "buy_hold_full_span_pct": 346.3896278189182,
+   "exposure_pct": 10.87378640776699,
+   "buy_hold_from_first_buy_pct": 127.31696660936906,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "AMD": {
+   "episodes": 3,
+   "closed": 3,
+   "open": 0,
+   "wins": 2,
+   "win_rate_pct": 66.66666666666667,
+   "mean_return_pct": 16.145421332044055,
+   "median_return_pct": 11.745695873809737,
+   "compounded_closed_pct": 49.365136590578814,
+   "compounded_incl_open_pct": 49.365136590578814,
+   "buy_hold_full_span_pct": 679.3223415519589,
+   "exposure_pct": 1.2621359223300972,
+   "buy_hold_from_first_buy_pct": 190.24280322235373,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "ANET": {
+   "episodes": 15,
+   "closed": 15,
+   "open": 0,
+   "wins": 6,
+   "win_rate_pct": 40.0,
+   "mean_return_pct": -1.8216974148813199,
+   "median_return_pct": -0.9032410413837733,
+   "compounded_closed_pct": -28.701325543807844,
+   "compounded_incl_open_pct": -28.701325543807844,
+   "buy_hold_full_span_pct": 538.9363722697057,
+   "exposure_pct": 20.58252427184466,
+   "buy_hold_from_first_buy_pct": 336.90890843615335,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "APLD": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 864.1618497109827,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "ARM": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 185.4065104576191,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2023-09-14",
+    "2026-11-10"
+   ]
+  },
+  "ASML": {
+   "episodes": 9,
+   "closed": 9,
+   "open": 0,
+   "wins": 4,
+   "win_rate_pct": 44.44444444444444,
+   "mean_return_pct": -0.2931727849597079,
+   "median_return_pct": -1.698889143532556,
+   "compounded_closed_pct": -4.154484620221965,
+   "compounded_incl_open_pct": -4.154484620221965,
+   "buy_hold_full_span_pct": 262.2822786458521,
+   "exposure_pct": 16.50485436893204,
+   "buy_hold_from_first_buy_pct": 174.21337668808948,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "AVGO": {
+   "episodes": 4,
+   "closed": 4,
+   "open": 0,
+   "wins": 4,
+   "win_rate_pct": 100.0,
+   "mean_return_pct": 48.01326014693726,
+   "median_return_pct": 18.910592301675766,
+   "compounded_closed_pct": 268.5009608160289,
+   "compounded_incl_open_pct": 268.5009608160289,
+   "buy_hold_full_span_pct": 670.7112096483999,
+   "exposure_pct": 46.79611650485437,
+   "buy_hold_from_first_buy_pct": 670.7112096483999,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CAT": {
+   "episodes": 5,
+   "closed": 5,
+   "open": 0,
+   "wins": 4,
+   "win_rate_pct": 80.0,
+   "mean_return_pct": 0.44226298803351705,
+   "median_return_pct": 1.136681792919858,
+   "compounded_closed_pct": 1.435717241397394,
+   "compounded_incl_open_pct": 1.435717241397394,
+   "buy_hold_full_span_pct": 264.7969706443809,
+   "exposure_pct": 8.058252427184467,
+   "buy_hold_from_first_buy_pct": 172.32380151113463,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CDNS": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 94.76156918017382,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CIFR": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 458.1196581196582,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CLS": {
+   "episodes": 7,
+   "closed": 7,
+   "open": 0,
+   "wins": 4,
+   "win_rate_pct": 57.142857142857146,
+   "mean_return_pct": 20.336917401094038,
+   "median_return_pct": 2.1609886439545756,
+   "compounded_closed_pct": 112.90889748809914,
+   "compounded_incl_open_pct": 112.90889748809914,
+   "buy_hold_full_span_pct": 2473.448275862069,
+   "exposure_pct": 26.116504854368934,
+   "buy_hold_from_first_buy_pct": 85.21674387822632,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "COHR": {
+   "episodes": 15,
+   "closed": 15,
+   "open": 0,
+   "wins": 7,
+   "win_rate_pct": 46.666666666666664,
+   "mean_return_pct": 2.2760643015797535,
+   "median_return_pct": -0.9724473257698429,
+   "compounded_closed_pct": 11.801842870686109,
+   "compounded_incl_open_pct": 11.801842870686109,
+   "buy_hold_full_span_pct": 492.65599116510214,
+   "exposure_pct": 28.640776699029125,
+   "buy_hold_from_first_buy_pct": 492.65599116510214,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "COP": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 40.35766931116154,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CORZ": {
+   "episodes": 2,
+   "closed": 2,
+   "open": 0,
+   "wins": 2,
+   "win_rate_pct": 100.0,
+   "mean_return_pct": 3.2087198799791716,
+   "median_return_pct": 3.2087198799791716,
+   "compounded_closed_pct": 6.425668228162018,
+   "compounded_incl_open_pct": 6.425668228162018,
+   "buy_hold_full_span_pct": 281.6860465116279,
+   "exposure_pct": 5.84045584045584,
+   "buy_hold_from_first_buy_pct": 283.9181286549708,
+   "span": [
+    "2024-01-24",
+    "2026-11-10"
+   ]
+  },
+  "COST": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 134.31493858282258,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CRDO": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 1047.6569407603893,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "CRWV": {
+   "episodes": 7,
+   "closed": 7,
+   "open": 0,
+   "wins": 1,
+   "win_rate_pct": 14.285714285714286,
+   "mean_return_pct": -12.85586843339339,
+   "median_return_pct": -15.7479083587458,
+   "compounded_closed_pct": -62.58623223639572,
+   "compounded_incl_open_pct": -62.58623223639572,
+   "buy_hold_full_span_pct": 21.82499999999998,
+   "exposure_pct": 10.81081081081081,
+   "buy_hold_from_first_buy_pct": -46.45054945054945,
+   "span": [
+    "2025-03-28",
+    "2026-11-10"
+   ]
+  },
+  "CVX": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 63.5709611594472,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "EOG": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 48.22083152757166,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "ETN": {
+   "episodes": 18,
+   "closed": 18,
+   "open": 0,
+   "wins": 10,
+   "win_rate_pct": 55.55555555555556,
+   "mean_return_pct": 2.103347817926596,
+   "median_return_pct": 0.46328960002964825,
+   "compounded_closed_pct": 29.78969599937549,
+   "compounded_incl_open_pct": 29.78969599937549,
+   "buy_hold_full_span_pct": 172.0259876896376,
+   "exposure_pct": 39.12621359223301,
+   "buy_hold_from_first_buy_pct": 118.1880450543345,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "GE": {
+   "episodes": 12,
+   "closed": 12,
+   "open": 0,
+   "wins": 9,
+   "win_rate_pct": 75.0,
+   "mean_return_pct": 7.98596495429254,
+   "median_return_pct": 2.1527430789267,
+   "compounded_closed_pct": 127.59852837228193,
+   "compounded_incl_open_pct": 127.59852837228193,
+   "buy_hold_full_span_pct": 770.4197416380099,
+   "exposure_pct": 36.310679611650485,
+   "buy_hold_from_first_buy_pct": 447.4709179871035,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "GOOGL": {
+   "episodes": 7,
+   "closed": 7,
+   "open": 0,
+   "wins": 4,
+   "win_rate_pct": 57.142857142857146,
+   "mean_return_pct": 0.4750765915302802,
+   "median_return_pct": 0.2680875656393633,
+   "compounded_closed_pct": 1.2991477671049578,
+   "compounded_incl_open_pct": 1.2991477671049578,
+   "buy_hold_full_span_pct": 194.11463695704234,
+   "exposure_pct": 12.03883495145631,
+   "buy_hold_from_first_buy_pct": 175.2249646607238,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "HD": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 37.25214940385253,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "IREN": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 387.1604938271605,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "JNJ": {
+   "episodes": 3,
+   "closed": 3,
+   "open": 0,
+   "wins": 1,
+   "win_rate_pct": 33.333333333333336,
+   "mean_return_pct": 4.1831083958855455,
+   "median_return_pct": -1.4385857078046738,
+   "compounded_closed_pct": 11.587554888552077,
+   "compounded_incl_open_pct": 11.587554888552077,
+   "buy_hold_full_span_pct": 92.74518068401952,
+   "exposure_pct": 7.281553398058253,
+   "buy_hold_from_first_buy_pct": 78.6572139578891,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "JPM": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 251.58819563215366,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "KLAC": {
+   "episodes": 7,
+   "closed": 7,
+   "open": 0,
+   "wins": 3,
+   "win_rate_pct": 42.857142857142854,
+   "mean_return_pct": 8.021729622274368,
+   "median_return_pct": -0.2288164578251095,
+   "compounded_closed_pct": 62.908122579139935,
+   "compounded_incl_open_pct": 62.908122579139935,
+   "buy_hold_full_span_pct": 401.3287719263753,
+   "exposure_pct": 37.0873786407767,
+   "buy_hold_from_first_buy_pct": 401.3287719263753,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "KO": {
+   "episodes": 12,
+   "closed": 12,
+   "open": 0,
+   "wins": 5,
+   "win_rate_pct": 41.666666666666664,
+   "mean_return_pct": -0.22919416184269312,
+   "median_return_pct": -0.7032671367299348,
+   "compounded_closed_pct": -3.13279422055458,
+   "compounded_incl_open_pct": -3.13279422055458,
+   "buy_hold_full_span_pct": 92.2100486326529,
+   "exposure_pct": 16.990291262135923,
+   "buy_hold_from_first_buy_pct": 92.2100486326529,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "LIN": {
+   "episodes": 12,
+   "closed": 12,
+   "open": 0,
+   "wins": 6,
+   "win_rate_pct": 50.0,
+   "mean_return_pct": 1.0027518632545158,
+   "median_return_pct": 0.013700860386700597,
+   "compounded_closed_pct": 11.861822796444876,
+   "compounded_incl_open_pct": 11.861822796444876,
+   "buy_hold_full_span_pct": 99.37457108751573,
+   "exposure_pct": 18.446601941747574,
+   "buy_hold_from_first_buy_pct": 84.78310526134992,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "LLY": {
+   "episodes": 10,
+   "closed": 10,
+   "open": 0,
+   "wins": 6,
+   "win_rate_pct": 60.0,
+   "mean_return_pct": 2.3650443146899556,
+   "median_return_pct": 4.143315715092177,
+   "compounded_closed_pct": 23.578565120605255,
+   "compounded_incl_open_pct": 23.578565120605255,
+   "buy_hold_full_span_pct": 359.62180014607367,
+   "exposure_pct": 31.262135922330096,
+   "buy_hold_from_first_buy_pct": 309.37823692026967,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "LRCX": {
+   "episodes": 6,
+   "closed": 6,
+   "open": 0,
+   "wins": 2,
+   "win_rate_pct": 33.333333333333336,
+   "mean_return_pct": 10.942307727937681,
+   "median_return_pct": -2.5545347269616103,
+   "compounded_closed_pct": 68.5028310451903,
+   "compounded_incl_open_pct": 68.5028310451903,
+   "buy_hold_full_span_pct": 492.826582430325,
+   "exposure_pct": 18.058252427184467,
+   "buy_hold_from_first_buy_pct": 492.826582430325,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "META": {
+   "episodes": 9,
+   "closed": 9,
+   "open": 0,
+   "wins": 5,
+   "win_rate_pct": 55.55555555555556,
+   "mean_return_pct": 1.9020593044383538,
+   "median_return_pct": 0.19180434653875977,
+   "compounded_closed_pct": 17.110516669087627,
+   "compounded_incl_open_pct": 17.110516669087627,
+   "buy_hold_full_span_pct": 367.16195054444813,
+   "exposure_pct": 13.592233009708737,
+   "buy_hold_from_first_buy_pct": 107.6424893530576,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "MSFT": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 128.8438740182625,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "MU": {
+   "episodes": 12,
+   "closed": 11,
+   "open": 1,
+   "wins": 3,
+   "win_rate_pct": 27.272727272727273,
+   "mean_return_pct": 67.49461589844859,
+   "median_return_pct": -5.246619745218306,
+   "compounded_closed_pct": 593.5696436949177,
+   "compounded_incl_open_pct": 434.66709370029486,
+   "buy_hold_full_span_pct": 1329.669924505163,
+   "exposure_pct": 48.05825242718446,
+   "buy_hold_from_first_buy_pct": 959.9504749319541,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "NBIS": {
+   "episodes": 1,
+   "closed": 1,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": 0.0,
+   "mean_return_pct": -3.3907726514730396,
+   "median_return_pct": -3.3907726514730396,
+   "compounded_closed_pct": -3.3907726514730396,
+   "compounded_incl_open_pct": -3.3907726514730396,
+   "buy_hold_full_span_pct": 570.0,
+   "exposure_pct": 3.495145631067961,
+   "buy_hold_from_first_buy_pct": 24.143042430980177,
+   "span": [
+    "2024-10-21",
+    "2026-11-10"
+   ]
+  },
+  "NEE": {
+   "episodes": 17,
+   "closed": 17,
+   "open": 0,
+   "wins": 4,
+   "win_rate_pct": 23.529411764705884,
+   "mean_return_pct": -2.180031298525979,
+   "median_return_pct": -1.7585303486275516,
+   "compounded_closed_pct": -31.958052418721472,
+   "compounded_incl_open_pct": -31.958052418721472,
+   "buy_hold_full_span_pct": 19.077689669213306,
+   "exposure_pct": 18.640776699029125,
+   "buy_hold_from_first_buy_pct": 19.077689669213306,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "NVDA": {
+   "episodes": 6,
+   "closed": 6,
+   "open": 0,
+   "wins": 2,
+   "win_rate_pct": 33.333333333333336,
+   "mean_return_pct": 64.0512314731073,
+   "median_return_pct": -3.8937178012617366,
+   "compounded_closed_pct": 315.56547346682476,
+   "compounded_incl_open_pct": 315.56547346682476,
+   "buy_hold_full_span_pct": 1254.6855323210689,
+   "exposure_pct": 48.54368932038835,
+   "buy_hold_from_first_buy_pct": 646.5609307588938,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "ORCL": {
+   "episodes": 8,
+   "closed": 8,
+   "open": 0,
+   "wins": 5,
+   "win_rate_pct": 62.5,
+   "mean_return_pct": 8.619333034238139,
+   "median_return_pct": 1.820251099670256,
+   "compounded_closed_pct": 77.55837157223111,
+   "compounded_incl_open_pct": 77.55837157223111,
+   "buy_hold_full_span_pct": 97.71549614892179,
+   "exposure_pct": 20.485436893203882,
+   "buy_hold_from_first_buy_pct": 29.813400114211163,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "PG": {
+   "episodes": 2,
+   "closed": 2,
+   "open": 0,
+   "wins": 1,
+   "win_rate_pct": 50.0,
+   "mean_return_pct": 2.0653165055674383,
+   "median_return_pct": 2.0653165055674383,
+   "compounded_closed_pct": 3.827223102173094,
+   "compounded_incl_open_pct": 3.827223102173094,
+   "buy_hold_full_span_pct": 46.711772171388155,
+   "exposure_pct": 2.621359223300971,
+   "buy_hold_from_first_buy_pct": 27.470467754491246,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "PLTR": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 1948.7864077669901,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "QQQ": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 152.59214282559103,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "SCHD": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 82.20002847669996,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "SLB": {
+   "episodes": 3,
+   "closed": 3,
+   "open": 0,
+   "wins": 1,
+   "win_rate_pct": 33.333333333333336,
+   "mean_return_pct": 5.5043641909751715,
+   "median_return_pct": -5.033322029400056,
+   "compounded_closed_pct": 12.816803552296395,
+   "compounded_incl_open_pct": 12.816803552296395,
+   "buy_hold_full_span_pct": 43.25290309615744,
+   "exposure_pct": 11.553398058252426,
+   "buy_hold_from_first_buy_pct": 43.25290309615744,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "SNDK": {
+   "episodes": 1,
+   "closed": 0,
+   "open": 1,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": 1738.371098760154,
+   "buy_hold_full_span_pct": 2288.861111111111,
+   "exposure_pct": 69.79405034324942,
+   "buy_hold_from_first_buy_pct": 1738.371098760154,
+   "span": [
+    "2025-02-13",
+    "2026-11-10"
+   ]
+  },
+  "SNPS": {
+   "episodes": 2,
+   "closed": 2,
+   "open": 0,
+   "wins": 1,
+   "win_rate_pct": 50.0,
+   "mean_return_pct": -1.9842252664600766,
+   "median_return_pct": -1.9842252664600766,
+   "compounded_closed_pct": -4.011323156264446,
+   "compounded_incl_open_pct": -4.011323156264446,
+   "buy_hold_full_span_pct": 45.103792037352505,
+   "exposure_pct": 3.0097087378640777,
+   "buy_hold_from_first_buy_pct": -4.423988030920123,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "STX": {
+   "episodes": 12,
+   "closed": 11,
+   "open": 1,
+   "wins": 6,
+   "win_rate_pct": 54.54545454545455,
+   "mean_return_pct": 9.275522412148476,
+   "median_return_pct": 3.8584374512501185,
+   "compounded_closed_pct": 94.92922382608171,
+   "compounded_incl_open_pct": 64.68000076737925,
+   "buy_hold_full_span_pct": 918.9750121374262,
+   "exposure_pct": 28.83495145631068,
+   "buy_hold_from_first_buy_pct": 502.85358548978695,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "TSM": {
+   "episodes": 15,
+   "closed": 15,
+   "open": 0,
+   "wins": 10,
+   "win_rate_pct": 66.66666666666667,
+   "mean_return_pct": 3.8196297644891377,
+   "median_return_pct": 2.7788915421489646,
+   "compounded_closed_pct": 69.11207965987668,
+   "compounded_incl_open_pct": 69.11207965987668,
+   "buy_hold_full_span_pct": 508.04500220072794,
+   "exposure_pct": 15.339805825242719,
+   "buy_hold_from_first_buy_pct": 189.88283463415527,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "UNH": {
+   "episodes": 7,
+   "closed": 7,
+   "open": 0,
+   "wins": 3,
+   "win_rate_pct": 42.857142857142854,
+   "mean_return_pct": -2.6231883435971066,
+   "median_return_pct": -3.754903988548164,
+   "compounded_closed_pct": -17.38424415904919,
+   "compounded_incl_open_pct": -17.38424415904919,
+   "buy_hold_full_span_pct": -15.084242920438019,
+   "exposure_pct": 10.485436893203884,
+   "buy_hold_from_first_buy_pct": -15.084242920438019,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "WDC": {
+   "episodes": 13,
+   "closed": 12,
+   "open": 1,
+   "wins": 6,
+   "win_rate_pct": 50.0,
+   "mean_return_pct": 12.208626029105078,
+   "median_return_pct": 1.5148621848954547,
+   "compounded_closed_pct": 176.3280967371236,
+   "compounded_incl_open_pct": 175.77502096892866,
+   "buy_hold_full_span_pct": 1029.1846599561134,
+   "exposure_pct": 30.485436893203882,
+   "buy_hold_from_first_buy_pct": 709.95698153791,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "WMT": {
+   "episodes": 7,
+   "closed": 7,
+   "open": 0,
+   "wins": 5,
+   "win_rate_pct": 71.42857142857143,
+   "mean_return_pct": 1.0673005573169367,
+   "median_return_pct": 1.042758566841373,
+   "compounded_closed_pct": 7.666852589522843,
+   "compounded_incl_open_pct": 7.666852589522843,
+   "buy_hold_full_span_pct": 197.78352288225042,
+   "exposure_pct": 6.893203883495145,
+   "buy_hold_from_first_buy_pct": 162.52344519417954,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "WULF": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 784.5070422535211,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "XLE": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 86.48193334492413,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  },
+  "XOM": {
+   "episodes": 0,
+   "closed": 0,
+   "open": 0,
+   "wins": 0,
+   "win_rate_pct": null,
+   "mean_return_pct": null,
+   "median_return_pct": null,
+   "compounded_closed_pct": null,
+   "compounded_incl_open_pct": null,
+   "buy_hold_full_span_pct": 103.97937758198799,
+   "exposure_pct": 0.0,
+   "buy_hold_from_first_buy_pct": null,
+   "span": [
+    "2022-10-03",
+    "2026-11-10"
+   ]
+  }
+ },
+ "iren": {
+  "buys": 0,
+  "sells": 0,
+  "holds": 0,
+  "grades": {
+   "A+": 0,
+   "A": 0,
+   "B": 47,
+   "C": 984
+  }
+ },
+ "orcl_episodes": [
+  {
+   "ticker": "ORCL",
+   "buy_date": "2023-04-20",
+   "buy_price": 90.8843,
+   "buy_grade": "A+",
+   "status": "closed",
+   "sell_date": "2023-08-03",
+   "sell_price": 110.169,
+   "sell_grade": "B",
+   "return_pct": 21.218956409412847,
+   "sessions_held": 72,
+   "peak_return_pct": 33.44923160545883,
+   "trough_return_pct": -1.1810620756280144,
+   "giveback_pp": 12.23027519604598
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2023-08-11",
+   "buy_price": 108.736,
+   "buy_grade": "A",
+   "status": "closed",
+   "sell_date": "2023-09-14",
+   "sell_price": 109.3131,
+   "sell_grade": "C",
+   "return_pct": 0.5307349911712889,
+   "sessions_held": 23,
+   "peak_return_pct": 12.073278399058275,
+   "trough_return_pct": -3.051427310182453,
+   "giveback_pp": 11.542543407886985
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2024-07-12",
+   "buy_price": 141.1343,
+   "buy_grade": "A",
+   "status": "closed",
+   "sell_date": "2024-08-08",
+   "sell_price": 125.7214,
+   "sell_grade": "B",
+   "return_pct": -10.920732947270784,
+   "sessions_held": 19,
+   "peak_return_pct": 0.0,
+   "trough_return_pct": -13.034464336451157,
+   "giveback_pp": 10.920732947270784
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2025-02-20",
+   "buy_price": 172.3885,
+   "buy_grade": "A",
+   "status": "closed",
+   "sell_date": "2025-02-27",
+   "sell_price": 161.3791,
+   "sell_grade": "B",
+   "return_pct": -6.386388883249172,
+   "sessions_held": 5,
+   "peak_return_pct": 0.0,
+   "trough_return_pct": -6.386388883249172,
+   "giveback_pp": 6.386388883249172
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2025-03-10",
+   "buy_price": 145.7369,
+   "buy_grade": "A",
+   "status": "closed",
+   "sell_date": "2025-03-13",
+   "sell_price": 144.6301,
+   "sell_grade": "B",
+   "return_pct": -0.7594507636706882,
+   "sessions_held": 3,
+   "peak_return_pct": 1.4113103819279882,
+   "trough_return_pct": -3.098391690779756,
+   "giveback_pp": 2.1707611455986764
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2025-05-30",
+   "buy_price": 162.7158,
+   "buy_grade": "A",
+   "status": "closed",
+   "sell_date": "2025-06-12",
+   "sell_price": 196.4621,
+   "sell_grade": "B",
+   "return_pct": 20.739411907141147,
+   "sessions_held": 9,
+   "peak_return_pct": 20.739411907141147,
+   "trough_return_pct": 0.0,
+   "giveback_pp": 0.0
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2025-06-23",
+   "buy_price": 203.52,
+   "buy_grade": "A",
+   "status": "closed",
+   "sell_date": "2025-09-12",
+   "sell_price": 287.8228,
+   "sell_grade": "C",
+   "return_pct": 41.422366352201244,
+   "sessions_held": 57,
+   "peak_return_pct": 58.919860455974835,
+   "trough_return_pct": 0.0,
+   "giveback_pp": 17.49749410377359
+  },
+  {
+   "ticker": "ORCL",
+   "buy_date": "2026-05-12",
+   "buy_price": 185.4962,
+   "buy_grade": "A+",
+   "status": "closed",
+   "sell_date": "2026-06-15",
+   "sell_price": 191.2647,
+   "sell_grade": "B",
+   "return_pct": 3.109767208169223,
+   "sessions_held": 23,
+   "peak_return_pct": 32.82126534128462,
+   "trough_return_pct": -2.874236776818062,
+   "giveback_pp": 29.7114981331154
+  }
+ ]
+}

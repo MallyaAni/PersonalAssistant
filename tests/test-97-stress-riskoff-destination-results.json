@@ -1,0 +1,611 @@
+{
+ "status": "OK",
+ "controls": {
+  "C1_published_window_priceonly": {
+   "got": {
+    "total": 10.178131714641543,
+    "sharpe": 1.432953441054721,
+    "maxDD": -0.3621302328330145,
+    "n": 1028
+   },
+   "reference": {
+    "total": 10.178,
+    "sharpe": 1.43,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C1_engine_window_priceonly": {
+   "got": {
+    "total": 10.788917336097217,
+    "sharpe": 1.4627995207557933,
+    "maxDD": -0.3621302328330145,
+    "n": 1026
+   },
+   "reference": {
+    "total": 10.789,
+    "sharpe": 1.46,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C2_costed_engine_window": {
+   "got": {
+    "total": 6.181715114427421,
+    "sharpe": 1.2164682336396884,
+    "maxDD": -0.3800661744173829,
+    "n": 1026
+   },
+   "reference": {
+    "total": 6.1817
+   },
+   "reproduces": true
+  },
+  "E_adjopen_nvda": {
+   "max_abs_dAdjOpen": 0.005017071740127221,
+   "days": 1367,
+   "reference": "< $0.02",
+   "reproduces": true
+  },
+  "R72_costed": {
+   "got_total": 7.068454449907604,
+   "reference_total": 7.068454449907604,
+   "reproduces": true
+  },
+  "R72_priceonly": {
+   "got_total": 12.913654968999866,
+   "reference_total": 12.913654968999866,
+   "reproduces": true
+  },
+  "R72_switches": {
+   "got": 70,
+   "reference": 70,
+   "reproduces": true
+  },
+  "FIDELITY_forced_builders_vs_verbatim": {
+   "max_abs_dret": 0.0,
+   "reproduces": true
+  },
+  "D_defensive_standalone": {
+   "got": {
+    "Energy": 0.4157465448867439,
+    "Cybersecurity": 2.1795501665051464,
+    "Staples": 0.8341138665224512
+   },
+   "reference": {
+    "Energy": 0.4157465448867439,
+    "Cybersecurity": 2.1795501665051464,
+    "Staples": 0.8341138665224512
+   },
+   "max_abs_diff": 0.0,
+   "reproduces": true
+  },
+  "E_gate_logic": {
+   "always_stress_parks_defensive_with_independent_leader": true,
+   "never_stress_vs_qqq_always_max_abs_dret": 0.0,
+   "reproduces": true
+  },
+  "ALL_PASS": true
+ },
+ "benchmarks": {
+  "SPY": {
+   "overall": {
+    "total": 1.2029714320182703,
+    "sharpe": 1.3203865765574814,
+    "maxDD": -0.18755220835437258,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.32224946060720927,
+    "sharpe": 1.4876932202596291,
+    "maxDD": -0.09974311897076638,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.4557820152213823,
+    "sharpe": 1.3224430547512807,
+    "maxDD": -0.18755220835437236,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.14445604379086951,
+    "sharpe": 1.091556290703218,
+    "maxDD": -0.08884972983911399,
+    "n": 258
+   }
+  },
+  "QQQ": {
+   "overall": {
+    "total": 1.5902712906552416,
+    "sharpe": 1.2165865617351006,
+    "maxDD": -0.22768301939488944,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.511119440522499,
+    "sharpe": 1.6681731744212704,
+    "maxDD": -0.11234248606185493,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.5215685669709809,
+    "sharpe": 1.1959561074096203,
+    "maxDD": -0.22768301939488944,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.12656156777449712,
+    "sharpe": 0.6763264764812176,
+    "maxDD": -0.11964360224241655,
+    "n": 258
+   }
+  }
+ },
+ "riskon_days": 374,
+ "stress_days": 26,
+ "stress_threshold": 30.0,
+ "groups": {
+  "riskon": {
+   "Builders": [
+    "IREN",
+    "CRWV",
+    "NBIS",
+    "APLD",
+    "CIFR",
+    "WULF",
+    "CORZ",
+    "COHR"
+   ],
+   "Chips": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "ARM",
+    "TSM",
+    "ASML",
+    "AMAT",
+    "KLAC",
+    "LRCX",
+    "ANET",
+    "CRDO"
+   ],
+   "Memory": [
+    "MU",
+    "SNDK",
+    "WDC",
+    "STX"
+   ]
+  },
+  "defensive": {
+   "Energy": [
+    "XOM",
+    "CVX",
+    "COP",
+    "EOG",
+    "SLB"
+   ],
+   "Cybersecurity": [
+    "PANW",
+    "CRWD",
+    "FTNT",
+    "NET",
+    "ZS"
+   ],
+   "Staples": [
+    "KO",
+    "PG",
+    "WMT",
+    "COST"
+   ]
+  }
+ },
+ "ref72": {
+  "costed": {
+   "overall": {
+    "total": 7.068454449907604,
+    "sharpe": 1.369982611205836,
+    "maxDD": -0.33595312828052837,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.8708594070720659,
+    "sharpe": 1.4028944956259217,
+    "maxDD": -0.21241410203813504,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.8927830767014293,
+    "sharpe": 1.856210367541716,
+    "maxDD": -0.23330864392829398,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.10787049418362926,
+    "sharpe": 0.44383317110204057,
+    "maxDD": -0.3359531282805287,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 12.913654968999866,
+    "sharpe": 1.6719366691541775,
+    "maxDD": -0.30644154688330427,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.1804096372572217,
+    "sharpe": 1.6960462739376834,
+    "maxDD": -0.19387239923509259,
+    "n": 312
+   },
+   "G2": {
+    "total": 4.054709038542885,
+    "sharpe": 2.1712780281774466,
+    "maxDD": -0.22109144910175615,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.2624290366244124,
+    "sharpe": 0.7309143868760138,
+    "maxDD": -0.3064415468833044,
+    "n": 258
+   }
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 197,
+    "Chips": 75,
+    "Memory": 102
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 64,
+     "Chips": 25,
+     "Memory": 9,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 122,
+     "Chips": 41,
+     "Memory": 38,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 11,
+     "Chips": 9,
+     "Memory": 55,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 70,
+   "switches_by_year": {
+    "2023": 19,
+    "2024": 15,
+    "2025": 25,
+    "2026": 11
+   },
+   "leadership_spells": 71,
+   "avg_spell_riskon_days": 5.267605633802817,
+   "avg_breadth_riskon": 6.540106951871658,
+   "total_cost": 0.5445,
+   "total_delta": 726.0,
+   "persistence_20d": {
+    "hits": 186,
+    "n": 374,
+    "fraction": 0.49732620320855614
+   }
+  }
+ },
+ "control33_costed": {
+  "overall": {
+   "total": 6.181715114427421,
+   "sharpe": 1.2164682336396884,
+   "maxDD": -0.3800661744173829,
+   "n": 1026
+  },
+  "G1": {
+   "total": 1.0787976195944173,
+   "sharpe": 1.4387026973581354,
+   "maxDD": -0.3800661744173829,
+   "n": 312
+  },
+  "G2": {
+   "total": 3.3826882755898655,
+   "sharpe": 1.775301929160598,
+   "maxDD": -0.34993350710391613,
+   "n": 456
+  },
+  "G3": {
+   "total": -0.21172930640185517,
+   "sharpe": -0.34838596727759885,
+   "maxDD": -0.3030981759220346,
+   "n": 258
+  }
+ },
+ "rotation97": {
+  "costed": {
+   "overall": {
+    "total": 6.62342680337727,
+    "sharpe": 1.343997478365352,
+    "maxDD": -0.3359531282805285,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.0417164733619608,
+    "sharpe": 1.5639068697608232,
+    "maxDD": -0.21241410203813482,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.672207655760738,
+    "sharpe": 1.8065069328382868,
+    "maxDD": -0.25917498914757553,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.01678134653905894,
+    "sharpe": 0.25537956956171837,
+    "maxDD": -0.3359531282805285,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 12.405289981790158,
+    "sharpe": 1.6585963055645592,
+    "maxDD": -0.3064415468833045,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.393867435512774,
+    "sharpe": 1.8668299709965517,
+    "maxDD": -0.1938723992350928,
+    "n": 312
+   },
+   "G2": {
+    "total": 3.818664674268467,
+    "sharpe": 2.139562317193985,
+    "maxDD": -0.2451069929428754,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.1621158133314493,
+    "sharpe": 0.5488171712500504,
+    "maxDD": -0.3064415468833044,
+    "n": 258
+   }
+  },
+  "bars": {
+   "1a_beats_72_costed": false,
+   "1a2_beats_33_costed": true,
+   "1b_beats_72_priceonly": false,
+   "2_beats_QQQ_and_SPY": true,
+   "3_subperiods_vs_72_ge2": false,
+   "subperiods_beat_72": {
+    "G1": true,
+    "G2": false,
+    "G3": false
+   },
+   "subperiods_won_vs_72": 1,
+   "4_sharpe_ge_SPY": true,
+   "5_drawdown_rule": true,
+   "drawdown_note": "within -40% reference",
+   "PASS": false
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 197,
+    "Chips": 75,
+    "Memory": 102
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 64,
+     "Chips": 25,
+     "Memory": 9,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 122,
+     "Chips": 41,
+     "Memory": 38,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 11,
+     "Chips": 9,
+     "Memory": 55,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 70,
+   "switches_by_year": {
+    "2023": 19,
+    "2024": 15,
+    "2025": 25,
+    "2026": 11
+   },
+   "leadership_spells": 71,
+   "avg_spell_riskon_days": 5.267605633802817,
+   "avg_breadth_riskon": 6.540106951871658,
+   "total_cost": 0.5640000000000001,
+   "total_delta": 752.0,
+   "persistence_20d": {
+    "hits": 186,
+    "n": 374,
+    "fraction": 0.49732620320855614
+   }
+  },
+  "parking": {
+   "stress_days": 26,
+   "days_by_defensive_basket": {
+    "Energy": 14,
+    "Cybersecurity": 0,
+    "Staples": 12
+   },
+   "days_parked_qqq_riskoff": 626,
+   "parking_transitions": {
+    "DEF->QQQ": 6,
+    "QQQ->DEF": 5,
+    "QQQ->RISKON": 165,
+    "RISKON->QQQ": 165
+   },
+   "entries_into_defensive": 5,
+   "exits_from_defensive": 6
+  },
+  "episodes": [
+   {
+    "start": "2022-10-04",
+    "end": "2022-10-04",
+    "days": 1,
+    "variant_episode_return": 0.036057068914945756,
+    "qqq_episode_return": 0.03144050696336609,
+    "gap_pp": 0.46165619515796674,
+    "variant_episode_plus_exit_day_return": 0.047961781599547226,
+    "qqq_episode_plus_exit_day_return": 0.030892266171989258,
+    "gap_plus_exit_day_pp": 1.7069515427557969,
+    "exit_day": "2022-10-05",
+    "held_basket_days": {
+     "Energy": 1,
+     "Cybersecurity": 0,
+     "Staples": 0
+    },
+    "held_basket_series_return": {
+     "Energy": 0.03837262625437754,
+     "Cybersecurity": null,
+     "Staples": null
+    }
+   },
+   {
+    "start": "2022-10-07",
+    "end": "2022-10-20",
+    "days": 10,
+    "variant_episode_return": 0.02007286574762257,
+    "qqq_episode_return": -0.038068439418493805,
+    "gap_pp": 5.8141305166116375,
+    "variant_episode_plus_exit_day_return": 0.05689517084388429,
+    "qqq_episode_plus_exit_day_return": -0.015513430791606275,
+    "gap_plus_exit_day_pp": 7.240860163549057,
+    "exit_day": "2022-10-21",
+    "held_basket_days": {
+     "Energy": 10,
+     "Cybersecurity": 0,
+     "Staples": 0
+    },
+    "held_basket_series_return": {
+     "Energy": 0.04282260921294001,
+     "Cybersecurity": null,
+     "Staples": null
+    }
+   },
+   {
+    "start": "2024-08-06",
+    "end": "2024-08-06",
+    "days": 1,
+    "variant_episode_return": 0.0059928573803955665,
+    "qqq_episode_return": 0.00955511156635036,
+    "gap_pp": -0.3562254185954794,
+    "variant_episode_plus_exit_day_return": -0.018551133682673693,
+    "qqq_episode_plus_exit_day_return": -0.001378102911869905,
+    "gap_plus_exit_day_pp": -1.7173030770803788,
+    "exit_day": "2024-08-07",
+    "held_basket_days": {
+     "Energy": 0,
+     "Cybersecurity": 0,
+     "Staples": 1
+    },
+    "held_basket_series_return": {
+     "Energy": null,
+     "Cybersecurity": null,
+     "Staples": 0.005101510896696526
+    }
+   },
+   {
+    "start": "2025-04-04",
+    "end": "2025-04-17",
+    "days": 10,
+    "variant_episode_return": -0.023462238987146278,
+    "qqq_episode_return": -0.014556338335989127,
+    "gap_pp": -0.890590065115715,
+    "variant_episode_plus_exit_day_return": -0.03549499583989524,
+    "qqq_episode_plus_exit_day_return": -0.038942896594312715,
+    "gap_plus_exit_day_pp": 0.34479007544174767,
+    "exit_day": "2025-04-21",
+    "held_basket_days": {
+     "Energy": 1,
+     "Cybersecurity": 0,
+     "Staples": 9
+    },
+    "held_basket_series_return": {
+     "Energy": -0.08787221944401158,
+     "Cybersecurity": null,
+     "Staples": 0.07351750175594263
+    }
+   },
+   {
+    "start": "2025-04-22",
+    "end": "2025-04-23",
+    "days": 2,
+    "variant_episode_return": 0.01980919520451363,
+    "qqq_episode_return": 0.049525557430639466,
+    "gap_pp": -2.9716362226125836,
+    "variant_episode_plus_exit_day_return": 0.03202261045382815,
+    "qqq_episode_plus_exit_day_return": 0.0790562122133236,
+    "gap_plus_exit_day_pp": -4.703360175949545,
+    "exit_day": "2025-04-24",
+    "held_basket_days": {
+     "Energy": 0,
+     "Cybersecurity": 0,
+     "Staples": 2
+    },
+    "held_basket_series_return": {
+     "Energy": null,
+     "Cybersecurity": null,
+     "Staples": 0.013448965978301253
+    }
+   },
+   {
+    "start": "2026-03-30",
+    "end": "2026-03-31",
+    "days": 2,
+    "variant_episode_return": -0.026311913676471343,
+    "qqq_episode_return": 0.02595174463276284,
+    "gap_pp": -5.226365830923418,
+    "variant_episode_plus_exit_day_return": -0.04677024680214392,
+    "qqq_episode_plus_exit_day_return": 0.03862558193113008,
+    "gap_plus_exit_day_pp": -8.5395828733274,
+    "exit_day": "2026-04-01",
+    "held_basket_days": {
+     "Energy": 2,
+     "Cybersecurity": 0,
+     "Staples": 0
+    },
+    "held_basket_series_return": {
+     "Energy": -0.02270949993307514,
+     "Cybersecurity": null,
+     "Staples": null
+    }
+   }
+  ],
+  "stress_attribution": {
+   "stress_days": 26,
+   "variant_compounded_stress_day_return": 0.03094997355281448,
+   "qqq_compounded_stress_day_return": 0.06284551120949522,
+   "gap_pp": -3.189553765668074,
+   "accounting_note": "Entry-day switch costs are inside the stress-day returns; exit-day switch costs land on the first non-stress day and are inside the overall costed total but outside this 26-day window. See the per-episode plus-exit-day returns for the full episode economics.",
+   "total_cost_variant": 0.5640000000000001,
+   "total_cost_q72": 0.5445,
+   "extra_switch_cost_vs_72": 0.019500000000000073
+  },
+  "standalone_defensive": {
+   "Energy": 0.4157465448867439,
+   "Cybersecurity": 2.1795501665051464,
+   "Staples": 0.8341138665224512
+  }
+ }
+}

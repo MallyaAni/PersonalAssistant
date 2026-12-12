@@ -1,0 +1,421 @@
+{
+ "brake_on_days": 91,
+ "sessions": 1051,
+ "brake_on_by_year": {
+  "2022": 11,
+  "2024": 1,
+  "2025": 45,
+  "2026": 34
+ },
+ "brake_episodes": [
+  {
+   "start": "2022-10-04",
+   "end": "2022-10-04",
+   "days": 1
+  },
+  {
+   "start": "2022-10-07",
+   "end": "2022-10-20",
+   "days": 10
+  },
+  {
+   "start": "2024-08-06",
+   "end": "2024-08-06",
+   "days": 1
+  },
+  {
+   "start": "2025-03-06",
+   "end": "2025-03-24",
+   "days": 13
+  },
+  {
+   "start": "2025-03-26",
+   "end": "2025-05-09",
+   "days": 32
+  },
+  {
+   "start": "2026-03-20",
+   "end": "2026-04-07",
+   "days": 12
+  },
+  {
+   "start": "2026-11-05",
+   "end": "2026-11-10",
+   "days": 4
+  },
+  {
+   "start": "2026-11-13",
+   "end": "2026-12-09",
+   "days": 18
+  }
+ ],
+ "brake_episode_spreads": [
+  {
+   "start": "2022-10-04",
+   "end": "2022-10-04",
+   "days": 1,
+   "n_dates": 1,
+   "mean_spread": 0.03002375827625845
+  },
+  {
+   "start": "2022-10-07",
+   "end": "2022-10-20",
+   "days": 10,
+   "n_dates": 10,
+   "mean_spread": 0.06939898650797038
+  },
+  {
+   "start": "2024-08-06",
+   "end": "2024-08-06",
+   "days": 1,
+   "n_dates": 1,
+   "mean_spread": 0.02475240362734649
+  },
+  {
+   "start": "2025-03-06",
+   "end": "2025-03-24",
+   "days": 13,
+   "n_dates": 13,
+   "mean_spread": -0.007116791061895739
+  },
+  {
+   "start": "2025-03-26",
+   "end": "2025-05-09",
+   "days": 32,
+   "n_dates": 30,
+   "mean_spread": 0.025449859629338538
+  },
+  {
+   "start": "2026-03-20",
+   "end": "2026-04-07",
+   "days": 12,
+   "n_dates": 12,
+   "mean_spread": 0.16471014397754277
+  },
+  {
+   "start": "2026-11-05",
+   "end": "2026-11-10",
+   "days": 4,
+   "n_dates": 4,
+   "mean_spread": 0.03371053383677565
+  }
+ ],
+ "subperiod_x_regime": {
+  "P1_2022-10_to_2023": {
+   "brake_on": {
+    "mean": 0.06581942030508747,
+    "nw_t": 10.254066226267621,
+    "n_dates": 11
+   },
+   "brake_off": {
+    "mean": -0.010166675455581954,
+    "nw_t": -0.8042101049141409,
+    "n_dates": 302
+   }
+  },
+  "P2_2024": {
+   "brake_on": {
+    "mean": NaN,
+    "nw_t": NaN,
+    "n_dates": 1
+   },
+   "brake_off": {
+    "mean": -0.009678909942833607,
+    "nw_t": -0.79367534316762,
+    "n_dates": 251
+   }
+  },
+  "P3_2025_to_2026-12-09": {
+   "brake_on": {
+    "mean": 0.047158328273781816,
+    "nw_t": 1.953863125969724,
+    "n_dates": 59
+   },
+   "brake_off": {
+    "mean": 0.03813955334098217,
+    "nw_t": 1.9254183059849292,
+    "n_dates": 405
+   }
+  }
+ },
+ "fm_by_regime": {
+  "brake_on": {
+   "fundamental": {
+    "mean_coef": -0.006595175477947609,
+    "nw_t": -0.5250591307759216,
+    "n_dates": 73
+   },
+   "technical": {
+    "mean_coef": -0.025296866885669043,
+    "nw_t": -1.7150972039633514,
+    "n_dates": 73
+   },
+   "value": {
+    "mean_coef": -0.05373031571294562,
+    "nw_t": -2.3197369907155103,
+    "n_dates": 73
+   },
+   "rotation": {
+    "mean_coef": -0.01164865454452566,
+    "nw_t": -1.3229001014787751,
+    "n_dates": 73
+   },
+   "sentiment": {
+    "mean_coef": 0.0213690075373149,
+    "nw_t": 2.176951544790105,
+    "n_dates": 73
+   },
+   "conviction": {
+    "mean_coef": 0.024415800505742335,
+    "nw_t": 2.352922079840529,
+    "n_dates": 73
+   }
+  },
+  "brake_off": {
+   "fundamental": {
+    "mean_coef": 0.002767107309248465,
+    "nw_t": 0.6204061380033362,
+    "n_dates": 958
+   },
+   "technical": {
+    "mean_coef": -0.011086859425234283,
+    "nw_t": -2.329572076853082,
+    "n_dates": 958
+   },
+   "value": {
+    "mean_coef": -0.006254838635115566,
+    "nw_t": -0.7555381360044406,
+    "n_dates": 958
+   },
+   "rotation": {
+    "mean_coef": 0.005155284201243106,
+    "nw_t": 1.0850426866116283,
+    "n_dates": 958
+   },
+   "sentiment": {
+    "mean_coef": 0.00326180703753418,
+    "nw_t": 1.0283119263399638,
+    "n_dates": 958
+   },
+   "conviction": {
+    "mean_coef": 0.007215510936576745,
+    "nw_t": 2.760524822874765,
+    "n_dates": 958
+   }
+  }
+ },
+ "groups_by_regime": {
+  "Builders": {
+   "brake_on": {
+    "spread": -0.024204600773984675,
+    "top_mean": 0.12758268370641102,
+    "bot_mean": 0.1517872844803957,
+    "n_top": 51,
+    "n_bot": 395
+   },
+   "brake_off": {
+    "spread": -0.05336930217067272,
+    "top_mean": 0.011894232080849148,
+    "bot_mean": 0.06526353425152187,
+    "n_top": 700,
+    "n_bot": 4945
+   }
+  },
+  "Chips": {
+   "brake_on": {
+    "spread": 0.005650731915652352,
+    "top_mean": 0.09517792435885,
+    "bot_mean": 0.08952719244319765,
+    "n_top": 90,
+    "n_bot": 576
+   },
+   "brake_off": {
+    "spread": 0.0018099212220355487,
+    "top_mean": 0.027738440463602708,
+    "bot_mean": 0.02592851924156716,
+    "n_top": 2872,
+    "n_bot": 5459
+   }
+  },
+  "Memory": {
+   "brake_on": {
+    "spread": 0.19457646152689617,
+    "top_mean": 0.14664665102720717,
+    "bot_mean": -0.04792981049968899,
+    "n_top": 127,
+    "n_bot": 76
+   },
+   "brake_off": {
+    "spread": 0.06282249260211345,
+    "top_mean": 0.08802076906166127,
+    "bot_mean": 0.02519827645954783,
+    "n_top": 1881,
+    "n_bot": 753
+   }
+  },
+  "Neoclouds": {
+   "brake_on": {
+    "spread": 0.08491317952408695,
+    "top_mean": 0.23670046400448264,
+    "bot_mean": 0.1517872844803957,
+    "n_top": 16,
+    "n_bot": 395
+   },
+   "brake_off": {
+    "spread": -0.0854545419799177,
+    "top_mean": -0.01957977941811702,
+    "bot_mean": 0.06587476256180068,
+    "n_top": 236,
+    "n_bot": 4747
+   }
+  },
+  "Other": {
+   "brake_on": {
+    "spread": 0.05446702799743312,
+    "top_mean": 0.033030748464702636,
+    "bot_mean": -0.02143627953273049,
+    "n_top": 220,
+    "n_bot": 1341
+   },
+   "brake_off": {
+    "spread": -0.007160205611215173,
+    "top_mean": -0.002901232175993386,
+    "bot_mean": 0.004258973435221787,
+    "n_top": 3152,
+    "n_bot": 18497
+   }
+  }
+ },
+ "conv_quartile_by_regime": {
+  "current": {
+   "brake_on": {
+    "mean": 0.036322192486435353,
+    "nw_t": 2.170218799943458,
+    "n_dates": 73
+   },
+   "brake_off": {
+    "mean": 0.007142055974223519,
+    "nw_t": 0.7859465769165673,
+    "n_dates": 958
+   }
+  },
+  "candidate_no_tech": {
+   "brake_on": {
+    "mean": 0.04315262510149055,
+    "nw_t": 1.8536355504268973,
+    "n_dates": 73
+   },
+   "brake_off": {
+    "mean": 0.014840620400794362,
+    "nw_t": 1.622555538952227,
+    "n_dates": 958
+   }
+  }
+ },
+ "eligible_names": 43,
+ "eligible_list": [
+  "MSFT",
+  "AAPL",
+  "ANET",
+  "SNPS",
+  "CDNS",
+  "GOOGL",
+  "META",
+  "TSM",
+  "ETN",
+  "AMD",
+  "AVGO",
+  "NVDA",
+  "MU",
+  "STX",
+  "WDC",
+  "SNDK",
+  "LRCX",
+  "ASML",
+  "PLTR",
+  "ORCL",
+  "AMAT",
+  "KLAC",
+  "CRDO",
+  "CLS",
+  "KO",
+  "PG",
+  "JNJ",
+  "NEE",
+  "HD",
+  "WMT",
+  "GE",
+  "COST",
+  "LIN",
+  "LLY",
+  "JPM",
+  "UNH",
+  "SLB",
+  "COP",
+  "EOG",
+  "CVX",
+  "XOM",
+  "CAT",
+  "ARM"
+ ],
+ "candidate_conviction": {
+  "mean": 0.010810430424728214,
+  "std": 1.4386126548238085,
+  "p10": -1.5973799453065092,
+  "p25": -1.0766448123264183,
+  "p50": -0.08582128111747545,
+  "p75": 0.8460615163109714,
+  "p90": 2.1163064186040943
+ },
+ "top8_pool": {
+  "mean_size": 8.0,
+  "min_size": 8,
+  "frac_days_full": 1.0,
+  "frac_days_floor_binds": 0.0,
+  "group_mix": {
+   "Chips": 3193,
+   "Other": 3082,
+   "Memory": 2133
+  }
+ },
+ "top10_pool": {
+  "mean_size": 10.0,
+  "min_size": 10,
+  "frac_days_full": 1.0,
+  "frac_days_floor_binds": 0.0,
+  "group_mix": {
+   "Chips": 3739,
+   "Other": 4365,
+   "Memory": 2406
+  }
+ },
+ "top12_pool": {
+  "mean_size": 12.0,
+  "min_size": 12,
+  "frac_days_full": 1.0,
+  "frac_days_floor_binds": 0.0,
+  "group_mix": {
+   "Chips": 4246,
+   "Other": 5681,
+   "Memory": 2685
+  }
+ },
+ "top15_pool": {
+  "mean_size": 14.987630827783065,
+  "min_size": 14,
+  "frac_days_full": 0.9876308277830638,
+  "frac_days_floor_binds": 0.012369172216936251,
+  "group_mix": {
+   "Chips": 5076,
+   "Other": 7798,
+   "Memory": 2878
+  }
+ },
+ "cur_pool_size": {
+  "mean": 8.808753568030447,
+  "p10": 7.0,
+  "p50": 9.0,
+  "p90": 11.0,
+  "frac_days_empty": 0.0
+ }
+}

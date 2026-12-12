@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "id": "risk-transfer-destination-alerts",
+ "enabled": true,
+ "script_path": "~/hooks/scripts/risk-transfer-destination-alerts.sh",
+ "prompt": "Risk-transfer destination alert for Ani. The wake payload's fires array carries every fact \u2014 source, destination, step_pct_display, slice_shares, dest_shares, price, zone_lo, zone_hi, touches, session \u2014 use ONLY payload values, never memory or any older note. For each entry in fires, send Ani ONE alert in the main chat, maximum 3 short lines: Line 1: 'Rotation destination at support \u2014 {destination} ${price} is inside its ${zone_lo}\u2013${zone_hi} zone.' Line 2: 'Transfer from {source} is armed ({step_pct_display}) \u2014 this is the entry the transfer was waiting for.' Line 3: 'Execution is yours \u2014 nothing has been traded.' Before sending, verify the destination's current price with a fresh public source: if it has already moved back above the zone, still send the alert but change line 1's ending to note it entered the zone and has since moved back above it. Do NOT trade, do NOT add analysis, levels or options beyond these lines. If the payload's fires array is empty, send nothing.\n\nBREVITY OVERRIDE (Ani, Dec 11, 2026: \"your alerts are too wordy\") \u2014 this supersedes every line-count and format instruction above. MAXIMUM 2 short lines, telegraphic. Line 1: action word + ticker + price + level crossed. Line 2: your lean + the one next number that matters. No options list, no touches or provenance, no explanation, no repeated context. Example: \"Watch \u2014 <TICKER> <price>, faded below <level> resistance. Lean: wait for close, hold. Floor <level>.\" If the payload carries pre-formatted lines, compress them into this 2-line form instead of sending them verbatim.",
+ "poll_interval_secs": 20,
+ "script_timeout_secs": 600,
+ "delivery": {
+  "surface": "main"
+ },
+ "presentation_locale": "en-US",
+ "created_at_ms": 1796617306794,
+ "updated_at_ms": 1796617311130
+}

@@ -1,0 +1,342 @@
+{
+ "as_of": "2026-12-09",
+ "rule": "C5-V3 5-analyst soft veto (pre-#101 adoption)",
+ "tickers": {
+  "IREN": {
+   "grade": "C",
+   "conviction": -0.55,
+   "prior_grade": "C",
+   "prior_conviction": -0.141
+  },
+  "QQQ": {
+   "grade": "C",
+   "conviction": -0.598,
+   "prior_grade": "C",
+   "prior_conviction": -0.612
+  },
+  "WULF": {
+   "grade": "C",
+   "conviction": -2.333,
+   "prior_grade": "C",
+   "prior_conviction": -2.206
+  },
+  "CIFR": {
+   "grade": "C",
+   "conviction": -0.269,
+   "prior_grade": "C",
+   "prior_conviction": -0.256
+  },
+  "CORZ": {
+   "grade": "C",
+   "conviction": 0.801,
+   "prior_grade": "C",
+   "prior_conviction": 0.829
+  },
+  "APLD": {
+   "grade": "C",
+   "conviction": 0.144,
+   "prior_grade": "C",
+   "prior_conviction": 0.049
+  },
+  "NBIS": {
+   "grade": "C",
+   "conviction": -1.072,
+   "prior_grade": "C",
+   "prior_conviction": -1.061
+  },
+  "CRWV": {
+   "grade": "A",
+   "conviction": 2.595,
+   "prior_grade": "A",
+   "prior_conviction": 2.631
+  },
+  "MSFT": {
+   "grade": "C",
+   "conviction": 0.229,
+   "prior_grade": "C",
+   "prior_conviction": -0.805
+  },
+  "AAPL": {
+   "grade": "C",
+   "conviction": -1.933,
+   "prior_grade": "C",
+   "prior_conviction": -2.052
+  },
+  "ANET": {
+   "grade": "C",
+   "conviction": -1.053,
+   "prior_grade": "C",
+   "prior_conviction": -0.983
+  },
+  "SNPS": {
+   "grade": "B",
+   "conviction": -0.249,
+   "prior_grade": "B",
+   "prior_conviction": -0.608
+  },
+  "CDNS": {
+   "grade": "C",
+   "conviction": -2.248,
+   "prior_grade": "C",
+   "prior_conviction": -2.187
+  },
+  "GOOGL": {
+   "grade": "B",
+   "conviction": 0.101,
+   "prior_grade": "B",
+   "prior_conviction": 0.035
+  },
+  "META": {
+   "grade": "A+",
+   "conviction": 2.384,
+   "prior_grade": "A+",
+   "prior_conviction": 2.231
+  },
+  "TSM": {
+   "grade": "C",
+   "conviction": 0.444,
+   "prior_grade": "C",
+   "prior_conviction": 0.53
+  },
+  "ETN": {
+   "grade": "B",
+   "conviction": 0.657,
+   "prior_grade": "B",
+   "prior_conviction": 0.732
+  },
+  "COHR": {
+   "grade": "C",
+   "conviction": 1.748,
+   "prior_grade": "C",
+   "prior_conviction": 1.6
+  },
+  "AMD": {
+   "grade": "C",
+   "conviction": -0.811,
+   "prior_grade": "C",
+   "prior_conviction": -0.709
+  },
+  "AVGO": {
+   "grade": "C",
+   "conviction": -0.861,
+   "prior_grade": "C",
+   "prior_conviction": -1.08
+  },
+  "NVDA": {
+   "grade": "A",
+   "conviction": -0.139,
+   "prior_grade": "A",
+   "prior_conviction": 0.448
+  },
+  "MU": {
+   "grade": "A",
+   "conviction": 2.3,
+   "prior_grade": "A",
+   "prior_conviction": 2.977
+  },
+  "STX": {
+   "grade": "B",
+   "conviction": 0.514,
+   "prior_grade": "B",
+   "prior_conviction": 1.109
+  },
+  "WDC": {
+   "grade": "B",
+   "conviction": 1.732,
+   "prior_grade": "B",
+   "prior_conviction": 1.784
+  },
+  "SNDK": {
+   "grade": "A",
+   "conviction": 2.607,
+   "prior_grade": "A",
+   "prior_conviction": 2.594
+  },
+  "LRCX": {
+   "grade": "C",
+   "conviction": -0.889,
+   "prior_grade": "C",
+   "prior_conviction": -0.965
+  },
+  "ASML": {
+   "grade": "C",
+   "conviction": -0.149,
+   "prior_grade": "C",
+   "prior_conviction": -0.643
+  },
+  "PLTR": {
+   "grade": "C",
+   "conviction": -0.736,
+   "prior_grade": "C",
+   "prior_conviction": -0.758
+  },
+  "ORCL": {
+   "grade": "A",
+   "conviction": 0.901,
+   "prior_grade": "A",
+   "prior_conviction": 0.901
+  },
+  "AMAT": {
+   "grade": "C",
+   "conviction": 0.462,
+   "prior_grade": "C",
+   "prior_conviction": 0.615
+  },
+  "KLAC": {
+   "grade": "C",
+   "conviction": -1.344,
+   "prior_grade": "C",
+   "prior_conviction": -1.272
+  },
+  "CRDO": {
+   "grade": "C",
+   "conviction": -0.766,
+   "prior_grade": "C",
+   "prior_conviction": -0.852
+  },
+  "CLS": {
+   "grade": "A+",
+   "conviction": 2.643,
+   "prior_grade": "A",
+   "prior_conviction": 2.791
+  },
+  "KO": {
+   "grade": "A",
+   "conviction": 0.919,
+   "prior_grade": "A",
+   "prior_conviction": 0.807
+  },
+  "PG": {
+   "grade": "C",
+   "conviction": -0.431,
+   "prior_grade": "C",
+   "prior_conviction": -0.423
+  },
+  "JNJ": {
+   "grade": "C",
+   "conviction": -0.38,
+   "prior_grade": "C",
+   "prior_conviction": -0.38
+  },
+  "NEE": {
+   "grade": "C",
+   "conviction": 0.457,
+   "prior_grade": "C",
+   "prior_conviction": 0.379
+  },
+  "HD": {
+   "grade": "C",
+   "conviction": -0.365,
+   "prior_grade": "C",
+   "prior_conviction": -0.275
+  },
+  "WMT": {
+   "grade": "C",
+   "conviction": 0.36,
+   "prior_grade": "C",
+   "prior_conviction": 0.391
+  },
+  "GE": {
+   "grade": "B",
+   "conviction": 0.62,
+   "prior_grade": "B",
+   "prior_conviction": 0.638
+  },
+  "COST": {
+   "grade": "C",
+   "conviction": -0.354,
+   "prior_grade": "C",
+   "prior_conviction": -0.354
+  },
+  "LIN": {
+   "grade": "C",
+   "conviction": 0.37,
+   "prior_grade": "C",
+   "prior_conviction": 0.431
+  },
+  "LLY": {
+   "grade": "B",
+   "conviction": 1.122,
+   "prior_grade": "B",
+   "prior_conviction": 1.109
+  },
+  "SCHD": {
+   "grade": "B",
+   "conviction": 0.667,
+   "prior_grade": "B",
+   "prior_conviction": 0.64
+  },
+  "JPM": {
+   "grade": "C",
+   "conviction": -0.872,
+   "prior_grade": "C",
+   "prior_conviction": -0.893
+  },
+  "UNH": {
+   "grade": "C",
+   "conviction": -0.708,
+   "prior_grade": "C",
+   "prior_conviction": -0.925
+  },
+  "SLB": {
+   "grade": "C",
+   "conviction": -0.662,
+   "prior_grade": "C",
+   "prior_conviction": -0.726
+  },
+  "COP": {
+   "grade": "B",
+   "conviction": 0.039,
+   "prior_grade": "B",
+   "prior_conviction": -0.035
+  },
+  "EOG": {
+   "grade": "C",
+   "conviction": -0.653,
+   "prior_grade": "C",
+   "prior_conviction": -0.609
+  },
+  "CVX": {
+   "grade": "C",
+   "conviction": -0.276,
+   "prior_grade": "C",
+   "prior_conviction": -0.176
+  },
+  "XOM": {
+   "grade": "C",
+   "conviction": -0.498,
+   "prior_grade": "C",
+   "prior_conviction": -1.04
+  },
+  "CAT": {
+   "grade": "C",
+   "conviction": -0.715,
+   "prior_grade": "C",
+   "prior_conviction": -0.702
+  },
+  "XLE": {
+   "grade": "C",
+   "conviction": 0.31,
+   "prior_grade": "C",
+   "prior_conviction": 0.428
+  },
+  "ARM": {
+   "grade": "C",
+   "conviction": -2.016,
+   "prior_grade": "C",
+   "prior_conviction": -1.931
+  },
+  "AMZN": {
+   "grade": "C",
+   "conviction": 0.257,
+   "prior_grade": "C",
+   "prior_conviction": 0.257
+  },
+  "NFLX": {
+   "grade": "C",
+   "conviction": -1.519,
+   "prior_grade": "C",
+   "prior_conviction": -1.507
+  }
+ }
+}

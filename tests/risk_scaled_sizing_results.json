@@ -1,0 +1,323 @@
+{
+  "test": 44,
+  "design": "test #35 + walk-forward predicted-risk scaling of the risk-on basket weight (Arm B: predicted vol; Arm C: predicted P(MDD<-15%), readout only)",
+  "price_only": true,
+  "window": [
+    "2022-10-03",
+    "2026-11-06"
+  ],
+  "benchmarks": {
+    "SPY": {
+      "overall": {
+        "total": 1.1124174450005206,
+        "sharpe": 1.242136182435465,
+        "maxDD": -0.18755220835437258,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.32224946060720927,
+        "sharpe": 1.4876932202596291,
+        "maxDD": -0.09974311897076638,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.4557820152213823,
+        "sharpe": 1.3224430547512807,
+        "maxDD": -0.18755220835437236,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.0974127384508281,
+        "sharpe": 0.734234677241198,
+        "maxDD": -0.08884972983911399,
+        "n": 260
+      }
+    },
+    "QQQ": {
+      "overall": {
+        "total": 1.4560689364528487,
+        "sharpe": 1.1417958109305226,
+        "maxDD": -0.22768301939488944,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.511119440522499,
+        "sharpe": 1.6681731744212704,
+        "maxDD": -0.11234248606185493,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.5215685669709809,
+        "sharpe": 1.1959561074096203,
+        "maxDD": -0.22768301939488944,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.06819423957427917,
+        "sharpe": 0.4077319606249684,
+        "maxDD": -0.1482373553070402,
+        "n": 260
+      }
+    }
+  },
+  "control_reproduction": {
+    "plain_hybrid_expected": {
+      "total": 10.178,
+      "sharpe": 1.43,
+      "maxDD": -0.362
+    },
+    "plain_hybrid_got": {
+      "total": 10.178131714641543,
+      "sharpe": 1.432953441054721,
+      "maxDD": -0.3621302328330145,
+      "n": 1028
+    },
+    "plain_reproduces": true,
+    "armA_expected_from_35": {
+      "total": 6.4430164822786935,
+      "sharpe": 1.6042788661653764,
+      "maxDD": -0.2845096613436662,
+      "n": 1028
+    },
+    "armA_got": {
+      "total": 6.4430164822786935,
+      "sharpe": 1.6042788661653764,
+      "maxDD": -0.2845096613436662,
+      "n": 1028
+    },
+    "armA_drift_vs_saved_35": {
+      "total": 0.0,
+      "sharpe": 0.0,
+      "maxDD": 0.0
+    },
+    "armA_reproduces": true
+  },
+  "refit_fidelity_vs_42_csv": {
+    "risk_pred_vol": {
+      "max_abs_diff": 2.220446049250313e-16,
+      "n_compared": 2808,
+      "nan_pattern_mismatches": 0
+    },
+    "risk_p_mdd15": {
+      "max_abs_diff": 1.1102230246251565e-16,
+      "n_compared": 2808,
+      "nan_pattern_mismatches": 0
+    }
+  },
+  "refit_fidelity_gate_pass": true,
+  "daily_refits": {
+    "n_prediction_dates": 1028,
+    "n_train_first": 436,
+    "n_train_last": 3073,
+    "fallback_days_B": 0,
+    "fallback_days_C": 0
+  },
+  "armA_control": {
+    "overall": {
+      "total": 6.4430164822786935,
+      "sharpe": 1.6042788661653764,
+      "maxDD": -0.2845096613436662,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.107968478193567,
+      "sharpe": 1.971114960861,
+      "maxDD": -0.22080757804123885,
+      "n": 312
+    },
+    "G2": {
+      "total": 2.629730691539385,
+      "sharpe": 2.1151359002437697,
+      "maxDD": -0.28450966134366595,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.027229336678335603,
+      "sharpe": 0.06385222957376835,
+      "maxDD": -0.19551941688187024,
+      "n": 260
+    },
+    "amended_gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "sharpe_ok": true,
+      "drawdown_ok": true,
+      "PASS": true
+    }
+  },
+  "armB_treatment": {
+    "overall": {
+      "total": 4.835223799902893,
+      "sharpe": 1.5835503430414153,
+      "maxDD": -0.27152184343724184,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.0083930168101967,
+      "sharpe": 2.019773445328293,
+      "maxDD": -0.20263450541978145,
+      "n": 312
+    },
+    "G2": {
+      "total": 1.8962372180417382,
+      "sharpe": 1.993764778497767,
+      "maxDD": -0.27152184343724184,
+      "n": 456
+    },
+    "G3": {
+      "total": 0.0031703430260947574,
+      "sharpe": 0.14407238377549855,
+      "maxDD": -0.16786483764264493,
+      "n": 260
+    },
+    "amended_gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "sharpe_ok": true,
+      "drawdown_ok": true,
+      "PASS": true
+    }
+  },
+  "armC_sensitivity": {
+    "overall": {
+      "total": 3.5218540023537424,
+      "sharpe": 1.5377001245860398,
+      "maxDD": -0.25422011784967846,
+      "n": 1028
+    },
+    "G1": {
+      "total": 0.8086413253123044,
+      "sharpe": 1.9460999508205055,
+      "maxDD": -0.17259547507977324,
+      "n": 312
+    },
+    "G2": {
+      "total": 1.4472986244142612,
+      "sharpe": 1.958073256668119,
+      "maxDD": -0.2542201178496787,
+      "n": 456
+    },
+    "G3": {
+      "total": 0.021591145989928506,
+      "sharpe": 0.20712114228591527,
+      "maxDD": -0.16099410326077046,
+      "n": 260
+    },
+    "amended_gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "sharpe_ok": true,
+      "drawdown_ok": true,
+      "PASS": true
+    }
+  },
+  "binding_B": {
+    "riskon_days": 374,
+    "share_bound": 0.9866310160427807,
+    "mean_factor_riskon": 0.7630188483180875,
+    "mean_weight_reduction_riskon": 0.1269418302175568,
+    "mean_rel_reduction_riskon": 0.23698115168191247,
+    "share_at_factor_floor_0.50": 0.0,
+    "g3_riskon_days": 75,
+    "g3_share_bound": 1.0,
+    "g3_mean_factor_riskon": 0.7007628375971964
+  },
+  "binding_C": {
+    "riskon_days": 374,
+    "share_bound": 1.0,
+    "mean_factor_riskon": 0.537629648478663,
+    "mean_weight_reduction_riskon": 0.2531346525141668,
+    "mean_rel_reduction_riskon": 0.462370351521337,
+    "share_at_factor_floor_0.50": 0.5989304812834224,
+    "g3_riskon_days": 75,
+    "g3_share_bound": 1.0,
+    "g3_mean_factor_riskon": 0.5234174499625474
+  },
+  "dd_anatomy": {
+    "A": {
+      "label": "Arm A \u2014 #35 control",
+      "peak_date": "2025-01-22",
+      "trough_date": "2025-04-08",
+      "depth": -0.2845096613436662,
+      "recovery_date": "2025-05-16",
+      "basket_cum_over_episode": -0.5242441065582086,
+      "qqq_cum_over_episode": -0.2160438517649692
+    },
+    "B": {
+      "label": "Arm B \u2014 risk-vol scaled",
+      "peak_date": "2025-01-22",
+      "trough_date": "2025-04-08",
+      "depth": -0.27152184343724184,
+      "recovery_date": "2025-06-04",
+      "basket_cum_over_episode": -0.5242441065582086,
+      "qqq_cum_over_episode": -0.2160438517649692
+    },
+    "C": {
+      "label": "Arm C \u2014 risk-P(MDD) scaled",
+      "peak_date": "2024-12-16",
+      "trough_date": "2025-04-08",
+      "depth": -0.25422011784967846,
+      "recovery_date": "2025-06-04",
+      "basket_cum_over_episode": -0.5597348990882257,
+      "qqq_cum_over_episode": -0.22449696879298464
+    }
+  },
+  "g3_focus": {
+    "benchmarks": {
+      "SPY": {
+        "total": 0.0974127384508281,
+        "sharpe": 0.734234677241198,
+        "maxDD": -0.08884972983911399,
+        "n": 260
+      },
+      "QQQ": {
+        "total": 0.06819423957427917,
+        "sharpe": 0.4077319606249684,
+        "maxDD": -0.1482373553070402,
+        "n": 260
+      }
+    },
+    "A": {
+      "total": -0.027229336678335603,
+      "sharpe": 0.06385222957376835,
+      "maxDD": -0.19551941688187024,
+      "n": 260
+    },
+    "B": {
+      "total": 0.0031703430260947574,
+      "sharpe": 0.14407238377549855,
+      "maxDD": -0.16786483764264493,
+      "n": 260
+    },
+    "C": {
+      "total": 0.021591145989928506,
+      "sharpe": 0.20712114228591527,
+      "maxDD": -0.16099410326077046,
+      "n": 260
+    },
+    "B_minus_A_total_pp": 3.039967970443036,
+    "C_minus_A_total_pp": 4.882048266826411,
+    "B_binding_in_G3": {
+      "share_bound": 1.0,
+      "mean_factor": 0.7007628375971964,
+      "riskon_days": 75
+    },
+    "C_binding_in_G3": {
+      "share_bound": 1.0,
+      "mean_factor": 0.5234174499625474,
+      "riskon_days": 75
+    }
+  },
+  "verdict_bar": {
+    "dd_improvement_pp": 1.2987817906424337,
+    "dd_leg_pass": false,
+    "return_retained_frac": 0.7504596353589997,
+    "return_leg_pass": false,
+    "amended_gate_pass": true,
+    "PASS": false
+  },
+  "verdict": "FAIL"
+}

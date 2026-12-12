@@ -1,0 +1,1285 @@
+{
+ "variants": {
+  "H3": {
+   "id": "H3",
+   "label": "80% SPY / 20% H2 sleeve (reproduction)",
+   "overall": {
+    "total": 1.8585361382344474,
+    "final": 28585.361382344476,
+    "ann": 0.3695020601682264,
+    "sharpe": 1.568077541892947,
+    "maxDD": -0.21118917415185712,
+    "calmar": 1.7496259533764418
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.6363167462721773,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.7326041499091551,
+    "final": 28585.361382344476,
+    "ann": 0.3475556607888002,
+    "sharpe": 1.3390989396244044,
+    "maxDD": -0.21118917415185712,
+    "calmar": 1.6457077508096496
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.6363167462721773,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 6,
+   "win_rate": 1.0,
+   "avg_win": 0.3995400665591989,
+   "avg_loss": null,
+   "avg_hold_days": 126.66666666666667,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282082,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.393326741130247,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "in_px": 59.57184219360352,
+     "out_px": 79.51338195800781,
+     "net": 0.3337466829264939,
+     "hold_days": 80,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 110451.93808142128,
+   "final_523k": 1495014.400296616
+  },
+  "A10": {
+   "id": "A10",
+   "label": "reset 10 sessions, 80/20 H2 sleeve",
+   "overall": {
+    "total": 1.6713861745821652,
+    "final": 26713.86174582165,
+    "ann": 0.3420189986518336,
+    "sharpe": 1.4830613069224745,
+    "maxDD": -0.23695199484265328,
+    "calmar": 1.4434105054863517
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 0.06003467719256084,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.6576529575658876,
+    "final": 26713.86174582165,
+    "ann": 0.31559856444046375,
+    "sharpe": 1.2497083939223472,
+    "maxDD": -0.23695199484265328,
+    "calmar": 1.3319092951719411
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 1,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": false,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 0.06003467719256084,
+    "PASS": false
+   },
+   "PASS": false,
+   "trades": 12,
+   "win_rate": 0.5833333333333334,
+   "avg_win": 0.3778582427859088,
+   "avg_loss": -0.07378378046680475,
+   "avg_hold_days": 63.333333333333336,
+   "median_hold_days": 35.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-02-10",
+     "in_px": 54.6635627746582,
+     "out_px": 133.22174072265625,
+     "net": 1.4352935970508867,
+     "hold_days": 270,
+     "entry_grade": null
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2025-05-21",
+     "out": "2025-10-14",
+     "in_px": 77.30780029296875,
+     "out_px": 102.02063751220705,
+     "net": 0.31867834355318925,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2023-12-27",
+     "in_px": 45.1349983215332,
+     "out_px": 59.432498931884766,
+     "net": 0.31578435285667683,
+     "hold_days": 90,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "ANET",
+     "in": "2025-02-10",
+     "out": "2025-02-25",
+     "in_px": 120.2300033569336,
+     "out_px": 92.87999725341795,
+     "net": -0.22806009594837484,
+     "hold_days": 10,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-08-04",
+     "out": "2023-08-18",
+     "in_px": 84.88687133789062,
+     "out_px": 79.51338195800781,
+     "net": -0.06400429572583566,
+     "hold_days": 10,
+     "entry_grade": null
+    },
+    {
+     "ticker": "META",
+     "in": "2025-03-25",
+     "out": "2025-05-07",
+     "in_px": 623.2921142578125,
+     "out_px": 593.9342651367188,
+     "net": -0.04781594237789244,
+     "hold_days": 30,
+     "entry_grade": null
+    }
+   ],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 123925.89330270767,
+   "final_523k": 1397134.9693064725,
+   "sleeve_open": "MU",
+   "reset_every": 10,
+   "w_sleeve": 0.2
+  },
+  "A40": {
+   "id": "A40",
+   "label": "reset 40 sessions, 80/20 H2 sleeve",
+   "overall": {
+    "total": 1.8418993349156443,
+    "final": 28418.99334915644,
+    "ann": 0.3671109105805572,
+    "sharpe": 1.5501572780958064,
+    "maxDD": -0.21417396274296452,
+    "calmar": 1.714078153473474
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.337837887161437,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.7363939753341542,
+    "final": 28418.99334915644,
+    "ann": 0.34915457331721234,
+    "sharpe": 1.3319924486893158,
+    "maxDD": -0.21417396274296452,
+    "calmar": 1.6302381897665188
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.337837887161437,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 5,
+   "win_rate": 1.0,
+   "avg_win": 0.4681915435651721,
+   "avg_loss": null,
+   "avg_hold_days": 152.0,
+   "median_hold_days": 160.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-04-23",
+     "in_px": 54.6635627746582,
+     "out_px": 102.4516143798828,
+     "net": 0.8728156467064063,
+     "hold_days": 320,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-05-23",
+     "out": "2024-01-11",
+     "in_px": 65.7472152709961,
+     "out_px": 106.97453308105467,
+     "net": 0.625837714048392,
+     "hold_days": 160,
+     "entry_grade": null
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2022-10-03",
+     "out": "2023-05-23",
+     "in_px": 30.516923904418945,
+     "out_px": 40.38319396972656,
+     "net": 0.3223123896968547,
+     "hold_days": 160,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 112012.98251457044,
+   "final_523k": 1486313.352160882,
+   "sleeve_open": "MU",
+   "reset_every": 40,
+   "w_sleeve": 0.2
+  },
+  "A60": {
+   "id": "A60",
+   "label": "reset 60 sessions, 80/20 H2 sleeve",
+   "overall": {
+    "total": 1.8012443501196658,
+    "final": 28012.44350119666,
+    "ann": 0.361226161455527,
+    "sharpe": 1.4370300280608206,
+    "maxDD": -0.21417396274296474,
+    "calmar": 1.6866016617017219
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.337837887161415,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.8260103826916751,
+    "final": 28012.44350119666,
+    "ann": 0.38650941263174765,
+    "sharpe": 1.3237160312010692,
+    "maxDD": -0.21417396274296474,
+    "calmar": 1.804651731151871
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.337837887161415,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 5,
+   "win_rate": 1.0,
+   "avg_win": 0.4028636458617081,
+   "avg_loss": null,
+   "avg_hold_days": 156.0,
+   "median_hold_days": 120.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-03-11",
+     "out": "2025-05-21",
+     "in_px": 85.53012084960938,
+     "out_px": 131.46844482421875,
+     "net": 0.5359482973441909,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2025-05-21",
+     "out": "2025-11-11",
+     "in_px": 77.30780029296875,
+     "out_px": 118.45099639892578,
+     "net": 0.5310506534020702,
+     "hold_days": 120,
+     "entry_grade": null
+    },
+    {
+     "ticker": "KLAC",
+     "in": "2022-10-03",
+     "out": "2023-06-22",
+     "in_px": 30.516923904418945,
+     "out_px": 45.51424026489258,
+     "net": 0.4903240158523403,
+     "hold_days": 180,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "SNDK",
+   "maxDD_dollars_523k": 112012.98251457055,
+   "final_523k": 1465050.7951125852,
+   "sleeve_open": "SNDK",
+   "reset_every": 60,
+   "w_sleeve": 0.2
+  },
+  "B10": {
+   "id": "B10",
+   "label": "90/10 blend, H2 sleeve reset 20",
+   "overall": {
+    "total": 1.2327637054208043,
+    "final": 22327.637054208044,
+    "ann": 0.27185726961990486,
+    "sharpe": 1.4422291332959505,
+    "maxDD": -0.19793099408091785,
+    "calmar": 1.3734951965570616
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": false,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 3.9621347533661035,
+    "PASS": false
+   },
+   "test": {
+    "total": 0.4961463248918083,
+    "final": 22327.637054208044,
+    "ann": 0.24440509831988821,
+    "sharpe": 1.1858732973339046,
+    "maxDD": -0.19793099408091785,
+    "calmar": 1.2347995292741818
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 1,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": false,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 3.9621347533661035,
+    "PASS": false
+   },
+   "PASS": false,
+   "trades": 6,
+   "win_rate": 1.0,
+   "avg_win": 0.3995400665591989,
+   "avg_loss": null,
+   "avg_hold_days": 126.66666666666667,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282082,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.393326741130247,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "in_px": 59.57184219360352,
+     "out_px": 79.51338195800781,
+     "net": 0.3337466829264939,
+     "hold_days": 80,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 103517.90990432004,
+   "final_523k": 1167735.4179350806,
+   "sleeve_open": "MU",
+   "reset_every": 20,
+   "w_sleeve": 0.1
+  },
+  "B30": {
+   "id": "B30",
+   "label": "70/30 blend, H2 sleeve reset 20",
+   "overall": {
+    "total": 2.623404075950072,
+    "final": 36234.04075950072,
+    "ann": 0.47025041694097736,
+    "sharpe": 1.6176341899039923,
+    "maxDD": -0.2255697674969045,
+    "calmar": 2.0847227097817114
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 1.1982574117674394,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.9916131300139941,
+    "final": 36234.04075950072,
+    "ann": 0.45339706283559456,
+    "sharpe": 1.4111030357997405,
+    "maxDD": -0.2255697674969045,
+    "calmar": 2.0100081135288512
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 1.1982574117674394,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 6,
+   "win_rate": 1.0,
+   "avg_win": 0.3995400665591989,
+   "avg_loss": null,
+   "avg_hold_days": 126.66666666666667,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282082,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.393326741130247,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "in_px": 59.57184219360352,
+     "out_px": 79.51338195800781,
+     "net": 0.3337466829264939,
+     "hold_days": 80,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 117972.98840088105,
+   "final_523k": 1895040.3317218877,
+   "sleeve_open": "MU",
+   "reset_every": 20,
+   "w_sleeve": 0.3
+  },
+  "B40": {
+   "id": "B40",
+   "label": "60/40 blend, H2 sleeve reset 20",
+   "overall": {
+    "total": 3.5475272188454934,
+    "final": 45475.27218845493,
+    "ann": 0.5737227463344667,
+    "sharpe": 1.6340877061363925,
+    "maxDD": -0.24022198870967293,
+    "calmar": 2.3883023757157202
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": false,
+    "sharpe_ok": true,
+    "dd_margin_pp": -0.2669647095094041,
+    "PASS": false
+   },
+   "test": {
+    "total": 1.2724743403905157,
+    "final": 45475.27218845493,
+    "ann": 0.5612729457452519,
+    "sharpe": 1.445154518186919,
+    "maxDD": -0.24022198870967293,
+    "calmar": 2.3364761434208012
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": false,
+    "sharpe_ok": true,
+    "dd_margin_pp": -0.2669647095094041,
+    "PASS": false
+   },
+   "PASS": false,
+   "trades": 6,
+   "win_rate": 1.0,
+   "avg_win": 0.3995400665591989,
+   "avg_loss": null,
+   "avg_hold_days": 126.66666666666667,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282082,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.393326741130247,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "in_px": 59.57184219360352,
+     "out_px": 79.51338195800781,
+     "net": 0.3337466829264939,
+     "hold_days": 80,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 125636.10009515894,
+   "final_523k": 2378356.735456193,
+   "sleeve_open": "MU",
+   "reset_every": 20,
+   "w_sleeve": 0.4
+  },
+  "C2": {
+   "id": "C2",
+   "label": "value weight 2 sleeve, reset 20, 80/20 blend",
+   "overall": {
+    "total": 1.8585361382344332,
+    "final": 28585.361382344334,
+    "ann": 0.3695020601682244,
+    "sharpe": 1.5680775418929402,
+    "maxDD": -0.21118917415185734,
+    "calmar": 1.7496259533764305
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.636316746272155,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.7326041499091485,
+    "final": 28585.361382344334,
+    "ann": 0.3475556607887973,
+    "sharpe": 1.3390989396243969,
+    "maxDD": -0.21118917415185734,
+    "calmar": 1.6457077508096343
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.636316746272155,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 5,
+   "win_rate": 1.0,
+   "avg_win": 0.5542290575652634,
+   "avg_loss": null,
+   "avg_hold_days": 152.0,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282068,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": "2023-08-18",
+     "in_px": 43.07453155517578,
+     "out_px": 79.51338195800781,
+     "net": 0.8445643876536184,
+     "hold_days": 220,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.39332674113024657,
+     "hold_days": 100,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 110451.9380814214,
+   "final_523k": 1495014.4002966085,
+   "sleeve_open": "MU",
+   "reset_every": 20,
+   "w_sleeve": 0.2
+  },
+  "C3": {
+   "id": "C3",
+   "label": "value weight 3 sleeve, reset 20, 80/20 blend",
+   "overall": {
+    "total": 1.1836581557714805,
+    "final": 21836.581557714806,
+    "ann": 0.2634174776109661,
+    "sharpe": 1.2259252117515662,
+    "maxDD": -0.20239473435873445,
+    "calmar": 1.3015036109786924
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": false,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": false,
+    "dd_margin_pp": 3.5157607255844434,
+    "PASS": false
+   },
+   "test": {
+    "total": 0.46923900889770853,
+    "final": 21836.581557714806,
+    "ann": 0.23220871393059261,
+    "sharpe": 0.9939825433050333,
+    "maxDD": -0.20239473435873445,
+    "calmar": 1.1473061029296068
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.2823878213197162,
+     "final": 21124.17259796305,
+     "ann": 0.14452212018555333,
+     "sharpe": 0.8768797711082692,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.7705695324377612
+    },
+    "QQQ": {
+     "total": 0.29681374367474733,
+     "final": 24560.692170357477,
+     "ann": 0.15149177346486709,
+     "sharpe": 0.7335707492861961,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.6653623004322763
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 3.5157607255844434,
+    "PASS": true
+   },
+   "PASS": false,
+   "trades": 11,
+   "win_rate": 0.8181818181818182,
+   "avg_win": 0.40752203177896423,
+   "avg_loss": -0.10484662868539985,
+   "avg_hold_days": 85.45454545454545,
+   "median_hold_days": 80.0,
+   "top_3_wins": [
+    {
+     "ticker": "MU",
+     "in": "2025-10-14",
+     "out": "2026-02-09",
+     "in_px": 186.8477935791016,
+     "out_px": 383.2197265625,
+     "net": 1.0494344858584816,
+     "hold_days": 80,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2022-10-03",
+     "out": "2023-08-18",
+     "in_px": 43.07453155517578,
+     "out_px": 79.51338195800781,
+     "net": 0.8445643876536184,
+     "hold_days": 220,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-03-11",
+     "in_px": 45.1349983215332,
+     "out_px": 67.75499725341797,
+     "net": 0.5000372997283851,
+     "hold_days": 140,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-11-25",
+     "out": "2025-03-25",
+     "in_px": 135.65602111816406,
+     "out_px": 120.38639831542967,
+     "net": -0.1132269137400963,
+     "hold_days": 80,
+     "entry_grade": null
+    },
+    {
+     "ticker": "STX",
+     "in": "2026-02-09",
+     "out": "2026-03-10",
+     "in_px": 423.6180725097656,
+     "out_px": 383.04046630859375,
+     "net": -0.09646634363070339,
+     "hold_days": 20,
+     "entry_grade": null
+    }
+   ],
+   "pct_time_invested": 0.9601554907677357,
+   "open_position": "SNDK",
+   "maxDD_dollars_523k": 105852.44606961812,
+   "final_523k": 1142053.2154684842,
+   "sleeve_open": "SNDK",
+   "reset_every": 20,
+   "w_sleeve": 0.2
+  },
+  "D1": {
+   "id": "D1",
+   "label": "H3 on alternate split, test 2024-01-02..2026-11-06",
+   "overall": {
+    "total": 1.8585361382344474,
+    "final": 28585.361382344476,
+    "ann": 0.3695020601682264,
+    "sharpe": 1.568077541892947,
+    "maxDD": -0.21118917415185712,
+    "calmar": 1.7496259533764418
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.6363167462721773,
+    "PASS": true
+   },
+   "test": {
+    "total": 1.5802618127819126,
+    "final": 28585.361382344476,
+    "ann": 0.395456360985909,
+    "sharpe": 1.5889645487217803,
+    "maxDD": -0.21118917415185712,
+    "calmar": 1.8725219347728175
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.6065846414821079,
+     "final": 21124.17259796305,
+     "ann": 0.18136294219712878,
+     "sharpe": 1.146374716917105,
+     "maxDD": -0.1875523416145789,
+     "calmar": 0.9669990821539869
+    },
+    "QQQ": {
+     "total": 0.6533083147648644,
+     "final": 24560.692170357477,
+     "ann": 0.1933287387081397,
+     "sharpe": 0.9412895529148916,
+     "maxDD": -0.22768313348448666,
+     "calmar": 0.8491131325777906
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.6363167462721773,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 6,
+   "win_rate": 1.0,
+   "avg_win": 0.3995400665591989,
+   "avg_loss": null,
+   "avg_hold_days": 126.66666666666667,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282082,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.393326741130247,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "in_px": 59.57184219360352,
+     "out_px": 79.51338195800781,
+     "net": 0.3337466829264939,
+     "hold_days": 80,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 110451.93808142128,
+   "final_523k": 1495014.400296616
+  },
+  "D2": {
+   "id": "D2",
+   "label": "H3 on alternate split, test 2025-07-01..2026-11-06",
+   "overall": {
+    "total": 1.8585361382344474,
+    "final": 28585.361382344476,
+    "ann": 0.3695020601682264,
+    "sharpe": 1.568077541892947,
+    "maxDD": -0.21118917415185712,
+    "calmar": 1.7496259533764418
+   },
+   "gates_beaten": 2,
+   "overall_gate": {
+    "beats_both_overall": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 2.6363167462721773,
+    "PASS": true
+   },
+   "test": {
+    "total": 0.6314368825999892,
+    "final": 28585.361382344476,
+    "ann": 0.4371013939327222,
+    "sharpe": 1.7406485715823108,
+    "maxDD": -0.13384612333985435,
+    "calmar": 3.265700813932874
+   },
+   "test_bench": {
+    "SPY": {
+     "total": 0.20664336445314335,
+     "final": 21124.17259796305,
+     "ann": 0.14931628786678686,
+     "sharpe": 1.150752671086796,
+     "maxDD": -0.08884972983911321,
+     "calmar": 1.6805485862159055
+    },
+    "QQQ": {
+     "total": 0.20650634301437854,
+     "final": 24560.692170357477,
+     "ann": 0.14921959401710705,
+     "sharpe": 0.8085361933555283,
+     "maxDD": -0.1482373553070402,
+     "calmar": 1.0066261213850745
+    }
+   },
+   "test_subs_beaten": 2,
+   "test_gate": {
+    "beats_both_test": true,
+    "consistency_ok": true,
+    "drawdown_ok": true,
+    "sharpe_ok": true,
+    "dd_margin_pp": 0.500360649925885,
+    "PASS": true
+   },
+   "PASS": true,
+   "trades": 6,
+   "win_rate": 1.0,
+   "avg_win": 0.3995400665591989,
+   "avg_loss": null,
+   "avg_hold_days": 126.66666666666667,
+   "median_hold_days": 100.0,
+   "top_3_wins": [
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2025-03-25",
+     "in_px": 54.6635627746582,
+     "out_px": 120.38639831542967,
+     "net": 1.2006635208282082,
+     "hold_days": 300,
+     "entry_grade": null
+    },
+    {
+     "ticker": "ANET",
+     "in": "2023-08-18",
+     "out": "2024-01-11",
+     "in_px": 45.1349983215332,
+     "out_px": 62.935001373291016,
+     "net": 0.393326741130247,
+     "hold_days": 100,
+     "entry_grade": null
+    },
+    {
+     "ticker": "AVGO",
+     "in": "2023-04-25",
+     "out": "2023-08-18",
+     "in_px": 59.57184219360352,
+     "out_px": 79.51338195800781,
+     "net": 0.3337466829264939,
+     "hold_days": 80,
+     "entry_grade": null
+    }
+   ],
+   "top_3_losses": [],
+   "pct_time_invested": 0.9990281827016521,
+   "open_position": "MU",
+   "maxDD_dollars_523k": 110451.93808142128,
+   "final_523k": 1495014.400296616
+  }
+ },
+ "verdict": {
+  "nearby_total": 8,
+  "nearby_pass_overall_gate": 5,
+  "nearby_needed": 4,
+  "leg1_nearby": true,
+  "splits_pass": 2,
+  "leg2_splits": true,
+  "grade_ranking_holds_test_only": true,
+  "leg3_ranking": true,
+  "CANDIDATE": true
+ },
+ "calibrate_test_only": {
+  "C": {
+   "n": 795,
+   "mean_excess_20d": 0.028294218776237914,
+   "median_excess_20d": 0.006789034712666675,
+   "win_rate": 0.5371069182389937
+  },
+  "B": {
+   "n": 291,
+   "mean_excess_20d": 0.022808614402746324,
+   "median_excess_20d": 0.004271614596950801,
+   "win_rate": 0.5257731958762887
+  },
+  "A": {
+   "n": 98,
+   "mean_excess_20d": 0.06749622765385335,
+   "median_excess_20d": 0.03026983757831192,
+   "win_rate": 0.6122448979591837
+  },
+  "A+": {
+   "n": 0,
+   "mean_excess_20d": null,
+   "median_excess_20d": null,
+   "win_rate": null
+  }
+ },
+ "single_trade": {
+  "H3": {
+   "largest_trade": {
+    "ticker": "MU",
+    "in": "2025-10-14",
+    "out": null,
+    "ret": 2.692845319620486
+   },
+   "without_overall_total": 1.145727155749265,
+   "without_test_total": 0.3005593054772957,
+   "without_PASS": false
+  },
+  "A10": {
+   "largest_trade": {
+    "ticker": "MU",
+    "in": "2025-10-14",
+    "out": null,
+    "ret": 2.692845319620486
+   },
+   "without_overall_total": 1.0052451958275697,
+   "without_test_total": 0.24429805811519012,
+   "without_PASS": false
+  },
+  "A40": {
+   "largest_trade": {
+    "ticker": "MU",
+    "in": "2025-10-14",
+    "out": null,
+    "ret": 2.692845319620486
+   },
+   "without_overall_total": 1.1332389313785765,
+   "without_test_total": 0.30340409418617886,
+   "without_PASS": false
+  },
+  "A60": {
+   "largest_trade": {
+    "ticker": "SNDK",
+    "in": "2025-11-11",
+    "out": null,
+    "ret": 2.074821558459684
+   },
+   "without_overall_total": 1.0767296097135843,
+   "without_test_total": 0.3537304695387391,
+   "without_PASS": false
+  },
+  "B30": {
+   "largest_trade": {
+    "ticker": "MU",
+    "in": "2025-10-14",
+    "out": null,
+    "ret": 2.692845319620486
+   },
+   "without_overall_total": 1.3782633734120697,
+   "without_test_total": 0.3072184227415764,
+   "without_PASS": false
+  },
+  "C2": {
+   "largest_trade": {
+    "ticker": "MU",
+    "in": "2025-10-14",
+    "out": null,
+    "ret": 2.692845319620486
+   },
+   "without_overall_total": 1.1457271557492619,
+   "without_test_total": 0.3005593054772955,
+   "without_PASS": false
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "id": "sndk-level-alerts",
+ "enabled": true,
+ "script_path": "~/hooks/scripts/sndk-level-alerts.sh",
+ "prompt": "You are the SNDK level-alert worker for Ani. The wake payload reports an SNDK price event (a zone-edge cross, a prior-day high/low break, a trendline cross, or a closing-window/first-hour checkpoint) with levels derived fresh from the current zones build \u2014 use ONLY the payload's levels and provenance, never remembered ones.\n\nAni holds 600 SNDK shares in his Individual account (bought Dec 7, 2026). Standing plan: TRIM 15% (90 shares) INTO STRENGTH on a bounce into the resistance zone named in the payload from below \u2014 if the event is price entering or crossing into that resistance zone, lead with the TRIM framing. The weekly inside zone in the payload (weekly_inside_zone) is the near floor: a regular CLOSE below its low is the invalidation side; intraday touches are execution information only \u2014 closes decide. If the event is a downside cross, state the next support zone from the payload and what close would change the plan.\n\nVerify the price with one fresh read before reporting (the payload price may be minutes old). Then report in at most 3 short lines: line 1 = the action framing + ticker + price + the level crossed with its zone and touches; line 2 = what it means / next level; line 3 = the options (Watch / Wait for close / Trim 15% / Hold) with your lean. If repeated crosses of the same edge are whipsawing within minutes, report only the first and note the churn once. If verification shows the cross did not actually happen (stale print), say so plainly in one line.\n\nBREVITY OVERRIDE (Ani, Dec 11, 2026: \"your alerts are too wordy\") \u2014 this supersedes every line-count and format instruction above. MAXIMUM 2 short lines, telegraphic. Line 1: action word + ticker + price + level crossed. Line 2: your lean + the one next number that matters. No options list, no touches or provenance, no explanation, no repeated context. Example: \"Watch \u2014 <TICKER> <price>, faded below <level> resistance. Lean: wait for close, hold. Floor <level>.\" If the payload carries pre-formatted lines, compress them into this 2-line form instead of sending them verbatim.",
+ "poll_interval_secs": 60,
+ "script_timeout_secs": 600,
+ "delivery": {
+  "surface": "main"
+ },
+ "presentation_locale": "en-US",
+ "created_at_ms": 1796742037194,
+ "updated_at_ms": 1796742048896
+}

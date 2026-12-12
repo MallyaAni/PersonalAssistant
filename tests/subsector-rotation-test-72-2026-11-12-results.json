@@ -1,0 +1,271 @@
+{
+ "status": "OK",
+ "controls": {
+  "C1_published_window_priceonly": {
+   "got": {
+    "total": 10.178131714641543,
+    "sharpe": 1.432953441054721,
+    "maxDD": -0.3621302328330145,
+    "n": 1028
+   },
+   "reference": {
+    "total": 10.178,
+    "sharpe": 1.43,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C1_engine_window_priceonly": {
+   "got": {
+    "total": 10.788917336097217,
+    "sharpe": 1.4627995207557933,
+    "maxDD": -0.3621302328330145,
+    "n": 1026
+   },
+   "reference": {
+    "total": 10.789,
+    "sharpe": 1.46,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C2_costed_engine_window": {
+   "got": {
+    "total": 6.181715114427421,
+    "sharpe": 1.2164682336396884,
+    "maxDD": -0.3800661744173829,
+    "n": 1026
+   },
+   "reference": {
+    "total": 6.1817
+   },
+   "reproduces": true
+  },
+  "ALL_PASS": true
+ },
+ "benchmarks": {
+  "SPY": {
+   "overall": {
+    "total": 1.2029714320182703,
+    "sharpe": 1.3203865765574814,
+    "maxDD": -0.18755220835437258,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.32224946060720927,
+    "sharpe": 1.4876932202596291,
+    "maxDD": -0.09974311897076638,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.4557820152213823,
+    "sharpe": 1.3224430547512807,
+    "maxDD": -0.18755220835437236,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.14445604379086951,
+    "sharpe": 1.091556290703218,
+    "maxDD": -0.08884972983911399,
+    "n": 258
+   }
+  },
+  "QQQ": {
+   "overall": {
+    "total": 1.5902712906552416,
+    "sharpe": 1.2165865617351006,
+    "maxDD": -0.22768301939488944,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.511119440522499,
+    "sharpe": 1.6681731744212704,
+    "maxDD": -0.11234248606185493,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.5215685669709809,
+    "sharpe": 1.1959561074096203,
+    "maxDD": -0.22768301939488944,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.12656156777449712,
+    "sharpe": 0.6763264764812176,
+    "maxDD": -0.11964360224241655,
+    "n": 258
+   }
+  }
+ },
+ "riskon_days": 374,
+ "baskets": {
+  "Builders": [
+   "IREN",
+   "CRWV",
+   "NBIS",
+   "APLD",
+   "CIFR",
+   "WULF",
+   "CORZ",
+   "COHR"
+  ],
+  "Chips": [
+   "NVDA",
+   "AMD",
+   "AVGO",
+   "ARM",
+   "TSM",
+   "ASML",
+   "AMAT",
+   "KLAC",
+   "LRCX",
+   "ANET",
+   "CRDO"
+  ],
+  "Memory": [
+   "MU",
+   "SNDK",
+   "WDC",
+   "STX"
+  ]
+ },
+ "fidelity_max_diff": 0.0,
+ "control_costed": {
+  "overall": {
+   "total": 6.181715114427421,
+   "sharpe": 1.2164682336396884,
+   "maxDD": -0.3800661744173829,
+   "n": 1026
+  },
+  "G1": {
+   "total": 1.0787976195944173,
+   "sharpe": 1.4387026973581354,
+   "maxDD": -0.3800661744173829,
+   "n": 312
+  },
+  "G2": {
+   "total": 3.3826882755898655,
+   "sharpe": 1.775301929160598,
+   "maxDD": -0.34993350710391613,
+   "n": 456
+  },
+  "G3": {
+   "total": -0.21172930640185517,
+   "sharpe": -0.34838596727759885,
+   "maxDD": -0.3030981759220346,
+   "n": 258
+  }
+ },
+ "rotation": {
+  "costed": {
+   "overall": {
+    "total": 7.068454449907604,
+    "sharpe": 1.369982611205836,
+    "maxDD": -0.33595312828052837,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.8708594070720659,
+    "sharpe": 1.4028944956259217,
+    "maxDD": -0.21241410203813504,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.8927830767014293,
+    "sharpe": 1.856210367541716,
+    "maxDD": -0.23330864392829398,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.10787049418362926,
+    "sharpe": 0.44383317110204057,
+    "maxDD": -0.3359531282805287,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 12.913654968999866,
+    "sharpe": 1.6719366691541775,
+    "maxDD": -0.30644154688330427,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.1804096372572217,
+    "sharpe": 1.6960462739376834,
+    "maxDD": -0.19387239923509259,
+    "n": 312
+   },
+   "G2": {
+    "total": 4.054709038542885,
+    "sharpe": 2.1712780281774466,
+    "maxDD": -0.22109144910175615,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.2624290366244124,
+    "sharpe": 0.7309143868760138,
+    "maxDD": -0.3064415468833044,
+    "n": 258
+   }
+  },
+  "bars": {
+   "1_beats_control_costed": true,
+   "2_beats_QQQ_and_SPY": true,
+   "3_subperiods_ge2": true,
+   "subperiods_won": 2,
+   "4_sharpe_ge_SPY": true,
+   "5_drawdown_rule": true,
+   "drawdown_note": "within -40% reference",
+   "PASS": true
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 197,
+    "Chips": 75,
+    "Memory": 102
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 64,
+     "Chips": 25,
+     "Memory": 9,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 122,
+     "Chips": 41,
+     "Memory": 38,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 11,
+     "Chips": 9,
+     "Memory": 55,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 70,
+   "switches_by_year": {
+    "2023": 19,
+    "2024": 15,
+    "2025": 25,
+    "2026": 11
+   },
+   "leadership_spells": 71,
+   "avg_spell_riskon_days": 5.267605633802817,
+   "avg_breadth_riskon": 6.540106951871658,
+   "variant_total_cost": 0.5445,
+   "variant_total_delta": 726.0,
+   "control_total_cost": 0.49524999999999997,
+   "control_total_delta": 660.3333333333334,
+   "persistence_20d": {
+    "hits": 186,
+    "n": 374,
+    "fraction": 0.49732620320855614
+   }
+  }
+ }
+}

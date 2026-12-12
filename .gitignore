@@ -1,52 +1,20 @@
-# Local configuration and secrets
 .env
-.env.*
-!.env.example
-
-# Python
+*.env
+*.db
+*.db-wal
+*.db-shm
+node_modules/
 __pycache__/
-*.py[cod]
-*.pyo
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
+*.pyc
 .venv/
 venv/
-
-# Frontend dependencies and generated output
-frontend/node_modules/
-presentation-renderer/node_modules/
-frontend/dist/
-frontend/test-results/
-frontend/playwright-report/
-
-# Editor and operating-system files
-.idea/
-.vscode/
-*.swp
-.DS_Store
-Thumbs.db
-
-# Runtime output
 *.log
-data/
-
-# Editable-install build metadata
-*.egg-info/
-
-# Playwright run output, including diagram review screenshots.
-test-results/
-secrets/
-
-# pnpm's content-addressed package store. Created by an install in the
-# repository root; it is a cache of somebody else's tarballs, not source.
-.pnpm-store/
-
-# The committed research universe lives under a directory named data/; the
-# bare data/ rule above must not swallow it.
-!backend/market/data/
-
-# Transfer bundles and a push credential this workstation keeps for Claude; never committed.
-.claude-bundles/
+current-holdings.json
+executions-ledger.*
+app.db*
+.bun-cache/
+.space-build*/
+.harness/
+audits/
+dist/
+.gh_known_hosts

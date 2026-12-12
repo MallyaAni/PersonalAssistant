@@ -1,0 +1,478 @@
+{
+  "test": 36,
+  "design": "test #35 vol-scaled hybrid, risk-off leg QQQ -> SHY (ONE change)",
+  "target_vol": 0.4,
+  "floor": 0.25,
+  "cap": 1.0,
+  "vol_window_sessions": 20,
+  "price_only": true,
+  "off_leg_primary": "SHY",
+  "window": [
+    "2022-10-03",
+    "2026-11-06"
+  ],
+  "benchmarks": {
+    "SPY": {
+      "overall": {
+        "total": 1.1124174450005206,
+        "sharpe": 1.242136182435465,
+        "maxDD": -0.18755220835437258,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.32224946060720927,
+        "sharpe": 1.4876932202596291,
+        "maxDD": -0.09974311897076638,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.4557820152213823,
+        "sharpe": 1.3224430547512807,
+        "maxDD": -0.18755220835437236,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.0974127384508281,
+        "sharpe": 0.734234677241198,
+        "maxDD": -0.08884972983911399,
+        "n": 260
+      },
+      "tune": {
+        "total": 0.6513105826722219,
+        "sharpe": 1.6110942155834165,
+        "maxDD": -0.09974311897076638,
+        "n": 564
+      },
+      "test": {
+        "total": 0.2792369086511406,
+        "sharpe": 0.8671100688040793,
+        "maxDD": -0.1875522083543727,
+        "n": 464
+      }
+    },
+    "QQQ": {
+      "overall": {
+        "total": 1.4560689364528487,
+        "sharpe": 1.1417958109305226,
+        "maxDD": -0.22768301939488944,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.511119440522499,
+        "sharpe": 1.6681731744212704,
+        "maxDD": -0.11234248606185493,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.5215685669709809,
+        "sharpe": 1.1959561074096203,
+        "maxDD": -0.22768301939488944,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.06819423957427917,
+        "sharpe": 0.4077319606249684,
+        "maxDD": -0.1482373553070402,
+        "n": 260
+      },
+      "tune": {
+        "total": 0.8976377664905502,
+        "sharpe": 1.537104217397027,
+        "maxDD": -0.13557738528670726,
+        "n": 564
+      },
+      "test": {
+        "total": 0.29427701104149384,
+        "sharpe": 0.7273095425064359,
+        "maxDD": -0.22768301939488955,
+        "n": 464
+      }
+    }
+  },
+  "control_reproduction": {
+    "plain33": {
+      "expected_total": 10.178,
+      "got_total": 10.178131714641543,
+      "expected_maxDD": -0.362,
+      "got_maxDD": -0.3621302328330145,
+      "expected_sharpe": 1.43,
+      "got_sharpe": 1.432953441054721,
+      "reproduces": true
+    },
+    "scaled35": {
+      "expected_total": 6.443,
+      "got_total": 6.4430164822786935,
+      "expected_maxDD": -0.285,
+      "got_maxDD": -0.2845096613436662,
+      "expected_sharpe": 1.6,
+      "got_sharpe": 1.6042788661653764,
+      "reproduces": true
+    }
+  },
+  "control_plain_hybrid": {
+    "overall": {
+      "total": 10.178131714641543,
+      "sharpe": 1.432953441054721,
+      "maxDD": -0.3621302328330145,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.393832205150078,
+      "sharpe": 1.6700288941639978,
+      "maxDD": -0.3621302328330145,
+      "n": 312
+    },
+    "G2": {
+      "total": 4.532207258536765,
+      "sharpe": 2.016591788193475,
+      "maxDD": -0.3336070903253219,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.1559327008746454,
+      "sharpe": -0.18412212910001127,
+      "maxDD": -0.27861682408336474,
+      "n": 260
+    },
+    "tune": {
+      "total": 5.744575818500284,
+      "sharpe": 1.901607118353504,
+      "maxDD": -0.3621302328330145,
+      "n": 564
+    },
+    "test": {
+      "total": 0.657351331714602,
+      "sharpe": 0.813364446011348,
+      "maxDD": -0.3336070903253223,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "control_scaled35": {
+    "overall": {
+      "total": 6.4430164822786935,
+      "sharpe": 1.6042788661653764,
+      "maxDD": -0.2845096613436662,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.107968478193567,
+      "sharpe": 1.971114960861,
+      "maxDD": -0.22080757804123885,
+      "n": 312
+    },
+    "G2": {
+      "total": 2.629730691539385,
+      "sharpe": 2.1151359002437697,
+      "maxDD": -0.28450966134366595,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.027229336678335603,
+      "sharpe": 0.06385222957376835,
+      "maxDD": -0.19551941688187024,
+      "n": 260
+    },
+    "tune": {
+      "total": 3.474985612626842,
+      "sharpe": 2.1643123183664508,
+      "maxDD": -0.22080757804123885,
+      "n": 564
+    },
+    "test": {
+      "total": 0.6632492540930441,
+      "sharpe": 0.9581595387784984,
+      "maxDD": -0.2845096613436662,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "control35_diagnostics": {
+    "days_total": 1028,
+    "days_vol": 374,
+    "days_index": 654,
+    "switches": 330,
+    "whipsaws_within_2d": 228,
+    "median_stint_days": 2.0,
+    "riskon_hit_rate": 0.5828877005347594,
+    "riskon_mean_excess": 0.01159330229394696
+  },
+  "primary_shy": {
+    "overall": {
+      "total": 3.9956689362430353,
+      "sharpe": 1.5087179859937363,
+      "maxDD": -0.23858157535787983,
+      "n": 1028
+    },
+    "G1": {
+      "total": 0.5780769812668516,
+      "sharpe": 1.4748389477480963,
+      "maxDD": -0.2013528731186457,
+      "n": 312
+    },
+    "G2": {
+      "total": 2.1438493822671116,
+      "sharpe": 2.135452712119561,
+      "maxDD": -0.1403728494614369,
+      "n": 456
+    },
+    "G3": {
+      "total": 0.006940325180796236,
+      "sharpe": 0.1473346231638001,
+      "maxDD": -0.17151671577364813,
+      "n": 260
+    },
+    "tune": {
+      "total": 2.1860747074185864,
+      "sharpe": 1.9454742805357987,
+      "maxDD": -0.2013528731186457,
+      "n": 564
+    },
+    "test": {
+      "total": 0.5679698045406516,
+      "sharpe": 0.9838338938529974,
+      "maxDD": -0.2385815753578795,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "primary_diagnostics": {
+    "days_total": 1028,
+    "days_vol": 374,
+    "days_index": 654,
+    "switches": 330,
+    "whipsaws_within_2d": 228,
+    "median_stint_days": 2.0,
+    "riskon_hit_rate": 0.5828877005347594,
+    "riskon_mean_excess": 0.01159330229394696
+  },
+  "primary_sizing": {
+    "target_vol": 0.4,
+    "floor": 0.25,
+    "w_mean_riskon": 0.5489489131618842,
+    "w_median_riskon": 0.5315927698140162,
+    "w_min_riskon": 0.3065229665000269,
+    "w_max_riskon": 0.9498034244430432,
+    "share_riskon_at_cap": 0.0,
+    "share_riskon_at_floor": 0.0,
+    "avg_basket_exposure_all_days": 0.19971487696745593,
+    "avg_def_exposure_all_days": 0.6361867704280155
+  },
+  "opportunity_cost": {
+    "n_riskoff_days": 654,
+    "n_riskoff_stints": 166,
+    "median_riskoff_stint_days": 2.0,
+    "qqq_compounded_on_riskoff_days": -0.6119975166265372,
+    "shy_compounded_on_riskoff_days": 0.09790570722459746,
+    "total_give_up_pp": -70.99032238511347,
+    "qqq_maxdd_riskoff_days_only": -0.6365243234232711,
+    "shy_maxdd_riskoff_days_only": -0.013380943010710356,
+    "episode_2025_jan_apr": {
+      "peak": "2025-01-22",
+      "trough": "2025-04-08",
+      "qqq_cum": -0.2160438517649692,
+      "shy_cum": 0.016593974006331003,
+      "riskoff_days_in_episode": 41,
+      "riskon_days_in_episode": 13
+    },
+    "worst_snapback_stints": [
+      {
+        "start": "2022-10-04",
+        "end": "2022-11-14",
+        "days": 30,
+        "qqq_cum": 0.04354156011347743,
+        "shy_cum": 0.0003881181226439434,
+        "give_up": 0.043153441990833485
+      },
+      {
+        "start": "2022-11-30",
+        "end": "2022-11-30",
+        "days": 1,
+        "qqq_cum": 0.045585779657575376,
+        "shy_cum": 0.0029566082135870086,
+        "give_up": 0.04262917144398837
+      },
+      {
+        "start": "2023-08-25",
+        "end": "2023-08-29",
+        "days": 3,
+        "qqq_cum": 0.03751163496503507,
+        "shy_cum": 0.0022228759365119366,
+        "give_up": 0.03528875902852313
+      }
+    ],
+    "n_stints_qqq_up_3pct_or_more": 4,
+    "n_stints_where_shy_beat_qqq": 107
+  },
+  "primary_dd_anatomy": {
+    "label": "defensive-leg hybrid (primary, off=SHY)",
+    "peak_date": "2025-10-13",
+    "trough_date": "2026-01-26",
+    "depth": -0.23858157535787983,
+    "recovery_date": null,
+    "basket_cum_over_episode": -0.025927356433320115,
+    "qqq_cum_over_episode": 0.04029161049402563,
+    "shy_cum_over_episode": 0.006622591554544366,
+    "days_in_episode": 72,
+    "riskon_days_in_episode": 25,
+    "riskoff_days_in_episode": 47,
+    "w_mean_riskon_in_episode": 0.5982728930480836,
+    "trailing_vol_at_peak": 0.4704937488734549,
+    "trailing_vol_at_trough": 0.5908300956586721
+  },
+  "control35_dd_anatomy": {
+    "label": "vol-scaled hybrid (#35 control)",
+    "peak_date": "2025-01-22",
+    "trough_date": "2025-04-08",
+    "depth": -0.2845096613436662,
+    "recovery_date": "2025-05-16",
+    "basket_cum_over_episode": -0.5242441065582086,
+    "qqq_cum_over_episode": -0.2160438517649692,
+    "shy_cum_over_episode": 0.016593974006331003,
+    "days_in_episode": 54,
+    "riskon_days_in_episode": 13,
+    "riskoff_days_in_episode": 41,
+    "w_mean_riskon_in_episode": 0.40424369653470005,
+    "trailing_vol_at_peak": 0.6399063781304016,
+    "trailing_vol_at_trough": 1.0720928600240274
+  },
+  "tradeoff_vs_35": {
+    "vs35_total_pp": -244.73475460356582,
+    "vs35_maxDD_pp": 4.592808598578635,
+    "vs35_sharpe": -0.0955608801716401
+  },
+  "sensitivity_best_month_removed": {
+    "month": "2023-12",
+    "month_log_contrib": 0.26209896140732203,
+    "overall_after": {
+      "total": 2.8438419064052436,
+      "sharpe": 1.3131865472450026,
+      "maxDD": -0.23858157535787927,
+      "n": 1008
+    },
+    "gate_after": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 1,
+      "consistency_ok": false,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "sensitivity_off_leg": {
+    "cash_0pct": {
+      "overall": {
+        "total": 3.4714948675038535,
+        "sharpe": 1.415676178036378,
+        "maxDD": -0.24521444320593744,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "G1": {
+        "total": 0.5127327207634154,
+        "sharpe": 1.3524143367940349,
+        "maxDD": -0.21163294120593068,
+        "n": 312
+      },
+      "G2": {
+        "total": 1.9806604799042837,
+        "sharpe": 2.0448805041067066,
+        "maxDD": -0.15558734916113548,
+        "n": 456
+      },
+      "G3": {
+        "total": -0.008305222076418373,
+        "sharpe": 0.0860922695565086,
+        "maxDD": -0.17942597543305028,
+        "n": 260
+      },
+      "tune": {
+        "total": 1.974094221141395,
+        "sharpe": 1.8403294554730334,
+        "maxDD": -0.21163294120593068,
+        "n": 564
+      },
+      "test": {
+        "total": 0.5034812400085236,
+        "sharpe": 0.9056709901010256,
+        "maxDD": -0.24521444320593788,
+        "n": 464
+      }
+    },
+    "SCHD": {
+      "overall": {
+        "total": 6.078823414870969,
+        "sharpe": 1.7039097785872228,
+        "maxDD": -0.24615479330034729,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 3,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "G1": {
+        "total": 0.7118079637606496,
+        "sharpe": 1.5804957038545073,
+        "maxDD": -0.24615479330034729,
+        "n": 312
+      },
+      "G2": {
+        "total": 2.2848867184653785,
+        "sharpe": 2.1000640122500456,
+        "maxDD": -0.2317029167370439,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.2588837831827753,
+        "sharpe": 1.0017691490083453,
+        "maxDD": -0.13099065911344088,
+        "n": 260
+      },
+      "tune": {
+        "total": 2.5330146215194307,
+        "sharpe": 1.97875730507152,
+        "maxDD": -0.24615479330034729,
+        "n": 564
+      },
+      "test": {
+        "total": 1.0036213186761747,
+        "sharpe": 1.369973806491243,
+        "maxDD": -0.23170291673704368,
+        "n": 464
+      }
+    }
+  },
+  "verdict_depends_on_leg_choice": false
+}

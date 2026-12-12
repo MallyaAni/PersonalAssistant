@@ -1,0 +1,155 @@
+{
+ "PANW": {
+  "status": "OK",
+  "days": 1029,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999474702808,
+  "basis_ratio_max": 1.000035240344318,
+  "basis_stretches": {
+   "1.0": [
+    [
+     "2022-10-03",
+     "2026-11-06"
+    ]
+   ]
+  },
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CRWD": {
+  "status": "OK",
+  "days": 1029,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999993931945774,
+  "basis_ratio_max": 1.0000018958860606,
+  "basis_stretches": {
+   "1.0": [
+    [
+     "2022-10-03",
+     "2026-11-06"
+    ]
+   ]
+  },
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "FTNT": {
+  "status": "OK",
+  "days": 1029,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999433022236,
+  "basis_ratio_max": 1.0000928307943373,
+  "basis_stretches": {
+   "1.0": [
+    [
+     "2022-10-03",
+     "2023-02-01"
+    ],
+    [
+     "2023-02-03",
+     "2023-07-12"
+    ],
+    [
+     "2023-07-14",
+     "2024-09-05"
+    ],
+    [
+     "2024-09-09",
+     "2024-10-09"
+    ],
+    [
+     "2024-10-11",
+     "2024-10-25"
+    ],
+    [
+     "2024-10-29",
+     "2025-08-29"
+    ],
+    [
+     "2025-09-03",
+     "2025-11-20"
+    ],
+    [
+     "2025-11-24",
+     "2026-11-06"
+    ]
+   ],
+   "1.0001": [
+    [
+     "2023-02-02",
+     "2023-02-02"
+    ],
+    [
+     "2023-07-13",
+     "2023-07-13"
+    ],
+    [
+     "2024-09-06",
+     "2024-09-06"
+    ],
+    [
+     "2024-10-10",
+     "2024-10-10"
+    ],
+    [
+     "2024-10-28",
+     "2024-10-28"
+    ],
+    [
+     "2025-09-02",
+     "2025-09-02"
+    ],
+    [
+     "2025-11-21",
+     "2025-11-21"
+    ]
+   ]
+  },
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "NET": {
+  "status": "OK",
+  "days": 1029,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999448498268,
+  "basis_ratio_max": 1.000000056856224,
+  "basis_stretches": {
+   "1.0": [
+    [
+     "2022-10-03",
+     "2026-11-06"
+    ]
+   ]
+  },
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "ZS": {
+  "status": "OK",
+  "days": 1029,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999439530245,
+  "basis_ratio_max": 1.0000000558802071,
+  "basis_stretches": {
+   "1.0": [
+    [
+     "2022-10-03",
+     "2026-11-06"
+    ]
+   ]
+  },
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ }
+}

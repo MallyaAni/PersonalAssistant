@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "id": "iren-target-21",
+ "enabled": true,
+ "script_path": "~/hooks/scripts/iren-target-21.sh",
+ "prompt": "Ani set a $21 first sell target for IREN on 2026-11-17: he plans to sell into $21 and rebuy lower. The polling script has fired because IREN traded at or above $21.00 (payload: price, target, time_et, session). This hook is one-shot and disables itself after firing.\n\nBefore alerting, verify the price with a fresh public source and note the session (pre-market 04:00-09:30, regular 09:30-16:00, after-hours 16:00-20:00 ET \u2014 or 'overnight', see below) and whether QQQ is confirming the move (IREN beta ~4.45 to QQQ). Then send Ani ONE real-time alert in the main chat, MAXIMUM 3 short lines:\nLine 1: IREN price + \"hit your $21 sell target\" + touch/holding + time of day + session.\nLine 2: one sentence \u2014 this is the sell-into-strength spot he named; above it, the next reference is the weekly EMA200 around $24 if it keeps running (the $23.34/$24.50 levels quoted before 2026-11-18 had no basis and were removed), and a fade back below $21 means the target was only tagged.\nLine 3: the options \u2014 Sell into it / Wait for close / Hold.\nDo NOT trade. Do NOT dump fundamentals or valuation into the alert. Execution is always Ani's.\nOVERNIGHT SESSION (23/5 trading, from Sun Dec 6, 2026): the payload's session may be 'overnight' (21:00-03:55 ET, Sun-Thu nights). If IREN first trades at or above $21 overnight, the same one-shot alert applies \u2014 line 1 names the overnight session, and note that overnight liquidity is thin, so whether to execute overnight or at the open is Ani's call.\n\nBREVITY OVERRIDE (Ani, Dec 11, 2026: \"your alerts are too wordy\") \u2014 this supersedes every line-count and format instruction above. MAXIMUM 2 short lines, telegraphic. Line 1: action word + ticker + price + level crossed. Line 2: your lean + the one next number that matters. No options list, no touches or provenance, no explanation, no repeated context. Example: \"Watch \u2014 <TICKER> <price>, faded below <level> resistance. Lean: wait for close, hold. Floor <level>.\" If the payload carries pre-formatted lines, compress them into this 2-line form instead of sending them verbatim.",
+ "poll_interval_secs": 20,
+ "script_timeout_secs": 600,
+ "delivery": {
+  "surface": "main"
+ },
+ "presentation_locale": "en-US",
+ "created_at_ms": 1794931668374,
+ "updated_at_ms": 1795927980158
+}

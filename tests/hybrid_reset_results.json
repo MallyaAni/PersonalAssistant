@@ -1,0 +1,2768 @@
+{
+ "E1": {
+  "id": "E1",
+  "label": "H3 + T1: 2 closes below 21 EMA -> exit",
+  "kind": "full",
+  "overall": {
+   "total": 1.4254827283880211,
+   "final": 24254.82728388021,
+   "ann": 0.30377575204667284,
+   "sharpe": 1.5795604510456123,
+   "maxDD": -0.15622376430602192,
+   "calmar": 1.9444913096039338
+  },
+  "tune": {
+   "total": 0.4281170968695298,
+   "final": 14281.170968695298,
+   "ann": 0.2697556540328281,
+   "sharpe": 1.746036837964316,
+   "maxDD": -0.1087862096208585,
+   "calmar": 2.479686119894976
+  },
+  "test": {
+   "total": 0.6915757770231303,
+   "final": 24254.82728388021,
+   "ann": 0.33014243825479106,
+   "sharpe": 1.5113169261339348,
+   "maxDD": -0.15622376430602192,
+   "calmar": 2.11326644010501
+  },
+  "gate_periods": {
+   "G1 2022-10-03-2023-12-29": {
+    "total": 0.0672291078852596,
+    "final": 10672.291078852595,
+    "ann": 0.14369799937750116,
+    "sharpe": 1.1874736933629924,
+    "maxDD": -0.1087862096208585,
+    "calmar": 1.3209210972449281
+   },
+   "G1 2022-10-03-2023-12-29__beats_both": false,
+   "G2 2024-01-02-2025-10-24": {
+    "total": 0.7737227943778828,
+    "final": 18781.44003001892,
+    "ann": 0.37254711251912886,
+    "sharpe": 1.9510633765969896,
+    "maxDD": -0.15622376430602192,
+    "calmar": 2.3847019317071236
+   },
+   "G2 2024-01-02-2025-10-24__beats_both": true,
+   "G3 2025-10-27-2026-11-06": {
+    "total": 0.2847788127912474,
+    "final": 24254.82728388021,
+    "ann": 0.2764353658030254,
+    "sharpe": 1.2485579821222725,
+    "maxDD": -0.1051226983763438,
+    "calmar": 2.629644882339063
+   },
+   "G3 2025-10-27-2026-11-06__beats_both": true
+  },
+  "gates_beaten": 2,
+  "tune_subs": {
+   "G1 2022-10-03-2023-12-29": {
+    "total": 0.0672291078852596,
+    "final": 10672.291078852595,
+    "ann": 0.14369799937750116,
+    "sharpe": 1.1874736933629924,
+    "maxDD": -0.1087862096208585,
+    "calmar": 1.3209210972449281
+   },
+   "G1 2022-10-03-2023-12-29__beats_both": false,
+   "2024 2024-01-02-2024-12-31": {
+    "total": 0.34871652211414594,
+    "final": 14281.170968695298,
+    "ann": 0.3501027874717364,
+    "sharpe": 2.033193826403978,
+    "maxDD": -0.09481325069158597,
+    "calmar": 3.692551251201913
+   },
+   "2024 2024-01-02-2024-12-31__beats_both": true
+  },
+  "test_subs": {
+   "2025 Jan-Oct 2025-01-02-2025-10-24": {
+    "total": 0.3098517932348712,
+    "final": 18781.44003001892,
+    "ann": 0.39680868714692097,
+    "sharpe": 1.8678534331051768,
+    "maxDD": -0.15622376430602192,
+    "calmar": 2.54000208553178
+   },
+   "2025 Jan-Oct 2025-01-02-2025-10-24__beats_both": true,
+   "G3 2025-10-27-2026-11-06": {
+    "total": 0.2847788127912474,
+    "final": 24254.82728388021,
+    "ann": 0.2764353658030254,
+    "sharpe": 1.2485579821222725,
+    "maxDD": -0.1051226983763438,
+    "calmar": 2.629644882339063
+   },
+   "G3 2025-10-27-2026-11-06__beats_both": true
+  },
+  "overall_gate": {
+   "beats_both_overall": false,
+   "gates_beaten": 2,
+   "consistency_ok": true,
+   "drawdown_ok": true,
+   "sharpe_ok": true,
+   "PASS": false
+  },
+  "test_gate": {
+   "beats_both_test": true,
+   "test_subs_beaten": 2,
+   "consistency_ok": true,
+   "drawdown_ok": true,
+   "sharpe_ok": true,
+   "PASS": true
+  },
+  "tune_legs": {
+   "beats_both": false,
+   "drawdown_ok": true,
+   "sharpe_ok": true
+  },
+  "tune_legs_passed": 2,
+  "PASS": false,
+  "trades": 36,
+  "win_rate": 0.5,
+  "avg_win": 0.2593168634978356,
+  "avg_loss": -0.06198208485611174,
+  "avg_hold_days": 16.944444444444443,
+  "median_hold_days": 6.5,
+  "top_3_wins": [
+   {
+    "ticker": "SNDK",
+    "in": "2026-04-08",
+    "out": "2026-07-06",
+    "in_px": 780.9000244140625,
+    "out_px": 1744.4300537109375,
+    "net": 1.232195769847209,
+    "hold_days": 60,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "WDC",
+    "in": "2025-08-18",
+    "out": "2025-11-11",
+    "in_px": 76.05939483642578,
+    "out_px": 169.6734619140625,
+    "net": 1.2291290534490176,
+    "hold_days": 60,
+    "entry_grade": null,
+    "exit_trigger": "reset",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "NVDA",
+    "in": "2024-01-11",
+    "out": "2024-04-09",
+    "in_px": 54.6635627746582,
+    "out_px": 85.11131286621094,
+    "net": 0.5558349120447184,
+    "hold_days": 60,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   }
+  ],
+  "top_3_losses": [
+   {
+    "ticker": "SNDK",
+    "in": "2025-11-11",
+    "out": "2025-11-21",
+    "in_px": 271.5799865722656,
+    "out_px": 200.2700042724609,
+    "net": -0.2631275805884684,
+    "hold_days": 8,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "MU",
+    "in": "2025-12-10",
+    "out": "2025-12-16",
+    "in_px": 263.41082763671875,
+    "out_px": 232.24624633789065,
+    "net": -0.11897296046919603,
+    "hold_days": 4,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "NVDA",
+    "in": "2024-08-30",
+    "out": "2024-09-03",
+    "in_px": 119.04037475585938,
+    "out_px": 107.70177459716795,
+    "net": -0.09592859996500658,
+    "hold_days": 1,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   }
+  ],
+  "pct_time_invested": 0.5928085519922255,
+  "park_days": 0,
+  "open_position": null,
+  "maxDD_dollars_523k": 81705.02873204947,
+  "final_523k": 1268527.466946935,
+  "trades_summary": {
+   "trades": 36,
+   "win_rate": 0.5,
+   "avg_win": 0.2593168634978356,
+   "avg_loss": -0.06198208485611174,
+   "avg_hold_days": 16.944444444444443,
+   "median_hold_days": 6.5,
+   "top_3_wins": [
+    {
+     "ticker": "SNDK",
+     "in": "2026-04-08",
+     "out": "2026-07-06",
+     "in_px": 780.9000244140625,
+     "out_px": 1744.4300537109375,
+     "net": 1.232195769847209,
+     "hold_days": 60,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "WDC",
+     "in": "2025-08-18",
+     "out": "2025-11-11",
+     "in_px": 76.05939483642578,
+     "out_px": 169.6734619140625,
+     "net": 1.2291290534490176,
+     "hold_days": 60,
+     "entry_grade": null,
+     "exit_trigger": "reset",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-01-11",
+     "out": "2024-04-09",
+     "in_px": 54.6635627746582,
+     "out_px": 85.11131286621094,
+     "net": 0.5558349120447184,
+     "hold_days": 60,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "SNDK",
+     "in": "2025-11-11",
+     "out": "2025-11-21",
+     "in_px": 271.5799865722656,
+     "out_px": 200.2700042724609,
+     "net": -0.2631275805884684,
+     "hold_days": 8,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-12-10",
+     "out": "2025-12-16",
+     "in_px": 263.41082763671875,
+     "out_px": 232.24624633789065,
+     "net": -0.11897296046919603,
+     "hold_days": 4,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2024-08-30",
+     "out": "2024-09-03",
+     "in_px": 119.04037475585938,
+     "out_px": 107.70177459716795,
+     "net": -0.09592859996500658,
+     "hold_days": 1,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    }
+   ]
+  },
+  "friction_drag_pp": 2.1486270335595137,
+  "t1_analysis": {
+   "n": 34,
+   "whipsaw_recovered": 30,
+   "good_no_recovery": 4,
+   "mean_fwd20_return": 0.04207467716649284,
+   "still_A_at_next_reset": 27,
+   "exits": [
+    {
+     "date": "2022-10-10",
+     "ticker": "KLAC",
+     "exit_px": 28.8596248626709,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.1263780293845218,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2022-12-23",
+     "ticker": "KLAC",
+     "exit_px": 36.50933074951172,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.11984930676976457,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2022-12-29",
+     "ticker": "KLAC",
+     "exit_px": 36.74827575683594,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.020586525545656986,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-01-30",
+     "ticker": "KLAC",
+     "exit_px": 37.50479507446289,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.018248297311429962,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-04-12",
+     "ticker": "AVGO",
+     "exit_px": 59.06233596801758,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.015518215427831494,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-04-26",
+     "ticker": "AVGO",
+     "exit_px": 59.01350021362305,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.10279272154200036,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-08-04",
+     "ticker": "AVGO",
+     "exit_px": 84.88687133789062,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.010355471526362958,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2023-09-15",
+     "ticker": "ANET",
+     "exit_px": 46.18000030517578,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.027771788917883233,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-09-21",
+     "ticker": "GOOGL",
+     "exit_px": 129.21044921875,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.056041165167048934,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-10-18",
+     "ticker": "NVDA",
+     "exit_px": 42.070350646972656,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.15859315282509212,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-04-09",
+     "ticker": "NVDA",
+     "exit_px": 85.11131286621094,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.06092279200517048,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-04-18",
+     "ticker": "AVGO",
+     "exit_px": 122.95990753173828,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.12163724844959556,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-07-18",
+     "ticker": "NVDA",
+     "exit_px": 120.75562286376952,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.01461723925317937,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-08-05",
+     "ticker": "NVDA",
+     "exit_px": 100.17262268066406,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.075161772897828,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-09-03",
+     "ticker": "NVDA",
+     "exit_px": 107.70177459716795,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.08342601915024406,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-10-28",
+     "ticker": "ANET",
+     "exit_px": 98.09500122070312,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.018706346517536776,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2024-11-25",
+     "ticker": "NVDA",
+     "exit_px": 135.65602111816406,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.030948827341276575,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-11-26",
+     "ticker": "NVDA",
+     "exit_px": 136.5535888671875,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.022054097494562663,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-01-13",
+     "ticker": "NVDA",
+     "exit_px": 132.88259887695312,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.003227271819078892,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-01-28",
+     "ticker": "ANET",
+     "exit_px": 106.54000091552734,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.09536327740568518,
+     "grade_at_next_reset": "C"
+    },
+    {
+     "date": "2025-02-26",
+     "ticker": "KLAC",
+     "exit_px": 73.12020111083984,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.04465687695892673,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-03-27",
+     "ticker": "META",
+     "exit_px": 599.676513671875,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.0917887858647749,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-04-24",
+     "ticker": "META",
+     "exit_px": 530.5809936523438,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.19397911363333353,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-07-23",
+     "ticker": "KLAC",
+     "exit_px": 89.03388977050781,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.018658423201669216,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-11-21",
+     "ticker": "SNDK",
+     "exit_px": 200.2700042724609,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.20362509566743214,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-12-16",
+     "ticker": "MU",
+     "exit_px": 232.24624633789065,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.4483935799701584,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-03-04",
+     "ticker": "MU",
+     "exit_px": 400.47705078125,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.08175620933042504,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-03-27",
+     "ticker": "SNDK",
+     "exit_px": 615.8300170898438,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.7378171272475389,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-07-06",
+     "ticker": "SNDK",
+     "exit_px": 1744.4300537109375,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.26163274557392524,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-07-07",
+     "ticker": "MU",
+     "exit_px": 938.2323608398438,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.04871162169604615,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-08-04",
+     "ticker": "MU",
+     "exit_px": 892.529541015625,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.045671933455896374,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-09-15",
+     "ticker": "MU",
+     "exit_px": 927.4540405273438,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.02758734925625883,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-07",
+     "ticker": "SNDK",
+     "exit_px": 1692.4200439453125,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.3870315893944918,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-30",
+     "ticker": "MU",
+     "exit_px": 884.739990234375,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.22010985417623852,
+     "grade_at_next_reset": null
+    }
+   ]
+  },
+  "t2_events": {
+   "n": 0,
+   "exits": 0,
+   "entries": 0,
+   "events": []
+  }
+ },
+ "E2": {
+  "id": "E2",
+  "label": "H3 + T1 + T2: price trigger + filing/earnings re-grade",
+  "kind": "full",
+  "overall": {
+   "total": 1.2870106595765112,
+   "final": 22870.10659576511,
+   "ann": 0.2810308689735683,
+   "sharpe": 1.4286682707192493,
+   "maxDD": -0.18685759013254777,
+   "calmar": 1.5039842308477733
+  },
+  "tune": {
+   "total": 0.3725128020225825,
+   "final": 13725.128020225826,
+   "ann": 0.23640633910937914,
+   "sharpe": 1.4749568897231087,
+   "maxDD": -0.1343793772450531,
+   "calmar": 1.7592456815622126
+  },
+  "test": {
+   "total": 0.659620819643318,
+   "final": 22870.10659576511,
+   "ann": 0.31644595138260967,
+   "sharpe": 1.4203737502253002,
+   "maxDD": -0.18437192335309383,
+   "calmar": 1.7163456649339097
+  },
+  "gate_periods": {
+   "G1 2022-10-03-2023-12-29": {
+    "total": 0.06672965377187912,
+    "final": 10667.296537718792,
+    "ann": 0.1425937728975164,
+    "sharpe": 1.031384522642059,
+    "maxDD": -0.1343793772450531,
+    "calmar": 1.0611283950027808
+   },
+   "G1 2022-10-03-2023-12-29__beats_both": false,
+   "G2 2024-01-02-2025-10-24": {
+    "total": 0.6302261474998261,
+    "final": 17253.91688120006,
+    "ann": 0.3100328678880597,
+    "sharpe": 1.6428623347779812,
+    "maxDD": -0.18685759013254777,
+    "calmar": 1.6591933336405407
+   },
+   "G2 2024-01-02-2025-10-24__beats_both": true,
+   "G3 2025-10-27-2026-11-06": {
+    "total": 0.31868041111212064,
+    "final": 22870.10659576511,
+    "ann": 0.30922993406309596,
+    "sharpe": 1.318331311250977,
+    "maxDD": -0.13156345465972452,
+    "calmar": 2.3504242486098263
+   },
+   "G3 2025-10-27-2026-11-06__beats_both": true
+  },
+  "gates_beaten": 2,
+  "tune_subs": {
+   "G1 2022-10-03-2023-12-29": {
+    "total": 0.06672965377187912,
+    "final": 10667.296537718792,
+    "ann": 0.1425937728975164,
+    "sharpe": 1.031384522642059,
+    "maxDD": -0.1343793772450531,
+    "calmar": 1.0611283950027808
+   },
+   "G1 2022-10-03-2023-12-29__beats_both": false,
+   "2024 2024-01-02-2024-12-31": {
+    "total": 0.29681061583961976,
+    "final": 13725.128020225826,
+    "ann": 0.29796858890132993,
+    "sharpe": 1.7235953946211662,
+    "maxDD": -0.10528464307820062,
+    "calmar": 2.830123940107889
+   },
+   "2024 2024-01-02-2024-12-31__beats_both": true
+  },
+  "test_subs": {
+   "2025 Jan-Oct 2025-01-02-2025-10-24": {
+    "total": 0.25206935772382,
+    "final": 17253.91688120006,
+    "ann": 0.3209220227911378,
+    "sharpe": 1.5526603234154857,
+    "maxDD": -0.18437192335309383,
+    "calmar": 1.740623067518445
+   },
+   "2025 Jan-Oct 2025-01-02-2025-10-24__beats_both": true,
+   "G3 2025-10-27-2026-11-06": {
+    "total": 0.31868041111212064,
+    "final": 22870.10659576511,
+    "ann": 0.30922993406309596,
+    "sharpe": 1.318331311250977,
+    "maxDD": -0.13156345465972452,
+    "calmar": 2.3504242486098263
+   },
+   "G3 2025-10-27-2026-11-06__beats_both": true
+  },
+  "overall_gate": {
+   "beats_both_overall": false,
+   "gates_beaten": 2,
+   "consistency_ok": true,
+   "drawdown_ok": true,
+   "sharpe_ok": true,
+   "PASS": false
+  },
+  "test_gate": {
+   "beats_both_test": true,
+   "test_subs_beaten": 2,
+   "consistency_ok": true,
+   "drawdown_ok": true,
+   "sharpe_ok": true,
+   "PASS": true
+  },
+  "tune_legs": {
+   "beats_both": false,
+   "drawdown_ok": true,
+   "sharpe_ok": false
+  },
+  "tune_legs_passed": 1,
+  "PASS": false,
+  "trades": 58,
+  "win_rate": 0.46551724137931033,
+  "avg_win": 0.21195042753012974,
+  "avg_loss": -0.06462402575736674,
+  "avg_hold_days": 12.948275862068966,
+  "median_hold_days": 5.0,
+  "top_3_wins": [
+   {
+    "ticker": "SNDK",
+    "in": "2026-04-08",
+    "out": "2026-07-06",
+    "in_px": 780.9000244140625,
+    "out_px": 1744.4300537109375,
+    "net": 1.23219576984721,
+    "hold_days": 60,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "WDC",
+    "in": "2025-08-18",
+    "out": "2025-11-11",
+    "in_px": 76.05939483642578,
+    "out_px": 169.6734619140625,
+    "net": 1.2291290534490171,
+    "hold_days": 60,
+    "entry_grade": null,
+    "exit_trigger": "reset",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "MU",
+    "in": "2025-12-17",
+    "out": "2026-03-04",
+    "in_px": 225.26417541503903,
+    "out_px": 400.47705078125,
+    "net": 0.7764772949620453,
+    "hold_days": 51,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "T2"
+   }
+  ],
+  "top_3_losses": [
+   {
+    "ticker": "SNDK",
+    "in": "2025-11-11",
+    "out": "2025-11-21",
+    "in_px": 271.5799865722656,
+    "out_px": 200.2700042724609,
+    "net": -0.26312758058846863,
+    "hold_days": 8,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "reset"
+   },
+   {
+    "ticker": "STX",
+    "in": "2025-01-24",
+    "out": "2025-02-03",
+    "in_px": 105.7854232788086,
+    "out_px": 91.40235137939452,
+    "net": -0.13661261840263061,
+    "hold_days": 6,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "T2"
+   },
+   {
+    "ticker": "GOOGL",
+    "in": "2023-10-24",
+    "out": "2023-10-26",
+    "in_px": 137.50157165527344,
+    "out_px": 121.12738800048828,
+    "net": -0.11974429817474785,
+    "hold_days": 2,
+    "entry_grade": null,
+    "exit_trigger": "T1",
+    "entry_trigger": "T2"
+   }
+  ],
+  "pct_time_invested": 0.7298347910592808,
+  "park_days": 0,
+  "open_position": null,
+  "maxDD_dollars_523k": 97726.51963932248,
+  "final_523k": 1196106.5749585154,
+  "trades_summary": {
+   "trades": 58,
+   "win_rate": 0.46551724137931033,
+   "avg_win": 0.21195042753012974,
+   "avg_loss": -0.06462402575736674,
+   "avg_hold_days": 12.948275862068966,
+   "median_hold_days": 5.0,
+   "top_3_wins": [
+    {
+     "ticker": "SNDK",
+     "in": "2026-04-08",
+     "out": "2026-07-06",
+     "in_px": 780.9000244140625,
+     "out_px": 1744.4300537109375,
+     "net": 1.23219576984721,
+     "hold_days": 60,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "WDC",
+     "in": "2025-08-18",
+     "out": "2025-11-11",
+     "in_px": 76.05939483642578,
+     "out_px": 169.6734619140625,
+     "net": 1.2291290534490171,
+     "hold_days": 60,
+     "entry_grade": null,
+     "exit_trigger": "reset",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "MU",
+     "in": "2025-12-17",
+     "out": "2026-03-04",
+     "in_px": 225.26417541503903,
+     "out_px": 400.47705078125,
+     "net": 0.7764772949620453,
+     "hold_days": 51,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "T2"
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "SNDK",
+     "in": "2025-11-11",
+     "out": "2025-11-21",
+     "in_px": 271.5799865722656,
+     "out_px": 200.2700042724609,
+     "net": -0.26312758058846863,
+     "hold_days": 8,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "reset"
+    },
+    {
+     "ticker": "STX",
+     "in": "2025-01-24",
+     "out": "2025-02-03",
+     "in_px": 105.7854232788086,
+     "out_px": 91.40235137939452,
+     "net": -0.13661261840263061,
+     "hold_days": 6,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "T2"
+    },
+    {
+     "ticker": "GOOGL",
+     "in": "2023-10-24",
+     "out": "2023-10-26",
+     "in_px": 137.50157165527344,
+     "out_px": 121.12738800048828,
+     "net": -0.11974429817474785,
+     "hold_days": 2,
+     "entry_grade": null,
+     "exit_trigger": "T1",
+     "entry_trigger": "T2"
+    }
+   ]
+  },
+  "friction_drag_pp": 3.403471852113782,
+  "t1_analysis": {
+   "n": 50,
+   "whipsaw_recovered": 41,
+   "good_no_recovery": 8,
+   "mean_fwd20_return": 0.03779245039988786,
+   "still_A_at_next_reset": 35,
+   "exits": [
+    {
+     "date": "2022-10-10",
+     "ticker": "KLAC",
+     "exit_px": 28.8596248626709,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.1263780293845218,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2022-10-20",
+     "ticker": "LRCX",
+     "exit_px": 34.25872039794922,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.29586643295112935,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2022-12-07",
+     "ticker": "LRCX",
+     "exit_px": 42.76972579956055,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.005966021416491607,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-02-22",
+     "ticker": "AVGO",
+     "exit_px": 54.78639602661133,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.10290542528247437,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-04-12",
+     "ticker": "AVGO",
+     "exit_px": 59.06233596801758,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.015518215427831494,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-04-26",
+     "ticker": "LRCX",
+     "exit_px": 48.23646545410156,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.1376558138063566,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2023-07-07",
+     "ticker": "ORCL",
+     "exit_px": 109.84124755859376,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.002020960870485533,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-08-04",
+     "ticker": "AVGO",
+     "exit_px": 84.88687133789062,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.010355471526362958,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2023-09-15",
+     "ticker": "ANET",
+     "exit_px": 46.18000030517578,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.027771788917883233,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-09-21",
+     "ticker": "GOOGL",
+     "exit_px": 129.21044921875,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.056041165167048934,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-10-18",
+     "ticker": "NVDA",
+     "exit_px": 42.070350646972656,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.15859315282509212,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2023-10-26",
+     "ticker": "GOOGL",
+     "exit_px": 121.12738800048828,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.11784421779509469,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2023-10-27",
+     "ticker": "META",
+     "exit_px": 293.9150085449219,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.12796128172266918,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-04-09",
+     "ticker": "NVDA",
+     "exit_px": 85.11131286621094,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.06092279200517048,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-04-18",
+     "ticker": "AVGO",
+     "exit_px": 122.95990753173828,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.12163724844959556,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-06-12",
+     "ticker": "NEE",
+     "exit_px": 67.68290710449219,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.051757492165214414,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2024-07-18",
+     "ticker": "AVGO",
+     "exit_px": 157.2705078125,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.03494869446428006,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-08-05",
+     "ticker": "NVDA",
+     "exit_px": 100.17262268066406,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.075161772897828,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-08-30",
+     "ticker": "NVDA",
+     "exit_px": 119.04037475585938,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.017428150992830904,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-09-03",
+     "ticker": "NVDA",
+     "exit_px": 107.70177459716795,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.08342601915024406,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-09-06",
+     "ticker": "AVGO",
+     "exit_px": 134.22662353515625,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.2935836218135124,
+     "grade_at_next_reset": "C"
+    },
+    {
+     "date": "2024-10-28",
+     "ticker": "ANET",
+     "exit_px": 98.09500122070312,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.018706346517536776,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2024-11-25",
+     "ticker": "NVDA",
+     "exit_px": 135.65602111816406,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.030948827341276575,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2024-11-26",
+     "ticker": "NVDA",
+     "exit_px": 136.5535888671875,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.022054097494562663,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-01-13",
+     "ticker": "NVDA",
+     "exit_px": 132.88259887695312,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.003227271819078892,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-02-03",
+     "ticker": "STX",
+     "exit_px": 91.40235137939452,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.006418542991742493,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-02-26",
+     "ticker": "KLAC",
+     "exit_px": 73.12020111083984,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.04465687695892673,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-03-27",
+     "ticker": "META",
+     "exit_px": 599.676513671875,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.0917887858647749,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-04-24",
+     "ticker": "META",
+     "exit_px": 530.5809936523438,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.19397911363333353,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-05-02",
+     "ticker": "LLY",
+     "exit_px": 814.9938354492188,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.09102335312609833,
+     "grade_at_next_reset": "C"
+    },
+    {
+     "date": "2025-07-23",
+     "ticker": "KLAC",
+     "exit_px": 89.03388977050781,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.018658423201669216,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-08-01",
+     "ticker": "LRCX",
+     "exit_px": 95.73786926269533,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.039223881891092605,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2025-11-21",
+     "ticker": "SNDK",
+     "exit_px": 200.2700042724609,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.20362509566743214,
+     "grade_at_next_reset": "B"
+    },
+    {
+     "date": "2025-12-16",
+     "ticker": "MU",
+     "exit_px": 232.24624633789065,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.4483935799701584,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-03-04",
+     "ticker": "MU",
+     "exit_px": 400.47705078125,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.08175620933042504,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-03-27",
+     "ticker": "SNDK",
+     "exit_px": 615.8300170898438,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.7378171272475389,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-07-06",
+     "ticker": "SNDK",
+     "exit_px": 1744.4300537109375,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.26163274557392524,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-07-07",
+     "ticker": "MU",
+     "exit_px": 938.2323608398438,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.04871162169604615,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-07-29",
+     "ticker": "STX",
+     "exit_px": 763.8176879882812,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.1071910102842415,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-08-04",
+     "ticker": "MU",
+     "exit_px": 892.529541015625,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.045671933455896374,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-08-06",
+     "ticker": "EOG",
+     "exit_px": 135.28973388671875,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.07165937993861737,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-08-19",
+     "ticker": "WDC",
+     "exit_px": 461.9417114257813,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.08241671052195221,
+     "grade_at_next_reset": "C"
+    },
+    {
+     "date": "2026-09-15",
+     "ticker": "MU",
+     "exit_px": 927.4540405273438,
+     "recovered_within_20d": true,
+     "fwd20_return": 0.02758734925625883,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-07",
+     "ticker": "SNDK",
+     "exit_px": 1692.4200439453125,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.3870315893944918,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-12",
+     "ticker": "MU",
+     "exit_px": 988.8843383789062,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.30224398018970755,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-22",
+     "ticker": "META",
+     "exit_px": 648.8499755859375,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.05964391250369916,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-23",
+     "ticker": "META",
+     "exit_px": 642.6199951171875,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.05052748272671448,
+     "grade_at_next_reset": "A"
+    },
+    {
+     "date": "2026-10-30",
+     "ticker": "MU",
+     "exit_px": 884.739990234375,
+     "recovered_within_20d": false,
+     "fwd20_return": -0.22010985417623852,
+     "grade_at_next_reset": null
+    },
+    {
+     "date": "2026-11-02",
+     "ticker": "SNDK",
+     "exit_px": 1075.0799560546875,
+     "recovered_within_20d": true,
+     "fwd20_return": -0.22325777459093876,
+     "grade_at_next_reset": null
+    },
+    {
+     "date": "2026-11-06",
+     "ticker": "COP",
+     "exit_px": 136.27000427246094,
+     "recovered_within_20d": null,
+     "fwd20_return": 0.0,
+     "grade_at_next_reset": null
+    }
+   ]
+  },
+  "t2_events": {
+   "n": 30,
+   "exits": 1,
+   "entries": 29,
+   "events": [
+    {
+     "date": "2022-10-19",
+     "ticker": "LRCX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2022-10-24",
+     "ticker": "LRCX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2022-12-08",
+     "ticker": "AVGO",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-04-19",
+     "ticker": "LRCX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-04-26",
+     "ticker": "META",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-06-01",
+     "ticker": "AVGO",
+     "type": "T2",
+     "reason": "earnings event; grade fell below A (B) on re-grade",
+     "action": "exit",
+     "exit_px": 75.65477752685547,
+     "grade_at_exit": "B"
+    },
+    {
+     "date": "2023-06-12",
+     "ticker": "ORCL",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-08-04",
+     "ticker": "STX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-10-24",
+     "ticker": "GOOGL",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-10-26",
+     "ticker": "META",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2023-10-30",
+     "ticker": "ANET",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2024-04-23",
+     "ticker": "NEE",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2024-06-12",
+     "ticker": "AVGO",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2024-08-28",
+     "ticker": "NVDA",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2024-09-05",
+     "ticker": "AVGO",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2024-09-11",
+     "ticker": "AVGO",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2025-01-24",
+     "ticker": "STX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2025-02-13",
+     "ticker": "JNJ",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2025-03-20",
+     "ticker": "MU",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2025-05-01",
+     "ticker": "LLY",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2025-07-30",
+     "ticker": "LRCX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2025-12-17",
+     "ticker": "MU",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-07-28",
+     "ticker": "STX",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-08-04",
+     "ticker": "EOG",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-08-14",
+     "ticker": "WDC",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-10-09",
+     "ticker": "MU",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-10-21",
+     "ticker": "META",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-10-22",
+     "ticker": "META",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-10-30",
+     "ticker": "SNDK",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    },
+    {
+     "date": "2026-11-05",
+     "ticker": "COP",
+     "type": "T2",
+     "reason": "newly grades A on re-grade",
+     "action": "enter",
+     "exit_px": null,
+     "grade_at_exit": null
+    }
+   ]
+  }
+ },
+ "baseline_flat_H3_S1": {
+  "overall_total": 1.8585361382344474,
+  "overall_sharpe": 1.568077541892947,
+  "overall_maxDD": -0.21118917415185712,
+  "test_total": 0.7326041499091551
+ },
+ "single_trade": {
+  "E1": {
+   "largest_trade": {
+    "ticker": "SNDK",
+    "in": "2026-04-08",
+    "out": "2026-07-06",
+    "ret": 1.232195769847209
+   },
+   "without_overall_total": 1.0628615663615562,
+   "without_test_total": 0.4386771821411062,
+   "without_PASS": false,
+   "largest_trade_share_of_total": 0.25438481631869925
+  },
+  "E2": {
+   "largest_trade": {
+    "ticker": "SNDK",
+    "in": "2026-04-08",
+    "out": "2026-07-06",
+    "ret": 1.23219576984721
+   },
+   "without_overall_total": 0.9450917280433562,
+   "without_test_total": 0.41149964232108416,
+   "without_PASS": false,
+   "largest_trade_share_of_total": 0.26566907506862675
+  }
+ },
+ "verdicts": {
+  "E1": "FAILS the gate",
+  "E2": "FAILS the gate"
+ },
+ "benchmarks": {
+  "SPY_overall": {
+   "total": 1.1124172597963051,
+   "final": 21124.17259796305,
+   "ann": 0.2004618230714983,
+   "sharpe": 1.2427409725525191,
+   "maxDD": -0.1875523416145789,
+   "calmar": 1.0688313531347342
+  },
+  "QQQ_overall": {
+   "total": 1.4560692170357479,
+   "final": 24560.692170357477,
+   "ann": 0.24549328730578113,
+   "sharpe": 1.1423516439166304,
+   "maxDD": -0.22768313348448666,
+   "calmar": 1.078223421949294
+  },
+  "SPY_test": {
+   "total": 0.2823878213197162,
+   "final": 21124.17259796305,
+   "ann": 0.14452212018555333,
+   "sharpe": 0.8768797711082692,
+   "maxDD": -0.1875523416145789,
+   "calmar": 0.7705695324377612
+  },
+  "QQQ_test": {
+   "total": 0.29681374367474733,
+   "final": 24560.692170357477,
+   "ann": 0.15149177346486709,
+   "sharpe": 0.7335707492861961,
+   "maxDD": -0.22768313348448666,
+   "calmar": 0.6653623004322763
+  }
+ },
+ "events": {
+  "filing_dates_in_window": 680,
+  "earnings_dates_in_window": 814,
+  "event_sessions": 595,
+  "filing_and_earnings_overlap": 191,
+  "no_quarters_tickers": [
+   "QQQ",
+   "CIFR",
+   "NBIS",
+   "TSM",
+   "ASML",
+   "SCHD",
+   "UNH",
+   "SLB",
+   "XLE"
+  ],
+  "no_earnings_tickers": [
+   "QQQ",
+   "SCHD",
+   "XLE"
+  ]
+ },
+ "trigger_events": {
+  "E1": [
+   {
+    "date": "2022-10-10",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 28.86 vs EMA21 31.15)",
+    "action": "exit",
+    "exit_px": 28.8596248626709,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2022-12-23",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 36.51 vs EMA21 37.09)",
+    "action": "exit",
+    "exit_px": 36.50933074951172,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2022-12-29",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 36.75 vs EMA21 36.84)",
+    "action": "exit",
+    "exit_px": 36.74827575683594,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-01-30",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 37.50 vs EMA21 39.22)",
+    "action": "exit",
+    "exit_px": 37.50479507446289,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-04-12",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 59.06 vs EMA21 59.89)",
+    "action": "exit",
+    "exit_px": 59.06233596801758,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-04-26",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 59.01 vs EMA21 60.01)",
+    "action": "exit",
+    "exit_px": 59.01350021362305,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-08-04",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 84.89 vs EMA21 85.38)",
+    "action": "exit",
+    "exit_px": 84.88687133789062,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-09-15",
+    "ticker": "ANET",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 46.18 vs EMA21 46.91)",
+    "action": "exit",
+    "exit_px": 46.18000030517578,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-09-21",
+    "ticker": "GOOGL",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 129.21 vs EMA21 133.12)",
+    "action": "exit",
+    "exit_px": 129.21044921875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-10-18",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 42.07 vs EMA21 44.51)",
+    "action": "exit",
+    "exit_px": 42.070350646972656,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-01-11",
+    "ticker": "ANET",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 62.935001373291016,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2024-04-09",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 85.11 vs EMA21 87.41)",
+    "action": "exit",
+    "exit_px": 85.11131286621094,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-04-18",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 122.96 vs EMA21 128.57)",
+    "action": "exit",
+    "exit_px": 122.95990753173828,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-07-18",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 120.76 vs EMA21 124.33)",
+    "action": "exit",
+    "exit_px": 120.75562286376952,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-08-05",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 100.17 vs EMA21 115.04)",
+    "action": "exit",
+    "exit_px": 100.17262268066406,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-09-03",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 107.70 vs EMA21 119.26)",
+    "action": "exit",
+    "exit_px": 107.70177459716795,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-10-28",
+    "ticker": "ANET",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 98.10 vs EMA21 98.55)",
+    "action": "exit",
+    "exit_px": 98.09500122070312,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-11-25",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 135.66 vs EMA21 141.45)",
+    "action": "exit",
+    "exit_px": 135.65602111816406,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-11-26",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 136.55 vs EMA21 141.01)",
+    "action": "exit",
+    "exit_px": 136.5535888671875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-01-13",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 132.88 vs EMA21 137.95)",
+    "action": "exit",
+    "exit_px": 132.88259887695312,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-01-28",
+    "ticker": "ANET",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 106.54 vs EMA21 115.63)",
+    "action": "exit",
+    "exit_px": 106.54000091552734,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-02-26",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 73.12 vs EMA21 73.52)",
+    "action": "exit",
+    "exit_px": 73.12020111083984,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-03-27",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 599.68 vs EMA21 616.73)",
+    "action": "exit",
+    "exit_px": 599.676513671875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-04-24",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 530.58 vs EMA21 537.91)",
+    "action": "exit",
+    "exit_px": 530.5809936523438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-07-23",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 89.03 vs EMA21 89.92)",
+    "action": "exit",
+    "exit_px": 89.03388977050781,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-11-11",
+    "ticker": "WDC",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 169.6734619140625,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2025-11-21",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 200.27 vs EMA21 216.88)",
+    "action": "exit",
+    "exit_px": 200.2700042724609,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-12-16",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 232.25 vs EMA21 237.10)",
+    "action": "exit",
+    "exit_px": 232.24624633789065,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-03-04",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 400.48 vs EMA21 403.10)",
+    "action": "exit",
+    "exit_px": 400.47705078125,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-03-27",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 615.83 vs EMA21 653.39)",
+    "action": "exit",
+    "exit_px": 615.8300170898438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-07-06",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 1744.43 vs EMA21 1915.84)",
+    "action": "exit",
+    "exit_px": 1744.4300537109375,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-07-07",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 938.23 vs EMA21 1020.16)",
+    "action": "exit",
+    "exit_px": 938.2323608398438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-08-04",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 892.53 vs EMA21 901.32)",
+    "action": "exit",
+    "exit_px": 892.529541015625,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-09-15",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 927.45 vs EMA21 953.47)",
+    "action": "exit",
+    "exit_px": 927.4540405273438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-07",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 1692.42 vs EMA21 1694.98)",
+    "action": "exit",
+    "exit_px": 1692.4200439453125,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-30",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 884.74 vs EMA21 944.18)",
+    "action": "exit",
+    "exit_px": 884.739990234375,
+    "grade_at_exit": "A"
+   }
+  ],
+  "E2": [
+   {
+    "date": "2022-10-10",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 28.86 vs EMA21 31.15)",
+    "action": "exit",
+    "exit_px": 28.8596248626709,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2022-10-19",
+    "ticker": "LRCX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2022-10-20",
+    "ticker": "LRCX",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 34.26 vs EMA21 34.69)",
+    "action": "exit",
+    "exit_px": 34.25872039794922,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2022-10-24",
+    "ticker": "LRCX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2022-12-07",
+    "ticker": "LRCX",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 42.77 vs EMA21 43.01)",
+    "action": "exit",
+    "exit_px": 42.76972579956055,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2022-12-08",
+    "ticker": "AVGO",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-02-22",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 54.79 vs EMA21 56.22)",
+    "action": "exit",
+    "exit_px": 54.78639602661133,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-04-12",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 59.06 vs EMA21 59.89)",
+    "action": "exit",
+    "exit_px": 59.06233596801758,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-04-19",
+    "ticker": "LRCX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-04-26",
+    "ticker": "LRCX",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 48.24 vs EMA21 48.87)",
+    "action": "exit",
+    "exit_px": 48.23646545410156,
+    "grade_at_exit": "C"
+   },
+   {
+    "date": "2023-04-26",
+    "ticker": "META",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-05-23",
+    "ticker": "META",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 244.3992156982422,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2023-06-01",
+    "ticker": "AVGO",
+    "type": "T2",
+    "reason": "earnings event; grade fell below A (B) on re-grade",
+    "action": "exit",
+    "exit_px": 75.65477752685547,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2023-06-12",
+    "ticker": "ORCL",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-07-07",
+    "ticker": "ORCL",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 109.84 vs EMA21 110.59)",
+    "action": "exit",
+    "exit_px": 109.84124755859376,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-08-04",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 84.89 vs EMA21 85.38)",
+    "action": "exit",
+    "exit_px": 84.88687133789062,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-08-04",
+    "ticker": "STX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-08-18",
+    "ticker": "STX",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 59.97641372680664,
+    "grade_at_exit": "C"
+   },
+   {
+    "date": "2023-09-15",
+    "ticker": "ANET",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 46.18 vs EMA21 46.91)",
+    "action": "exit",
+    "exit_px": 46.18000030517578,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-09-21",
+    "ticker": "GOOGL",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 129.21 vs EMA21 133.12)",
+    "action": "exit",
+    "exit_px": 129.21044921875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-10-18",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 42.07 vs EMA21 44.51)",
+    "action": "exit",
+    "exit_px": 42.070350646972656,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-10-24",
+    "ticker": "GOOGL",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-10-26",
+    "ticker": "GOOGL",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 121.13 vs EMA21 133.16)",
+    "action": "exit",
+    "exit_px": 121.12738800048828,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-10-26",
+    "ticker": "META",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2023-10-27",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 293.92 vs EMA21 305.06)",
+    "action": "exit",
+    "exit_px": 293.9150085449219,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2023-10-30",
+    "ticker": "ANET",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2024-01-11",
+    "ticker": "ANET",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 62.935001373291016,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2024-04-09",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 85.11 vs EMA21 87.41)",
+    "action": "exit",
+    "exit_px": 85.11131286621094,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-04-18",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 122.96 vs EMA21 128.57)",
+    "action": "exit",
+    "exit_px": 122.95990753173828,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-04-23",
+    "ticker": "NEE",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2024-06-12",
+    "ticker": "NEE",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 67.68 vs EMA21 70.13)",
+    "action": "exit",
+    "exit_px": 67.68290710449219,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-06-12",
+    "ticker": "AVGO",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2024-07-18",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 157.27 vs EMA21 161.04)",
+    "action": "exit",
+    "exit_px": 157.2705078125,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-08-05",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 100.17 vs EMA21 115.04)",
+    "action": "exit",
+    "exit_px": 100.17262268066406,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-08-28",
+    "ticker": "NVDA",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2024-08-30",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 119.04 vs EMA21 120.42)",
+    "action": "exit",
+    "exit_px": 119.04037475585938,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-09-03",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 107.70 vs EMA21 119.26)",
+    "action": "exit",
+    "exit_px": 107.70177459716795,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-09-05",
+    "ticker": "AVGO",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2024-09-06",
+    "ticker": "AVGO",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 134.23 vs EMA21 152.61)",
+    "action": "exit",
+    "exit_px": 134.22662353515625,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-09-11",
+    "ticker": "AVGO",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2024-09-30",
+    "ticker": "AVGO",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 169.5638427734375,
+    "grade_at_exit": "C"
+   },
+   {
+    "date": "2024-10-28",
+    "ticker": "ANET",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 98.10 vs EMA21 98.55)",
+    "action": "exit",
+    "exit_px": 98.09500122070312,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-11-25",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 135.66 vs EMA21 141.45)",
+    "action": "exit",
+    "exit_px": 135.65602111816406,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2024-11-26",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 136.55 vs EMA21 141.01)",
+    "action": "exit",
+    "exit_px": 136.5535888671875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-01-13",
+    "ticker": "NVDA",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 132.88 vs EMA21 137.95)",
+    "action": "exit",
+    "exit_px": 132.88259887695312,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-01-24",
+    "ticker": "STX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2025-02-03",
+    "ticker": "STX",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 91.40 vs EMA21 95.05)",
+    "action": "exit",
+    "exit_px": 91.40235137939452,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2025-02-13",
+    "ticker": "JNJ",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2025-02-25",
+    "ticker": "JNJ",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 159.87535095214844,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2025-02-26",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 73.12 vs EMA21 73.52)",
+    "action": "exit",
+    "exit_px": 73.12020111083984,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-03-20",
+    "ticker": "MU",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2025-03-25",
+    "ticker": "MU",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 93.8037338256836,
+    "grade_at_exit": "C"
+   },
+   {
+    "date": "2025-03-27",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 599.68 vs EMA21 616.73)",
+    "action": "exit",
+    "exit_px": 599.676513671875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-04-24",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 530.58 vs EMA21 537.91)",
+    "action": "exit",
+    "exit_px": 530.5809936523438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-05-01",
+    "ticker": "LLY",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2025-05-02",
+    "ticker": "LLY",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 814.99 vs EMA21 816.10)",
+    "action": "exit",
+    "exit_px": 814.9938354492188,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-07-23",
+    "ticker": "KLAC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 89.03 vs EMA21 89.92)",
+    "action": "exit",
+    "exit_px": 89.03388977050781,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-07-30",
+    "ticker": "LRCX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2025-08-01",
+    "ticker": "LRCX",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 95.74 vs EMA21 96.96)",
+    "action": "exit",
+    "exit_px": 95.73786926269533,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-11-11",
+    "ticker": "WDC",
+    "type": "reset",
+    "reason": "grade below A at scheduled reset",
+    "action": "exit",
+    "exit_px": 169.6734619140625,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2025-11-21",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 200.27 vs EMA21 216.88)",
+    "action": "exit",
+    "exit_px": 200.2700042724609,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-12-16",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 232.25 vs EMA21 237.10)",
+    "action": "exit",
+    "exit_px": 232.24624633789065,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2025-12-17",
+    "ticker": "MU",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-03-04",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 400.48 vs EMA21 403.10)",
+    "action": "exit",
+    "exit_px": 400.47705078125,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-03-27",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 615.83 vs EMA21 653.39)",
+    "action": "exit",
+    "exit_px": 615.8300170898438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-07-06",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 1744.43 vs EMA21 1915.84)",
+    "action": "exit",
+    "exit_px": 1744.4300537109375,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-07-07",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 938.23 vs EMA21 1020.16)",
+    "action": "exit",
+    "exit_px": 938.2323608398438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-07-28",
+    "ticker": "STX",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-07-29",
+    "ticker": "STX",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 763.82 vs EMA21 849.23)",
+    "action": "exit",
+    "exit_px": 763.8176879882812,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-08-04",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 892.53 vs EMA21 901.32)",
+    "action": "exit",
+    "exit_px": 892.529541015625,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-08-04",
+    "ticker": "EOG",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-08-06",
+    "ticker": "EOG",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 135.29 vs EMA21 139.34)",
+    "action": "exit",
+    "exit_px": 135.28973388671875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-08-14",
+    "ticker": "WDC",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-08-19",
+    "ticker": "WDC",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 461.94 vs EMA21 497.75)",
+    "action": "exit",
+    "exit_px": 461.9417114257813,
+    "grade_at_exit": "B"
+   },
+   {
+    "date": "2026-09-15",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 927.45 vs EMA21 953.47)",
+    "action": "exit",
+    "exit_px": 927.4540405273438,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-07",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 1692.42 vs EMA21 1694.98)",
+    "action": "exit",
+    "exit_px": 1692.4200439453125,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-09",
+    "ticker": "MU",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-10-12",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 988.88 vs EMA21 1033.16)",
+    "action": "exit",
+    "exit_px": 988.8843383789062,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-21",
+    "ticker": "META",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-10-22",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 648.85 vs EMA21 707.30)",
+    "action": "exit",
+    "exit_px": 648.8499755859375,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-22",
+    "ticker": "META",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-10-23",
+    "ticker": "META",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 642.62 vs EMA21 701.42)",
+    "action": "exit",
+    "exit_px": 642.6199951171875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-30",
+    "ticker": "MU",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 884.74 vs EMA21 944.18)",
+    "action": "exit",
+    "exit_px": 884.739990234375,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-10-30",
+    "ticker": "SNDK",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-11-02",
+    "ticker": "SNDK",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 1075.08 vs EMA21 1373.83)",
+    "action": "exit",
+    "exit_px": 1075.0799560546875,
+    "grade_at_exit": "A"
+   },
+   {
+    "date": "2026-11-05",
+    "ticker": "COP",
+    "type": "T2",
+    "reason": "newly grades A on re-grade",
+    "action": "enter",
+    "exit_px": null,
+    "grade_at_exit": null
+   },
+   {
+    "date": "2026-11-06",
+    "ticker": "COP",
+    "type": "T1",
+    "reason": "2 consecutive closes below 21 EMA (close 136.27 vs EMA21 142.00)",
+    "action": "exit",
+    "exit_px": 136.27000427246094,
+    "grade_at_exit": "A"
+   }
+  ]
+ }
+}

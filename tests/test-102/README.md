@@ -1,0 +1,58 @@
+# Test #102 — delta risk analyst (ThetaData free path, Ani approved 2026-12-12)
+
+Spec: `../test-102-delta-risk-analyst-registration.md` (frozen). Requirements from Ani:
+accurate live data going forward + accurate backtest pricing (real bid/ask fills, no synthetic verdict).
+
+## Verified free-tier terms (ThetaData docs, checked 2026-12-12)
+- Options FREE: EOD granularity only, first access 2023-06-01, **1-day delay**, 30 req/min.
+  Only historical endpoint = EOD report (generated 17:15 ET, last NBBO). No real-time endpoints,
+  no streaming, no bulk, no open interest, **no IV/Greeks** (we invert bid/ask ourselves: greeks.py).
+- Docs conflict: text says "1 year of free historical EOD" vs table 2023-06-01 (~3.5y). Plan on
+  verifying actual depth on first pull; quote (bid/ask) fields may not exist before 2023-12-01.
+- **"Live" on free = none.** Cheapest accurate-live upgrade: Options **Value $40/mo**
+  (real-time quotes, 1-min bars, from 2020; still no Greeks — we compute). Standard $80/mo adds
+  tick + IV/1st-order Greeks + bulk. Not purchased; Ani's call when live analyst is proposed.
+- Terminal: Theta Terminal must run locally (Java 17+, 21 recommended; VM currently has **no Java** —
+  install openjdk-21 first). Docs: free data can log in with username/password `default`/`default`
+  without an account; a free account (thetadata.net, email+password, no card per homepage) is the
+  durable route. Credentials via Secure Vault -> materialised creds file, never in code/chat.
+
+## Feasibility gate (computed 2026-12-12, events.py)
+Grade downgrades A/A+->B/C: from 2023-06-01 **129 events / 27 names (PASS >=100/>=15)**;
+from 2023-12-01 (bid/ask era) 111/25 PASS; from 2024-06-01 93/25 FAIL.
+Caveat: IV-percentile needs 252 sessions of ATM IV seeded from EOD chains before first eligible
+event — if seeding only counts bid/ask-era data, eligible events shrink toward the 93 figure and
+the gate is marginal. #72 risk-off flips not yet counted (daily regime series not exported;
+conservative). Resolve seeding rule at first data pull; if gate fails, escalate ($80 Standard)
+per spec rather than run underpowered.
+
+## Built
+- `greeks.py` + `test_greeks.py` — BS price/Greeks, IV inversion from bid/ask; validated vs Hull
+  textbook values, put-call parity, round-trips incl. IREN-like high-vol. Run: `python3 test_greeks.py`
+- `events.py` — trigger extraction + gate; writes `events.json`.
+- `ingest.py` — Terminal REST client skeleton: per-contract EOD, disk cache, 25 req/min throttle,
+  fill-at-bid + $0.65/contract model.
+
+## Run steps once access exists
+1. Install Java 21 on VM; download Theta Terminal (https://download-stable.thetadata.us/ per docs).
+2. Ani creates free account at thetadata.net (email + password; no card) OR authorises default/default
+   trial first. Password goes to Secure Vault only; materialise creds file for `--creds-file`.
+3. Start terminal; smoke-test IREN + SNDK one month: verify bid/ask fields, actual history depth,
+   list-endpoint access on free tier.
+4. Pull event-window chains + ATM IV seed series (cached, throttled); count liquidity exclusions.
+5. Re-run gate on eligible events; then implement arms A-D per frozen spec. No live rule changes.
+
+## Update 2026-12-12 (account created, auth blocked)
+Free account REDACTED@example.com created and verified; API key in Secure Vault as
+custom.thetadata, but connector registered with website hosts, so auth 401s.
+Reconnect with nexus-api.thetadata.us + mdds-01.thetadata.us requested; Ani
+re-enters key, then run smoke.py, then pilot.py. Helper:
+~/workspace/custom-connectors/custom.thetadata/bin/thetadata_client.py
+
+## Update 2026-12-12 (reconnect attempt, still 401)
+After disconnect/reconnect, auth POST to nexus-api.thetadata.us/identity/terminal/auth_user
+still HTTP 401 (empty body) for body+bearer and body-only; dummy key also 401.
+Payload verified byte-equivalent to official thetadata lib (apiKey JSON, TD-TERMINAL-KEY header).
+Surrogate entry placement=bearer_header. Two indistinguishable causes: (1) Sentinel swaps
+surrogate only in Authorization header, leaving hsurr: literal in JSON apiKey body which
+ThetaData rejects; (2) stored key value wrong/rotated. Smoke/pilot not run; no data pulled.

@@ -1,0 +1,864 @@
+{
+ "status": "OK",
+ "controls": {
+  "C1_published_window_priceonly": {
+   "got": {
+    "total": 10.178131714641543,
+    "sharpe": 1.432953441054721,
+    "maxDD": -0.3621302328330145,
+    "n": 1028
+   },
+   "reference": {
+    "total": 10.178,
+    "sharpe": 1.43,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C1_engine_window_priceonly": {
+   "got": {
+    "total": 10.788917336097217,
+    "sharpe": 1.4627995207557933,
+    "maxDD": -0.3621302328330145,
+    "n": 1026
+   },
+   "reference": {
+    "total": 10.789,
+    "sharpe": 1.46,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C2_costed_engine_window": {
+   "got": {
+    "total": 6.181715114427421,
+    "sharpe": 1.2164682336396884,
+    "maxDD": -0.3800661744173829,
+    "n": 1026
+   },
+   "reference": {
+    "total": 6.1817
+   },
+   "reproduces": true
+  },
+  "E_adjopen_nvda": {
+   "max_abs_dAdjOpen": 0.005017071740127221,
+   "days": 1367,
+   "reference": "< $0.02",
+   "reproduces": true
+  },
+  "FIDELITY_forced_builders_vs_verbatim": {
+   "max_abs_dret": 0.0,
+   "reproduces": true
+  },
+  "R72_costed": {
+   "got_total": 7.068454449907604,
+   "reference_total": 7.068454449907604,
+   "reproduces": true
+  },
+  "R72_priceonly": {
+   "got_total": 12.913654968999866,
+   "reference_total": 12.913654968999866,
+   "reproduces": true
+  },
+  "R72_switches": {
+   "got": 70,
+   "reference": 70,
+   "reproduces": true
+  },
+  "R73_costed": {
+   "got_total": 6.3958882430020525,
+   "reference_total": 6.3958882430020525,
+   "reproduces": true
+  },
+  "R73_priceonly": {
+   "got_total": 11.90793186660874,
+   "reference_total": 11.90793186660874,
+   "reproduces": true
+  },
+  "R73_switches": {
+   "got": 93,
+   "reference": 93,
+   "reproduces": true
+  },
+  "ALL_PASS": true
+ },
+ "benchmarks": {
+  "SPY": {
+   "overall": {
+    "total": 1.2029714320182703,
+    "sharpe": 1.3203865765574814,
+    "maxDD": -0.18755220835437258,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.32224946060720927,
+    "sharpe": 1.4876932202596291,
+    "maxDD": -0.09974311897076638,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.4557820152213823,
+    "sharpe": 1.3224430547512807,
+    "maxDD": -0.18755220835437236,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.14445604379086951,
+    "sharpe": 1.091556290703218,
+    "maxDD": -0.08884972983911399,
+    "n": 258
+   }
+  },
+  "QQQ": {
+   "overall": {
+    "total": 1.5902712906552416,
+    "sharpe": 1.2165865617351006,
+    "maxDD": -0.22768301939488944,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.511119440522499,
+    "sharpe": 1.6681731744212704,
+    "maxDD": -0.11234248606185493,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.5215685669709809,
+    "sharpe": 1.1959561074096203,
+    "maxDD": -0.22768301939488944,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.12656156777449712,
+    "sharpe": 0.6763264764812176,
+    "maxDD": -0.11964360224241655,
+    "n": 258
+   }
+  }
+ },
+ "riskon_days": 374,
+ "groups": {
+  "armA": {
+   "Builders": [
+    "IREN",
+    "CRWV",
+    "NBIS",
+    "APLD",
+    "CIFR",
+    "WULF",
+    "CORZ",
+    "COHR"
+   ],
+   "Chips": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "ARM",
+    "TSM",
+    "ASML",
+    "AMAT",
+    "KLAC",
+    "LRCX",
+    "ANET",
+    "CRDO"
+   ],
+   "Memory": [
+    "MU",
+    "SNDK",
+    "WDC",
+    "STX"
+   ],
+   "Cybersecurity": [
+    "PANW",
+    "CRWD",
+    "FTNT",
+    "NET",
+    "ZS"
+   ],
+   "Energy": [
+    "XOM",
+    "CVX",
+    "COP",
+    "EOG",
+    "SLB"
+   ],
+   "Staples": [
+    "KO",
+    "PG",
+    "WMT",
+    "COST"
+   ]
+  },
+  "armB": {
+   "Builders": [
+    "IREN",
+    "CRWV",
+    "NBIS",
+    "APLD",
+    "CIFR",
+    "WULF",
+    "CORZ",
+    "COHR"
+   ],
+   "Chips": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "ARM",
+    "TSM",
+    "ASML",
+    "AMAT",
+    "KLAC",
+    "LRCX",
+    "ANET",
+    "CRDO"
+   ],
+   "Memory": [
+    "MU",
+    "SNDK",
+    "WDC",
+    "STX"
+   ],
+   "Cybersecurity": [
+    "PANW",
+    "CRWD",
+    "FTNT",
+    "NET",
+    "ZS"
+   ],
+   "Energy": [
+    "XOM",
+    "CVX",
+    "COP",
+    "EOG",
+    "SLB"
+   ],
+   "Staples": [
+    "KO",
+    "PG",
+    "WMT",
+    "COST"
+   ],
+   "Industrials": [
+    "CAT",
+    "GE",
+    "ETN"
+   ],
+   "Healthcare": [
+    "JNJ",
+    "LLY",
+    "UNH"
+   ]
+  }
+ },
+ "fidelity_max_diff": 0.0,
+ "ref72": {
+  "costed": {
+   "overall": {
+    "total": 7.068454449907604,
+    "sharpe": 1.369982611205836,
+    "maxDD": -0.33595312828052837,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.8708594070720659,
+    "sharpe": 1.4028944956259217,
+    "maxDD": -0.21241410203813504,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.8927830767014293,
+    "sharpe": 1.856210367541716,
+    "maxDD": -0.23330864392829398,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.10787049418362926,
+    "sharpe": 0.44383317110204057,
+    "maxDD": -0.3359531282805287,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 12.913654968999866,
+    "sharpe": 1.6719366691541775,
+    "maxDD": -0.30644154688330427,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.1804096372572217,
+    "sharpe": 1.6960462739376834,
+    "maxDD": -0.19387239923509259,
+    "n": 312
+   },
+   "G2": {
+    "total": 4.054709038542885,
+    "sharpe": 2.1712780281774466,
+    "maxDD": -0.22109144910175615,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.2624290366244124,
+    "sharpe": 0.7309143868760138,
+    "maxDD": -0.3064415468833044,
+    "n": 258
+   }
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 197,
+    "Chips": 75,
+    "Memory": 102
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 64,
+     "Chips": 25,
+     "Memory": 9,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 122,
+     "Chips": 41,
+     "Memory": 38,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 11,
+     "Chips": 9,
+     "Memory": 55,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 70,
+   "switches_by_year": {
+    "2023": 19,
+    "2024": 15,
+    "2025": 25,
+    "2026": 11
+   },
+   "leadership_spells": 71,
+   "avg_spell_riskon_days": 5.267605633802817,
+   "avg_breadth_riskon": 6.540106951871658,
+   "total_cost": 0.5445,
+   "total_delta": 726.0,
+   "persistence_20d": {
+    "hits": 186,
+    "n": 374,
+    "fraction": 0.49732620320855614
+   }
+  },
+  "saved_total_cost": 0.5445,
+  "saved_total_delta": 726.0
+ },
+ "ref73": {
+  "costed": {
+   "overall": {
+    "total": 6.3958882430020525,
+    "sharpe": 1.3586666332909865,
+    "maxDD": -0.32638069486500587,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.6935945419667229,
+    "sharpe": 1.2635987254519576,
+    "maxDD": -0.23579003766872264,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.3846256101969017,
+    "sharpe": 1.7314213054441014,
+    "maxDD": -0.23906445934598486,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.29023927698277396,
+    "sharpe": 0.7883556434490894,
+    "maxDD": -0.236190221044821,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 11.90793186660874,
+    "sharpe": 1.6802420951345487,
+    "maxDD": -0.30062066648413477,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.982723612488662,
+    "sharpe": 1.5849946966330093,
+    "maxDD": -0.1957735694959154,
+    "n": 312
+   },
+   "G2": {
+    "total": 3.4213441143142305,
+    "sharpe": 2.065275483690418,
+    "maxDD": -0.23333167106068575,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.4724486839367452,
+    "sharpe": 1.088065411101099,
+    "maxDD": -0.2304357786261796,
+    "n": 258
+   }
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 173,
+    "Chips": 37,
+    "Memory": 87,
+    "Platforms": 25,
+    "Software": 52
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 56,
+     "Chips": 12,
+     "Memory": 5,
+     "Platforms": 11,
+     "Software": 14,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 109,
+     "Chips": 21,
+     "Memory": 32,
+     "Platforms": 5,
+     "Software": 34,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 8,
+     "Chips": 4,
+     "Memory": 50,
+     "Platforms": 9,
+     "Software": 4,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 93,
+   "switches_by_year": {
+    "2023": 26,
+    "2024": 29,
+    "2025": 25,
+    "2026": 13
+   },
+   "leadership_spells": 94,
+   "avg_spell_riskon_days": 3.978723404255319,
+   "avg_breadth_riskon": 5.7032085561497325,
+   "total_cost": 0.5565,
+   "total_delta": 742.0,
+   "persistence_20d": {
+    "hits": 148,
+    "n": 374,
+    "fraction": 0.39572192513368987
+   }
+  }
+ },
+ "control33_costed": {
+  "overall": {
+   "total": 6.181715114427421,
+   "sharpe": 1.2164682336396884,
+   "maxDD": -0.3800661744173829,
+   "n": 1026
+  },
+  "G1": {
+   "total": 1.0787976195944173,
+   "sharpe": 1.4387026973581354,
+   "maxDD": -0.3800661744173829,
+   "n": 312
+  },
+  "G2": {
+   "total": 3.3826882755898655,
+   "sharpe": 1.775301929160598,
+   "maxDD": -0.34993350710391613,
+   "n": 456
+  },
+  "G3": {
+   "total": -0.21172930640185517,
+   "sharpe": -0.34838596727759885,
+   "maxDD": -0.3030981759220346,
+   "n": 258
+  }
+ },
+ "rotation6": {
+  "costed": {
+   "overall": {
+    "total": 4.994011684516291,
+    "sharpe": 1.2255041041338355,
+    "maxDD": -0.3544754287009053,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.8891426415593733,
+    "sharpe": 1.4402820987563179,
+    "maxDD": -0.2298884539791406,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.2418894114313472,
+    "sharpe": 1.6703511580460666,
+    "maxDD": -0.26041876519288676,
+    "n": 456
+   },
+   "G3": {
+    "total": -0.021288619657552355,
+    "sharpe": 0.16493446673320444,
+    "maxDD": -0.35001593430303146,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 9.46125791646463,
+    "sharpe": 1.5424254568615805,
+    "maxDD": -0.33079509273227714,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.208338039901577,
+    "sharpe": 1.7453002703961988,
+    "maxDD": -0.20760756667653812,
+    "n": 312
+   },
+   "G2": {
+    "total": 3.2221923600132847,
+    "sharpe": 1.9990701212198794,
+    "maxDD": -0.24094824930522496,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.1219676641915679,
+    "sharpe": 0.4725647579102607,
+    "maxDD": -0.3159806979676537,
+    "n": 258
+   }
+  },
+  "bars": {
+   "1a_beats_72_costed": false,
+   "1a2_beats_33_costed": false,
+   "1b_beats_72_priceonly": false,
+   "2_beats_QQQ_and_SPY": true,
+   "3_subperiods_vs_72_ge2": false,
+   "subperiods_beat_72": {
+    "G1": true,
+    "G2": false,
+    "G3": false
+   },
+   "subperiods_won_vs_72": 1,
+   "4_sharpe_ge_SPY": false,
+   "5_drawdown_rule": true,
+   "drawdown_note": "within -40% reference",
+   "PASS": false
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 180,
+    "Chips": 47,
+    "Memory": 81,
+    "Cybersecurity": 42,
+    "Energy": 13,
+    "Staples": 11
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 57,
+     "Chips": 19,
+     "Memory": 6,
+     "Cybersecurity": 10,
+     "Energy": 2,
+     "Staples": 4,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 115,
+     "Chips": 27,
+     "Memory": 28,
+     "Cybersecurity": 20,
+     "Energy": 4,
+     "Staples": 7,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 8,
+     "Chips": 1,
+     "Memory": 47,
+     "Cybersecurity": 12,
+     "Energy": 7,
+     "Staples": 0,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 92,
+   "switches_by_year": {
+    "2023": 25,
+    "2024": 25,
+    "2025": 25,
+    "2026": 17
+   },
+   "leadership_spells": 93,
+   "avg_spell_riskon_days": 4.021505376344086,
+   "avg_breadth_riskon": 6.098930481283422,
+   "total_cost": 0.5565,
+   "total_delta": 742.0,
+   "persistence_20d": {
+    "hits": 137,
+    "n": 374,
+    "fraction": 0.3663101604278075
+   }
+  },
+  "leave_one_out": {
+   "Builders": {
+    "costed_total": 1.5938596093987578,
+    "costed_sharpe": 0.8660862064179565,
+    "costed_maxDD": -0.3822671593996172,
+    "delta_vs_full_costed": 3.4001520751175334
+   },
+   "Chips": {
+    "costed_total": 5.67350312196235,
+    "costed_sharpe": 1.2798859492245251,
+    "costed_maxDD": -0.35447542870090476,
+    "delta_vs_full_costed": -0.6794914374460586
+   },
+   "Memory": {
+    "costed_total": 5.443105792748372,
+    "costed_sharpe": 1.2730164126629506,
+    "costed_maxDD": -0.3296709754217956,
+    "delta_vs_full_costed": -0.44909410823208074
+   },
+   "Cybersecurity": {
+    "costed_total": 4.300603201724728,
+    "costed_sharpe": 1.1570760795656359,
+    "costed_maxDD": -0.3782114069451544,
+    "delta_vs_full_costed": 0.693408482791563
+   },
+   "Energy": {
+    "costed_total": 6.742474022847946,
+    "costed_sharpe": 1.3640375365359534,
+    "costed_maxDD": -0.33651680403653716,
+    "delta_vs_full_costed": -1.748462338331655
+   },
+   "Staples": {
+    "costed_total": 5.3741107677313344,
+    "costed_sharpe": 1.2552882355740307,
+    "costed_maxDD": -0.354475428700905,
+    "delta_vs_full_costed": -0.38009908321504327
+   }
+  },
+  "standalone_totals": {
+   "Builders": 7.552524392786786,
+   "Chips": 6.087594327458315,
+   "Memory": 9.81100909278258,
+   "Cybersecurity": 2.1795501665051464,
+   "Energy": 0.4157465448867439,
+   "Staples": 0.8341138665224512
+  }
+ },
+ "rotation8": {
+  "costed": {
+   "overall": {
+    "total": 4.97672204715295,
+    "sharpe": 1.2376697859554577,
+    "maxDD": -0.3394573214365134,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.7700261371329433,
+    "sharpe": 1.311126867535702,
+    "maxDD": -0.2587160006768239,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.1602148601117834,
+    "sharpe": 1.6617115345515923,
+    "maxDD": -0.2703379990889395,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.06848091358999309,
+    "sharpe": 0.3596473988606792,
+    "maxDD": -0.3065315052611429,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 9.446752702983979,
+    "sharpe": 1.5609138728107346,
+    "maxDD": -0.3141973592934122,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.0722035468655555,
+    "sharpe": 1.618497706703557,
+    "maxDD": -0.23841324897686755,
+    "n": 312
+   },
+   "G2": {
+    "total": 3.1096468123891228,
+    "sharpe": 1.9944732599273907,
+    "maxDD": -0.2511286209804384,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.22671705047548496,
+    "sharpe": 0.6830959767485761,
+    "maxDD": -0.27021928569270337,
+    "n": 258
+   }
+  },
+  "bars": {
+   "1a_beats_72_costed": false,
+   "1a2_beats_33_costed": false,
+   "1b_beats_72_priceonly": false,
+   "2_beats_QQQ_and_SPY": true,
+   "3_subperiods_vs_72_ge2": false,
+   "subperiods_beat_72": {
+    "G1": false,
+    "G2": false,
+    "G3": false
+   },
+   "subperiods_won_vs_72": 0,
+   "4_sharpe_ge_SPY": false,
+   "5_drawdown_rule": true,
+   "drawdown_note": "within -40% reference",
+   "PASS": false
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 175,
+    "Chips": 44,
+    "Memory": 74,
+    "Cybersecurity": 40,
+    "Energy": 6,
+    "Staples": 7,
+    "Industrials": 16,
+    "Healthcare": 12
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 57,
+     "Chips": 19,
+     "Memory": 5,
+     "Cybersecurity": 9,
+     "Energy": 0,
+     "Staples": 2,
+     "Industrials": 3,
+     "Healthcare": 3,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 110,
+     "Chips": 24,
+     "Memory": 25,
+     "Cybersecurity": 19,
+     "Energy": 2,
+     "Staples": 5,
+     "Industrials": 13,
+     "Healthcare": 3,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 8,
+     "Chips": 1,
+     "Memory": 44,
+     "Cybersecurity": 12,
+     "Energy": 4,
+     "Staples": 0,
+     "Industrials": 0,
+     "Healthcare": 6,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 97,
+   "switches_by_year": {
+    "2023": 27,
+    "2024": 25,
+    "2025": 27,
+    "2026": 18
+   },
+   "leadership_spells": 98,
+   "avg_spell_riskon_days": 3.816326530612245,
+   "avg_breadth_riskon": 5.9171122994652405,
+   "total_cost": 0.5579999999999999,
+   "total_delta": 744.0,
+   "persistence_20d": {
+    "hits": 117,
+    "n": 374,
+    "fraction": 0.31283422459893045
+   }
+  },
+  "leave_one_out": {
+   "Builders": {
+    "costed_total": 1.6890914897157066,
+    "costed_sharpe": 0.9054585266816627,
+    "costed_maxDD": -0.3409403618801612,
+    "delta_vs_full_costed": 3.287630557437243
+   },
+   "Chips": {
+    "costed_total": 5.5861819434637425,
+    "costed_sharpe": 1.2861908675694373,
+    "costed_maxDD": -0.33945732143651297,
+    "delta_vs_full_costed": -0.6094598963107929
+   },
+   "Memory": {
+    "costed_total": 3.799871682130431,
+    "costed_sharpe": 1.1285239361701558,
+    "costed_maxDD": -0.3216442458647919,
+    "delta_vs_full_costed": 1.1768503650225188
+   },
+   "Cybersecurity": {
+    "costed_total": 4.713415863203414,
+    "costed_sharpe": 1.213185584910215,
+    "costed_maxDD": -0.3394573214365132,
+    "delta_vs_full_costed": 0.26330618394953564
+   },
+   "Energy": {
+    "costed_total": 5.842614915905147,
+    "costed_sharpe": 1.3123712412859307,
+    "costed_maxDD": -0.33945732143651375,
+    "delta_vs_full_costed": -0.865892868752197
+   },
+   "Staples": {
+    "costed_total": 4.931121015521244,
+    "costed_sharpe": 1.2287982382858051,
+    "costed_maxDD": -0.3394573214365133,
+    "delta_vs_full_costed": 0.0456010316317057
+   },
+   "Industrials": {
+    "costed_total": 5.026694101394223,
+    "costed_sharpe": 1.2354948884282768,
+    "costed_maxDD": -0.3394573214365135,
+    "delta_vs_full_costed": -0.049972054241273156
+   },
+   "Healthcare": {
+    "costed_total": 5.1165859594248015,
+    "costed_sharpe": 1.2494040452488404,
+    "costed_maxDD": -0.35447542870090476,
+    "delta_vs_full_costed": -0.1398639122718519
+   }
+  },
+  "standalone_totals": {
+   "Builders": 7.552524392786786,
+   "Chips": 6.087594327458315,
+   "Memory": 9.81100909278258,
+   "Cybersecurity": 2.1795501665051464,
+   "Energy": 0.4157465448867439,
+   "Staples": 0.8341138665224512,
+   "Industrials": 3.512246864087439,
+   "Healthcare": 0.7654010973079621
+  }
+ }
+}

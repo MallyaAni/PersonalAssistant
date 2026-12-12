@@ -1,0 +1,2390 @@
+{
+ "test": 43,
+ "registration": "experiment-register.md #43 (2026-11-10)",
+ "contamination_disclosure": "Test window (2025-26) motivated this follow-up via #42's known results; test ICs are a labelled REFERENCE, not a holdout verdict. Decision metric is inner-only.",
+ "splits": {
+  "n_train_dates": 29,
+  "n_inner_fit_dates": 16,
+  "n_inner_score_dates": 12,
+  "n_test_scored_dates": 22
+ },
+ "votes": {
+  "inner_raw20": {
+   "mean_ic": -0.020804029422616093,
+   "n_dates": 12,
+   "n_rows": 615,
+   "ic_by_date": {
+    "2024-02-09": 0.09036286136692813,
+    "2024-03-11": 0.23594068128000117,
+    "2024-04-09": -0.07070741346904806,
+    "2024-05-07": 0.12575087006911456,
+    "2024-06-05": -0.019802308285590688,
+    "2024-07-05": -0.24695157645914254,
+    "2024-08-02": 0.12856329990971296,
+    "2024-08-30": 0.07035399536445346,
+    "2024-09-30": 0.06282108890484932,
+    "2024-10-28": -0.2754364502832562,
+    "2024-11-25": 0.025100178848048996,
+    "2024-12-24": -0.3756435803174642
+   }
+  },
+  "test_raw20": {
+   "mean_ic": 0.08643275507582747,
+   "n_dates": 21,
+   "n_rows": 1132,
+   "ic_by_date": {
+    "2025-02-25": 0.0855089225687163,
+    "2025-03-25": 0.0753939103620559,
+    "2025-04-23": 0.03324783193887248,
+    "2025-05-21": 0.20559157412299614,
+    "2025-06-20": 0.32971800465693335,
+    "2025-07-21": -0.0454701033142755,
+    "2025-08-18": 0.2019882452745342,
+    "2025-09-16": 0.24316706363546778,
+    "2025-10-14": 0.3145655149047511,
+    "2025-11-11": 0.05015842352386282,
+    "2025-12-10": 0.010469111086313935,
+    "2026-01-09": 0.19971247541904194,
+    "2026-02-09": -0.10073825291066435,
+    "2026-03-10": 0.2815022697852643,
+    "2026-04-08": 0.08437299382336172,
+    "2026-05-06": 0.2528551873425237,
+    "2026-06-04": 0.010288167312208569,
+    "2026-07-06": -0.39452307525196756,
+    "2026-08-03": -0.015339606245389265,
+    "2026-08-31": 0.1510641699492282,
+    "2026-09-29": -0.15844497139145858
+   }
+  },
+  "test_volscaled20": {
+   "mean_ic": 0.08195098511205201,
+   "n_dates": 21,
+   "n_rows": 1132,
+   "ic_by_date": {
+    "2025-02-25": 0.07879270451255276,
+    "2025-03-25": 0.11908715541058885,
+    "2025-04-23": -0.009757943574959021,
+    "2025-05-21": 0.20023986489729778,
+    "2025-06-20": 0.3341385447640591,
+    "2025-07-21": -0.07006931389849894,
+    "2025-08-18": 0.2346041283450802,
+    "2025-09-16": 0.2490218701731822,
+    "2025-10-14": 0.3571930121503821,
+    "2025-11-11": 0.07787856688562866,
+    "2025-12-10": 0.06833895760770978,
+    "2026-01-09": 0.06724733147293516,
+    "2026-02-09": -0.1378503177740805,
+    "2026-03-10": 0.20576365196886165,
+    "2026-04-08": 0.026349682113102908,
+    "2026-05-06": 0.26102921901629844,
+    "2026-06-04": 0.03727541216475567,
+    "2026-07-06": -0.37574542376235864,
+    "2026-08-03": 0.008170845537745035,
+    "2026-08-31": 0.12080417752963775,
+    "2026-09-29": -0.1315414381868288
+   }
+  }
+ },
+ "fidelity": {
+  "controlC_inner": 0.07848373601980703,
+  "expected_inner": 0.0785,
+  "controlC_test": 0.029824403409309058,
+  "expected_test": 0.0298,
+  "votes_test": 0.08643275507582747,
+  "expected_votes_test": 0.0864,
+  "pass": true
+ },
+ "arms": {
+  "A_g1": {
+   "n_features": 14,
+   "features": [
+    "fund_score",
+    "tech_score",
+    "value_score",
+    "rot_score",
+    "sent_score",
+    "c5eq_conviction",
+    "vote_margin",
+    "analyst_disagreement",
+    "grade_streak",
+    "tone_guidance",
+    "tone_demand",
+    "tone_guidance_change",
+    "tone_pricing",
+    "tone_freshness"
+   ],
+   "control": {
+    "params": {
+     "max_depth": 6,
+     "min_samples_leaf": 20,
+     "max_features": 1.0
+    },
+    "n_estimators": 400,
+    "inner": {
+     "mean_ic": 0.034183812857508745,
+     "n_dates": 12,
+     "n_rows": 615,
+     "ic_by_date": {
+      "2024-02-09": -0.27882352941176475,
+      "2024-03-11": -0.04180995475113122,
+      "2024-04-09": 0.08126696832579186,
+      "2024-05-07": 0.46977375565610857,
+      "2024-06-05": 0.11782805429864252,
+      "2024-07-05": -0.2244343891402715,
+      "2024-08-02": 0.18950226244343893,
+      "2024-08-30": 0.10036199095022624,
+      "2024-09-30": -0.07619909502262442,
+      "2024-10-28": -0.2239392128404337,
+      "2024-11-25": 0.1690429437377273,
+      "2024-12-24": 0.1276359600443951
+     }
+    },
+    "test": {
+     "mean_ic": 0.010006322396667693,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": 0.114497661667473,
+      "2025-03-25": -0.153201096597323,
+      "2025-04-23": 0.43568583361893387,
+      "2025-05-21": 0.21433199923765958,
+      "2025-06-20": -0.2592338479130932,
+      "2025-07-21": 0.07474747474747473,
+      "2025-08-18": 0.11637125976748618,
+      "2025-09-16": 0.11095864303411472,
+      "2025-10-14": 0.25359252906422713,
+      "2025-11-11": -0.12940728035067653,
+      "2025-12-10": -0.20716599961882978,
+      "2026-01-09": -0.10638460072422334,
+      "2026-02-09": -0.35063846007242233,
+      "2026-03-10": 0.06620926243567753,
+      "2026-04-08": 0.39706498951781966,
+      "2026-05-06": 0.09022298456260719,
+      "2026-06-04": -0.07230798551553268,
+      "2026-07-06": -0.08458166571374118,
+      "2026-08-03": -0.13901276920144842,
+      "2026-08-31": 0.0317514770344959,
+      "2026-09-29": -0.1933676386506575
+     }
+    }
+   },
+   "selected": {
+    "params": {
+     "max_depth": 8,
+     "min_samples_leaf": 10,
+     "max_features": 0.1
+    },
+    "n_estimators": 800,
+    "inner": {
+     "mean_ic": 0.06696035743760494,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    "train_insample": {
+     "mean_ic": 0.5967574292651314,
+     "n_dates": 29,
+     "n_rows": 1453,
+     "ic_by_date": {
+      "2022-10-03": 0.39285714285714285,
+      "2022-10-31": 0.8289795918367346,
+      "2022-11-29": 0.4000102044721115,
+      "2022-12-28": 0.7492857142857142,
+      "2023-01-27": 0.7357142857142855,
+      "2023-02-27": 0.7090816326530611,
+      "2023-03-27": 0.366734693877551,
+      "2023-04-25": 0.8253061224489795,
+      "2023-05-23": 0.743469387755102,
+      "2023-06-22": 0.458469387755102,
+      "2023-07-21": 0.3338775510204081,
+      "2023-08-18": 0.4438775510204081,
+      "2023-09-18": 0.7473229291716686,
+      "2023-10-16": 0.7123649459783913,
+      "2023-11-13": 0.7428091236494596,
+      "2023-12-12": 0.5498679471788716,
+      "2024-01-11": 0.7761344537815126,
+      "2024-02-09": 0.42380090497737555,
+      "2024-03-11": 0.47484162895927595,
+      "2024-04-09": 0.4823529411764706,
+      "2024-05-07": 0.768235294117647,
+      "2024-06-05": 0.6737556561085973,
+      "2024-07-05": 0.06968325791855202,
+      "2024-08-02": 0.7746606334841629,
+      "2024-08-30": 0.7361990950226245,
+      "2024-09-30": 0.670316742081448,
+      "2024-10-28": 0.4157773414155212,
+      "2024-11-25": 0.5901135490480662,
+      "2024-12-24": 0.7100657389225646
+     }
+    },
+    "test": {
+     "mean_ic": 0.045947558611311425,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": 0.12038380906305433,
+      "2025-03-25": -0.20569263022093212,
+      "2025-04-23": 0.3902494807165918,
+      "2025-05-21": 0.1852868305698494,
+      "2025-06-20": -0.14190966266437963,
+      "2025-07-21": 0.08641128263769773,
+      "2025-08-18": 0.23285687059271962,
+      "2025-09-16": 0.1926052982656756,
+      "2025-10-14": 0.3873832666285496,
+      "2025-11-11": -0.1664570230607966,
+      "2025-12-10": -0.196798170383076,
+      "2026-01-09": 0.028778349533066513,
+      "2026-02-09": -0.39554030874785584,
+      "2026-03-10": 0.2076234038498189,
+      "2026-04-08": 0.46117781589479695,
+      "2026-05-06": 0.2091480846197827,
+      "2026-06-04": -0.009796073947017344,
+      "2026-07-06": -0.1529635982466171,
+      "2026-08-03": -0.17400419287211738,
+      "2026-08-31": 0.12246998284734131,
+      "2026-09-29": -0.2163140842386125
+     }
+    }
+   },
+   "volscaled_readout": {
+    "inner": {
+     "mean_ic": 0.04492131250177866,
+     "n_dates": 12,
+     "n_rows": 615,
+     "ic_by_date": {
+      "2024-02-09": -0.32751131221719454,
+      "2024-03-11": -0.08760180995475113,
+      "2024-04-09": 0.01846153846153846,
+      "2024-05-07": 0.3905882352941177,
+      "2024-06-05": 0.23846153846153847,
+      "2024-07-05": -0.3150226244343891,
+      "2024-08-02": 0.17547511312217196,
+      "2024-08-30": 0.18597285067873304,
+      "2024-09-30": 0.10723981900452487,
+      "2024-10-28": -0.09169299069410057,
+      "2024-11-25": 0.18611798855971995,
+      "2024-12-24": 0.058567403739434816
+     }
+    },
+    "test": {
+     "mean_ic": 0.040907866230679005,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": 0.03652636671504596,
+      "2025-03-25": -0.17255281406224798,
+      "2025-04-23": 0.45825153908721106,
+      "2025-05-21": 0.2193634457785401,
+      "2025-06-20": -0.07451877263198016,
+      "2025-07-21": 0.19931389365351626,
+      "2025-08-18": 0.22950257289879927,
+      "2025-09-16": 0.09784638841242614,
+      "2025-10-14": 0.24886601867733937,
+      "2025-11-11": -0.19512102153611585,
+      "2025-12-10": -0.1961882980750905,
+      "2026-01-09": 0.005298265675624166,
+      "2026-02-09": -0.45157232704402506,
+      "2026-03-10": 0.08923194206213074,
+      "2026-04-08": 0.5226224509243377,
+      "2026-05-06": 0.19580712788259957,
+      "2026-06-04": -0.062092624356775296,
+      "2026-07-06": -0.032132647226986846,
+      "2026-08-03": -0.1429007051648561,
+      "2026-08-31": 0.1724032780636554,
+      "2026-09-29": -0.28888888888888886
+     }
+    }
+   },
+   "grid_top5": [
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.06696035743760494,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.06026338256637923,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05393508637126839,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05253137539486041,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05217735279888442,
+     "n_dates": 12,
+     "n_rows": 615
+    }
+   ],
+   "grid_all": [
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05217735279888442,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.040991917812117584,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0388575372093685,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.04306411679330658,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.045887475454623065,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.04747175503002362,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.04149435100600471,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.036015680582828176,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.036241924926719606,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.0456337687469763,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.043492985002418966,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.03468838043199864,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.06026338256637923,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.04062508893252511,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.03423845300093912,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.03947238111500043,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05253137539486041,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.050632914994735184,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.048103673980477525,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.03960898147357637,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.040001707504482176,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.04611315063035373,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.047072198981188994,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.032686616010700366,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.06696035743760494,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.043784256808674114,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.038375736361307956,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.028624178263467942,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.04510686132217762,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.05156222430917214,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.04608099262927231,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.04395600330117533,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.04061399015339081,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.04353410740203193,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.047303138962406434,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.032561114431258725,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05393508637126839,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.03991903582913572,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.04189390705483934,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.03465593784683685,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.046155126782207796,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.04882936338541222,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0457715074418737,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.04307692307692307,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.04061399015339081,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.04353410740203193,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.047303138962406434,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.032561114431258725,
+     "n_dates": 12,
+     "n_rows": 615
+    }
+   ]
+  },
+  "B_g1_g2": {
+   "n_features": 21,
+   "features": [
+    "fund_score",
+    "tech_score",
+    "value_score",
+    "rot_score",
+    "sent_score",
+    "c5eq_conviction",
+    "vote_margin",
+    "analyst_disagreement",
+    "grade_streak",
+    "tone_guidance",
+    "tone_demand",
+    "tone_guidance_change",
+    "tone_pricing",
+    "tone_freshness",
+    "risk_pred_vol",
+    "risk_p_mdd15",
+    "risk_pred_vol_change",
+    "realized_vol_20",
+    "realized_vol_60",
+    "realized_vol_252",
+    "vol_of_vol"
+   ],
+   "control": {
+    "params": {
+     "max_depth": 6,
+     "min_samples_leaf": 20,
+     "max_features": 1.0
+    },
+    "n_estimators": 400,
+    "inner": {
+     "mean_ic": 0.07568912035060758,
+     "n_dates": 12,
+     "n_rows": 615,
+     "ic_by_date": {
+      "2024-02-09": -0.33348416289592764,
+      "2024-03-11": -0.10244343891402714,
+      "2024-04-09": -0.005429864253393665,
+      "2024-05-07": 0.6322171945701357,
+      "2024-06-05": 0.3670588235294117,
+      "2024-07-05": -0.3876018099547511,
+      "2024-08-02": 0.3745701357466063,
+      "2024-08-30": 0.17040723981900452,
+      "2024-09-30": 0.21918552036199093,
+      "2024-10-28": -0.04234611115854178,
+      "2024-11-25": 0.2525399129172714,
+      "2024-12-24": -0.23640399556048836
+     }
+    },
+    "test": {
+     "mean_ic": 0.05930121590498949,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": -0.20932107724560553,
+      "2025-03-25": -0.3440574100951459,
+      "2025-04-23": 0.5782732990280158,
+      "2025-05-21": 0.37838765008576325,
+      "2025-06-20": 0.27242233657327997,
+      "2025-07-21": 0.2140270630836668,
+      "2025-08-18": 0.4037735849056603,
+      "2025-09-16": 0.10280160091480844,
+      "2025-10-14": 0.28240899561654276,
+      "2025-11-11": 0.1384028968934629,
+      "2025-12-10": -0.07291785782351819,
+      "2026-01-09": -0.12231751477034494,
+      "2026-02-09": -0.2511530398322851,
+      "2026-03-10": 0.2929292929292929,
+      "2026-04-08": 0.47436630455498374,
+      "2026-05-06": 0.21661902039260525,
+      "2026-06-04": -0.11515151515151513,
+      "2026-07-06": -0.33996569468267573,
+      "2026-08-03": -0.27813988946064416,
+      "2026-08-31": 0.1429007051648561,
+      "2026-09-29": -0.5189632170764246
+     }
+    }
+   },
+   "selected": {
+    "params": {
+     "max_depth": 6,
+     "min_samples_leaf": 10,
+     "max_features": 0.1
+    },
+    "n_estimators": 800,
+    "inner": {
+     "mean_ic": 0.08382367170380488,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    "train_insample": {
+     "mean_ic": 0.5255866263226174,
+     "n_dates": 29,
+     "n_rows": 1453,
+     "ic_by_date": {
+      "2022-10-03": 0.5374489795918367,
+      "2022-10-31": 0.7406122448979591,
+      "2022-11-29": 0.12632653061224489,
+      "2022-12-28": 0.7213265306122447,
+      "2023-01-27": 0.5854081632653061,
+      "2023-02-27": 0.6357142857142857,
+      "2023-03-27": 0.18887755102040815,
+      "2023-04-25": 0.7729591836734694,
+      "2023-05-23": 0.6257142857142857,
+      "2023-06-22": 0.4745918367346938,
+      "2023-07-21": 0.3979591836734694,
+      "2023-08-18": 0.491734693877551,
+      "2023-09-18": 0.8068667466986794,
+      "2023-10-16": 0.5928931572629051,
+      "2023-11-13": 0.6234333733493397,
+      "2023-12-12": 0.5029051620648259,
+      "2024-01-11": 0.741080432172869,
+      "2024-02-09": 0.3888687782805429,
+      "2024-03-11": 0.3342081447963801,
+      "2024-04-09": 0.37746606334841626,
+      "2024-05-07": 0.8122171945701357,
+      "2024-06-05": 0.6971040723981901,
+      "2024-07-05": -0.0780995475113122,
+      "2024-08-02": 0.7624434389140271,
+      "2024-08-30": 0.6136651583710406,
+      "2024-09-30": 0.556470588235294,
+      "2024-10-28": 0.35319730214291806,
+      "2024-11-25": 0.5312046444121915,
+      "2024-12-24": 0.32741398446170916
+     }
+    },
+    "test": {
+     "mean_ic": 0.07970547970547967,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": -0.11377197226253831,
+      "2025-03-25": -0.41904531527173033,
+      "2025-04-23": 0.6375833809796072,
+      "2025-05-21": 0.4357918810748999,
+      "2025-06-20": 0.3588717362302268,
+      "2025-07-21": 0.22500476462740612,
+      "2025-08-18": 0.44105202973127494,
+      "2025-09-16": 0.18132266056794358,
+      "2025-10-14": 0.3072612921669525,
+      "2025-11-11": 0.07017343243758337,
+      "2025-12-10": -0.1594434915189632,
+      "2026-01-09": -0.06803887935963407,
+      "2026-02-09": -0.29453020773775485,
+      "2026-03-10": 0.39134743663045546,
+      "2026-04-08": 0.5983228511530397,
+      "2026-05-06": 0.35719458738326654,
+      "2026-06-04": -0.21875357347055457,
+      "2026-07-06": -0.42893081761006285,
+      "2026-08-03": -0.2875929102344197,
+      "2026-08-31": 0.25938631599008954,
+      "2026-09-29": -0.5993901276920144
+     }
+    }
+   },
+   "volscaled_readout": {
+    "inner": {
+     "mean_ic": 0.07573052733430093,
+     "n_dates": 12,
+     "n_rows": 615,
+     "ic_by_date": {
+      "2024-02-09": -0.2770135746606335,
+      "2024-03-11": -0.08950226244343891,
+      "2024-04-09": -0.029954751131221716,
+      "2024-05-07": 0.5818099547511313,
+      "2024-06-05": 0.29493212669683255,
+      "2024-07-05": -0.4300452488687783,
+      "2024-08-02": 0.37936651583710407,
+      "2024-08-30": 0.19131221719457014,
+      "2024-09-30": 0.24995475113122173,
+      "2024-10-28": -0.00623239136002732,
+      "2024-11-25": 0.26628532399897553,
+      "2024-12-24": -0.22214633313412446
+     }
+    },
+    "test": {
+     "mean_ic": 0.07254506499789516,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": -0.1683599419448476,
+      "2025-03-25": -0.31898080954684727,
+      "2025-04-23": 0.6286639984753192,
+      "2025-05-21": 0.42504288164665516,
+      "2025-06-20": 0.3863159900895749,
+      "2025-07-21": 0.3283018867924528,
+      "2025-08-18": 0.36550409757956925,
+      "2025-09-16": 0.2221841052029731,
+      "2025-10-14": 0.25069563560129593,
+      "2025-11-11": 0.045931008195159134,
+      "2025-12-10": -0.13817419477796836,
+      "2026-01-09": -0.18658280922431864,
+      "2026-02-09": -0.48084619782732985,
+      "2026-03-10": 0.2248522965504097,
+      "2026-04-08": 0.6349914236706689,
+      "2026-05-06": 0.4510386887745378,
+      "2026-06-04": -0.20007623403849817,
+      "2026-07-06": -0.33356203544882784,
+      "2026-08-03": -0.22233657327996945,
+      "2026-08-31": 0.270440251572327,
+      "2026-09-29": -0.6615971031065371
+     }
+    }
+   },
+   "grid_top5": [
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08382367170380488,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.08336150715728963,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0822933208116338,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08211076012407867,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08082458237286205,
+     "n_dates": 12,
+     "n_rows": 615
+    }
+   ],
+   "grid_all": [
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.07716070463018297,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.07653646944989896,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08082458237286205,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.08336150715728963,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.0804482199265773,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.075251572327044,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0822933208116338,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07342610774353282,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.06172955974842768,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.066849369646262,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07292837018697172,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07264150943396226,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08382367170380488,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.07210079968126581,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07279148524431543,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07302270980961326,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08211076012407867,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06958023848145932,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0781916104613108,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07308503372321351,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.06016790460741626,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06660619254958877,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07486339964142404,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.06982256182589146,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.07363854975952644,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06883434360681863,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07424072967358207,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07586527789635447,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.0744965707618316,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06785010956487093,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07836606050257548,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07169014485329692,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05929665044537408,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06655980534448903,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07544508950169326,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.06931785195936137,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.07619013062409287,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.0760011667947295,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07905005833973647,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07223199294231479,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.07791229118643103,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06762272688465808,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07457227012720909,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07300634622499218,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.05929665044537408,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.06655980534448903,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07544508950169326,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.06931785195936137,
+     "n_dates": 12,
+     "n_rows": 615
+    }
+   ]
+  },
+  "C_full": {
+   "n_features": 86,
+   "features": [
+    "fund_score",
+    "tech_score",
+    "value_score",
+    "rot_score",
+    "sent_score",
+    "vote_margin",
+    "analyst_disagreement",
+    "grade_streak",
+    "tone_guidance",
+    "tone_demand",
+    "tone_guidance_change",
+    "tone_pricing",
+    "tone_freshness",
+    "risk_pred_vol",
+    "risk_p_mdd15",
+    "risk_pred_vol_change",
+    "realized_vol_20",
+    "realized_vol_60",
+    "realized_vol_252",
+    "vol_of_vol",
+    "mom_21",
+    "mom_63",
+    "mom_252",
+    "mom_12_1",
+    "rs_vs_qqq_20",
+    "rs_vs_spy_20",
+    "dist_trendline_atr",
+    "dist_support_atr",
+    "dist_resistance_atr",
+    "room_ratio",
+    "dist_52w_high",
+    "dist_above_200d",
+    "align_50_200",
+    "ema_slope_21",
+    "ema_slope_50",
+    "hh_hl_count_60",
+    "dist_ema21_atr",
+    "bollinger_pctb",
+    "rsi_14",
+    "rev_yoy",
+    "rev_qoq",
+    "rev_accel",
+    "gross_margin",
+    "gm_change_4q",
+    "netdebt_change",
+    "share_change_yoy",
+    "capex_intensity",
+    "rpo_growth",
+    "mult_evs_rank",
+    "mult_evs_chg60",
+    "mult_evs_dev_med",
+    "mult_ps_rank",
+    "mult_ps_chg60",
+    "mult_ps_dev_med",
+    "mult_evebitda_rank",
+    "mult_evebitda_chg60",
+    "mult_evebitda_dev_med",
+    "mult_pe_rank",
+    "mult_pe_chg60",
+    "mult_pe_dev_med",
+    "mult_evarr_rank",
+    "mult_evarr_chg60",
+    "mult_evarr_dev_med",
+    "sessions_since_earnings",
+    "sessions_to_next_earnings_est",
+    "regime_qqq_dist_200d",
+    "regime_vix_level",
+    "regime_vix_change_5d",
+    "regime_breadth_above_ema50",
+    "regime_teny_change_5d",
+    "has_tone_flag",
+    "has_current_filing",
+    "earn_gap_last",
+    "earn_drift_since",
+    "subsector_rs_20",
+    "subsector_rs_63",
+    "basket_breadth",
+    "liquidity_adv20",
+    "dollar_vol_trend",
+    "si_change",
+    "si_days_to_cover",
+    "si_level",
+    "ins_net_value",
+    "ins_txn_count",
+    "ins_buyers",
+    "ins_cluster"
+   ],
+   "control": {
+    "params": {
+     "max_depth": 6,
+     "min_samples_leaf": 20,
+     "max_features": 1.0
+    },
+    "n_estimators": 400,
+    "inner": {
+     "mean_ic": 0.07848373601980703,
+     "n_dates": 12,
+     "n_rows": 615,
+     "ic_by_date": {
+      "2024-02-09": -0.30877828054298634,
+      "2024-03-11": -0.06624434389140271,
+      "2024-04-09": -0.04796380090497737,
+      "2024-05-07": 0.5643438914027148,
+      "2024-06-05": 0.5313122171945701,
+      "2024-07-05": -0.5774660633484163,
+      "2024-08-02": 0.4269683257918552,
+      "2024-08-30": 0.1634389140271493,
+      "2024-09-30": 0.2515837104072398,
+      "2024-10-28": -0.17800734226927345,
+      "2024-11-25": 0.337317510458465,
+      "2024-12-24": -0.15469990608725348
+     }
+    },
+    "test": {
+     "mean_ic": 0.029824403409309058,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": -0.21585228189001773,
+      "2025-03-25": -0.32760845024995966,
+      "2025-04-23": 0.6525252525252524,
+      "2025-05-21": 0.41787688202782536,
+      "2025-06-20": 0.13314274823708783,
+      "2025-07-21": 0.22393748808843145,
+      "2025-08-18": 0.2438345721364589,
+      "2025-09-16": -0.17171717171717168,
+      "2025-10-14": 0.27005908137983603,
+      "2025-11-11": 0.18505812845435485,
+      "2025-12-10": -0.2592338479130932,
+      "2026-01-09": -0.2192872117400419,
+      "2026-02-09": -0.39706498951781966,
+      "2026-03-10": 0.021612349914236707,
+      "2026-04-08": 0.46857251762912133,
+      "2026-05-06": 0.07909281494187155,
+      "2026-06-04": -0.11599008957499522,
+      "2026-07-06": -0.0836668572517629,
+      "2026-08-03": -0.07169811320754715,
+      "2026-08-31": 0.3803697350867161,
+      "2026-09-29": -0.5876500857632931
+     }
+    }
+   },
+   "selected": {
+    "params": {
+     "max_depth": 4,
+     "min_samples_leaf": 20,
+     "max_features": 0.1
+    },
+    "n_estimators": 800,
+    "inner": {
+     "mean_ic": 0.09628148211389054,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    "train_insample": {
+     "mean_ic": 0.4696374992617536,
+     "n_dates": 29,
+     "n_rows": 1453,
+     "ic_by_date": {
+      "2022-10-03": 0.03775510204081633,
+      "2022-10-31": 0.603469387755102,
+      "2022-11-29": -0.09193877551020407,
+      "2022-12-28": 0.7522448979591836,
+      "2023-01-27": 0.4724489795918367,
+      "2023-02-27": 0.5792857142857142,
+      "2023-03-27": 0.33153061224489794,
+      "2023-04-25": 0.6961224489795917,
+      "2023-05-23": 0.5772448979591835,
+      "2023-06-22": 0.5063265306122449,
+      "2023-07-21": 0.4640816326530612,
+      "2023-08-18": 0.3727551020408163,
+      "2023-09-18": 0.7066986794717887,
+      "2023-10-16": 0.5719567827130853,
+      "2023-11-13": 0.5728211284513806,
+      "2023-12-12": 0.5042496998799519,
+      "2024-01-11": 0.6779831932773108,
+      "2024-02-09": 0.41755656108597283,
+      "2024-03-11": 0.1733031674208145,
+      "2024-04-09": 0.45375565610859725,
+      "2024-05-07": 0.7531221719457013,
+      "2024-06-05": 0.6294117647058823,
+      "2024-07-05": -0.03846153846153846,
+      "2024-08-02": 0.7022624434389141,
+      "2024-08-30": 0.5095927601809954,
+      "2024-09-30": 0.47303167420814474,
+      "2024-10-28": 0.22154870656535475,
+      "2024-11-25": 0.5868692905318875,
+      "2024-12-24": 0.402458806454367
+     }
+    },
+    "test": {
+     "mean_ic": 0.041248828041280855,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": -0.18988872762457668,
+      "2025-03-25": -0.3870343492985002,
+      "2025-04-23": 0.7149609300552695,
+      "2025-05-21": 0.3841814370116256,
+      "2025-06-20": 0.2545073375262054,
+      "2025-07-21": 0.3737373737373737,
+      "2025-08-18": 0.2352201257861635,
+      "2025-09-16": 0.04196683819325328,
+      "2025-10-14": 0.23095101963026488,
+      "2025-11-11": 0.08031255955784257,
+      "2025-12-10": -0.3452258433390508,
+      "2026-01-09": -0.14678864112826376,
+      "2026-02-09": -0.4195540308747856,
+      "2026-03-10": 0.08549647417571944,
+      "2026-04-08": 0.5885648942252715,
+      "2026-05-06": 0.30177244139508286,
+      "2026-06-04": -0.195578425767105,
+      "2026-07-06": -0.29239565465980555,
+      "2026-08-03": -0.17537640556508477,
+      "2026-08-31": 0.3979035639412997,
+      "2026-09-29": -0.6715075281113015
+     }
+    }
+   },
+   "volscaled_readout": {
+    "inner": {
+     "mean_ic": 0.11678135405105435,
+     "n_dates": 12,
+     "n_rows": 615,
+     "ic_by_date": {
+      "2024-02-09": -0.24036199095022623,
+      "2024-03-11": -0.04253393665158371,
+      "2024-04-09": 0.14452488687782805,
+      "2024-05-07": 0.5685972850678732,
+      "2024-06-05": 0.4589140271493212,
+      "2024-07-05": -0.508868778280543,
+      "2024-08-02": 0.40823529411764703,
+      "2024-08-30": 0.3038914027149321,
+      "2024-09-30": 0.203710407239819,
+      "2024-10-28": -0.14496713053871768,
+      "2024-11-25": 0.38077349953043627,
+      "2024-12-24": -0.13053871766413386
+     }
+    },
+    "test": {
+     "mean_ic": 0.05897324199210989,
+     "n_dates": 21,
+     "n_rows": 1132,
+     "ic_by_date": {
+      "2025-02-25": -0.1990001612643122,
+      "2025-03-25": -0.23326882760845025,
+      "2025-04-23": 0.7083285687059271,
+      "2025-05-21": 0.3818181818181818,
+      "2025-06-20": 0.288965122927387,
+      "2025-07-21": 0.44890413569658844,
+      "2025-08-18": 0.2156279778921288,
+      "2025-09-16": 0.21898227558604913,
+      "2025-10-14": 0.14976176862969315,
+      "2025-11-11": 0.15486944920907184,
+      "2025-12-10": -0.2526014865637507,
+      "2026-01-09": -0.2070135315418334,
+      "2026-02-09": -0.5206403659233848,
+      "2026-03-10": 0.02710120068610634,
+      "2026-04-08": 0.6988755479321516,
+      "2026-05-06": 0.33478178006479886,
+      "2026-06-04": -0.2403278063655422,
+      "2026-07-06": -0.26434152849247183,
+      "2026-08-03": -0.1644749380598437,
+      "2026-08-31": 0.3594053744997141,
+      "2026-09-29": -0.6673146559939013
+     }
+    }
+   },
+   "grid_top5": [
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.09628148211389054,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.09549389567147615,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.09547724750277468,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.0901691852357779,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08898204274452885,
+     "n_dates": 12,
+     "n_rows": 615
+    }
+   ],
+   "grid_all": [
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08740928882438315,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.07670167050855177,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.07129756111443127,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07286277355644726,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.09628148211389054,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.0855920771792026,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08076282762742251,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07853652636671504,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08806852784655224,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.08843677964654657,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0818160733088591,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 4,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.08396738666438998,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08795270212584307,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.0901691852357779,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08368365633626457,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.0830137454110817,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08811150004268763,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.07931585987079882,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08482554995873531,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07135732377130823,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08783445744045078,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.08794459147955265,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08489996869575116,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.0848588462961382,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08806255158086458,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.09547724750277468,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08425709325820313,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07874541108170408,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08898204274452885,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.08614843905631919,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08591835282734284,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07220865704772476,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08654899114943508,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.08783701869717404,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08522482142348958,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.08384345029739036,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08017729588206836,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.09549389567147615,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.0805503856114289,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.0795135035146134,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08889254105125359,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.0790371097640798,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08171177324340478,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.07679074532570647,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.1
+     },
+     "inner_ic": 0.08654899114943508,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.3
+     },
+     "inner_ic": 0.08783701869717404,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 0.5
+     },
+     "inner_ic": 0.08522482142348958,
+     "n_dates": 12,
+     "n_rows": 615
+    },
+    {
+     "params": {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "max_features": 1.0
+     },
+     "inner_ic": 0.08384345029739036,
+     "n_dates": 12,
+     "n_rows": 615
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "best_arm_by_inner": "C_full",
+  "best_inner_ic": 0.09628148211389054,
+  "votes_inner_ic": -0.020804029422616093,
+  "bar_i_inner_beats_votes": true,
+  "best_reference_test_ic": 0.041248828041280855,
+  "bar_ii_reference_test_ge_0.060": false,
+  "verdict": "FAIL \u2014 ranker line stays closed"
+ },
+ "runtime_secs": 415.9
+}

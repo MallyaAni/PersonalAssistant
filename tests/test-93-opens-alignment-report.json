@@ -1,0 +1,618 @@
+{
+ "IREN": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999460184349,
+  "basis_ratio_max": 1.0000000537281306,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "QQQ": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999432747787,
+  "basis_ratio_max": 1.0000000552219008,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "WULF": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 88,
+  "basis_ratio_min": 0.992555809080157,
+  "basis_ratio_max": 1.0079944096466795,
+  "validation_violations": 1,
+  "violation_dates": [
+   "2023-01-03"
+  ],
+  "fallback_dates_open_out_of_range": [
+   "2023-01-03"
+  ]
+ },
+ "CIFR": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9995147997982462,
+  "basis_ratio_max": 1.0008340681265353,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CORZ": {
+  "status": "OK",
+  "days": 723,
+  "dates_without_any_open": 0,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999443786547,
+  "basis_ratio_max": 1.0000000570777647,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "APLD": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 118,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999435208301,
+  "basis_ratio_max": 1.0000000570777647,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "NBIS": {
+  "status": "OK",
+  "days": 536,
+  "dates_without_any_open": 0,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999483500669,
+  "basis_ratio_max": 1.0000000564182618,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CRWV": {
+  "status": "OK",
+  "days": 428,
+  "dates_without_any_open": 0,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.999999947090813,
+  "basis_ratio_max": 1.000000050781841,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "MSFT": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999481214142,
+  "basis_ratio_max": 1.0000156494021983,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "AAPL": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999434117379,
+  "basis_ratio_max": 1.000028795244123,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "ANET": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999435752186,
+  "basis_ratio_max": 1.0000000564182618,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "SNPS": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999456176214,
+  "basis_ratio_max": 1.0000130083385514,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CDNS": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999442728543,
+  "basis_ratio_max": 1.0000335766022712,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "GOOGL": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999446936588,
+  "basis_ratio_max": 1.000038947802425,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "META": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999434663367,
+  "basis_ratio_max": 1.0000206424857787,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "TSM": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999451081559,
+  "basis_ratio_max": 1.0000000567460972,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "ETN": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999472337542,
+  "basis_ratio_max": 1.0000000517356697,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "COHR": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999435208301,
+  "basis_ratio_max": 1.0001348295156502,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "AMD": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999433022236,
+  "basis_ratio_max": 1.000052028094256,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "AVGO": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999446103622,
+  "basis_ratio_max": 1.0000364976823972,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "NVDA": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999430819183,
+  "basis_ratio_max": 1.0000358584554536,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "MU": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999438321399,
+  "basis_ratio_max": 1.0000489692674905,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "STX": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999665089667534,
+  "basis_ratio_max": 1.0000979966970533,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "WDC": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 599,
+  "basis_ratio_min": 0.987095927993279,
+  "basis_ratio_max": 1.000076688196015,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "SNDK": {
+  "status": "OK",
+  "days": 458,
+  "dates_without_any_open": 0,
+  "basis_ne_1_days": 435,
+  "basis_ratio_min": 0.9999994875255127,
+  "basis_ratio_max": 8.00010720464344,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "LRCX": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999910822617384,
+  "basis_ratio_max": 1.0000264663863843,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "ASML": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999451466967,
+  "basis_ratio_max": 1.00000683609112,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "PLTR": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999437377572,
+  "basis_ratio_max": 1.0000000570777647,
+  "validation_violations": 1,
+  "violation_dates": [
+   "2023-01-24"
+  ],
+  "fallback_dates_open_out_of_range": [
+   "2023-01-24"
+  ]
+ },
+ "ORCL": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999442198031,
+  "basis_ratio_max": 1.0000000570222178,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "AMAT": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999455164862,
+  "basis_ratio_max": 1.0000531001001178,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "KLAC": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999441002864,
+  "basis_ratio_max": 1.000004349651906,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CRDO": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 171,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999443786547,
+  "basis_ratio_max": 1.0000000570777647,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CLS": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 3,
+  "basis_ratio_min": 0.9666915139893973,
+  "basis_ratio_max": 1.000000056856224,
+  "validation_violations": 1,
+  "violation_dates": [
+   "2024-05-17"
+  ],
+  "fallback_dates_open_out_of_range": [
+   "2024-05-17"
+  ]
+ },
+ "KO": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999458187694,
+  "basis_ratio_max": 1.0000000533368683,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "PG": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999476579807,
+  "basis_ratio_max": 1.0000000536297777,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "JNJ": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 1,
+  "basis_ratio_min": 0.9999999435208301,
+  "basis_ratio_max": 1.0081495023241231,
+  "validation_violations": 2,
+  "violation_dates": [
+   "2023-01-24",
+   "2023-08-23"
+  ],
+  "fallback_dates_open_out_of_range": [
+   "2023-01-24",
+   "2023-08-23"
+  ]
+ },
+ "NEE": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999439530245,
+  "basis_ratio_max": 1.0000000547318693,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "HD": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999481673065,
+  "basis_ratio_max": 1.0000000517813903,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "WMT": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999992063985116,
+  "basis_ratio_max": 1.0000007755826406,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "GE": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 375,
+  "basis_ratio_min": 0.9657350934798689,
+  "basis_ratio_max": 1.0000000569114476,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "COST": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999431647331,
+  "basis_ratio_max": 1.0000055649090114,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "LIN": {
+  "status": "OK",
+  "days": 948,
+  "dates_without_any_open": 291,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999429155625,
+  "basis_ratio_max": 1.0000104269959122,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "LLY": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999448368465,
+  "basis_ratio_max": 1.0000000566911935,
+  "validation_violations": 1,
+  "violation_dates": [
+   "2023-01-24"
+  ],
+  "fallback_dates_open_out_of_range": [
+   "2023-01-24"
+  ]
+ },
+ "SCHD": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9993558997309342,
+  "basis_ratio_max": 1.0000014852150412,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "JPM": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999439530245,
+  "basis_ratio_max": 1.000000055143945,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "UNH": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999431922845,
+  "basis_ratio_max": 1.000000056336894,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "SLB": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999443786547,
+  "basis_ratio_max": 1.0000000553523183,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "COP": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999430819183,
+  "basis_ratio_max": 1.0000000553523183,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "EOG": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999429711224,
+  "basis_ratio_max": 1.000000056856224,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CVX": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999464133834,
+  "basis_ratio_max": 1.0000000541251755,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "XOM": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999504048026,
+  "basis_ratio_max": 1.0000000514630323,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "CAT": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999431371549,
+  "basis_ratio_max": 1.0000000528795825,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "XLE": {
+  "status": "OK",
+  "days": 1051,
+  "dates_without_any_open": 188,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999481714746,
+  "basis_ratio_max": 1.0000000537281306,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ },
+ "ARM": {
+  "status": "OK",
+  "days": 813,
+  "dates_without_any_open": 0,
+  "basis_ne_1_days": 0,
+  "basis_ratio_min": 0.9999999444840539,
+  "basis_ratio_max": 1.0000000564182618,
+  "validation_violations": 0,
+  "violation_dates": [],
+  "fallback_dates_open_out_of_range": []
+ }
+}

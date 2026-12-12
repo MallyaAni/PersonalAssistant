@@ -1,0 +1,374 @@
+{
+  "test": 35,
+  "design": "test #33 plain hybrid + vol scaling on volatile leg only",
+  "target_vol": 0.4,
+  "floor": 0.25,
+  "cap": 1.0,
+  "vol_window_sessions": 20,
+  "price_only": true,
+  "window": [
+    "2022-10-03",
+    "2026-11-06"
+  ],
+  "benchmarks": {
+    "SPY": {
+      "overall": {
+        "total": 1.1124174450005206,
+        "sharpe": 1.242136182435465,
+        "maxDD": -0.18755220835437258,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.32224946060720927,
+        "sharpe": 1.4876932202596291,
+        "maxDD": -0.09974311897076638,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.4557820152213823,
+        "sharpe": 1.3224430547512807,
+        "maxDD": -0.18755220835437236,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.0974127384508281,
+        "sharpe": 0.734234677241198,
+        "maxDD": -0.08884972983911399,
+        "n": 260
+      },
+      "tune": {
+        "total": 0.6513105826722219,
+        "sharpe": 1.6110942155834165,
+        "maxDD": -0.09974311897076638,
+        "n": 564
+      },
+      "test": {
+        "total": 0.2792369086511406,
+        "sharpe": 0.8671100688040793,
+        "maxDD": -0.1875522083543727,
+        "n": 464
+      }
+    },
+    "QQQ": {
+      "overall": {
+        "total": 1.4560689364528487,
+        "sharpe": 1.1417958109305226,
+        "maxDD": -0.22768301939488944,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.511119440522499,
+        "sharpe": 1.6681731744212704,
+        "maxDD": -0.11234248606185493,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.5215685669709809,
+        "sharpe": 1.1959561074096203,
+        "maxDD": -0.22768301939488944,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.06819423957427917,
+        "sharpe": 0.4077319606249684,
+        "maxDD": -0.1482373553070402,
+        "n": 260
+      },
+      "tune": {
+        "total": 0.8976377664905502,
+        "sharpe": 1.537104217397027,
+        "maxDD": -0.13557738528670726,
+        "n": 564
+      },
+      "test": {
+        "total": 0.29427701104149384,
+        "sharpe": 0.7273095425064359,
+        "maxDD": -0.22768301939488955,
+        "n": 464
+      }
+    }
+  },
+  "control_reproduction": {
+    "expected_total": 10.178,
+    "got_total": 10.178131714641543,
+    "expected_maxDD": -0.362,
+    "got_maxDD": -0.3621302328330145,
+    "expected_sharpe": 1.43,
+    "got_sharpe": 1.432953441054721,
+    "reproduces": true
+  },
+  "control_plain_hybrid": {
+    "overall": {
+      "total": 10.178131714641543,
+      "sharpe": 1.432953441054721,
+      "maxDD": -0.3621302328330145,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.393832205150078,
+      "sharpe": 1.6700288941639978,
+      "maxDD": -0.3621302328330145,
+      "n": 312
+    },
+    "G2": {
+      "total": 4.532207258536765,
+      "sharpe": 2.016591788193475,
+      "maxDD": -0.3336070903253219,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.1559327008746454,
+      "sharpe": -0.18412212910001127,
+      "maxDD": -0.27861682408336474,
+      "n": 260
+    },
+    "tune": {
+      "total": 5.744575818500284,
+      "sharpe": 1.901607118353504,
+      "maxDD": -0.3621302328330145,
+      "n": 564
+    },
+    "test": {
+      "total": 0.657351331714602,
+      "sharpe": 0.813364446011348,
+      "maxDD": -0.3336070903253223,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "control_diagnostics": {
+    "days_total": 1028,
+    "days_vol": 374,
+    "days_index": 654,
+    "switches": 330,
+    "whipsaws_within_2d": 228,
+    "median_stint_days": 2.0,
+    "riskon_hit_rate": 0.5828877005347594,
+    "riskon_mean_excess": 0.01159330229394696
+  },
+  "control_dd_anatomy": {
+    "label": "plain hybrid (control)",
+    "peak_date": "2023-07-13",
+    "trough_date": "2023-11-13",
+    "depth": -0.3621302328330145,
+    "recovery_date": "2023-12-22",
+    "basket_cum_over_episode": -0.5234938222529752,
+    "qqq_cum_over_episode": -0.003676566131339376,
+    "days_in_episode": 87
+  },
+  "primary_scaled": {
+    "overall": {
+      "total": 6.4430164822786935,
+      "sharpe": 1.6042788661653764,
+      "maxDD": -0.2845096613436662,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.107968478193567,
+      "sharpe": 1.971114960861,
+      "maxDD": -0.22080757804123885,
+      "n": 312
+    },
+    "G2": {
+      "total": 2.629730691539385,
+      "sharpe": 2.1151359002437697,
+      "maxDD": -0.28450966134366595,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.027229336678335603,
+      "sharpe": 0.06385222957376835,
+      "maxDD": -0.19551941688187024,
+      "n": 260
+    },
+    "tune": {
+      "total": 3.474985612626842,
+      "sharpe": 2.1643123183664508,
+      "maxDD": -0.22080757804123885,
+      "n": 564
+    },
+    "test": {
+      "total": 0.6632492540930441,
+      "sharpe": 0.9581595387784984,
+      "maxDD": -0.2845096613436662,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "primary_diagnostics": {
+    "days_total": 1028,
+    "days_vol": 374,
+    "days_index": 654,
+    "switches": 330,
+    "whipsaws_within_2d": 228,
+    "median_stint_days": 2.0,
+    "riskon_hit_rate": 0.5828877005347594,
+    "riskon_mean_excess": 0.01159330229394696
+  },
+  "sizing": {
+    "target_vol": 0.4,
+    "floor": 0.25,
+    "w_mean_riskon": 0.5489489131618842,
+    "w_median_riskon": 0.5315927698140162,
+    "w_min_riskon": 0.3065229665000269,
+    "w_max_riskon": 0.9498034244430432,
+    "share_riskon_at_cap": 0.0,
+    "share_riskon_at_floor": 0.0,
+    "avg_basket_exposure_all_days": 0.19971487696745593,
+    "mean_abs_daily_weight_change": 0.17503638117708056,
+    "n_days_weight_changed": 539
+  },
+  "sensitivity_best_month_removed": {
+    "month": "2023-12",
+    "month_log_contrib": 0.2736797761315199,
+    "overall_after": {
+      "total": 4.660976657799949,
+      "sharpe": 1.4334296723397117,
+      "maxDD": -0.28450966134366595,
+      "n": 1008
+    },
+    "gate_after": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "primary_dd_anatomy": {
+    "label": "vol-scaled hybrid (primary)",
+    "peak_date": "2025-01-22",
+    "trough_date": "2025-04-08",
+    "depth": -0.2845096613436662,
+    "recovery_date": "2025-05-16",
+    "basket_cum_over_episode": -0.5242441065582086,
+    "qqq_cum_over_episode": -0.2160438517649692,
+    "days_in_episode": 54,
+    "w_at_peak_day": 0.6250914409833982,
+    "trailing_vol_at_peak": 0.6399063781304016,
+    "trailing_vol_at_trough": 1.0720928600240274,
+    "w_mean_riskon_in_episode": 0.40424369653470005,
+    "w_min_riskon_in_episode": 0.34204440602972036,
+    "riskon_days_in_episode": 13,
+    "w_last_riskon_before_peak": 0.6250914409833982,
+    "trailing_vol_last_riskon_before_peak": 0.6399063781304016
+  },
+  "tradeoff_vs_plain": {
+    "plain_total": 10.178131714641543,
+    "scaled_total": 6.4430164822786935,
+    "plain_maxDD": -0.3621302328330145,
+    "scaled_maxDD": -0.2845096613436662,
+    "plain_sharpe": 1.432953441054721,
+    "scaled_sharpe": 1.6042788661653764,
+    "drawdown_removed_pp": 7.762057148934831,
+    "return_surrendered_pp": 373.5115232362849,
+    "return_pp_per_dd_pp": 48.120171762396915
+  },
+  "robustness": {
+    "target_30pct": {
+      "target_vol": 0.3,
+      "overall": {
+        "total": 4.758213762570426,
+        "sharpe": 1.5901777859169985,
+        "maxDD": -0.26752325277182243,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "G1": {
+        "total": 0.9513263746539635,
+        "sharpe": 1.997225358302199,
+        "maxDD": -0.19025126300608886,
+        "n": 312
+      },
+      "G2": {
+        "total": 1.9556687025087682,
+        "sharpe": 2.0615382256674835,
+        "maxDD": -0.2675232527718222,
+        "n": 456
+      },
+      "G3": {
+        "total": -0.0016056476201228298,
+        "sharpe": 0.13038575873459624,
+        "maxDD": -0.16742502728430453,
+        "n": 260
+      },
+      "w_mean_riskon": 0.412021093912542
+    },
+    "target_50pct": {
+      "target_vol": 0.5,
+      "overall": {
+        "total": 8.212554672798012,
+        "sharpe": 1.591368843590943,
+        "maxDD": -0.3014011724314348,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "G1": {
+        "total": 1.265878401463619,
+        "sharpe": 1.927992260897829,
+        "maxDD": -0.264070200427583,
+        "n": 312
+      },
+      "G2": {
+        "total": 3.301364580968288,
+        "sharpe": 2.1282885631082418,
+        "maxDD": -0.3014011724314348,
+        "n": 456
+      },
+      "G3": {
+        "total": -0.054770594312173904,
+        "sharpe": 0.008440379212972873,
+        "maxDD": -0.22988169587897522,
+        "n": 260
+      },
+      "w_mean_riskon": 0.6826688525838692
+    }
+  },
+  "robustness_neighbours_pass": 0,
+  "robustness_bar": "both neighbours (30%, 50%) pass for a robust pass",
+  "cross_episode_anatomy": {
+    "episode_2023_plain_worst": {
+      "peak": "2023-07-13",
+      "trough": "2023-11-13",
+      "plain_ret_over_episode": -0.362,
+      "scaled_ret_over_episode": -0.215,
+      "note": "Basket-driven episode (basket -52.3%, QQQ -0.4%): scaling cut the loss by ~14.7pp \u2014 it worked where trailing vol had time to register and the index leg was flat."
+    },
+    "episode_2025_scaled_worst": {
+      "peak": "2025-01-22",
+      "trough": "2025-04-08",
+      "plain_ret_over_episode": -0.334,
+      "scaled_ret_over_episode": -0.285,
+      "note": "Index-led episode (QQQ -21.6%, basket -52.4%, only 13 of 54 days risk-on): scaling gained only ~4.9pp. The account sits in QQQ on risk-off days, so the index leg's own crash sets a floor under the drawdown that basket sizing cannot go below."
+    }
+  }
+}

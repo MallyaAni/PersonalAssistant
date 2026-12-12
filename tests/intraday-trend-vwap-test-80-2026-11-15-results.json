@@ -1,0 +1,131 @@
+{
+  "test": 80,
+  "kind": "BACKTEST on the #77/#78 window (hypothesis partly formed from this era's tape)",
+  "run_date": "2026-11-15",
+  "follows": [
+    77,
+    78,
+    79
+  ],
+  "baseline_77_unconditional_hold_rate": 0.551,
+  "reconciliation": {
+    "total_touches": 512,
+    "overall_hold_rate": 0.5508
+  },
+  "claim_cell_counter_extended": {
+    "n": 201,
+    "hold_rate": 0.4826
+  },
+  "with_trend_all": {
+    "n": 167,
+    "hold_rate": 0.6108
+  },
+  "counter_trend_unextended": {
+    "n": 40,
+    "hold_rate": 0.8
+  },
+  "counter_trend_all": {
+    "n": 241,
+    "hold_rate": 0.5353
+  },
+  "with_trend_extended": {
+    "n": 116,
+    "hold_rate": 0.5431
+  },
+  "with_trend_unextended": {
+    "n": 51,
+    "hold_rate": 0.7647
+  },
+  "flat_trend_all": {
+    "n": 104,
+    "hold_rate": 0.4904
+  },
+  "gap_claim_vs_with_pp": 12.82,
+  "leg_ii_claim_below_counter_unextended": true,
+  "grid_trend_x_direction_x_extension": {
+    "UP_up_extended": {
+      "n": 36,
+      "hold_rate": 0.6111
+    },
+    "UP_up_unextended": {
+      "n": 13,
+      "hold_rate": 0.6923
+    },
+    "UP_down_extended": {
+      "n": 80,
+      "hold_rate": 0.55
+    },
+    "UP_down_unextended": {
+      "n": 17,
+      "hold_rate": 0.7059
+    },
+    "DOWN_up_extended": {
+      "n": 121,
+      "hold_rate": 0.438
+    },
+    "DOWN_up_unextended": {
+      "n": 23,
+      "hold_rate": 0.8696
+    },
+    "DOWN_down_extended": {
+      "n": 80,
+      "hold_rate": 0.5125
+    },
+    "DOWN_down_unextended": {
+      "n": 38,
+      "hold_rate": 0.7895
+    },
+    "FLAT_up_extended": {
+      "n": 49,
+      "hold_rate": 0.3878
+    },
+    "FLAT_up_unextended": {
+      "n": 7,
+      "hold_rate": 0.7143
+    },
+    "FLAT_down_extended": {
+      "n": 39,
+      "hold_rate": 0.4615
+    },
+    "FLAT_down_unextended": {
+      "n": 9,
+      "hold_rate": 1.0
+    }
+  },
+  "intraday_trend_secondary_descriptive": {
+    "all_rising": {
+      "n": 115,
+      "hold_rate": 0.3913
+    },
+    "claim_rising": {
+      "n": 70,
+      "hold_rate": 0.3571
+    },
+    "all_falling": {
+      "n": 112,
+      "hold_rate": 0.5179
+    },
+    "claim_falling": {
+      "n": 39,
+      "hold_rate": 0.6154
+    },
+    "all_flat": {
+      "n": 285,
+      "hold_rate": 0.6281
+    },
+    "claim_flat": {
+      "n": 92,
+      "hold_rate": 0.5217
+    },
+    "all_unknown": {
+      "n": 0,
+      "hold_rate": null
+    },
+    "claim_unknown": {
+      "n": 0,
+      "hold_rate": null
+    }
+  },
+  "verdict": "SUPPORTED",
+  "verdict_reason": "claim cell holds 12.82pp below with-trend (>= 10pp bar) and below counter-trend un-extended"
+}

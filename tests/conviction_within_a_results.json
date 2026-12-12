@@ -1,0 +1,270 @@
+{
+ "H2": {
+  "id": "H2",
+  "label": "Equal weights, value 1, veto on (no-sentiment)",
+  "n_resets_in_window": 51,
+  "first_reset": "2022-10-03",
+  "last_reset": "2026-09-29",
+  "note": "Final reset(s) with i+20 beyond data end are excluded (incomplete 20-session forward window).",
+  "conviction_ties_within_A_sets": 0,
+  "overall": {
+   "rank1": {
+    "n": 51,
+    "mean": 0.05496049754610927,
+    "median": 0.02438662752975196,
+    "win": 0.6274509803921569
+   },
+   "rank2": {
+    "n": 50,
+    "mean": 0.05932732454456723,
+    "median": 0.026480853961176387,
+    "win": 0.66
+   },
+   "rank3": {
+    "n": 47,
+    "mean": 0.013728274287881214,
+    "median": -0.0100457226021613,
+    "win": 0.46808510638297873
+   },
+   "rank4plus": {
+    "n": 99,
+    "mean": 0.02490855141658601,
+    "median": 0.020640215953417806,
+    "win": 0.5757575757575758
+   },
+   "rank2plus": {
+    "n": 196,
+    "mean": 0.03100786586224895,
+    "median": 0.018216119304794165,
+    "win": 0.5714285714285714
+   },
+   "all_A": {
+    "n": 247,
+    "mean": 0.03595355094677072,
+    "median": 0.019496335249108876,
+    "win": 0.582995951417004
+   }
+  },
+  "test": {
+   "rank1": {
+    "n": 22,
+    "mean": 0.0923730862731146,
+    "median": 0.08811468281827917,
+    "win": 0.7272727272727273
+   },
+   "rank2": {
+    "n": 21,
+    "mean": 0.1271789891363975,
+    "median": 0.07530038001497119,
+    "win": 0.7619047619047619
+   },
+   "rank3": {
+    "n": 19,
+    "mean": 0.029089631334927694,
+    "median": -0.017322320508034283,
+    "win": 0.42105263157894735
+   },
+   "rank4plus": {
+    "n": 36,
+    "mean": 0.03774890680114259,
+    "median": 0.02300073855797191,
+    "win": 0.5555555555555556
+   },
+   "rank2plus": {
+    "n": 76,
+    "mean": 0.06029503173775142,
+    "median": 0.02300073855797191,
+    "win": 0.5789473684210527
+   },
+   "all_A": {
+    "n": 98,
+    "mean": 0.06749622765385335,
+    "median": 0.03026983757831192,
+    "win": 0.6122448979591837
+   }
+  },
+  "a_count_overall": {
+   "n_resets": 51,
+   "n_0A": 0,
+   "n_1A": 1,
+   "n_2A": 3,
+   "n_3plusA": 47,
+   "mean_A_per_reset": 4.8431372549019605,
+   "max_A": 8
+  },
+  "a_count_test": {
+   "n_resets": 22,
+   "n_0A": 0,
+   "n_1A": 1,
+   "n_2A": 2,
+   "n_3plusA": 19,
+   "mean_A_per_reset": 4.454545454545454,
+   "max_A": 7
+  },
+  "conv_gap_overall": {
+   "n_resets_with_2plus_A": 50,
+   "mean_gap_rank1_rank2": 0.4024864673280015,
+   "median_gap": 0.402791031452862
+  },
+  "conv_gap_test": {
+   "n_resets_with_2plus_A": 21,
+   "mean_gap_rank1_rank2": 0.45054346410253304,
+   "median_gap": 0.4778560759007475
+  },
+  "spearman_overall": {
+   "n": 247,
+   "rho": 0.10329704020912665,
+   "p": 0.10533098594841818
+  },
+  "spearman_test": {
+   "n": 98,
+   "rho": 0.31772596573774775,
+   "p": 0.001432579959951239
+  },
+  "verdict": {
+   "PASS": false,
+   "overall": {
+    "holds": false,
+    "reason": "rank1-rank2 gap -0.44pp < 1pp"
+   },
+   "test": {
+    "holds": false,
+    "reason": "rank1-rank2 gap -3.48pp < 1pp"
+   }
+  }
+ },
+ "H1": {
+  "id": "H1",
+  "label": "Value 3, veto on (no-sentiment)",
+  "n_resets_in_window": 51,
+  "first_reset": "2022-10-03",
+  "last_reset": "2026-09-29",
+  "note": "Final reset(s) with i+20 beyond data end are excluded (incomplete 20-session forward window).",
+  "conviction_ties_within_A_sets": 0,
+  "overall": {
+   "rank1": {
+    "n": 49,
+    "mean": 0.05386425938891279,
+    "median": 0.02858186822781561,
+    "win": 0.6530612244897959
+   },
+   "rank2": {
+    "n": 43,
+    "mean": 0.03737150798944339,
+    "median": 0.02505771657229028,
+    "win": 0.5813953488372093
+   },
+   "rank3": {
+    "n": 27,
+    "mean": 0.054064258779652694,
+    "median": 0.05050020318048687,
+    "win": 0.6296296296296297
+   },
+   "rank4plus": {
+    "n": 23,
+    "mean": 0.0006552390617812981,
+    "median": -0.010017741610580666,
+    "win": 0.4782608695652174
+   },
+   "rank2plus": {
+    "n": 93,
+    "mean": 0.03313742289266299,
+    "median": 0.02505771657229028,
+    "win": 0.5698924731182796
+   },
+   "all_A": {
+    "n": 142,
+    "mean": 0.04028964112024215,
+    "median": 0.026819792400052944,
+    "win": 0.5985915492957746
+   }
+  },
+  "test": {
+   "rank1": {
+    "n": 20,
+    "mean": 0.10330401487466119,
+    "median": 0.07901804449298833,
+    "win": 0.75
+   },
+   "rank2": {
+    "n": 17,
+    "mean": 0.06167892854434658,
+    "median": 0.029313968588723816,
+    "win": 0.5882352941176471
+   },
+   "rank3": {
+    "n": 10,
+    "mean": 0.09039350309417402,
+    "median": 0.06329699149630508,
+    "win": 0.6
+   },
+   "rank4plus": {
+    "n": 6,
+    "mean": 0.009843656972800022,
+    "median": -0.003956421001291233,
+    "win": 0.5
+   },
+   "rank2plus": {
+    "n": 33,
+    "mean": 0.06095571994037673,
+    "median": 0.029313968588723816,
+    "win": 0.5757575757575758
+   },
+   "all_A": {
+    "n": 53,
+    "mean": 0.07693620859482371,
+    "median": 0.04521073792174346,
+    "win": 0.6415094339622641
+   }
+  },
+  "a_count_overall": {
+   "n_resets": 51,
+   "n_0A": 2,
+   "n_1A": 6,
+   "n_2A": 16,
+   "n_3plusA": 27,
+   "mean_A_per_reset": 2.784313725490196,
+   "max_A": 6
+  },
+  "a_count_test": {
+   "n_resets": 22,
+   "n_0A": 2,
+   "n_1A": 3,
+   "n_2A": 7,
+   "n_3plusA": 10,
+   "mean_A_per_reset": 2.409090909090909,
+   "max_A": 4
+  },
+  "conv_gap_overall": {
+   "n_resets_with_2plus_A": 43,
+   "mean_gap_rank1_rank2": 0.4615591324294206,
+   "median_gap": 0.33884420001096416
+  },
+  "conv_gap_test": {
+   "n_resets_with_2plus_A": 17,
+   "mean_gap_rank1_rank2": 0.5843654766440837,
+   "median_gap": 0.46340784108263744
+  },
+  "spearman_overall": {
+   "n": 142,
+   "rho": 0.08198603913317729,
+   "p": 0.33205878306077596
+  },
+  "spearman_test": {
+   "n": 53,
+   "rho": 0.23802612481857766,
+   "p": 0.08610718498185092
+  },
+  "verdict": {
+   "PASS": false,
+   "overall": {
+    "holds": false,
+    "reason": "rank2-rank3 gap -1.67pp <= 0"
+   },
+   "test": {
+    "holds": false,
+    "reason": "rank2-rank3 gap -2.87pp <= 0"
+   }
+  }
+ }
+}

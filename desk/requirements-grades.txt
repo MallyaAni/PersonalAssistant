@@ -1,0 +1,47 @@
+# Dedicated environment for the grades / paper-track jobs
+# (grades-snapshot-refresh-am/pm, h3-paper-trading-update,
+#  c5v3-paper-trading-update, challenger-paper-trading-update).
+# Rebuild after a VM replacement with:
+#   /usr/bin/python3 -m venv .venv-grades
+#   .venv-grades/bin/python -m pip install -r requirements-grades.txt
+# Versions mirror the environment the scripts were verified under
+# (formerly the borrowed forward-tracking/.venv-armb, yfinance 1.8.0).
+# Direct requirements; pip resolves yfinance's dependencies
+# (peewee, curl_cffi, beautifulsoup4, platformdirs, protobuf,
+# websockets, multitasking, frozendict, pytz) at install time.
+yfinance==1.8.0
+pandas==2.1.4
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.9.1
+requests==2.31.0
+
+# Resolved dependency set at creation (2026-11-27, pip freeze of .venv-grades):
+# beautifulsoup4==4.15.0
+# certifi==2026.11.20
+# cffi==2.1.1
+# charset-normalizer==3.5.3
+# cloudpickle==3.1.3
+# curl_cffi==0.17.0
+# idna==3.20
+# joblib==1.6.0
+# lxml==6.2.0
+# narwhals==2.29.0
+# numpy==1.26.4
+# pandas==2.1.4
+# peewee==4.5.3
+# platformdirs==4.14.9
+# protobuf==7.36.2
+# pycparser==3.12
+# python-dateutil==4.0.0
+# pytz==2026.6
+# requests==2.31.0
+# scikit-learn==1.9.1
+# scipy==1.11.4
+# soupsieve==4.1.3
+# threadpoolctl==3.8.0
+# typing_extensions==4.16.0
+# tzdata==2026.6
+# urllib3==2.8.0
+# websockets==17.4
+# yfinance==1.8.0

@@ -1,0 +1,2045 @@
+{
+ "generated_at": "2026-11-10T01:35:14.287538+00:00",
+ "method": "zones v2 candidate (test #39, pre-registered 2026-11-09): daily fractal pivots (5-bar) over the trailing 252 sessions + weekly fractal pivots (5-bar) for older structure + provisional unconfirmed pivots (flagged), full available daily history (cap ~5y; IREN from its 2021 listing), greedy seed clustering at 0.75x ATR(14), nearest-3 keep rule as v1. CANDIDATE ONLY \u2014 not wired into any decision surface.",
+ "tickers": {
+  "IREN": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1248,
+    "span": [
+     "2021-11-17",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 21.64,
+   "atr14": 2.84,
+   "cluster_width": 2.13,
+   "support_zones": [
+    {
+     "lo": 17.16,
+     "hi": 17.16,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 8.55,
+     "hi": 8.55,
+     "touches": 1,
+     "last_touch": "2022-01-24",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 5.12,
+     "hi": 6.03,
+     "touches": 2,
+     "last_touch": "2025-04-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 28.88,
+     "hi": 28.88,
+     "touches": 1,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 42.24,
+     "hi": 45.54,
+     "touches": 5,
+     "last_touch": "2026-08-04",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 47.25,
+     "hi": 49.37,
+     "touches": 5,
+     "last_touch": "2026-09-23",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "QQQ": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 656.1,
+   "atr14": 16.61,
+   "cluster_width": 12.46,
+   "support_zones": [
+    {
+     "lo": 647.05,
+     "hi": 647.05,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 593.34,
+     "hi": 610.15,
+     "touches": 5,
+     "last_touch": "2026-02-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 580.74,
+     "hi": 591.33,
+     "touches": 2,
+     "last_touch": "2026-03-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 721.89,
+     "hi": 728.54,
+     "touches": 4,
+     "last_touch": "2026-09-08",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 734.58,
+     "hi": 734.58,
+     "touches": 1,
+     "last_touch": "2026-08-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 737.62,
+     "hi": 748.65,
+     "touches": 4,
+     "last_touch": "2026-09-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "CRWV": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 406,
+    "span": [
+     "2025-03-28",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 46.4,
+   "atr14": 5.67,
+   "cluster_width": 4.25,
+   "support_zones": [
+    {
+     "lo": 40.58,
+     "hi": 40.58,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 64.39,
+     "hi": 64.39,
+     "touches": 1,
+     "last_touch": "2026-10-29",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 85.37,
+     "hi": 85.37,
+     "touches": 1,
+     "last_touch": "2026-07-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 87.31,
+     "hi": 95.14,
+     "touches": 8,
+     "last_touch": "2026-10-06",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "NBIS": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 514,
+    "span": [
+     "2024-10-21",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 129.49,
+   "atr14": 15.71,
+   "cluster_width": 11.79,
+   "support_zones": [
+    {
+     "lo": 113.3,
+     "hi": 113.3,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 73.52,
+     "hi": 89.65,
+     "touches": 6,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 18.31,
+     "hi": 24.41,
+     "touches": 2,
+     "last_touch": "2025-04-07",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 132.3,
+     "hi": 141.1,
+     "touches": 2,
+     "last_touch": "2026-03-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 168.71,
+     "hi": 168.71,
+     "touches": 1,
+     "last_touch": "2026-04-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 182.74,
+     "hi": 182.74,
+     "touches": 1,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "APLD": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1147,
+    "span": [
+     "2022-04-13",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 15.55,
+   "atr14": 1.87,
+   "cluster_width": 1.4,
+   "support_zones": [
+    {
+     "lo": 13.11,
+     "hi": 13.11,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 5.93,
+     "hi": 6.8,
+     "touches": 3,
+     "last_touch": "2025-01-27",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 2.36,
+     "hi": 3.88,
+     "touches": 5,
+     "last_touch": "2025-04-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 28.66,
+     "hi": 29.46,
+     "touches": 5,
+     "last_touch": "2026-09-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 31.48,
+     "hi": 31.84,
+     "touches": 2,
+     "last_touch": "2026-08-04",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 33.04,
+     "hi": 33.04,
+     "touches": 1,
+     "last_touch": "2026-08-12",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "CIFR": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 6.55,
+   "atr14": 1.03,
+   "cluster_width": 0.77,
+   "support_zones": [
+    {
+     "lo": 5.07,
+     "hi": 5.07,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 1.76,
+     "hi": 2.65,
+     "touches": 9,
+     "last_touch": "2025-04-07",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 1.26,
+     "hi": 1.29,
+     "touches": 2,
+     "last_touch": "2022-06-29",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 7.77,
+     "hi": 7.99,
+     "touches": 2,
+     "last_touch": "2024-11-11",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 16.67,
+     "hi": 17.96,
+     "touches": 4,
+     "last_touch": "2026-03-25",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 18.31,
+     "hi": 18.31,
+     "touches": 1,
+     "last_touch": "2026-01-05",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "WULF": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 11.37,
+   "atr14": 1.32,
+   "cluster_width": 0.99,
+   "support_zones": [
+    {
+     "lo": 9.51,
+     "hi": 11.32,
+     "touches": 6,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 3.4,
+     "hi": 4.03,
+     "touches": 2,
+     "last_touch": "2025-06-23",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 2.74,
+     "hi": 2.74,
+     "touches": 1,
+     "last_touch": "2024-08-05",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 13.44,
+     "hi": 13.44,
+     "touches": 1,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 14.55,
+     "hi": 14.55,
+     "touches": 1,
+     "last_touch": "2026-01-14",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 16.13,
+     "hi": 17.93,
+     "touches": 6,
+     "last_touch": "2026-09-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "CORZ": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 701,
+    "span": [
+     "2024-01-24",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 11.76,
+   "atr14": 1.26,
+   "cluster_width": 0.94,
+   "support_zones": [
+    {
+     "lo": 10.59,
+     "hi": 10.59,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 6.2,
+     "hi": 6.71,
+     "touches": 2,
+     "last_touch": "2025-04-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 2.61,
+     "hi": 2.61,
+     "touches": 1,
+     "last_touch": "2024-04-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 12.25,
+     "hi": 12.25,
+     "touches": 1,
+     "last_touch": "2024-07-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 15.02,
+     "hi": 15.02,
+     "touches": 1,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 17.25,
+     "hi": 17.25,
+     "touches": 1,
+     "last_touch": "2026-03-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "NVDA": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 186.64,
+   "atr14": 8.02,
+   "cluster_width": 6.02,
+   "support_zones": [
+    {
+     "lo": 177.61,
+     "hi": 181.46,
+     "touches": 3,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 170.31,
+     "hi": 174.64,
+     "touches": 3,
+     "last_touch": "2026-03-02",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 164.07,
+     "hi": 169.55,
+     "touches": 3,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 193.63,
+     "hi": 197.63,
+     "touches": 5,
+     "last_touch": "2026-02-25",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 212.19,
+     "hi": 216.83,
+     "touches": 4,
+     "last_touch": "2026-07-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 227.92,
+     "hi": 230.47,
+     "touches": 2,
+     "last_touch": "2026-08-27",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": [
+    {
+     "lo": 184.48,
+     "hi": 190.44,
+     "touches": 4,
+     "last_touch": "2026-03-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ]
+  },
+  "MSFT": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 530.61,
+   "atr14": 15.88,
+   "cluster_width": 11.91,
+   "support_zones": [
+    {
+     "lo": 504.96,
+     "hi": 504.96,
+     "touches": 1,
+     "last_touch": "2026-11-02",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 486.0,
+     "hi": 492.37,
+     "touches": 2,
+     "last_touch": "2026-09-10",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 477.15,
+     "hi": 477.15,
+     "touches": 1,
+     "last_touch": "2026-08-18",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 551.15,
+     "hi": 559.15,
+     "touches": 4,
+     "last_touch": "2026-11-04",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional",
+      "weekly"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "MU": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 690.0,
+   "atr14": 58.85,
+   "cluster_width": 44.14,
+   "support_zones": [
+    {
+     "lo": 650.0,
+     "hi": 652.21,
+     "touches": 2,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 357.67,
+     "hi": 363.9,
+     "touches": 2,
+     "last_touch": "2026-03-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 311.49,
+     "hi": 311.49,
+     "touches": 1,
+     "last_touch": "2026-03-31",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 818.67,
+     "hi": 818.67,
+     "touches": 1,
+     "last_touch": "2026-05-11",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 990.0,
+     "hi": 1042.4,
+     "touches": 4,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 1089.29,
+     "hi": 1108.72,
+     "touches": 2,
+     "last_touch": "2026-09-25",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "WDC": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 263.78,
+   "atr14": 27.75,
+   "cluster_width": 20.81,
+   "support_zones": [
+    {
+     "lo": 238.0,
+     "hi": 258.61,
+     "touches": 3,
+     "last_touch": "2026-11-06",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 165.47,
+     "hi": 171.26,
+     "touches": 2,
+     "last_touch": "2025-12-31",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 132.43,
+     "hi": 132.43,
+     "touches": 1,
+     "last_touch": "2025-11-21",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 296.5,
+     "hi": 309.9,
+     "touches": 2,
+     "last_touch": "2026-02-18",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 319.62,
+     "hi": 319.62,
+     "touches": 1,
+     "last_touch": "2026-03-18",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 402.23,
+     "hi": 402.23,
+     "touches": 1,
+     "last_touch": "2026-10-29",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "STX": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 460.99,
+   "atr14": 54.43,
+   "cluster_width": 40.82,
+   "support_zones": [
+    {
+     "lo": 449.28,
+     "hi": 449.28,
+     "touches": 1,
+     "last_touch": "2026-11-06",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 351.42,
+     "hi": 391.0,
+     "touches": 2,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 342.0,
+     "hi": 342.0,
+     "touches": 1,
+     "last_touch": "2026-03-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 718.65,
+     "hi": 718.65,
+     "touches": 1,
+     "last_touch": "2026-10-29",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 841.31,
+     "hi": 875.75,
+     "touches": 2,
+     "last_touch": "2026-08-27",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 921.78,
+     "hi": 925.44,
+     "touches": 2,
+     "last_touch": "2026-09-08",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "SNDK": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 436,
+    "span": [
+     "2025-02-13",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 835.06,
+   "atr14": 107.33,
+   "cluster_width": 80.5,
+   "support_zones": [
+    {
+     "lo": 803.97,
+     "hi": 803.97,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 517.0,
+     "hi": 558.58,
+     "touches": 3,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 183.0,
+     "hi": 199.5,
+     "touches": 3,
+     "last_touch": "2025-12-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 965.0,
+     "hi": 965.0,
+     "touches": 1,
+     "last_touch": "2026-04-14",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 1446.62,
+     "hi": 1446.62,
+     "touches": 1,
+     "last_touch": "2026-08-04",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 1600.0,
+     "hi": 1600.0,
+     "touches": 1,
+     "last_touch": "2026-05-11",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "AMD": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 449.04,
+   "atr14": 38.02,
+   "cluster_width": 28.52,
+   "support_zones": [
+    {
+     "lo": 393.36,
+     "hi": 402.1,
+     "touches": 2,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 188.22,
+     "hi": 199.8,
+     "touches": 6,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 141.16,
+     "hi": 149.22,
+     "touches": 2,
+     "last_touch": "2025-09-08",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 469.22,
+     "hi": 491.12,
+     "touches": 2,
+     "last_touch": "2026-08-26",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 517.35,
+     "hi": 517.35,
+     "touches": 1,
+     "last_touch": "2026-08-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 530.13,
+     "hi": 574.2,
+     "touches": 5,
+     "last_touch": "2026-08-04",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": [
+    {
+     "lo": 424.03,
+     "hi": 463.21,
+     "touches": 6,
+     "last_touch": "2026-09-03",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ]
+  },
+  "AVGO": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 293.69,
+   "atr14": 15.14,
+   "cluster_width": 11.35,
+   "support_zones": [
+    {
+     "lo": 157.54,
+     "hi": 157.54,
+     "touches": 1,
+     "last_touch": "2024-11-27",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 138.1,
+     "hi": 138.1,
+     "touches": 1,
+     "last_touch": "2025-04-07",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 119.76,
+     "hi": 128.5,
+     "touches": 2,
+     "last_touch": "2024-08-05",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 339.99,
+     "hi": 339.99,
+     "touches": 1,
+     "last_touch": "2026-01-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 352.34,
+     "hi": 360.66,
+     "touches": 5,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 366.55,
+     "hi": 380.84,
+     "touches": 4,
+     "last_touch": "2026-10-06",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ],
+   "inside_zone": [
+    {
+     "lo": 289.77,
+     "hi": 295.3,
+     "touches": 3,
+     "last_touch": "2026-11-06",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    }
+   ]
+  },
+  "PLTR": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 160.38,
+   "atr14": 9.95,
+   "cluster_width": 7.47,
+   "support_zones": [
+    {
+     "lo": 147.56,
+     "hi": 152.6,
+     "touches": 3,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 136.3,
+     "hi": 136.3,
+     "touches": 1,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 122.64,
+     "hi": 131.63,
+     "touches": 6,
+     "last_touch": "2026-07-14",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 187.28,
+     "hi": 194.68,
+     "touches": 5,
+     "last_touch": "2026-09-24",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 198.88,
+     "hi": 198.88,
+     "touches": 1,
+     "last_touch": "2025-12-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 207.52,
+     "hi": 212.94,
+     "touches": 2,
+     "last_touch": "2026-10-12",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ],
+   "inside_zone": [
+    {
+     "lo": 156.28,
+     "hi": 163.7,
+     "touches": 4,
+     "last_touch": "2026-06-01",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ]
+  },
+  "AAPL": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 342.37,
+   "atr14": 9.02,
+   "cluster_width": 6.76,
+   "support_zones": [
+    {
+     "lo": 338.7,
+     "hi": 338.7,
+     "touches": 1,
+     "last_touch": "2026-10-20",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 319.35,
+     "hi": 325.81,
+     "touches": 3,
+     "last_touch": "2026-11-03",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 309.9,
+     "hi": 309.9,
+     "touches": 1,
+     "last_touch": "2026-09-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 344.57,
+     "hi": 348.15,
+     "touches": 3,
+     "last_touch": "2026-10-13",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 351.73,
+     "hi": 355.38,
+     "touches": 2,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "ETN": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 341.72,
+   "atr14": 21.05,
+   "cluster_width": 15.79,
+   "support_zones": [
+    {
+     "lo": 311.92,
+     "hi": 327.5,
+     "touches": 7,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 255.65,
+     "hi": 255.65,
+     "touches": 1,
+     "last_touch": "2024-08-05",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 231.85,
+     "hi": 231.85,
+     "touches": 1,
+     "last_touch": "2025-04-07",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 368.29,
+     "hi": 394.14,
+     "touches": 6,
+     "last_touch": "2026-03-25",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 399.3,
+     "hi": 408.45,
+     "touches": 3,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 417.43,
+     "hi": 419.0,
+     "touches": 2,
+     "last_touch": "2026-07-23",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": [
+    {
+     "lo": 338.25,
+     "hi": 342.0,
+     "touches": 3,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    },
+    {
+     "lo": 335.12,
+     "hi": 354.37,
+     "touches": 4,
+     "last_touch": "2026-01-16",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ]
+  },
+  "CRDO": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1200,
+    "span": [
+     "2022-01-27",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 120.51,
+   "atr14": 16.68,
+   "cluster_width": 12.51,
+   "support_zones": [
+    {
+     "lo": 110.83,
+     "hi": 110.83,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 86.49,
+     "hi": 94.19,
+     "touches": 3,
+     "last_touch": "2026-03-30",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 22.5,
+     "hi": 29.09,
+     "touches": 2,
+     "last_touch": "2025-04-07",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 125.7,
+     "hi": 125.7,
+     "touches": 1,
+     "last_touch": "2026-03-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 142.0,
+     "hi": 142.0,
+     "touches": 1,
+     "last_touch": "2026-02-10",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 156.09,
+     "hi": 156.09,
+     "touches": 1,
+     "last_touch": "2025-12-22",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "COHR": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 192.81,
+   "atr14": 20.3,
+   "cluster_width": 15.23,
+   "support_zones": [
+    {
+     "lo": 160.23,
+     "hi": 175.24,
+     "touches": 4,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 130.42,
+     "hi": 130.42,
+     "touches": 1,
+     "last_touch": "2025-11-21",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 84.35,
+     "hi": 84.35,
+     "touches": 1,
+     "last_touch": "2025-08-20",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 197.21,
+     "hi": 200.19,
+     "touches": 3,
+     "last_touch": "2026-01-05",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 246.9,
+     "hi": 247.15,
+     "touches": 2,
+     "last_touch": "2026-10-29",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 281.16,
+     "hi": 281.16,
+     "touches": 1,
+     "last_touch": "2026-03-20",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "ANET": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 170.8,
+   "atr14": 10.87,
+   "cluster_width": 8.15,
+   "support_zones": [
+    {
+     "lo": 154.74,
+     "hi": 162.25,
+     "touches": 5,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "daily",
+      "provisional"
+     ]
+    },
+    {
+     "lo": 145.32,
+     "hi": 145.32,
+     "touches": 1,
+     "last_touch": "2026-06-09",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 135.13,
+     "hi": 135.13,
+     "touches": 1,
+     "last_touch": "2026-05-11",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 175.2,
+     "hi": 179.8,
+     "touches": 6,
+     "last_touch": "2026-07-23",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 189.82,
+     "hi": 191.11,
+     "touches": 2,
+     "last_touch": "2026-10-28",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 200.68,
+     "hi": 206.13,
+     "touches": 2,
+     "last_touch": "2026-09-08",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    }
+   ],
+   "inside_zone": []
+  },
+  "CLS": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 206.68,
+   "atr14": 25.37,
+   "cluster_width": 19.03,
+   "support_zones": [
+    {
+     "lo": 197.5,
+     "hi": 197.5,
+     "touches": 1,
+     "last_touch": "2026-11-05",
+     "provisional": true,
+     "n_provisional": 1,
+     "sources": [
+      "provisional"
+     ]
+    },
+    {
+     "lo": 40.25,
+     "hi": 58.05,
+     "touches": 3,
+     "last_touch": "2025-04-04",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    },
+    {
+     "lo": 8.21,
+     "hi": 26.62,
+     "touches": 8,
+     "last_touch": "2024-01-17",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "weekly"
+     ]
+    }
+   ],
+   "resistance_zones": [
+    {
+     "lo": 307.1,
+     "hi": 325.82,
+     "touches": 5,
+     "last_touch": "2026-08-27",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 333.78,
+     "hi": 333.78,
+     "touches": 1,
+     "last_touch": "2026-01-13",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily"
+     ]
+    },
+    {
+     "lo": 344.78,
+     "hi": 378.99,
+     "touches": 7,
+     "last_touch": "2026-08-13",
+     "provisional": false,
+     "n_provisional": 0,
+     "sources": [
+      "daily",
+      "weekly"
+     ]
+    }
+   ],
+   "inside_zone": []
+  }
+ },
+ "construction_checks": {
+  "iren_support_near_17.16_17.22": [
+   {
+    "level": 17.16,
+    "status": "near",
+    "nearest_band": [
+     17.16,
+     17.16
+    ],
+    "distance": 0.0,
+    "touches": 1,
+    "provisional": true,
+    "sources": [
+     "provisional"
+    ]
+   },
+   {
+    "level": 17.22,
+    "status": "near",
+    "nearest_band": [
+     17.16,
+     17.16
+    ],
+    "distance": 0.06,
+    "touches": 1,
+    "provisional": true,
+    "sources": [
+     "provisional"
+    ]
+   }
+  ],
+  "iren_pass": true,
+  "qqq_647.05_all_bands": {
+   "level": 647.05,
+   "status": "near",
+   "nearest_band": [
+    647.05,
+    647.05
+   ],
+   "distance": 0.0,
+   "touches": 1,
+   "provisional": true,
+   "sources": [
+    "provisional"
+   ]
+  },
+  "qqq_647.05_provisional_support": {
+   "level": 647.05,
+   "status": "near",
+   "nearest_band": [
+    647.05,
+    647.05
+   ],
+   "distance": 0.0,
+   "touches": 1,
+   "provisional": true,
+   "sources": [
+    "provisional"
+   ]
+  },
+  "qqq_pass": true
+ }
+}

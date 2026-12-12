@@ -1,0 +1,2035 @@
+{
+ "results": {
+  "G1": {
+   "id": "G1",
+   "label": "Balanced Buy + full EDGAR fundamental gate, weekly-21 exit, all, park SPY",
+   "kind": "direct",
+   "overall": {
+    "total": 3.083179492430485,
+    "final": 40831.79492430485,
+    "ann": 0.4101837748850323,
+    "sharpe": 0.9664830441809665,
+    "maxDD": -0.5064180424983029,
+    "calmar": 0.8099706970578697
+   },
+   "tune": {
+    "total": 1.2533050812120057,
+    "final": 22533.050812120055,
+    "ann": 0.43600347921828697,
+    "sharpe": 1.2822956374111345,
+    "maxDD": -0.2576383741265589,
+    "calmar": 1.6923079905950282
+   },
+   "test": {
+    "total": 0.8165481975720603,
+    "final": 40831.79492430485,
+    "ann": 0.38260548533485994,
+    "sharpe": 0.8401014984954908,
+    "maxDD": -0.5064180424983029,
+    "calmar": 0.7555131397913062
+   },
+   "gate_periods": {
+    "G1 2022-10-03-2023-12-29": {
+     "total": 0.5415800696891984,
+     "final": 15415.800696891984,
+     "ann": 0.4187005505323316,
+     "sharpe": 1.3837332863624157,
+     "maxDD": -0.14565972342929823,
+     "calmar": 2.874511503075623
+    },
+    "G1 2022-10-03-2023-12-29__beats_both": true,
+    "G2 2024-01-02-2025-10-24": {
+     "total": 1.7940442521039959,
+     "final": 42139.08995471895,
+     "ann": 0.7643142993701602,
+     "sharpe": 1.3224197197497192,
+     "maxDD": -0.5064180424983029,
+     "calmar": 1.5092556647460313
+    },
+    "G2 2024-01-02-2025-10-24__beats_both": true,
+    "G3 2025-10-27-2026-11-06": {
+     "total": -0.02733404142956708,
+     "final": 40831.79492430485,
+     "ann": -0.02663290644667704,
+     "sharpe": 0.20693738057529176,
+     "maxDD": -0.32756226094527907,
+     "calmar": -0.0813063946066919
+    },
+    "G3 2025-10-27-2026-11-06__beats_both": false
+   },
+   "gates_beaten": 2,
+   "tune_subs": {
+    "G1 2022-10-03-2023-12-29": {
+     "total": 0.5415800696891984,
+     "final": 15415.800696891984,
+     "ann": 0.4187005505323316,
+     "sharpe": 1.3837332863624157,
+     "maxDD": -0.14565972342929823,
+     "calmar": 2.874511503075623
+    },
+    "G1 2022-10-03-2023-12-29__beats_both": true,
+    "2024 2024-01-02-2024-12-31": {
+     "total": 0.4940602934620548,
+     "final": 22533.050812120055,
+     "ann": 0.4961216777774189,
+     "sharpe": 1.2732182998128365,
+     "maxDD": -0.2576383741265589,
+     "calmar": 1.925651329928478
+    },
+    "2024 2024-01-02-2024-12-31__beats_both": true
+   },
+   "test_subs": {
+    "2025 Jan-Oct 2025-01-02-2025-10-24": {
+     "total": 0.8747078850312096,
+     "final": 42139.08995471895,
+     "ann": 1.1773528402986986,
+     "sharpe": 1.4705542080680938,
+     "maxDD": -0.5064180424983029,
+     "calmar": 2.324863534660979
+    },
+    "2025 Jan-Oct 2025-01-02-2025-10-24__beats_both": true,
+    "G3 2025-10-27-2026-11-06": {
+     "total": -0.02733404142956708,
+     "final": 40831.79492430485,
+     "ann": -0.02663290644667704,
+     "sharpe": 0.20693738057529176,
+     "maxDD": -0.32756226094527907,
+     "calmar": -0.0813063946066919
+    },
+    "G3 2025-10-27-2026-11-06__beats_both": false
+   },
+   "overall_gate": {
+    "beats_both_overall": true,
+    "gates_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": false,
+    "sharpe_ok": false,
+    "PASS": false
+   },
+   "test_gate": {
+    "beats_both_test": true,
+    "test_subs_beaten": 1,
+    "consistency_ok": false,
+    "drawdown_ok": false,
+    "sharpe_ok": false,
+    "PASS": false
+   },
+   "tune_legs": {
+    "beats_both": true,
+    "drawdown_ok": false,
+    "sharpe_ok": false
+   },
+   "tune_legs_passed": 1,
+   "PASS": false,
+   "trades": 22,
+   "win_rate": 0.4090909090909091,
+   "avg_win": 0.27848501236097584,
+   "avg_loss": -0.05348207496699722,
+   "avg_hold_days": 44.04545454545455,
+   "median_hold_days": 11.5,
+   "top_3_wins": [
+    {
+     "ticker": "CRDO",
+     "in": "2025-06-02",
+     "out": "2026-01-23",
+     "in_px": 62.650001525878906,
+     "out_px": 133.16000366210938,
+     "net": 1.123864811150875,
+     "hold_days": 162
+    },
+    {
+     "ticker": "META",
+     "in": "2023-08-29",
+     "out": "2024-04-26",
+     "in_px": 297.989990234375,
+     "out_px": 443.2900085449219,
+     "net": 0.4864846322190841,
+     "hold_days": 166
+    },
+    {
+     "ticker": "CAT",
+     "in": "2026-01-26",
+     "out": "2026-07-31",
+     "in_px": 635.9199829101562,
+     "out_px": 814.8099975585938,
+     "net": 0.28034801852649927,
+     "hold_days": 129
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "COHR",
+     "in": "2025-04-02",
+     "out": "2025-04-04",
+     "in_px": 67.54000091552734,
+     "out_px": 50.58000183105469,
+     "net": -0.25167210327854994,
+     "hold_days": 2
+    },
+    {
+     "ticker": "AAPL",
+     "in": "2025-02-28",
+     "out": "2025-03-14",
+     "in_px": 241.83999633789065,
+     "out_px": 213.4900054931641,
+     "net": -0.1178883095458414,
+     "hold_days": 10
+    },
+    {
+     "ticker": "CDNS",
+     "in": "2022-10-03",
+     "out": "2022-10-07",
+     "in_px": 170.27999877929688,
+     "out_px": 158.89999389648438,
+     "net": -0.06753100752096652,
+     "hold_days": 4
+    }
+   ],
+   "pct_time_invested": 0.9416909620991254,
+   "park_days": 59,
+   "cash_days": 0,
+   "open_position": null,
+   "frictionless_total": 3.322774139083669,
+   "friction_drag_pp": 23.959464665318375,
+   "maxDD_dollars_523k": 264856.63622661243,
+   "final_523k": 2135502.874541144,
+   "n_triggers": 118,
+   "n_gate_pass": 68,
+   "n_gate_blocked": 50,
+   "n_blocked_missing": 27,
+   "n_blocked_fail": 23,
+   "tune_rank": 1
+  },
+  "G2": {
+   "id": "G2",
+   "label": "Strong Buy + full EDGAR fundamental gate, weekly-21 exit, all, park SPY",
+   "kind": "direct",
+   "overall": {
+    "total": -0.2657651198738179,
+    "final": 7342.348801261821,
+    "ann": -0.07269721531873197,
+    "sharpe": -0.06947225381109581,
+    "maxDD": -0.6147017545906195,
+    "calmar": -0.11826420662675191
+   },
+   "tune": {
+    "total": -0.009864422553089947,
+    "final": 9901.3557744691,
+    "ann": -0.0044059587372654585,
+    "sharpe": 0.10883859962062269,
+    "maxDD": -0.3772815566056117,
+    "calmar": -0.011678171540919486
+   },
+   "test": {
+    "total": -0.2566235544954577,
+    "final": 7342.348801261821,
+    "ann": -0.14866096869234446,
+    "sharpe": -0.20659937211437213,
+    "maxDD": -0.41033816621469343,
+    "calmar": -0.3622889141990351
+   },
+   "gate_periods": {
+    "G1 2022-10-03-2023-12-29": {
+     "total": 0.11664576825182493,
+     "final": 11166.45768251825,
+     "ann": 0.09324944914553335,
+     "sharpe": 0.5165915137609135,
+     "maxDD": -0.19361146464488965,
+     "calmar": 0.48163185644282897
+    },
+    "G1 2022-10-03-2023-12-29__beats_both": false,
+    "G2 2024-01-02-2025-10-24": {
+     "total": -0.3147284460382547,
+     "final": 7591.047381078185,
+     "ann": -0.18847416699267905,
+     "sharpe": -0.5112231371636711,
+     "maxDD": -0.6147017545906195,
+     "calmar": -0.30661075161270607
+    },
+    "G2 2024-01-02-2025-10-24__beats_both": false,
+    "G3 2025-10-27-2026-11-06": {
+     "total": -0.03225386679532227,
+     "final": 7342.348801261821,
+     "ann": -0.031428586412060366,
+     "sharpe": 0.14360945424366464,
+     "maxDD": -0.3747456811006691,
+     "calmar": -0.0838664406211465
+    },
+    "G3 2025-10-27-2026-11-06__beats_both": false
+   },
+   "gates_beaten": 0,
+   "tune_subs": {
+    "G1 2022-10-03-2023-12-29": {
+     "total": 0.11664576825182493,
+     "final": 11166.45768251825,
+     "ann": 0.09324944914553335,
+     "sharpe": 0.5165915137609135,
+     "maxDD": -0.19361146464488965,
+     "calmar": 0.48163185644282897
+    },
+    "G1 2022-10-03-2023-12-29__beats_both": false,
+    "2024 2024-01-02-2024-12-31": {
+     "total": -0.10616847487851866,
+     "final": 9901.3557744691,
+     "ann": -0.10651292029991888,
+     "sharpe": -0.2524198228328272,
+     "maxDD": -0.3772815566056117,
+     "calmar": -0.2823167961302209
+    },
+    "2024 2024-01-02-2024-12-31__beats_both": false
+   },
+   "test_subs": {
+    "2025 Jan-Oct 2025-01-02-2025-10-24": {
+     "total": -0.23144405522757439,
+     "final": 7591.047381078185,
+     "ann": -0.27814370145036815,
+     "sharpe": -0.7731596292823769,
+     "maxDD": -0.41033816621469343,
+     "calmar": -0.6778401921912385
+    },
+    "2025 Jan-Oct 2025-01-02-2025-10-24__beats_both": false,
+    "G3 2025-10-27-2026-11-06": {
+     "total": -0.03225386679532227,
+     "final": 7342.348801261821,
+     "ann": -0.031428586412060366,
+     "sharpe": 0.14360945424366464,
+     "maxDD": -0.3747456811006691,
+     "calmar": -0.0838664406211465
+    },
+    "G3 2025-10-27-2026-11-06__beats_both": false
+   },
+   "overall_gate": {
+    "beats_both_overall": false,
+    "gates_beaten": 0,
+    "consistency_ok": false,
+    "drawdown_ok": false,
+    "sharpe_ok": false,
+    "PASS": false
+   },
+   "test_gate": {
+    "beats_both_test": false,
+    "test_subs_beaten": 0,
+    "consistency_ok": false,
+    "drawdown_ok": false,
+    "sharpe_ok": false,
+    "PASS": false
+   },
+   "tune_legs": {
+    "beats_both": false,
+    "drawdown_ok": false,
+    "sharpe_ok": false
+   },
+   "tune_legs_passed": 0,
+   "PASS": false,
+   "trades": 13,
+   "win_rate": 0.23076923076923078,
+   "avg_win": 0.20377959505527832,
+   "avg_loss": -0.10787407391270776,
+   "avg_hold_days": 54.53846153846154,
+   "median_hold_days": 28.0,
+   "top_3_wins": [
+    {
+     "ticker": "JNJ",
+     "in": "2025-08-04",
+     "out": "2026-05-08",
+     "in_px": 171.0399932861328,
+     "out_px": 221.32000732421875,
+     "net": 0.29299594246801175,
+     "hold_days": 192
+    },
+    {
+     "ticker": "ETN",
+     "in": "2023-12-08",
+     "out": "2024-07-26",
+     "in_px": 232.30999755859372,
+     "out_px": 297.7900085449219,
+     "net": 0.2809034013418237,
+     "hold_days": 157
+    },
+    {
+     "ticker": "MSFT",
+     "in": "2023-04-27",
+     "out": "2023-08-18",
+     "in_px": 304.8299865722656,
+     "out_px": 316.4800109863281,
+     "net": 0.037439441355999525,
+     "hold_days": 78
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "COHR",
+     "in": "2026-05-11",
+     "out": "2026-07-17",
+     "in_px": 379.6900024414063,
+     "out_px": 277.6000061035156,
+     "net": -0.2694255726637289,
+     "hold_days": 46
+    },
+    {
+     "ticker": "ARM",
+     "in": "2024-10-29",
+     "out": "2024-11-15",
+     "in_px": 157.1699981689453,
+     "out_px": 128.72999572753906,
+     "net": -0.18156486779065428,
+     "hold_days": 13
+    },
+    {
+     "ticker": "NVDA",
+     "in": "2025-01-03",
+     "out": "2025-01-31",
+     "in_px": 144.47000122070312,
+     "out_px": 120.06999969482422,
+     "net": -0.1695165350503265,
+     "hold_days": 18
+    }
+   ],
+   "pct_time_invested": 0.7570456754130224,
+   "park_days": 249,
+   "cash_days": 0,
+   "open_position": "COP",
+   "frictionless_total": -0.2365530726629511,
+   "friction_drag_pp": 2.9212047210866787,
+   "maxDD_dollars_523k": 321489.017650894,
+   "final_523k": 384004.84230599325,
+   "n_triggers": 39,
+   "n_gate_pass": 17,
+   "n_gate_blocked": 22,
+   "n_blocked_missing": 10,
+   "n_blocked_fail": 12,
+   "tune_rank": 2
+  },
+  "G3": {
+   "id": "G3",
+   "label": "80% SPY / 20% G1 sleeve (Balanced Buy + full EDGAR fundamental gate, weekly-21 exit, all, park SPY)",
+   "kind": "blend",
+   "overall": {
+    "total": 1.4514398023777182,
+    "final": 24514.398023777183,
+    "ann": 0.24491932227216506,
+    "sharpe": 1.2691015468082332,
+    "maxDD": -0.25295540551703777,
+    "calmar": 0.9682312254666112
+   },
+   "tune": {
+    "total": 0.7576895068752427,
+    "final": 17576.895068752427,
+    "ann": 0.28559391963000413,
+    "sharpe": 1.6624823691021025,
+    "maxDD": -0.10481343234623752,
+    "calmar": 2.724783581999126
+   },
+   "test": {
+    "total": 0.3974414554538568,
+    "final": 24514.398023777183,
+    "ann": 0.19915505544482826,
+    "sharpe": 0.9507195166777128,
+    "maxDD": -0.25295540551703777,
+    "calmar": 0.78731290615339
+   },
+   "gate_periods": {
+    "G1 2022-10-03-2023-12-29": {
+     "total": 0.35580799001274865,
+     "final": 13558.079900127486,
+     "ann": 0.27886906084770224,
+     "sharpe": 1.5776591733890202,
+     "maxDD": -0.0960204315616604,
+     "calmar": 2.9042679387316013
+    },
+    "G1 2022-10-03-2023-12-29__beats_both": false,
+    "G2 2024-01-02-2025-10-24": {
+     "total": 0.6595547384582867,
+     "final": 22302.129595543123,
+     "ann": 0.323004001230204,
+     "sharpe": 1.4738459412790572,
+     "maxDD": -0.25295540551703777,
+     "calmar": 1.2769207306322936
+    },
+    "G2 2024-01-02-2025-10-24__beats_both": true,
+    "G3 2025-10-27-2026-11-06": {
+     "total": 0.08973700721487288,
+     "final": 24514.398023777183,
+     "ann": 0.08730487568142253,
+     "sharpe": 0.5542968487586095,
+     "maxDD": -0.10738020368996382,
+     "calmar": 0.8130444223545685
+    },
+    "G3 2025-10-27-2026-11-06__beats_both": true
+   },
+   "gates_beaten": 2,
+   "tune_subs": {
+    "G1 2022-10-03-2023-12-29": {
+     "total": 0.35580799001274865,
+     "final": 13558.079900127486,
+     "ann": 0.27886906084770224,
+     "sharpe": 1.5776591733890202,
+     "maxDD": -0.0960204315616604,
+     "calmar": 2.9042679387316013
+    },
+    "G1 2022-10-03-2023-12-29__beats_both": false,
+    "2024 2024-01-02-2024-12-31": {
+     "total": 0.30793874969507407,
+     "final": 17576.895068752427,
+     "ann": 0.30914507257869595,
+     "sharpe": 1.8436402010857365,
+     "maxDD": -0.10481343234623752,
+     "calmar": 2.9494795243177943
+    },
+    "2024 2024-01-02-2024-12-31__beats_both": true
+   },
+   "test_subs": {
+    "2025 Jan-Oct 2025-01-02-2025-10-24": {
+     "total": 0.2713312564921089,
+     "final": 22302.129595543123,
+     "ann": 0.34612824765028405,
+     "sharpe": 1.2965535328734679,
+     "maxDD": -0.25295540551703777,
+     "calmar": 1.3683370274013402
+    },
+    "2025 Jan-Oct 2025-01-02-2025-10-24__beats_both": true,
+    "G3 2025-10-27-2026-11-06": {
+     "total": 0.08973700721487288,
+     "final": 24514.398023777183,
+     "ann": 0.08730487568142253,
+     "sharpe": 0.5542968487586095,
+     "maxDD": -0.10738020368996382,
+     "calmar": 0.8130444223545685
+    },
+    "G3 2025-10-27-2026-11-06__beats_both": true
+   },
+   "overall_gate": {
+    "beats_both_overall": false,
+    "gates_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": false,
+    "sharpe_ok": true,
+    "PASS": false
+   },
+   "test_gate": {
+    "beats_both_test": true,
+    "test_subs_beaten": 2,
+    "consistency_ok": true,
+    "drawdown_ok": false,
+    "sharpe_ok": true,
+    "PASS": false
+   },
+   "tune_legs": {
+    "beats_both": false,
+    "drawdown_ok": true,
+    "sharpe_ok": true
+   },
+   "tune_legs_passed": 2,
+   "PASS": false,
+   "trades": 22,
+   "win_rate": 0.4090909090909091,
+   "avg_win": 0.2784850123609757,
+   "avg_loss": -0.053482074966997264,
+   "avg_hold_days": 44.04545454545455,
+   "median_hold_days": 11.5,
+   "top_3_wins": [
+    {
+     "ticker": "CRDO",
+     "in": "2025-06-02",
+     "out": "2026-01-23",
+     "in_px": 62.650001525878906,
+     "out_px": 133.16000366210938,
+     "net": 1.1238648111508756,
+     "hold_days": 162
+    },
+    {
+     "ticker": "META",
+     "in": "2023-08-29",
+     "out": "2024-04-26",
+     "in_px": 297.989990234375,
+     "out_px": 443.2900085449219,
+     "net": 0.4864846322190839,
+     "hold_days": 166
+    },
+    {
+     "ticker": "CAT",
+     "in": "2026-01-26",
+     "out": "2026-07-31",
+     "in_px": 635.9199829101562,
+     "out_px": 814.8099975585938,
+     "net": 0.2803480185264997,
+     "hold_days": 129
+    }
+   ],
+   "top_3_losses": [
+    {
+     "ticker": "COHR",
+     "in": "2025-04-02",
+     "out": "2025-04-04",
+     "in_px": 67.54000091552734,
+     "out_px": 50.58000183105469,
+     "net": -0.25167210327854983,
+     "hold_days": 2
+    },
+    {
+     "ticker": "AAPL",
+     "in": "2025-02-28",
+     "out": "2025-03-14",
+     "in_px": 241.83999633789065,
+     "out_px": 213.4900054931641,
+     "net": -0.11788830954584162,
+     "hold_days": 10
+    },
+    {
+     "ticker": "CDNS",
+     "in": "2022-10-03",
+     "out": "2022-10-07",
+     "in_px": 170.27999877929688,
+     "out_px": 158.89999389648438,
+     "net": -0.06753100752096652,
+     "hold_days": 4
+    }
+   ],
+   "pct_time_invested": 0.9416909620991254,
+   "park_days": 0,
+   "cash_days": 60,
+   "open_position": null,
+   "frictionless_total": 1.4671689619103678,
+   "friction_drag_pp": 1.572915953264964,
+   "maxDD_dollars_523k": 132295.67708541075,
+   "final_523k": 1282103.0166435465,
+   "n_triggers": 118,
+   "n_gate_pass": 68,
+   "n_gate_blocked": 50,
+   "n_blocked_missing": 27,
+   "n_blocked_fail": 23,
+   "tune_rank": null
+  }
+ },
+ "bench": {
+  "overall": {
+   "SPY": {
+    "total": 1.1124172597963051,
+    "final": 21124.17259796305,
+    "ann": 0.2004618230714983,
+    "sharpe": 1.2427409725525191,
+    "maxDD": -0.1875523416145789,
+    "calmar": 1.0688313531347342
+   },
+   "QQQ": {
+    "total": 1.4560692170357479,
+    "final": 24560.692170357477,
+    "ann": 0.24549328730578113,
+    "sharpe": 1.1423516439166304,
+    "maxDD": -0.22768313348448666,
+    "calmar": 1.078223421949294
+   }
+  },
+  "tune": {
+   "SPY": {
+    "total": 0.6513106132432371,
+    "final": 16513.10613243237,
+    "ann": 0.2503361256462022,
+    "sharpe": 1.6125252547405529,
+    "maxDD": -0.09974304960345481,
+    "calmar": 2.509810223784568
+   },
+   "QQQ": {
+    "total": 0.8976377547966221,
+    "final": 18976.37754796622,
+    "ann": 0.33022061372619627,
+    "sharpe": 1.5384696546716743,
+    "maxDD": -0.13557727085557836,
+    "calmar": 2.435663527096358
+   }
+  },
+  "test": {
+   "SPY": {
+    "total": 0.2823878213197162,
+    "final": 21124.17259796305,
+    "ann": 0.14452212018555333,
+    "sharpe": 0.8768797711082692,
+    "maxDD": -0.1875523416145789,
+    "calmar": 0.7705695324377612
+   },
+   "QQQ": {
+    "total": 0.29681374367474733,
+    "final": 24560.692170357477,
+    "ann": 0.15149177346486709,
+    "sharpe": 0.7335707492861961,
+    "maxDD": -0.22768313348448666,
+    "calmar": 0.6653623004322763
+   }
+  },
+  "G1 2022-10-03-2023-12-29": {
+   "SPY": {
+    "total": 0.3222492570061657,
+    "final": 13222.492570061657,
+    "ann": 0.25322859980939905,
+    "sharpe": 1.4900829199512242,
+    "maxDD": -0.09974304960345481,
+    "calmar": 2.538809479118111
+   },
+   "QQQ": {
+    "total": 0.5111198416350489,
+    "final": 15111.198416350488,
+    "ann": 0.3960050997646969,
+    "sharpe": 1.6708552452243917,
+    "maxDD": -0.11234278132173525,
+    "calmar": 3.524971476632658
+   }
+  },
+  "G2 2024-01-02-2025-10-24": {
+   "SPY": {
+    "total": 0.4639748430021431,
+    "final": 19249.06815623728,
+    "ann": 0.23443781462839475,
+    "sharpe": 1.3444118667620304,
+    "maxDD": -0.1875523416145789,
+    "calmar": 1.24998607114256
+   },
+   "QQQ": {
+    "total": 0.5477598448131009,
+    "final": 22992.71875826817,
+    "ann": 0.2729896055863217,
+    "sharpe": 1.245081714971463,
+    "maxDD": -0.22768313348448666,
+    "calmar": 1.198989145170571
+   }
+  },
+  "G3 2025-10-27-2026-11-06": {
+   "SPY": {
+    "total": 0.08461683205577675,
+    "final": 21124.17259796305,
+    "ann": 0.08232865101050502,
+    "sharpe": 0.654417534792768,
+    "maxDD": -0.08884972983911321,
+    "calmar": 0.9266055300290007
+   },
+   "QQQ": {
+    "total": 0.049503529508707844,
+    "final": 24560.692170357477,
+    "ann": 0.048185920797086945,
+    "sharpe": 0.3286646052809391,
+    "maxDD": -0.1482373553070402,
+    "calmar": 0.32505923150936344
+   }
+  },
+  "2024 2024-01-02-2024-12-31": {
+   "SPY": {
+    "total": 0.25589310409668053,
+    "final": 16513.10613243237,
+    "ann": 0.25687615148225706,
+    "sharpe": 1.8861732145105612,
+    "maxDD": -0.0840562747761483,
+    "calmar": 3.056002091055645
+   },
+   "QQQ": {
+    "total": 0.27739896606151726,
+    "final": 18976.37754796622,
+    "ann": 0.278473388876612,
+    "sharpe": 1.462328130870304,
+    "maxDD": -0.13557727085557836,
+    "calmar": 2.0539828477094186
+   }
+  },
+  "2025 Jan-Oct 2025-01-02-2025-10-24": {
+   "SPY": {
+    "total": 0.16855561849045575,
+    "final": 19249.06815623728,
+    "ann": 0.21271602093609943,
+    "sharpe": 1.0320439085729218,
+    "maxDD": -0.1875523416145789,
+    "calmar": 1.134168835776159
+   },
+   "QQQ": {
+    "total": 0.21402416036780392,
+    "final": 22992.71875826817,
+    "ann": 0.27140775143422924,
+    "sharpe": 1.0943648426115034,
+    "maxDD": -0.22768313348448666,
+    "calmar": 1.1920415328117477
+   }
+  }
+ },
+ "gate_coverage": {
+  "IREN": {
+   "ticker": "IREN",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "derived Revenue - CostOfRevenue",
+   "currency": "USD",
+   "n_quarters": 9,
+   "first_quarter_end": "2024-09-30",
+   "first_available": "2025-08-28",
+   "n_entries": 4,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.685955105345289,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-05",
+   "stale": false
+  },
+  "QQQ": {
+   "ticker": "QQQ",
+   "taxonomy": null,
+   "revenue_concept": null,
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": null,
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no EDGAR file: [Errno 2] No such file or directory: '/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/data/edgar/QQQ.json'",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "WULF": {
+   "ticker": "WULF",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 27,
+   "first_quarter_end": "2017-03-31",
+   "first_available": "2019-03-01",
+   "n_entries": 20,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 22,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 0.6818181818181818
+   },
+   "median_ttm_margin": 0.32384118451154104,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-06",
+   "stale": false
+  },
+  "CIFR": {
+   "ticker": "CIFR",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "derived gross profit excluded: Revenue - Cost does not match this filer's own gross profit (cross-checked against the filing); margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "CORZ": {
+   "ticker": "CORZ",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 23,
+   "first_quarter_end": "2021-03-31",
+   "first_available": "2023-04-04",
+   "n_entries": 16,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 18,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.1471079786685299,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-05",
+   "stale": false
+  },
+  "APLD": {
+   "ticker": "APLD",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 22,
+   "first_quarter_end": "2021-02-28",
+   "first_available": "2023-04-06",
+   "n_entries": 15,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 4,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.26061728249460436,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-07",
+   "stale": false
+  },
+  "NBIS": {
+   "ticker": "NBIS",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "CRWV": {
+   "ticker": "CRWV",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "derived Revenue - CostOfGoodsAndServicesSold",
+   "currency": "USD",
+   "n_quarters": 10,
+   "first_quarter_end": "2024-03-31",
+   "first_available": "2026-03-02",
+   "n_entries": 3,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.693834377541202,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-08-12",
+   "stale": false
+  },
+  "MSFT": {
+   "ticker": "MSFT",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfRevenue+CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 77,
+   "first_quarter_end": "2007-09-30",
+   "first_available": "2010-07-30",
+   "n_entries": 70,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 55,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.6865831359932069,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-28",
+   "stale": false
+  },
+  "AAPL": {
+   "ticker": "AAPL",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-06-28",
+   "first_available": "2009-10-27",
+   "n_entries": 68,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 55,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.397587108337955,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-03",
+   "stale": false
+  },
+  "ANET": {
+   "ticker": "ANET",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold+CostOfRevenue+CostOfGoodsSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 53,
+   "first_quarter_end": "2013-06-30",
+   "first_available": "2015-03-12",
+   "n_entries": 48,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 48,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.6402598799205702,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-04",
+   "stale": false
+  },
+  "SNPS": {
+   "ticker": "SNPS",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 68,
+   "first_quarter_end": "2009-07-31",
+   "first_available": "2010-12-17",
+   "n_entries": 64,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 52,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.7761697438930819,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-08-26",
+   "stale": false
+  },
+  "CDNS": {
+   "ticker": "CDNS",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfGoodsSold",
+   "gp_source": "derived Revenue - CostOfGoodsSold",
+   "currency": "USD",
+   "n_quarters": 69,
+   "first_quarter_end": "2009-07-04",
+   "first_available": "2011-02-24",
+   "n_entries": 9,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.9443533327771906,
+   "derived_fallback_allowed": true,
+   "last_entry": "2013-02-21",
+   "stale": true
+  },
+  "GOOGL": {
+   "ticker": "GOOGL",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "derived Revenue - CostOfRevenue",
+   "currency": "USD",
+   "n_quarters": 48,
+   "first_quarter_end": "2014-09-30",
+   "first_available": "2016-02-11",
+   "n_entries": 43,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.5695717123804537,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-29",
+   "stale": false
+  },
+  "META": {
+   "ticker": "META",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "derived Revenue - CostOfRevenue",
+   "currency": "USD",
+   "n_quarters": 61,
+   "first_quarter_end": "2011-06-30",
+   "first_available": "2013-02-01",
+   "n_entries": 56,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.8173168484507722,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-22",
+   "stale": false
+  },
+  "TSM": {
+   "ticker": "TSM",
+   "taxonomy": "ifrs-full",
+   "revenue_concept": "Revenue",
+   "cost_concept": null,
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": "2019-04-17",
+   "n_entries": 7,
+   "sources": [
+    "annual-FY-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.5309879796956869,
+   "derived_fallback_allowed": true,
+   "last_entry": "2025-04-17",
+   "stale": false
+  },
+  "ETN": {
+   "ticker": "ETN",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "derived Revenue - CostOfRevenue",
+   "currency": "USD",
+   "n_quarters": 59,
+   "first_quarter_end": "2012-03-31",
+   "first_available": "2013-02-28",
+   "n_entries": 54,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.32568229173605784,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-03",
+   "stale": false
+  },
+  "COHR": {
+   "ticker": "COHR",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "gp_source": "derived Revenue - CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "currency": "USD",
+   "n_quarters": 69,
+   "first_quarter_end": "2009-09-30",
+   "first_available": "2011-08-26",
+   "n_entries": 62,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.3669171058937942,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-04",
+   "stale": false
+  },
+  "AMD": {
+   "ticker": "AMD",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 59,
+   "first_quarter_end": "2012-03-31",
+   "first_available": "2013-02-21",
+   "n_entries": 54,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 50,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 0.92
+   },
+   "median_ttm_margin": 0.43690794188361504,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-04",
+   "stale": false
+  },
+  "AVGO": {
+   "ticker": "AVGO",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue+CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 39,
+   "first_quarter_end": "2017-01-29",
+   "first_available": "2019-03-15",
+   "n_entries": 32,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 29,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.6416060388196405,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-09-10",
+   "stale": false
+  },
+  "NVDA": {
+   "ticker": "NVDA",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-07-27",
+   "first_available": "2010-03-18",
+   "n_entries": 68,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 67,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.5898043412269967,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-08-26",
+   "stale": false
+  },
+  "MU": {
+   "ticker": "MU",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 69,
+   "first_quarter_end": "2008-12-04",
+   "first_available": "2011-07-12",
+   "n_entries": 62,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 52,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.31580402283949177,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-09",
+   "stale": false
+  },
+  "STX": {
+   "ticker": "STX",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "derived Revenue - CostOfGoodsAndServicesSold",
+   "currency": "USD",
+   "n_quarters": 69,
+   "first_quarter_end": "2009-10-02",
+   "first_available": "2011-08-17",
+   "n_entries": 62,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.2799911106713106,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-29",
+   "stale": false
+  },
+  "WDC": {
+   "ticker": "WDC",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 37,
+   "first_quarter_end": "2017-09-29",
+   "first_available": "2019-08-27",
+   "n_entries": 31,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 28,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.26250634840020315,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-23",
+   "stale": false
+  },
+  "SNDK": {
+   "ticker": "SNDK",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 11,
+   "first_quarter_end": "2023-12-29",
+   "first_available": "2025-08-21",
+   "n_entries": 6,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 9,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.45422775289310385,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-30",
+   "stale": false
+  },
+  "LRCX": {
+   "ticker": "LRCX",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold+CostOfRevenue+CostOfGoodsSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 69,
+   "first_quarter_end": "2009-09-27",
+   "first_available": "2012-08-22",
+   "n_entries": 62,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 48,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.4527042541982034,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-22",
+   "stale": false
+  },
+  "ASML": {
+   "ticker": "ASML",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": null,
+   "gp_source": "tagged GrossProfit",
+   "currency": "EUR",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": "2010-02-26",
+   "n_entries": 18,
+   "sources": [
+    "annual-FY-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.4491941040063516,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-02-25",
+   "stale": false
+  },
+  "PLTR": {
+   "ticker": "PLTR",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 27,
+   "first_quarter_end": "2020-03-31",
+   "first_available": "2021-02-26",
+   "n_entries": 22,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 21,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.8001996225864207,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-03",
+   "stale": false
+  },
+  "ORCL": {
+   "ticker": "ORCL",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 61,
+   "first_quarter_end": "2011-08-31",
+   "first_available": "2010-07-01",
+   "n_entries": 8,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.6151548493598205,
+   "derived_fallback_allowed": true,
+   "last_entry": "2018-09-19",
+   "stale": true
+  },
+  "AMAT": {
+   "ticker": "AMAT",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 72,
+   "first_quarter_end": "2008-07-27",
+   "first_available": "2009-12-11",
+   "n_entries": 67,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 55,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.4404275996112731,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-08-20",
+   "stale": false
+  },
+  "KLAC": {
+   "ticker": "KLAC",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 69,
+   "first_quarter_end": "2009-09-30",
+   "first_available": "2011-08-05",
+   "n_entries": 62,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 36,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.597530648947328,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-29",
+   "stale": false
+  },
+  "CRDO": {
+   "ticker": "CRDO",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 22,
+   "first_quarter_end": "2021-01-31",
+   "first_available": "2022-06-08",
+   "n_entries": 17,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 17,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.6324372526344936,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-09-02",
+   "stale": false
+  },
+  "CLS": {
+   "ticker": "CLS",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 11,
+   "first_quarter_end": "2024-03-31",
+   "first_available": "2025-03-03",
+   "n_entries": 6,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 9,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.11704552145636227,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-26",
+   "stale": false
+  },
+  "VIXY": {
+   "ticker": "VIXY",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "SPY": {
+   "ticker": "SPY",
+   "taxonomy": null,
+   "revenue_concept": null,
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": null,
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no EDGAR file: [Errno 2] No such file or directory: '/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/data/edgar/SPY.json'",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "KO": {
+   "ticker": "KO",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 36,
+   "first_quarter_end": "2017-09-29",
+   "first_available": "2019-02-21",
+   "n_entries": 31,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 28,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 0.9642857142857143
+   },
+   "median_ttm_margin": 0.6043437001250916,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-28",
+   "stale": false
+  },
+  "PG": {
+   "ticker": "PG",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "derived Revenue - CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-09-30",
+   "first_available": "2010-08-13",
+   "n_entries": 31,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.4999077746011252,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-22",
+   "stale": false
+  },
+  "JNJ": {
+   "ticker": "JNJ",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 47,
+   "first_quarter_end": "2012-07-01",
+   "first_available": "2014-10-30",
+   "n_entries": 41,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 38,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.6756228922333518,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-21",
+   "stale": false
+  },
+  "NEE": {
+   "ticker": "NEE",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "HD": {
+   "ticker": "HD",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "SalesRevenueNet",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 72,
+   "first_quarter_end": "2008-08-03",
+   "first_available": "2011-03-24",
+   "n_entries": 65,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 55,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.34148326860460554,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-08-25",
+   "stale": false
+  },
+  "WMT": {
+   "ticker": "WMT",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "derived Revenue - CostOfRevenue",
+   "currency": "USD",
+   "n_quarters": 72,
+   "first_quarter_end": "2008-07-31",
+   "first_available": "2010-03-30",
+   "n_entries": 68,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.2491188970091381,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-08-28",
+   "stale": false
+  },
+  "GE": {
+   "ticker": "GE",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-06-30",
+   "first_available": "2011-02-25",
+   "n_entries": 10,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 18,
+    "median_rel_diff": 2.636019679497172,
+    "pct_within_0.5pct": 0.0
+   },
+   "median_ttm_margin": 0.2227213802316991,
+   "derived_fallback_allowed": false,
+   "last_entry": "2017-02-24",
+   "stale": true
+  },
+  "COST": {
+   "ticker": "COST",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 72,
+   "first_quarter_end": "2008-11-23",
+   "first_available": "2010-10-18",
+   "n_entries": 65,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 3,
+    "median_rel_diff": 0.20553145336225598,
+    "pct_within_0.5pct": 0.0
+   },
+   "median_ttm_margin": 0.12671702633256698,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-07",
+   "stale": false
+  },
+  "LIN": {
+   "ticker": "LIN",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "LLY": {
+   "ticker": "LLY",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": "derived Revenue - CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-06-30",
+   "first_available": "2010-02-22",
+   "n_entries": 69,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.7826249903074896,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-10-29",
+   "stale": false
+  },
+  "SCHD": {
+   "ticker": "SCHD",
+   "taxonomy": null,
+   "revenue_concept": null,
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": null,
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no EDGAR file: [Errno 2] No such file or directory: '/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/data/edgar/SCHD.json'",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "JPM": {
+   "ticker": "JPM",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "UNH": {
+   "ticker": "UNH",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsSold+CostOfGoodsAndServicesSold",
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "derived gross profit excluded: Revenue - Cost does not match this filer's own gross profit (cross-checked against the filing); margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "SLB": {
+   "ticker": "SLB",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "derived gross profit excluded: Revenue - Cost does not match this filer's own gross profit (cross-checked against the filing); margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "COP": {
+   "ticker": "COP",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "gp_source": "derived Revenue - CostOfGoodsAndServicesSold+CostOfGoodsSold",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-06-30",
+   "first_available": "2017-02-21",
+   "n_entries": 31,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.6206530019310149,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-05",
+   "stale": false
+  },
+  "EOG": {
+   "ticker": "EOG",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "CVX": {
+   "ticker": "CVX",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsAndServicesSold",
+   "gp_source": "derived Revenue - CostOfGoodsAndServicesSold",
+   "currency": "USD",
+   "n_quarters": 75,
+   "first_quarter_end": "2008-03-31",
+   "first_available": "2017-02-23",
+   "n_entries": 31,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": null,
+   "median_ttm_margin": 0.43141416023902995,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-05",
+   "stale": false
+  },
+  "XOM": {
+   "ticker": "XOM",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": "USD",
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no GrossProfit line and no cost line \u2014 margin (c) cannot be computed; gate never passes",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "CAT": {
+   "ticker": "CAT",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "Revenues",
+   "cost_concept": "CostOfGoodsSold+CostOfRevenue+CostOfGoodsAndServicesSold",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 73,
+   "first_quarter_end": "2008-06-30",
+   "first_available": "2011-02-22",
+   "n_entries": 4,
+   "sources": [
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 49,
+    "median_rel_diff": 0.24111498257839722,
+    "pct_within_0.5pct": 0.0
+   },
+   "median_ttm_margin": 0.2318280084120793,
+   "derived_fallback_allowed": false,
+   "last_entry": "2011-11-04",
+   "stale": true
+  },
+  "XLE": {
+   "ticker": "XLE",
+   "taxonomy": null,
+   "revenue_concept": null,
+   "cost_concept": null,
+   "gp_source": null,
+   "currency": null,
+   "n_quarters": 0,
+   "first_quarter_end": null,
+   "first_available": null,
+   "n_entries": 0,
+   "sources": [],
+   "note": "no EDGAR file: [Errno 2] No such file or directory: '/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/data/edgar/XLE.json'",
+   "gp_validation": null,
+   "median_ttm_margin": null
+  },
+  "ARM": {
+   "ticker": "ARM",
+   "taxonomy": "us-gaap",
+   "revenue_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "cost_concept": "CostOfRevenue",
+   "gp_source": "tagged GrossProfit",
+   "currency": "USD",
+   "n_quarters": 16,
+   "first_quarter_end": "2022-09-30",
+   "first_available": "2024-05-29",
+   "n_entries": 11,
+   "sources": [
+    "annual-FY-EDGAR",
+    "quarterly-TTM-EDGAR"
+   ],
+   "note": "",
+   "gp_validation": {
+    "n_overlap": 13,
+    "median_rel_diff": 0.0,
+    "pct_within_0.5pct": 1.0
+   },
+   "median_ttm_margin": 0.9713661732589177,
+   "derived_fallback_allowed": true,
+   "last_entry": "2026-11-04",
+   "stale": false
+  }
+ },
+ "spy_overall": {
+  "total": 1.1124172597963051,
+  "final": 21124.17259796305,
+  "ann": 0.2004618230714983,
+  "sharpe": 1.2427409725525191,
+  "maxDD": -0.1875523416145789,
+  "calmar": 1.0688313531347342
+ },
+ "qqq_overall": {
+  "total": 1.4560692170357479,
+  "final": 24560.692170357477,
+  "ann": 0.24549328730578113,
+  "sharpe": 1.1423516439166304,
+  "maxDD": -0.22768313348448666,
+  "calmar": 1.078223421949294
+ },
+ "spy_tune": {
+  "total": 0.6513106132432371,
+  "final": 16513.10613243237,
+  "ann": 0.2503361256462022,
+  "sharpe": 1.6125252547405529,
+  "maxDD": -0.09974304960345481,
+  "calmar": 2.509810223784568
+ },
+ "qqq_tune": {
+  "total": 0.8976377547966221,
+  "final": 18976.37754796622,
+  "ann": 0.33022061372619627,
+  "sharpe": 1.5384696546716743,
+  "maxDD": -0.13557727085557836,
+  "calmar": 2.435663527096358
+ },
+ "spy_test": {
+  "total": 0.2823878213197162,
+  "final": 21124.17259796305,
+  "ann": 0.14452212018555333,
+  "sharpe": 0.8768797711082692,
+  "maxDD": -0.1875523416145789,
+  "calmar": 0.7705695324377612
+ },
+ "qqq_test": {
+  "total": 0.29681374367474733,
+  "final": 24560.692170357477,
+  "ann": 0.15149177346486709,
+  "sharpe": 0.7335707492861961,
+  "maxDD": -0.22768313348448666,
+  "calmar": 0.6653623004322763
+ }
+}

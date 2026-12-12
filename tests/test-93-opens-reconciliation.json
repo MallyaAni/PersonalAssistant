@@ -1,0 +1,877 @@
+{
+ "IREN": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.398156804388283e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.389295819070626e-08
+  },
+  "bad_close_dates": []
+ },
+ "QQQ": {
+  "status": "FETCH_FAILED"
+ },
+ "WULF": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 88,
+  "close_max_rel_diff": 0.007931005936314451,
+  "close_exact_to_cent": 1036,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 0.0004794156308219295
+  },
+  "bad_close_dates": [
+   "2022-11-21",
+   "2022-11-22",
+   "2022-11-23",
+   "2022-11-25",
+   "2022-11-29",
+   "2022-12-01",
+   "2022-12-05",
+   "2022-12-06",
+   "2022-12-12",
+   "2022-12-13"
+  ]
+ },
+ "CIFR": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 0.0008333730366478597,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.667978270216953e-08
+  },
+  "bad_close_dates": []
+ },
+ "CORZ": {
+  "status": "OK",
+  "nasdaq_days": 722,
+  "nasdaq_first": "2024-01-24",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 722,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.7077761368229425e-08,
+  "close_exact_to_cent": 722,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.457289697151632e-08
+  },
+  "bad_close_dates": []
+ },
+ "APLD": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.7077761368229425e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 5.620179822887466e-08
+  },
+  "bad_close_dates": []
+ },
+ "NBIS": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 535,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.64182586935876e-08,
+  "close_exact_to_cent": 535,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.7168399832791356e-08
+  },
+  "bad_close_dates": []
+ },
+ "CRWV": {
+  "status": "OK",
+  "nasdaq_days": 427,
+  "nasdaq_first": "2025-03-28",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 427,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.2909189802352745e-08,
+  "close_exact_to_cent": 427,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.356262449948473e-08
+  },
+  "bad_close_dates": []
+ },
+ "MSFT": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 1.564915729828738e-05,
+  "close_exact_to_cent": 1049,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.0856802005832362e-05
+  },
+  "bad_close_dates": []
+ },
+ "AAPL": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 2.8794414980652474e-05,
+  "close_exact_to_cent": 1048,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.4492753623175225e-05
+  },
+  "bad_close_dates": []
+ },
+ "ANET": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.6424784639179355e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.445924473624928e-08
+  },
+  "bad_close_dates": []
+ },
+ "SNPS": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 1.3008169336881572e-05,
+  "close_exact_to_cent": 1049,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.515849894063303e-08
+  },
+  "bad_close_dates": []
+ },
+ "CDNS": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 3.3575474920843066e-05,
+  "close_exact_to_cent": 1047,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.7614546311104744e-05
+  },
+  "bad_close_dates": []
+ },
+ "GOOGL": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 3.8946285552626266e-05,
+  "close_exact_to_cent": 1046,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.7964634858333682e-05
+  },
+  "bad_close_dates": []
+ },
+ "META": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 2.0642059675397165e-05,
+  "close_exact_to_cent": 1046,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 8.400431574181304e-06
+  },
+  "bad_close_dates": []
+ },
+ "TSM": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.674609391183393e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.5206400930483383e-05
+  },
+  "bad_close_dates": []
+ },
+ "ETN": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.2766248645889976e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.5115709986989471e-05
+  },
+  "bad_close_dates": []
+ },
+ "COHR": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 0.00013481133910270138,
+  "close_exact_to_cent": 1049,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 2.732822820140572e-05
+  },
+  "bad_close_dates": []
+ },
+ "AMD": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.2025387474208776e-05,
+  "close_exact_to_cent": 1048,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.1772593689028374e-05
+  },
+  "bad_close_dates": []
+ },
+ "AVGO": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 3.649635036493031e-05,
+  "close_exact_to_cent": 1047,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.6322221350819077e-05
+  },
+  "bad_close_dates": []
+ },
+ "NVDA": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 3.585716967080465e-05,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.307401508259743e-05
+  },
+  "bad_close_dates": []
+ },
+ "MU": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 4.896686961890467e-05,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 7.942619417767252e-06
+  },
+  "bad_close_dates": []
+ },
+ "STX": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 9.798709464161247e-05,
+  "close_exact_to_cent": 1046,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.0103922439381999e-05
+  },
+  "bad_close_dates": []
+ },
+ "WDC": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 599,
+  "close_max_rel_diff": 0.013072763893327326,
+  "close_exact_to_cent": 447,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.946929772987959e-05
+  },
+  "bad_close_dates": [
+   "2022-10-03",
+   "2022-10-04",
+   "2022-10-05",
+   "2022-10-06",
+   "2022-10-07",
+   "2022-10-10",
+   "2022-10-11",
+   "2022-10-12",
+   "2022-10-13",
+   "2022-10-14"
+  ]
+ },
+ "SNDK": {
+  "status": "OK",
+  "nasdaq_days": 457,
+  "nasdaq_first": "2025-02-13",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 457,
+  "close_mismatch_gt_0.1pct": 435,
+  "close_max_rel_diff": 0.8750016750501072,
+  "close_exact_to_cent": 22,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 5.290360586832128e-07
+  },
+  "bad_close_dates": [
+   "2025-02-13",
+   "2025-02-14",
+   "2025-02-18",
+   "2025-02-19",
+   "2025-02-20",
+   "2025-02-21",
+   "2025-02-24",
+   "2025-02-25",
+   "2025-02-26",
+   "2025-02-27"
+  ]
+ },
+ "LRCX": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 2.6465685933295466e-05,
+  "close_exact_to_cent": 1049,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 2.7357824233469324e-05
+  },
+  "bad_close_dates": []
+ },
+ "ASML": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 6.836044388271255e-06,
+  "close_exact_to_cent": 1046,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.595207120001373e-06
+  },
+  "bad_close_dates": []
+ },
+ "PLTR": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.7077761368229425e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.633528447808851e-08
+  },
+  "bad_close_dates": []
+ },
+ "ORCL": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.702221448229232e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.930387039899109e-05
+  },
+  "bad_close_dates": []
+ },
+ "AMAT": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.30972806468788e-05,
+  "close_exact_to_cent": 1045,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.567178583524248e-05
+  },
+  "bad_close_dates": []
+ },
+ "KLAC": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 4.3496329866126655e-06,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.613436375346045e-05
+  },
+  "bad_close_dates": []
+ },
+ "CRDO": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.7077761368229425e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.7239266979711955e-08
+  },
+  "bad_close_dates": []
+ },
+ "CLS": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 3,
+  "close_max_rel_diff": 0.034456168827988645,
+  "close_exact_to_cent": 1047,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 2.3364307791094653e-05
+  },
+  "bad_close_dates": [
+   "2024-05-17",
+   "2024-06-28",
+   "2025-08-01"
+  ]
+ },
+ "KO": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.418123356751307e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 5.330737458234818e-05
+  },
+  "bad_close_dates": []
+ },
+ "PG": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.362977494343565e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 2.9511029657074525e-05
+  },
+  "bad_close_dates": []
+ },
+ "JNJ": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 1,
+  "close_max_rel_diff": 0.008083624804987494,
+  "close_exact_to_cent": 1049,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.8758258990547035e-05
+  },
+  "bad_close_dates": [
+   "2023-08-23"
+  ]
+ },
+ "NEE": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.604697862964143e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 5.9808027043547984e-05
+  },
+  "bad_close_dates": []
+ },
+ "HD": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.183269619939291e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.509433962262778e-05
+  },
+  "bad_close_dates": []
+ },
+ "WMT": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 7.936021181674011e-07,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.0099588311192246e-05
+  },
+  "bad_close_dates": []
+ },
+ "GE": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 375,
+  "close_max_rel_diff": 0.0354806475931854,
+  "close_exact_to_cent": 675,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.5169421040315289e-05
+  },
+  "bad_close_dates": [
+   "2022-10-03",
+   "2022-10-04",
+   "2022-10-05",
+   "2022-10-06",
+   "2022-10-07",
+   "2022-10-10",
+   "2022-10-11",
+   "2022-10-12",
+   "2022-10-13",
+   "2022-10-14"
+  ]
+ },
+ "COST": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.564878043442701e-06,
+  "close_exact_to_cent": 1048,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.639849654408694e-06
+  },
+  "bad_close_dates": []
+ },
+ "LIN": {
+  "status": "OK",
+  "nasdaq_days": 947,
+  "nasdaq_first": "2023-03-02",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 947,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 1.0426887191071532e-05,
+  "close_exact_to_cent": 947,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 9.552069815674837e-06
+  },
+  "bad_close_dates": []
+ },
+ "LLY": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.669119038354836e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.679811024373117e-06
+  },
+  "bad_close_dates": []
+ },
+ "SCHD": {
+  "status": "FETCH_FAILED"
+ },
+ "JPM": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.604697862964143e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.5568277189670367e-05
+  },
+  "bad_close_dates": []
+ },
+ "UNH": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.6807718706998904e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 1.3847985744100696e-05
+  },
+  "bad_close_dates": []
+ },
+ "SLB": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.5621348452340016e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.648047937658669e-08
+  },
+  "bad_close_dates": []
+ },
+ "COP": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.691808496815135e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 5.3684813824089495e-08
+  },
+  "bad_close_dates": []
+ },
+ "EOG": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.702888090409724e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.832234876887087e-08
+  },
+  "bad_close_dates": []
+ },
+ "CVX": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.4125172630775985e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 2.411749562759647e-05
+  },
+  "bad_close_dates": []
+ },
+ "XOM": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.1463029541821064e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.132172702716585e-05
+  },
+  "bad_close_dates": []
+ },
+ "CAT": {
+  "status": "OK",
+  "nasdaq_days": 1050,
+  "nasdaq_first": "2022-10-03",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.686284828459415e-08,
+  "close_exact_to_cent": 1050,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 3.8348222747895866e-06
+  },
+  "bad_close_dates": []
+ },
+ "XLE": {
+  "status": "FETCH_FAILED"
+ },
+ "ARM": {
+  "status": "OK",
+  "nasdaq_days": 812,
+  "nasdaq_first": "2023-09-14",
+  "nasdaq_last": "2026-12-08",
+  "archive_overlap_days": 812,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.64182586935876e-08,
+  "close_exact_to_cent": 812,
+  "open_check_vs_fwd": {
+   "overlap_days": 22,
+   "open_mismatch_gt_0.1pct": 0,
+   "open_max_rel_diff": 4.332062719306477e-08
+  },
+  "bad_close_dates": []
+ }
+}

@@ -1,0 +1,1532 @@
+{
+ "stage_files": {
+  "IREN": {
+   "events_harvested_with_text": 8,
+   "scored": 8,
+   "by_year_withtext_scored": {
+    "2025": [
+     2,
+     2
+    ],
+    "2026": [
+     6,
+     6
+    ]
+   }
+  },
+  "QQQ": {
+   "events_harvested_with_text": 0,
+   "scored": 0,
+   "by_year_withtext_scored": {}
+  },
+  "WULF": {
+   "events_harvested_with_text": 22,
+   "scored": 22,
+   "by_year_withtext_scored": {
+    "2022": [
+     3,
+     3
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     6,
+     6
+    ],
+    "2026": [
+     5,
+     5
+    ]
+   }
+  },
+  "CIFR": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "CORZ": {
+   "events_harvested_with_text": 16,
+   "scored": 16,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "APLD": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     3,
+     3
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "NBIS": {
+   "events_harvested_with_text": 8,
+   "scored": 8,
+   "by_year_withtext_scored": {
+    "2024": [
+     1,
+     1
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "CRWV": {
+   "events_harvested_with_text": 6,
+   "scored": 6,
+   "by_year_withtext_scored": {
+    "2025": [
+     3,
+     3
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "MSFT": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "AAPL": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "ANET": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "SNPS": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "CDNS": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "GOOGL": {
+   "events_harvested_with_text": 21,
+   "scored": 21,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     5,
+     5
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "META": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "TSM": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "ETN": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "COHR": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "AMD": {
+   "events_harvested_with_text": 21,
+   "scored": 21,
+   "by_year_withtext_scored": {
+    "2022": [
+     5,
+     5
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "AVGO": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "NVDA": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     5,
+     5
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "MU": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "STX": {
+   "events_harvested_with_text": 22,
+   "scored": 22,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     5,
+     5
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     5,
+     5
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "WDC": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "SNDK": {
+   "events_harvested_with_text": 7,
+   "scored": 7,
+   "by_year_withtext_scored": {
+    "2025": [
+     3,
+     3
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "LRCX": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "ASML": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "PLTR": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "ORCL": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     5,
+     5
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "AMAT": {
+   "events_harvested_with_text": 18,
+   "scored": 18,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     3,
+     3
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "KLAC": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "CRDO": {
+   "events_harvested_with_text": 18,
+   "scored": 18,
+   "by_year_withtext_scored": {
+    "2022": [
+     3,
+     3
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     3,
+     3
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "CLS": {
+   "events_harvested_with_text": 8,
+   "scored": 8,
+   "by_year_withtext_scored": {
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "KO": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "PG": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "JNJ": {
+   "events_harvested_with_text": 22,
+   "scored": 22,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     5,
+     5
+    ],
+    "2024": [
+     5,
+     5
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "NEE": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "HD": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "WMT": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "GE": {
+   "events_harvested_with_text": 21,
+   "scored": 21,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     5,
+     5
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "COST": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     3,
+     3
+    ]
+   }
+  },
+  "LIN": {
+   "events_harvested_with_text": 19,
+   "scored": 19,
+   "by_year_withtext_scored": {
+    "2022": [
+     3,
+     3
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "LLY": {
+   "events_harvested_with_text": 22,
+   "scored": 22,
+   "by_year_withtext_scored": {
+    "2022": [
+     5,
+     5
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     5,
+     5
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "SCHD": {
+   "events_harvested_with_text": 0,
+   "scored": 0,
+   "by_year_withtext_scored": {}
+  },
+  "JPM": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "UNH": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "SLB": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "COP": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "EOG": {
+   "events_harvested_with_text": 20,
+   "scored": 20,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "CVX": {
+   "events_harvested_with_text": 21,
+   "scored": 21,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     5,
+     5
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "XOM": {
+   "events_harvested_with_text": 2,
+   "scored": 2,
+   "by_year_withtext_scored": {
+    "2026": [
+     2,
+     2
+    ]
+   }
+  },
+  "CAT": {
+   "events_harvested_with_text": 21,
+   "scored": 21,
+   "by_year_withtext_scored": {
+    "2022": [
+     4,
+     4
+    ],
+    "2023": [
+     4,
+     4
+    ],
+    "2024": [
+     5,
+     5
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  },
+  "XLE": {
+   "events_harvested_with_text": 0,
+   "scored": 0,
+   "by_year_withtext_scored": {}
+  },
+  "ARM": {
+   "events_harvested_with_text": 13,
+   "scored": 13,
+   "by_year_withtext_scored": {
+    "2023": [
+     1,
+     1
+    ],
+    "2024": [
+     4,
+     4
+    ],
+    "2025": [
+     4,
+     4
+    ],
+    "2026": [
+     4,
+     4
+    ]
+   }
+  }
+ },
+ "accession_reactiondate_mismatches": [],
+ "panel_stage": {
+  "IREN": {
+   "has_tone_share_window": 0.2915,
+   "score_finite_share_window": 0.2915
+  },
+  "QQQ": {
+   "has_tone_share_window": 0.0,
+   "score_finite_share_window": 0.0
+  },
+  "WULF": {
+   "has_tone_share_window": 0.9699,
+   "score_finite_share_window": 0.9699
+  },
+  "CIFR": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "CORZ": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "APLD": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "NBIS": {
+   "has_tone_share_window": 0.4917,
+   "score_finite_share_window": 0.4917
+  },
+  "CRWV": {
+   "has_tone_share_window": 0.3625,
+   "score_finite_share_window": 0.3625
+  },
+  "MSFT": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "AAPL": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "ANET": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "SNPS": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "CDNS": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "GOOGL": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "META": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "TSM": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "ETN": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "COHR": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "AMD": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "AVGO": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "NVDA": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "MU": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "STX": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "WDC": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "SNDK": {
+   "has_tone_share_window": 0.3673,
+   "score_finite_share_window": 0.3673
+  },
+  "LRCX": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "ASML": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "PLTR": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "ORCL": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "AMAT": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "KLAC": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "CRDO": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "CLS": {
+   "has_tone_share_window": 0.4334,
+   "score_finite_share_window": 0.4334
+  },
+  "KO": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "PG": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "JNJ": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "NEE": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "HD": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "WMT": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "GE": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "COST": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "LIN": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "LLY": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "SCHD": {
+   "has_tone_share_window": 0.0,
+   "score_finite_share_window": 0.0
+  },
+  "JPM": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "UNH": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "SLB": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "COP": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "EOG": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "CVX": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "XOM": {
+   "has_tone_share_window": 0.068,
+   "score_finite_share_window": 0.068
+  },
+  "CAT": {
+   "has_tone_share_window": 1.0,
+   "score_finite_share_window": 1.0
+  },
+  "XLE": {
+   "has_tone_share_window": 0.0,
+   "score_finite_share_window": 0.0
+  },
+  "ARM": {
+   "has_tone_share_window": 0.7298,
+   "score_finite_share_window": 0.7298
+  }
+ },
+ "panel_by_year": {
+  "2022": {
+   "sessions": 63,
+   "has_tone_share": 0.8057,
+   "mean_names_with_tone": 43.51,
+   "mean_names_finite_score": 43.51,
+   "sessions_ge10_finite": 63
+  },
+  "2023": {
+   "sessions": 250,
+   "has_tone_share": 0.8174,
+   "mean_names_with_tone": 44.14,
+   "mean_names_finite_score": 44.14,
+   "sessions_ge10_finite": 250
+  },
+  "2024": {
+   "sessions": 252,
+   "has_tone_share": 0.8364,
+   "mean_names_with_tone": 45.17,
+   "mean_names_finite_score": 45.17,
+   "sessions_ge10_finite": 252
+  },
+  "2025": {
+   "sessions": 250,
+   "has_tone_share": 0.8993,
+   "mean_names_with_tone": 48.56,
+   "mean_names_finite_score": 48.56,
+   "sessions_ge10_finite": 250
+  },
+  "2026": {
+   "sessions": 214,
+   "has_tone_share": 0.932,
+   "mean_names_with_tone": 50.33,
+   "mean_names_finite_score": 50.33,
+   "sessions_ge10_finite": 214
+  }
+ },
+ "iren_anchor_session": {
+  "date": "2026-01-09",
+  "has_tone": true,
+  "score": 0.8112,
+  "names_finite_that_session": 50
+ },
+ "totals": {
+  "with_text": 929,
+  "scored": 929,
+  "has_tone_share_window": 0.8651
+ }
+}

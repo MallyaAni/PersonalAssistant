@@ -1,0 +1,129 @@
+{
+  "test": 77,
+  "run_date": "2026-11-15",
+  "coverage": {
+    "QQQ": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "SPY": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "IREN": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "CRWV": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "NBIS": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "APLD": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "CIFR": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "WULF": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "CORZ": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "NVDA": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "AMD": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    },
+    "MU": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13",
+      "dropped_sessions": []
+    }
+  },
+  "q1": {
+    "symbol_sessions_total": 720,
+    "usable_n": 719,
+    "excluded_zero_or_missing": 1,
+    "flips": 347,
+    "flip_rate": 0.48261474269819193,
+    "morning_up_rate": 0.4951321279554937,
+    "afternoon_up_rate": 0.4381084840055633,
+    "independence_baseline": 0.4993974400389971,
+    "gap_vs_independence_pp": -1.6782697340805175,
+    "gap_vs_50_pp": -1.7385257301808066,
+    "verdict": "NOT SUPPORTED"
+  },
+  "q2": {
+    "total_touches": 512,
+    "overall_hold_rate": 0.55078125,
+    "by_bucket": {
+      "09:30-11:00": {
+        "n": 412,
+        "hold_rate": 0.5631067961165048
+      },
+      "11:00-13:00": {
+        "n": 51,
+        "hold_rate": 0.45098039215686275
+      },
+      "13:00-15:00": {
+        "n": 30,
+        "hold_rate": 0.6333333333333333
+      },
+      "15:00-16:00": {
+        "n": 19,
+        "hold_rate": 0.42105263157894735
+      }
+    },
+    "by_level_type": {
+      "PDH": {
+        "n": 177,
+        "hold_rate": 0.5028248587570622
+      },
+      "PDL": {
+        "n": 196,
+        "hold_rate": 0.5969387755102041
+      },
+      "EMA21": {
+        "n": 139,
+        "hold_rate": 0.5467625899280576
+      }
+    },
+    "earliest_vs_latest_pp": -14.205416453755749,
+    "verdict": "INCONCLUSIVE"
+  }
+}

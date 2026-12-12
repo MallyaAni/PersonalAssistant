@@ -1,0 +1,561 @@
+{
+ "generated_at": "2026-11-09T21:48:06-05:00",
+ "note": "CANDIDATE ONLY \u2014 not wired anywhere. Completed-system (C5-EQ) grades at the last reset and the final session, for Ani's decision.",
+ "last_reset": "2026-10-27",
+ "final_session": "2026-11-06",
+ "names_at_last_reset": [
+  {
+   "ticker": "IREN",
+   "grade": "C",
+   "conviction": -1.420249,
+   "votes": -1.0
+  },
+  {
+   "ticker": "QQQ",
+   "grade": "B",
+   "conviction": 0.739709,
+   "votes": 1.0
+  },
+  {
+   "ticker": "WULF",
+   "grade": "C",
+   "conviction": -1.766386,
+   "votes": -2.0
+  },
+  {
+   "ticker": "CIFR",
+   "grade": "A",
+   "conviction": 0.110049,
+   "votes": 1.0
+  },
+  {
+   "ticker": "CORZ",
+   "grade": "B",
+   "conviction": 1.179771,
+   "votes": 1.0
+  },
+  {
+   "ticker": "APLD",
+   "grade": "C",
+   "conviction": -1.289077,
+   "votes": -1.0
+  },
+  {
+   "ticker": "NBIS",
+   "grade": "C",
+   "conviction": -1.137361,
+   "votes": -1.0
+  },
+  {
+   "ticker": "CRWV",
+   "grade": "B",
+   "conviction": 1.824618,
+   "votes": 2.0
+  },
+  {
+   "ticker": "MSFT",
+   "grade": "C",
+   "conviction": -0.838062,
+   "votes": 0.0
+  },
+  {
+   "ticker": "AAPL",
+   "grade": "C",
+   "conviction": -0.894437,
+   "votes": -1.0
+  },
+  {
+   "ticker": "ANET",
+   "grade": "C",
+   "conviction": -0.685474,
+   "votes": -1.0
+  },
+  {
+   "ticker": "SNPS",
+   "grade": "A",
+   "conviction": 1.151928,
+   "votes": 1.0
+  },
+  {
+   "ticker": "CDNS",
+   "grade": "C",
+   "conviction": -1.749393,
+   "votes": -2.0
+  },
+  {
+   "ticker": "GOOGL",
+   "grade": "C",
+   "conviction": -0.994556,
+   "votes": -1.0
+  },
+  {
+   "ticker": "META",
+   "grade": "A",
+   "conviction": 1.482658,
+   "votes": 2.0
+  },
+  {
+   "ticker": "TSM",
+   "grade": "C",
+   "conviction": 0.977767,
+   "votes": 0.0
+  },
+  {
+   "ticker": "ETN",
+   "grade": "B",
+   "conviction": -0.660173,
+   "votes": 1.0
+  },
+  {
+   "ticker": "COHR",
+   "grade": "C",
+   "conviction": 0.762121,
+   "votes": 0.0
+  },
+  {
+   "ticker": "AMD",
+   "grade": "B",
+   "conviction": 1.556266,
+   "votes": 2.0
+  },
+  {
+   "ticker": "AVGO",
+   "grade": "C",
+   "conviction": 0.04922,
+   "votes": 0.0
+  },
+  {
+   "ticker": "NVDA",
+   "grade": "C",
+   "conviction": 1.046281,
+   "votes": 0.0
+  },
+  {
+   "ticker": "MU",
+   "grade": "A",
+   "conviction": 2.624092,
+   "votes": 2.0
+  },
+  {
+   "ticker": "STX",
+   "grade": "C",
+   "conviction": 0.672291,
+   "votes": 0.0
+  },
+  {
+   "ticker": "WDC",
+   "grade": "B",
+   "conviction": 1.495508,
+   "votes": 1.0
+  },
+  {
+   "ticker": "SNDK",
+   "grade": "A+",
+   "conviction": 2.773552,
+   "votes": 3.0
+  },
+  {
+   "ticker": "LRCX",
+   "grade": "C",
+   "conviction": -0.642787,
+   "votes": 0.0
+  },
+  {
+   "ticker": "ASML",
+   "grade": "C",
+   "conviction": -0.196905,
+   "votes": 0.0
+  },
+  {
+   "ticker": "PLTR",
+   "grade": "B",
+   "conviction": 1.649652,
+   "votes": 2.0
+  },
+  {
+   "ticker": "ORCL",
+   "grade": "B",
+   "conviction": 0.373531,
+   "votes": 1.0
+  },
+  {
+   "ticker": "AMAT",
+   "grade": "A",
+   "conviction": 1.40067,
+   "votes": 1.0
+  },
+  {
+   "ticker": "KLAC",
+   "grade": "A",
+   "conviction": -0.960625,
+   "votes": 1.0
+  },
+  {
+   "ticker": "CRDO",
+   "grade": "C",
+   "conviction": -1.835568,
+   "votes": -1.0
+  },
+  {
+   "ticker": "CLS",
+   "grade": "A+",
+   "conviction": 1.805968,
+   "votes": 2.0
+  },
+  {
+   "ticker": "KO",
+   "grade": "B",
+   "conviction": 0.811226,
+   "votes": 1.0
+  },
+  {
+   "ticker": "PG",
+   "grade": "C",
+   "conviction": -0.558246,
+   "votes": -1.0
+  },
+  {
+   "ticker": "JNJ",
+   "grade": "C",
+   "conviction": -1.112824,
+   "votes": -2.0
+  },
+  {
+   "ticker": "NEE",
+   "grade": "C",
+   "conviction": -1.125677,
+   "votes": -1.0
+  },
+  {
+   "ticker": "HD",
+   "grade": "C",
+   "conviction": -2.371333,
+   "votes": -3.0
+  },
+  {
+   "ticker": "WMT",
+   "grade": "C",
+   "conviction": -1.113662,
+   "votes": -2.0
+  },
+  {
+   "ticker": "GE",
+   "grade": "C",
+   "conviction": -1.753296,
+   "votes": -2.0
+  },
+  {
+   "ticker": "COST",
+   "grade": "C",
+   "conviction": -1.00451,
+   "votes": -2.0
+  },
+  {
+   "ticker": "LIN",
+   "grade": "C",
+   "conviction": -0.229773,
+   "votes": -1.0
+  },
+  {
+   "ticker": "LLY",
+   "grade": "C",
+   "conviction": 0.510995,
+   "votes": 0.0
+  },
+  {
+   "ticker": "SCHD",
+   "grade": "B",
+   "conviction": 0.812636,
+   "votes": 1.0
+  },
+  {
+   "ticker": "JPM",
+   "grade": "C",
+   "conviction": -2.838817,
+   "votes": -3.0
+  },
+  {
+   "ticker": "UNH",
+   "grade": "B",
+   "conviction": 0.741697,
+   "votes": 1.0
+  },
+  {
+   "ticker": "SLB",
+   "grade": "C",
+   "conviction": -0.081408,
+   "votes": 0.0
+  },
+  {
+   "ticker": "COP",
+   "grade": "B",
+   "conviction": 0.787839,
+   "votes": 1.0
+  },
+  {
+   "ticker": "EOG",
+   "grade": "B",
+   "conviction": 0.767376,
+   "votes": 1.0
+  },
+  {
+   "ticker": "CVX",
+   "grade": "A",
+   "conviction": 1.032573,
+   "votes": 2.0
+  },
+  {
+   "ticker": "XOM",
+   "grade": "C",
+   "conviction": -0.022971,
+   "votes": 0.0
+  },
+  {
+   "ticker": "CAT",
+   "grade": "C",
+   "conviction": -0.875574,
+   "votes": -1.0
+  },
+  {
+   "ticker": "XLE",
+   "grade": "B",
+   "conviction": 0.879537,
+   "votes": 1.0
+  },
+  {
+   "ticker": "ARM",
+   "grade": "C",
+   "conviction": -1.861624,
+   "votes": -2.0
+  }
+ ],
+ "a_list_at_last_reset": [
+  "CIFR",
+  "SNPS",
+  "META",
+  "MU",
+  "SNDK",
+  "AMAT",
+  "KLAC",
+  "CLS",
+  "CVX"
+ ],
+ "live_grades_informational": [
+  {
+   "ticker": "IREN",
+   "grade": "C"
+  },
+  {
+   "ticker": "QQQ",
+   "grade": "C"
+  },
+  {
+   "ticker": "WULF",
+   "grade": "C"
+  },
+  {
+   "ticker": "CIFR",
+   "grade": "C"
+  },
+  {
+   "ticker": "CORZ",
+   "grade": "B"
+  },
+  {
+   "ticker": "APLD",
+   "grade": "C"
+  },
+  {
+   "ticker": "NBIS",
+   "grade": "C"
+  },
+  {
+   "ticker": "CRWV",
+   "grade": "B"
+  },
+  {
+   "ticker": "MSFT",
+   "grade": "C"
+  },
+  {
+   "ticker": "AAPL",
+   "grade": "C"
+  },
+  {
+   "ticker": "ANET",
+   "grade": "C"
+  },
+  {
+   "ticker": "SNPS",
+   "grade": "A+"
+  },
+  {
+   "ticker": "CDNS",
+   "grade": "C"
+  },
+  {
+   "ticker": "GOOGL",
+   "grade": "C"
+  },
+  {
+   "ticker": "META",
+   "grade": "C"
+  },
+  {
+   "ticker": "TSM",
+   "grade": "C"
+  },
+  {
+   "ticker": "ETN",
+   "grade": "A+"
+  },
+  {
+   "ticker": "COHR",
+   "grade": "C"
+  },
+  {
+   "ticker": "AMD",
+   "grade": "B"
+  },
+  {
+   "ticker": "AVGO",
+   "grade": "C"
+  },
+  {
+   "ticker": "NVDA",
+   "grade": "C"
+  },
+  {
+   "ticker": "MU",
+   "grade": "A"
+  },
+  {
+   "ticker": "STX",
+   "grade": "A+"
+  },
+  {
+   "ticker": "WDC",
+   "grade": "A"
+  },
+  {
+   "ticker": "SNDK",
+   "grade": "A"
+  },
+  {
+   "ticker": "LRCX",
+   "grade": "C"
+  },
+  {
+   "ticker": "ASML",
+   "grade": "C"
+  },
+  {
+   "ticker": "PLTR",
+   "grade": "B"
+  },
+  {
+   "ticker": "ORCL",
+   "grade": "B"
+  },
+  {
+   "ticker": "AMAT",
+   "grade": "A"
+  },
+  {
+   "ticker": "KLAC",
+   "grade": "C"
+  },
+  {
+   "ticker": "CRDO",
+   "grade": "C"
+  },
+  {
+   "ticker": "CLS",
+   "grade": "B"
+  },
+  {
+   "ticker": "KO",
+   "grade": "C"
+  },
+  {
+   "ticker": "PG",
+   "grade": "C"
+  },
+  {
+   "ticker": "JNJ",
+   "grade": "C"
+  },
+  {
+   "ticker": "NEE",
+   "grade": "C"
+  },
+  {
+   "ticker": "HD",
+   "grade": "C"
+  },
+  {
+   "ticker": "WMT",
+   "grade": "C"
+  },
+  {
+   "ticker": "GE",
+   "grade": "C"
+  },
+  {
+   "ticker": "COST",
+   "grade": "C"
+  },
+  {
+   "ticker": "LIN",
+   "grade": "C"
+  },
+  {
+   "ticker": "LLY",
+   "grade": "B"
+  },
+  {
+   "ticker": "SCHD",
+   "grade": "B"
+  },
+  {
+   "ticker": "JPM",
+   "grade": "C"
+  },
+  {
+   "ticker": "UNH",
+   "grade": "B"
+  },
+  {
+   "ticker": "SLB",
+   "grade": "C"
+  },
+  {
+   "ticker": "COP",
+   "grade": "B"
+  },
+  {
+   "ticker": "EOG",
+   "grade": "B"
+  },
+  {
+   "ticker": "CVX",
+   "grade": "B"
+  },
+  {
+   "ticker": "XOM",
+   "grade": "C"
+  },
+  {
+   "ticker": "CAT",
+   "grade": "C"
+  },
+  {
+   "ticker": "XLE",
+   "grade": "B"
+  },
+  {
+   "ticker": "ARM",
+   "grade": "C"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+PASS  hand-check picks: 8 events selected
+PASS  QQQ 2026-08-25 EMA21: touch bar found independently
+PASS  QQQ 2026-08-25 EMA21: level 713.4861 vs csv 713.4861
+PASS  QQQ 2026-08-25 EMA21: touch time 09:45 vs csv 09:45
+PASS  QQQ 2026-08-25 EMA21: VWAP@touch 712.1880 vs csv 712.188
+PASS  QQQ 2026-08-25 EMA21: side above vs csv above
+PASS  QQQ 2026-08-25 EMA21: hold False vs csv False
+PASS  QQQ 2026-09-22 PDH: touch bar found independently
+PASS  QQQ 2026-09-22 PDH: level 743.2200 vs csv 743.22
+PASS  QQQ 2026-09-22 PDH: touch time 09:30 vs csv 09:30
+PASS  QQQ 2026-09-22 PDH: VWAP@touch 743.4333 vs csv 743.4333
+PASS  QQQ 2026-09-22 PDH: side below vs csv below
+PASS  QQQ 2026-09-22 PDH: hold True vs csv True
+PASS  QQQ 2026-08-21 EMA21: touch bar found independently
+PASS  QQQ 2026-08-21 EMA21: level 714.2790 vs csv 714.279
+PASS  QQQ 2026-08-21 EMA21: touch time 09:30 vs csv 09:30
+PASS  QQQ 2026-08-21 EMA21: VWAP@touch 712.7900 vs csv 712.79
+PASS  QQQ 2026-08-21 EMA21: side above vs csv above
+PASS  QQQ 2026-08-21 EMA21: hold True vs csv True
+PASS  QQQ 2026-08-31 PDL: touch bar found independently
+PASS  QQQ 2026-08-31 PDL: level 715.0900 vs csv 715.09
+PASS  QQQ 2026-08-31 PDL: touch time 09:30 vs csv 09:30
+PASS  QQQ 2026-08-31 PDL: VWAP@touch 715.1453 vs csv 715.1453
+PASS  QQQ 2026-08-31 PDL: side below vs csv below
+PASS  QQQ 2026-08-31 PDL: hold False vs csv False
+PASS  QQQ 2026-08-31 EMA21: touch bar found independently
+PASS  QQQ 2026-08-31 EMA21: level 714.0359 vs csv 714.0359
+PASS  QQQ 2026-08-31 EMA21: touch time 09:30 vs csv 09:30
+PASS  QQQ 2026-08-31 EMA21: VWAP@touch 715.1453 vs csv 715.1453
+PASS  QQQ 2026-08-31 EMA21: side below vs csv below
+PASS  QQQ 2026-08-31 EMA21: hold False vs csv False
+PASS  IREN 2026-08-21 PDL: touch bar found independently
+PASS  IREN 2026-08-21 PDL: level 41.1110 vs csv 41.111
+PASS  IREN 2026-08-21 PDL: touch time 10:30 vs csv 10:30
+PASS  IREN 2026-08-21 PDL: VWAP@touch 43.7947 vs csv 43.7947
+PASS  IREN 2026-08-21 PDL: side below vs csv below
+PASS  IREN 2026-08-21 PDL: hold False vs csv False
+PASS  MU 2026-08-24 EMA21: touch bar found independently
+PASS  MU 2026-08-24 EMA21: level 927.8715 vs csv 927.8715
+PASS  MU 2026-08-24 EMA21: touch time 09:30 vs csv 09:30
+PASS  MU 2026-08-24 EMA21: VWAP@touch 913.3867 vs csv 913.3867
+PASS  MU 2026-08-24 EMA21: side above vs csv above
+PASS  MU 2026-08-24 EMA21: hold True vs csv True
+PASS  NVDA 2026-08-21 PDL: touch bar found independently
+PASS  NVDA 2026-08-21 PDL: level 215.6600 vs csv 215.66
+PASS  NVDA 2026-08-21 PDL: touch time 10:00 vs csv 10:00
+PASS  NVDA 2026-08-21 PDL: VWAP@touch 217.0513 vs csv 217.0513
+PASS  NVDA 2026-08-21 PDL: side below vs csv below
+PASS  NVDA 2026-08-21 PDL: hold True vs csv True
+PASS  final VWAP within [low, high] in 720/720 sessions
+PASS  level == session high: 0 events, 0 misclassified
+PASS  level == session low (mirror, extra): 1 events, 0 misclassified
+
+VERIFY RESULT: ALL PASS

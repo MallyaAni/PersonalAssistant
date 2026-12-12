@@ -1,0 +1,239 @@
+{
+ "test": 32,
+ "variant": "D1",
+ "addendum": "price-only (zero trading costs), per Ani 2026-11-09",
+ "cost_bps": 0.0,
+ "window": [
+  "2024-11-11",
+  "2026-11-06"
+ ],
+ "benchmarks": {
+  "overall": {
+   "SPY": {
+    "total": 0.2563606499249125,
+    "sharpe": 0.7702789872215794,
+    "maxDD": -0.1875523416145789,
+    "n_days": 499
+   },
+   "QQQ": {
+    "total": 0.2897792517749769,
+    "sharpe": 0.6843043449101383,
+    "maxDD": -0.22768313348448677,
+    "n_days": 499
+   }
+  },
+  "H1": {
+   "SPY": {
+    "total": 0.1529696103787752,
+    "sharpe": 0.8466258614060029,
+    "maxDD": -0.1875523416145789,
+    "n_days": 244
+   },
+   "QQQ": {
+    "total": 0.23085974528834075,
+    "sharpe": 1.023911150439137,
+    "maxDD": -0.22768313348448677,
+    "n_days": 244
+   }
+  },
+  "H2": {
+   "SPY": {
+    "total": 0.08763243539565035,
+    "sharpe": 0.6818762802559,
+    "maxDD": -0.08884972983911343,
+    "n_days": 255
+   },
+   "QQQ": {
+    "total": 0.0428785917298824,
+    "sharpe": 0.30218029836617444,
+    "maxDD": -0.1482373553070402,
+    "n_days": 255
+   }
+  }
+ },
+ "diag_run": {
+  "days": 499,
+  "catalyst_days": 62,
+  "qqq_down_days": 219,
+  "days_with_entry": 209,
+  "earnings_blocked_triggers": 70,
+  "trigger_names_total": 2115
+ },
+ "D1_gross": {
+  "eval": {
+   "overall": {
+    "total": 0.19901000000000013,
+    "sharpe": 0.8526533817060244,
+    "maxDD": -0.13484561331371403,
+    "n_days": 499,
+    "gate": {
+     "beat_spy": false,
+     "beat_qqq": false,
+     "beat_cash": true,
+     "dd_ok": true,
+     "sharpe_ok": true
+    },
+    "PASS": false
+   },
+   "H1": {
+    "total": 0.02875799999999984,
+    "sharpe": 0.3171740471950458,
+    "maxDD": -0.07640195033662267,
+    "n_days": 244,
+    "gate": {
+     "beat_spy": false,
+     "beat_qqq": false,
+     "beat_cash": true,
+     "dd_ok": true,
+     "sharpe_ok": false
+    },
+    "PASS": false
+   },
+   "H2": {
+    "total": 0.16955932659696238,
+    "sharpe": 1.3704224796473696,
+    "maxDD": -0.08020572725678754,
+    "n_days": 255,
+    "gate": {
+     "beat_spy": true,
+     "beat_qqq": true,
+     "beat_cash": true,
+     "dd_ok": true,
+     "sharpe_ok": true
+    },
+    "PASS": true
+   }
+  },
+  "diagnostics": {
+   "n_trades": 605,
+   "win_rate": 0.4926,
+   "avg_win": 43.96,
+   "avg_loss": -36.19,
+   "avg_win_ret": 0.0209,
+   "avg_loss_ret": -0.01712,
+   "max_consecutive_losers": 12,
+   "avg_hold_hours": 4.09,
+   "best_trade": "APLD 2025-09-22",
+   "best_trade_pnl": 198.17,
+   "worst_trade_pnl": -184.23,
+   "exit_reasons": {
+    "time": 420,
+    "stop": 176,
+    "trail": 9
+   },
+   "trades_per_ticker": {
+    "NBIS": 31,
+    "GOOGL": 12,
+    "PLTR": 20,
+    "AVGO": 9,
+    "CRDO": 30,
+    "CLS": 20,
+    "CIFR": 32,
+    "WULF": 26,
+    "MU": 25,
+    "AAPL": 7,
+    "LLY": 7,
+    "AMD": 28,
+    "EOG": 6,
+    "WDC": 20,
+    "META": 12,
+    "ARM": 23,
+    "NVDA": 7,
+    "ASML": 9,
+    "LRCX": 10,
+    "GE": 8,
+    "CAT": 1,
+    "ETN": 3,
+    "IREN": 27,
+    "STX": 14,
+    "ORCL": 12,
+    "MSFT": 8,
+    "XOM": 4,
+    "XLE": 2,
+    "COHR": 18,
+    "KO": 2,
+    "LIN": 4,
+    "APLD": 27,
+    "CORZ": 6,
+    "JNJ": 4,
+    "PG": 1,
+    "SLB": 5,
+    "COP": 3,
+    "CVX": 3,
+    "UNH": 5,
+    "CDNS": 11,
+    "CRWV": 22,
+    "TSM": 7,
+    "SNDK": 19,
+    "ANET": 12,
+    "SNPS": 9,
+    "WMT": 3,
+    "NEE": 3,
+    "JPM": 1,
+    "KLAC": 11,
+    "AMAT": 10,
+    "COST": 2,
+    "SCHD": 2,
+    "HD": 2
+   },
+   "median_trade_ret_on_notional": -0.00016,
+   "median_trade_pnl": -0.33,
+   "mean_trade_ret_on_notional": 0.00161,
+   "total_gross_pnl": 1990.1,
+   "total_cost": 0.0
+  },
+  "final_value": 11990.100000000002
+ },
+ "without_top_trade_gross": {
+  "removed": {
+   "ticker": "APLD",
+   "date": "2025-09-22",
+   "gross_pnl": 198.17
+  },
+  "eval": {
+   "overall": {
+    "total": 0.17763268281008782,
+    "sharpe": 0.7795880289104129,
+    "maxDD": -0.14186066649260354,
+    "n_days": 499,
+    "gate": {
+     "beat_spy": false,
+     "beat_qqq": false,
+     "beat_cash": true,
+     "dd_ok": true,
+     "sharpe_ok": true
+    },
+    "PASS": false
+   },
+   "H1": {
+    "total": 0.01041612955883675,
+    "sharpe": 0.15229376214145887,
+    "maxDD": -0.08389089050038179,
+    "n_days": 244,
+    "gate": {
+     "beat_spy": false,
+     "beat_qqq": false,
+     "beat_cash": true,
+     "dd_ok": true,
+     "sharpe_ok": false
+    },
+    "PASS": false
+   },
+   "H2": {
+    "total": 0.1695593265969615,
+    "sharpe": 1.3704224796473639,
+    "maxDD": -0.0802057272567882,
+    "n_days": 255,
+    "gate": {
+     "beat_spy": true,
+     "beat_qqq": true,
+     "beat_cash": true,
+     "dd_ok": true,
+     "sharpe_ok": true
+    },
+    "PASS": true
+   }
+  }
+ },
+ "verdict_of_record": "FAIL (pre-registered gate included costs; unchanged by this addendum)"
+}

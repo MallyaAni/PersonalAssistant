@@ -1,0 +1,1040 @@
+{
+ "generated_at": "2026-11-10T01:45:13.200314+00:00",
+ "method": "zones v3 candidate \u2014 VOLUME-PROFILE shelves (test #40, pre-registered 2026-11-09): trailing 252 sessions of daily bars; volume distributed across 0.25xATR(14) price bins in proportion to each session's low-high overlap with the bin (daily-bar approximation \u2014 volume smeared uniformly across the day's range; true intraday volume-at-price unavailable historically); shelf = maximal contiguous run of bins each >= 1.5x the median traded-bin volume; nearest-3 keep rule as v2. CANDIDATE ONLY \u2014 not wired into any decision surface; zones stay demoted.",
+ "tickers": {
+  "IREN": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1248,
+    "span": [
+     "2021-11-17",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 21.64,
+   "atr14": 2.84,
+   "bin_width": 0.71,
+   "median_bin_volume": 115033437.0,
+   "shelves_total": 1,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 34.91,
+     "hi": 49.11,
+     "strength": 2.7,
+     "vol_share_pct": 56.8,
+     "n_bins": 20,
+     "sessions": 181,
+     "last_touch": "2026-10-12"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "QQQ": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 656.1,
+   "atr14": 16.61,
+   "bin_width": 4.15,
+   "median_bin_volume": 175138156.0,
+   "shelves_total": 4,
+   "support_shelves": [
+    {
+     "lo": 592.98,
+     "hi": 630.36,
+     "strength": 3.49,
+     "vol_share_pct": 44.2,
+     "n_bins": 9,
+     "sessions": 97,
+     "last_touch": "2026-04-15"
+    },
+    {
+     "lo": 584.67,
+     "hi": 588.83,
+     "strength": 1.51,
+     "vol_share_pct": 2.1,
+     "n_bins": 1,
+     "sessions": 11,
+     "last_touch": "2026-04-07"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 705.13,
+     "hi": 725.9,
+     "strength": 2.95,
+     "vol_share_pct": 20.7,
+     "n_bins": 5,
+     "sessions": 82,
+     "last_touch": "2026-10-29"
+    },
+    {
+     "lo": 738.36,
+     "hi": 742.51,
+     "strength": 1.69,
+     "vol_share_pct": 2.4,
+     "n_bins": 1,
+     "sessions": 20,
+     "last_touch": "2026-10-14"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "CRWV": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 406,
+    "span": [
+     "2025-03-28",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 46.4,
+   "atr14": 5.67,
+   "bin_width": 1.42,
+   "median_bin_volume": 112948764.0,
+   "shelves_total": 1,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 73.18,
+     "hi": 93.03,
+     "strength": 2.23,
+     "vol_share_pct": 43.6,
+     "n_bins": 14,
+     "sessions": 153,
+     "last_touch": "2026-10-13"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "NBIS": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 514,
+    "span": [
+     "2024-10-21",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 129.49,
+   "atr14": 15.71,
+   "bin_width": 3.93,
+   "median_bin_volume": 77997789.0,
+   "shelves_total": 3,
+   "support_shelves": [
+    {
+     "lo": 112.8,
+     "hi": 116.73,
+     "strength": 1.51,
+     "vol_share_pct": 2.5,
+     "n_bins": 1,
+     "sessions": 16,
+     "last_touch": "2026-11-05"
+    },
+    {
+     "lo": 85.31,
+     "hi": 104.95,
+     "strength": 2.6,
+     "vol_share_pct": 22.0,
+     "n_bins": 5,
+     "sessions": 84,
+     "last_touch": "2026-04-02"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 211.02,
+     "hi": 226.73,
+     "strength": 1.81,
+     "vol_share_pct": 12.3,
+     "n_bins": 4,
+     "sessions": 53,
+     "last_touch": "2026-10-12"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "APLD": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1147,
+    "span": [
+     "2022-04-13",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 15.55,
+   "atr14": 1.87,
+   "bin_width": 0.47,
+   "median_bin_volume": 51798503.0,
+   "shelves_total": 3,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 22.91,
+     "hi": 32.71,
+     "strength": 2.95,
+     "vol_share_pct": 53.5,
+     "n_bins": 21,
+     "sessions": 167,
+     "last_touch": "2026-10-12"
+    },
+    {
+     "lo": 33.64,
+     "hi": 37.38,
+     "strength": 1.89,
+     "vol_share_pct": 13.0,
+     "n_bins": 8,
+     "sessions": 42,
+     "last_touch": "2026-07-06"
+    },
+    {
+     "lo": 37.84,
+     "hi": 38.31,
+     "strength": 1.53,
+     "vol_share_pct": 1.3,
+     "n_bins": 1,
+     "sessions": 22,
+     "last_touch": "2026-06-30"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "CIFR": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 6.55,
+   "atr14": 1.03,
+   "bin_width": 0.26,
+   "median_bin_volume": 54233346.0,
+   "shelves_total": 2,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 7.89,
+     "hi": 8.4,
+     "strength": 1.54,
+     "vol_share_pct": 2.0,
+     "n_bins": 2,
+     "sessions": 9,
+     "last_touch": "2026-11-03"
+    },
+    {
+     "lo": 13.53,
+     "hi": 21.22,
+     "strength": 3.48,
+     "vol_share_pct": 68.1,
+     "n_bins": 30,
+     "sessions": 197,
+     "last_touch": "2026-10-12"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "WULF": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 11.37,
+   "atr14": 1.32,
+   "bin_width": 0.33,
+   "median_bin_volume": 87263122.0,
+   "shelves_total": 2,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 19.38,
+     "hi": 19.71,
+     "strength": 1.59,
+     "vol_share_pct": 1.6,
+     "n_bins": 1,
+     "sessions": 21,
+     "last_touch": "2026-08-05"
+    }
+   ],
+   "inside_shelf": [
+    {
+     "lo": 11.15,
+     "hi": 18.06,
+     "strength": 3.1,
+     "vol_share_pct": 66.9,
+     "n_bins": 21,
+     "sessions": 179,
+     "last_touch": "2026-11-06"
+    }
+   ]
+  },
+  "CORZ": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 701,
+    "span": [
+     "2024-01-24",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 11.76,
+   "atr14": 1.26,
+   "bin_width": 0.31,
+   "median_bin_volume": 40814717.0,
+   "shelves_total": 3,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 14.04,
+     "hi": 19.07,
+     "strength": 2.67,
+     "vol_share_pct": 53.1,
+     "n_bins": 16,
+     "sessions": 160,
+     "last_touch": "2026-11-03"
+    },
+    {
+     "lo": 19.7,
+     "hi": 20.32,
+     "strength": 1.75,
+     "vol_share_pct": 4.4,
+     "n_bins": 2,
+     "sessions": 25,
+     "last_touch": "2026-08-18"
+    },
+    {
+     "lo": 20.64,
+     "hi": 21.58,
+     "strength": 1.64,
+     "vol_share_pct": 6.1,
+     "n_bins": 3,
+     "sessions": 28,
+     "last_touch": "2026-08-13"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "NVDA": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 186.64,
+   "atr14": 8.02,
+   "bin_width": 2.01,
+   "median_bin_volume": 995738818.0,
+   "shelves_total": 1,
+   "support_shelves": [],
+   "resistance_shelves": [],
+   "inside_shelf": [
+    {
+     "lo": 176.3,
+     "hi": 190.34,
+     "strength": 2.06,
+     "vol_share_pct": 36.6,
+     "n_bins": 7,
+     "sessions": 101,
+     "last_touch": "2026-11-06"
+    }
+   ]
+  },
+  "MSFT": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 530.61,
+   "atr14": 15.88,
+   "bin_width": 3.97,
+   "median_bin_volume": 122989744.0,
+   "shelves_total": 3,
+   "support_shelves": [
+    {
+     "lo": 476.21,
+     "hi": 500.02,
+     "strength": 1.97,
+     "vol_share_pct": 18.0,
+     "n_bins": 6,
+     "sessions": 78,
+     "last_touch": "2026-09-25"
+    },
+    {
+     "lo": 380.95,
+     "hi": 428.58,
+     "strength": 2.28,
+     "vol_share_pct": 41.6,
+     "n_bins": 12,
+     "sessions": 105,
+     "last_touch": "2026-07-29"
+    },
+    {
+     "lo": 369.04,
+     "hi": 376.98,
+     "strength": 1.99,
+     "vol_share_pct": 6.0,
+     "n_bins": 2,
+     "sessions": 21,
+     "last_touch": "2026-07-09"
+    }
+   ],
+   "resistance_shelves": [],
+   "inside_shelf": []
+  },
+  "MU": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 690.0,
+   "atr14": 58.85,
+   "bin_width": 14.71,
+   "median_bin_volume": 89145793.0,
+   "shelves_total": 3,
+   "support_shelves": [
+    {
+     "lo": 325.01,
+     "hi": 472.14,
+     "strength": 3.27,
+     "vol_share_pct": 30.1,
+     "n_bins": 10,
+     "sessions": 76,
+     "last_touch": "2026-04-23"
+    },
+    {
+     "lo": 222.02,
+     "hi": 266.16,
+     "strength": 2.85,
+     "vol_share_pct": 7.9,
+     "n_bins": 3,
+     "sessions": 30,
+     "last_touch": "2025-12-19"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 854.69,
+     "hi": 1090.11,
+     "strength": 2.46,
+     "vol_share_pct": 36.2,
+     "n_bins": 16,
+     "sessions": 105,
+     "last_touch": "2026-11-03"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "WDC": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 263.78,
+   "atr14": 27.75,
+   "bin_width": 6.94,
+   "median_bin_volume": 18151933.0,
+   "shelves_total": 5,
+   "support_shelves": [
+    {
+     "lo": 153.24,
+     "hi": 187.92,
+     "strength": 3.05,
+     "vol_share_pct": 12.8,
+     "n_bins": 5,
+     "sessions": 40,
+     "last_touch": "2026-01-09"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 340.53,
+     "hi": 368.28,
+     "strength": 1.79,
+     "vol_share_pct": 6.0,
+     "n_bins": 4,
+     "sessions": 24,
+     "last_touch": "2026-11-04"
+    },
+    {
+     "lo": 416.84,
+     "hi": 479.27,
+     "strength": 2.41,
+     "vol_share_pct": 18.1,
+     "n_bins": 9,
+     "sessions": 61,
+     "last_touch": "2026-10-06"
+    },
+    {
+     "lo": 527.83,
+     "hi": 541.7,
+     "strength": 1.59,
+     "vol_share_pct": 2.7,
+     "n_bins": 2,
+     "sessions": 26,
+     "last_touch": "2026-08-17"
+    }
+   ],
+   "inside_shelf": [
+    {
+     "lo": 250.36,
+     "hi": 305.85,
+     "strength": 3.22,
+     "vol_share_pct": 21.6,
+     "n_bins": 8,
+     "sessions": 52,
+     "last_touch": "2026-11-06"
+    }
+   ]
+  },
+  "STX": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 460.99,
+   "atr14": 54.43,
+   "bin_width": 13.61,
+   "median_bin_volume": 11953330.0,
+   "shelves_total": 4,
+   "support_shelves": [
+    {
+     "lo": 378.28,
+     "hi": 459.92,
+     "strength": 2.52,
+     "vol_share_pct": 16.2,
+     "n_bins": 6,
+     "sessions": 46,
+     "last_touch": "2026-11-06"
+    },
+    {
+     "lo": 255.82,
+     "hi": 310.25,
+     "strength": 3.1,
+     "vol_share_pct": 13.3,
+     "n_bins": 4,
+     "sessions": 45,
+     "last_touch": "2026-01-14"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 650.41,
+     "hi": 677.62,
+     "strength": 1.81,
+     "vol_share_pct": 3.9,
+     "n_bins": 2,
+     "sessions": 14,
+     "last_touch": "2026-10-30"
+    },
+    {
+     "lo": 759.26,
+     "hi": 922.54,
+     "strength": 2.63,
+     "vol_share_pct": 33.9,
+     "n_bins": 12,
+     "sessions": 100,
+     "last_touch": "2026-10-12"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "SNDK": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 436,
+    "span": [
+     "2025-02-13",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 835.06,
+   "atr14": 107.33,
+   "bin_width": 26.83,
+   "median_bin_volume": 35816364.0,
+   "shelves_total": 7,
+   "support_shelves": [
+    {
+     "lo": 558.65,
+     "hi": 719.64,
+     "strength": 3.85,
+     "vol_share_pct": 22.8,
+     "n_bins": 6,
+     "sessions": 46,
+     "last_touch": "2026-04-07"
+    },
+    {
+     "lo": 478.15,
+     "hi": 504.99,
+     "strength": 1.54,
+     "vol_share_pct": 1.5,
+     "n_bins": 1,
+     "sessions": 6,
+     "last_touch": "2026-01-28"
+    },
+    {
+     "lo": 183.0,
+     "hi": 290.33,
+     "strength": 3.4,
+     "vol_share_pct": 13.4,
+     "n_bins": 4,
+     "sessions": 41,
+     "last_touch": "2026-01-06"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 907.47,
+     "hi": 934.3,
+     "strength": 1.92,
+     "vol_share_pct": 1.9,
+     "n_bins": 1,
+     "sessions": 11,
+     "last_touch": "2026-11-06"
+    },
+    {
+     "lo": 1336.78,
+     "hi": 1444.11,
+     "strength": 1.91,
+     "vol_share_pct": 7.5,
+     "n_bins": 4,
+     "sessions": 34,
+     "last_touch": "2026-10-29"
+    },
+    {
+     "lo": 1470.94,
+     "hi": 1631.93,
+     "strength": 1.77,
+     "vol_share_pct": 10.4,
+     "n_bins": 6,
+     "sessions": 49,
+     "last_touch": "2026-10-13"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "AMD": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 449.04,
+   "atr14": 38.02,
+   "bin_width": 9.51,
+   "median_bin_volume": 105342049.0,
+   "shelves_total": 2,
+   "support_shelves": [
+    {
+     "lo": 188.22,
+     "hi": 264.26,
+     "strength": 4.9,
+     "vol_share_pct": 49.5,
+     "n_bins": 8,
+     "sessions": 110,
+     "last_touch": "2026-04-16"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 463.88,
+     "hi": 549.42,
+     "strength": 2.27,
+     "vol_share_pct": 25.7,
+     "n_bins": 9,
+     "sessions": 92,
+     "last_touch": "2026-11-04"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "AVGO": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 293.69,
+   "atr14": 15.14,
+   "bin_width": 3.78,
+   "median_bin_volume": 109034091.0,
+   "shelves_total": 1,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 320.04,
+     "hi": 388.16,
+     "strength": 2.23,
+     "vol_share_pct": 66.4,
+     "n_bins": 18,
+     "sessions": 184,
+     "last_touch": "2026-11-04"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "PLTR": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 160.38,
+   "atr14": 9.95,
+   "bin_width": 2.49,
+   "median_bin_volume": 257409591.0,
+   "shelves_total": 3,
+   "support_shelves": [
+    {
+     "lo": 151.16,
+     "hi": 156.14,
+     "strength": 1.53,
+     "vol_share_pct": 7.5,
+     "n_bins": 2,
+     "sessions": 32,
+     "last_touch": "2026-11-05"
+    },
+    {
+     "lo": 128.77,
+     "hi": 138.72,
+     "strength": 2.23,
+     "vol_share_pct": 21.9,
+     "n_bins": 4,
+     "sessions": 70,
+     "last_touch": "2026-07-27"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 173.56,
+     "hi": 176.04,
+     "strength": 1.65,
+     "vol_share_pct": 4.0,
+     "n_bins": 1,
+     "sessions": 40,
+     "last_touch": "2026-11-04"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "AAPL": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 342.37,
+   "atr14": 9.02,
+   "bin_width": 2.25,
+   "median_bin_volume": 223146059.0,
+   "shelves_total": 3,
+   "support_shelves": [
+    {
+     "lo": 308.79,
+     "hi": 313.3,
+     "strength": 1.9,
+     "vol_share_pct": 7.0,
+     "n_bins": 2,
+     "sessions": 35,
+     "last_touch": "2026-09-09"
+    },
+    {
+     "lo": 268.22,
+     "hi": 279.49,
+     "strength": 2.28,
+     "vol_share_pct": 21.1,
+     "n_bins": 5,
+     "sessions": 67,
+     "last_touch": "2026-06-26"
+    },
+    {
+     "lo": 256.95,
+     "hi": 261.45,
+     "strength": 2.03,
+     "vol_share_pct": 7.5,
+     "n_bins": 2,
+     "sessions": 36,
+     "last_touch": "2026-04-16"
+    }
+   ],
+   "resistance_shelves": [],
+   "inside_shelf": []
+  },
+  "ETN": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 341.72,
+   "atr14": 21.05,
+   "bin_width": 5.26,
+   "median_bin_volume": 24602040.0,
+   "shelves_total": 1,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 396.11,
+     "hi": 411.9,
+     "strength": 1.68,
+     "vol_share_pct": 18.7,
+     "n_bins": 3,
+     "sessions": 85,
+     "last_touch": "2026-10-29"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "CRDO": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1200,
+    "span": [
+     "2022-01-27",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 120.51,
+   "atr14": 16.68,
+   "bin_width": 4.17,
+   "median_bin_volume": 36448682.0,
+   "shelves_total": 4,
+   "support_shelves": [
+    {
+     "lo": 111.5,
+     "hi": 115.67,
+     "strength": 1.66,
+     "vol_share_pct": 3.2,
+     "n_bins": 1,
+     "sessions": 22,
+     "last_touch": "2026-11-06"
+    }
+   ],
+   "resistance_shelves": [
+    {
+     "lo": 140.69,
+     "hi": 157.37,
+     "strength": 1.71,
+     "vol_share_pct": 13.3,
+     "n_bins": 4,
+     "sessions": 56,
+     "last_touch": "2026-11-04"
+    },
+    {
+     "lo": 161.54,
+     "hi": 174.05,
+     "strength": 1.84,
+     "vol_share_pct": 10.7,
+     "n_bins": 3,
+     "sessions": 45,
+     "last_touch": "2026-10-29"
+    },
+    {
+     "lo": 186.56,
+     "hi": 190.73,
+     "strength": 1.71,
+     "vol_share_pct": 3.3,
+     "n_bins": 1,
+     "sessions": 33,
+     "last_touch": "2026-10-21"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "COHR": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 192.81,
+   "atr14": 20.3,
+   "bin_width": 5.08,
+   "median_bin_volume": 27775111.0,
+   "shelves_total": 3,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 242.08,
+     "hi": 257.3,
+     "strength": 1.78,
+     "vol_share_pct": 9.2,
+     "n_bins": 3,
+     "sessions": 40,
+     "last_touch": "2026-10-29"
+    },
+    {
+     "lo": 262.38,
+     "hi": 267.45,
+     "strength": 1.51,
+     "vol_share_pct": 2.6,
+     "n_bins": 1,
+     "sessions": 26,
+     "last_touch": "2026-10-14"
+    },
+    {
+     "lo": 308.06,
+     "hi": 313.13,
+     "strength": 1.56,
+     "vol_share_pct": 2.7,
+     "n_bins": 1,
+     "sessions": 33,
+     "last_touch": "2026-10-09"
+    }
+   ],
+   "inside_shelf": []
+  },
+  "ANET": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 170.8,
+   "atr14": 10.87,
+   "bin_width": 2.72,
+   "median_bin_volume": 39873053.0,
+   "shelves_total": 2,
+   "support_shelves": [
+    {
+     "lo": 122.67,
+     "hi": 147.12,
+     "strength": 2.48,
+     "vol_share_pct": 45.0,
+     "n_bins": 9,
+     "sessions": 118,
+     "last_touch": "2026-06-09"
+    }
+   ],
+   "resistance_shelves": [],
+   "inside_shelf": [
+    {
+     "lo": 163.43,
+     "hi": 174.3,
+     "strength": 1.83,
+     "vol_share_pct": 14.7,
+     "n_bins": 4,
+     "sessions": 54,
+     "last_touch": "2026-11-06"
+    }
+   ]
+  },
+  "CLS": {
+   "as_of": "2026-11-06",
+   "history": {
+    "bars": 1253,
+    "span": [
+     "2021-11-10",
+     "2026-11-06"
+    ]
+   },
+   "last_close": 206.68,
+   "atr14": 25.37,
+   "bin_width": 6.34,
+   "median_bin_volume": 9430887.0,
+   "shelves_total": 1,
+   "support_shelves": [],
+   "resistance_shelves": [
+    {
+     "lo": 260.93,
+     "hi": 381.44,
+     "strength": 3.06,
+     "vol_share_pct": 85.2,
+     "n_bins": 19,
+     "sessions": 232,
+     "last_touch": "2026-11-03"
+    }
+   ],
+   "inside_shelf": []
+  }
+ },
+ "construction_checks": {
+  "qqq_overhead_shelf_near_709.35_725.97": {
+   "nearest_resistance_shelf": {
+    "lo": 705.13,
+    "hi": 725.9,
+    "strength": 2.95,
+    "vol_share_pct": 20.7,
+    "n_bins": 5,
+    "sessions": 82,
+    "last_touch": "2026-10-29"
+   },
+   "reference": [
+    709.35,
+    725.97
+   ],
+   "edge_gap": 0.0,
+   "pass": true
+  },
+  "iren_overhead_shelf_near_39.34_45.73": {
+   "nearest_resistance_shelf": {
+    "lo": 34.91,
+    "hi": 49.11,
+    "strength": 2.7,
+    "vol_share_pct": 56.8,
+    "n_bins": 20,
+    "sessions": 181,
+    "last_touch": "2026-10-12"
+   },
+   "reference": [
+    39.34,
+    45.73
+   ],
+   "edge_gap": 0.0,
+   "pass": true
+  }
+ }
+}

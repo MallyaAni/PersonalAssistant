@@ -1,0 +1,6519 @@
+[
+ {
+  "ticker": "IREN",
+  "reaction": "2025-08-29",
+  "grade_day_before": "2025-08-28",
+  "grade": "B",
+  "ret_pct": 14.93
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2025-11-07",
+  "grade_day_before": "2025-11-06",
+  "grade": "C",
+  "ret_pct": -6.84
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2026-02-06",
+  "grade_day_before": "2026-02-05",
+  "grade": "C",
+  "ret_pct": 5.13
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2026-05-08",
+  "grade_day_before": "2026-05-07",
+  "grade": "C",
+  "ret_pct": 7.65
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2026-05-11",
+  "grade_day_before": "2026-05-08",
+  "grade": "C",
+  "ret_pct": -9.89
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2026-07-20",
+  "grade_day_before": "2026-07-17",
+  "grade": "C",
+  "ret_pct": 19.57
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2026-08-28",
+  "grade_day_before": "2026-08-27",
+  "grade": "C",
+  "ret_pct": -12.53
+ },
+ {
+  "ticker": "IREN",
+  "reaction": "2026-11-06",
+  "grade_day_before": "2026-11-05",
+  "grade": "C",
+  "ret_pct": 20.02
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2022-01-28",
+  "grade_day_before": "2022-01-27",
+  "grade": "C",
+  "ret_pct": 6.98
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2022-04-29",
+  "grade_day_before": "2022-04-28",
+  "grade": "C",
+  "ret_pct": -3.66
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2022-07-29",
+  "grade_day_before": "2022-07-28",
+  "grade": "C",
+  "ret_pct": 3.28
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2022-10-28",
+  "grade_day_before": "2022-10-27",
+  "grade": "C",
+  "ret_pct": 7.56
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2023-02-03",
+  "grade_day_before": "2023-02-02",
+  "grade": "C",
+  "ret_pct": 2.44
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2023-05-05",
+  "grade_day_before": "2023-05-04",
+  "grade": "C",
+  "ret_pct": 4.69
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2023-08-04",
+  "grade_day_before": "2023-08-03",
+  "grade": "C",
+  "ret_pct": -4.8
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2023-11-03",
+  "grade_day_before": "2023-11-02",
+  "grade": "C",
+  "ret_pct": -0.52
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2024-02-02",
+  "grade_day_before": "2024-02-01",
+  "grade": "C",
+  "ret_pct": -0.54
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2024-05-03",
+  "grade_day_before": "2024-05-02",
+  "grade": "C",
+  "ret_pct": 5.98
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2024-08-02",
+  "grade_day_before": "2024-08-01",
+  "grade": "C",
+  "ret_pct": 0.69
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2024-11-01",
+  "grade_day_before": "2024-10-31",
+  "grade": "C",
+  "ret_pct": -1.33
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2025-01-31",
+  "grade_day_before": "2025-01-30",
+  "grade": "C",
+  "ret_pct": -0.67
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2025-05-02",
+  "grade_day_before": "2025-05-01",
+  "grade": "C",
+  "ret_pct": -3.74
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2025-08-01",
+  "grade_day_before": "2025-07-31",
+  "grade": "C",
+  "ret_pct": -2.5
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2025-10-31",
+  "grade_day_before": "2025-10-30",
+  "grade": "B",
+  "ret_pct": -0.38
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2026-01-30",
+  "grade_day_before": "2026-01-29",
+  "grade": "C",
+  "ret_pct": 0.46
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2026-05-01",
+  "grade_day_before": "2026-04-30",
+  "grade": "C",
+  "ret_pct": 3.24
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2026-07-31",
+  "grade_day_before": "2026-07-30",
+  "grade": "C",
+  "ret_pct": -7.35
+ },
+ {
+  "ticker": "AAPL",
+  "reaction": "2026-11-03",
+  "grade_day_before": "2026-11-02",
+  "grade": "C",
+  "ret_pct": -1.9
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2022-02-02",
+  "grade_day_before": "2022-02-01",
+  "grade": "C",
+  "ret_pct": 5.12
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2022-05-04",
+  "grade_day_before": "2022-05-03",
+  "grade": "C",
+  "ret_pct": 9.1
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2022-08-03",
+  "grade_day_before": "2022-08-02",
+  "grade": "C",
+  "ret_pct": -1.21
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2022-10-07",
+  "grade_day_before": "2022-10-06",
+  "grade": "C",
+  "ret_pct": -13.87
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2022-11-02",
+  "grade_day_before": "2022-11-01",
+  "grade": "C",
+  "ret_pct": -1.73
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2023-02-01",
+  "grade_day_before": "2023-01-31",
+  "grade": "C",
+  "ret_pct": 12.63
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2023-05-03",
+  "grade_day_before": "2023-05-02",
+  "grade": "C",
+  "ret_pct": -9.22
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2023-08-02",
+  "grade_day_before": "2023-08-01",
+  "grade": "C",
+  "ret_pct": -7.02
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2023-11-01",
+  "grade_day_before": "2023-10-31",
+  "grade": "C",
+  "ret_pct": 9.69
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2024-01-31",
+  "grade_day_before": "2024-01-30",
+  "grade": "C",
+  "ret_pct": -2.54
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2024-05-01",
+  "grade_day_before": "2024-04-30",
+  "grade": "C",
+  "ret_pct": -8.91
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2024-07-31",
+  "grade_day_before": "2024-07-30",
+  "grade": "C",
+  "ret_pct": 4.36
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2024-10-30",
+  "grade_day_before": "2024-10-29",
+  "grade": "C",
+  "ret_pct": -10.62
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2025-02-05",
+  "grade_day_before": "2025-02-04",
+  "grade": "B",
+  "ret_pct": -6.27
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2025-05-07",
+  "grade_day_before": "2025-05-06",
+  "grade": "C",
+  "ret_pct": 1.76
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2025-08-06",
+  "grade_day_before": "2025-08-05",
+  "grade": "C",
+  "ret_pct": -6.42
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2025-11-05",
+  "grade_day_before": "2025-11-04",
+  "grade": "B",
+  "ret_pct": 2.51
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2026-02-04",
+  "grade_day_before": "2026-02-03",
+  "grade": "B",
+  "ret_pct": -17.31
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2026-05-06",
+  "grade_day_before": "2026-05-05",
+  "grade": "B",
+  "ret_pct": 18.61
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2026-08-05",
+  "grade_day_before": "2026-08-04",
+  "grade": "C",
+  "ret_pct": -7.04
+ },
+ {
+  "ticker": "AMD",
+  "reaction": "2026-11-04",
+  "grade_day_before": "2026-11-03",
+  "grade": "C",
+  "ret_pct": 1.01
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2022-02-15",
+  "grade_day_before": "2022-02-14",
+  "grade": "A",
+  "ret_pct": 5.8
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2022-05-03",
+  "grade_day_before": "2022-05-02",
+  "grade": "B",
+  "ret_pct": -3.58
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2022-08-02",
+  "grade_day_before": "2022-08-01",
+  "grade": "B",
+  "ret_pct": -0.4
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2022-11-01",
+  "grade_day_before": "2022-10-31",
+  "grade": "B",
+  "ret_pct": 5.67
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2023-02-14",
+  "grade_day_before": "2023-02-13",
+  "grade": "B",
+  "ret_pct": 4.01
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2023-05-02",
+  "grade_day_before": "2023-05-01",
+  "grade": "A",
+  "ret_pct": -15.72
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2023-08-01",
+  "grade_day_before": "2023-07-31",
+  "grade": "C",
+  "ret_pct": 19.68
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2023-10-31",
+  "grade_day_before": "2023-10-30",
+  "grade": "B",
+  "ret_pct": 14.03
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2024-02-13",
+  "grade_day_before": "2024-02-12",
+  "grade": "A",
+  "ret_pct": -5.47
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2024-05-08",
+  "grade_day_before": "2024-05-07",
+  "grade": "B",
+  "ret_pct": 6.45
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2024-07-31",
+  "grade_day_before": "2024-07-30",
+  "grade": "B",
+  "ret_pct": 11.28
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2024-11-08",
+  "grade_day_before": "2024-11-07",
+  "grade": "A",
+  "ret_pct": -7.09
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2025-02-19",
+  "grade_day_before": "2025-02-18",
+  "grade": "A",
+  "ret_pct": -6.43
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2025-05-07",
+  "grade_day_before": "2025-05-06",
+  "grade": "C",
+  "ret_pct": -4.76
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2025-08-06",
+  "grade_day_before": "2025-08-05",
+  "grade": "C",
+  "ret_pct": 17.49
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2025-11-05",
+  "grade_day_before": "2025-11-04",
+  "grade": "C",
+  "ret_pct": -8.55
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2026-02-13",
+  "grade_day_before": "2026-02-12",
+  "grade": "C",
+  "ret_pct": 4.79
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2026-05-06",
+  "grade_day_before": "2026-05-05",
+  "grade": "C",
+  "ret_pct": -13.61
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2026-08-05",
+  "grade_day_before": "2026-08-04",
+  "grade": "C",
+  "ret_pct": 3.57
+ },
+ {
+  "ticker": "ANET",
+  "reaction": "2026-11-04",
+  "grade_day_before": "2026-11-03",
+  "grade": "C",
+  "ret_pct": 5.04
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2022-05-13",
+  "grade_day_before": "2022-05-12",
+  "grade": "C",
+  "ret_pct": 0.0
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2022-07-19",
+  "grade_day_before": "2022-07-18",
+  "grade": "B",
+  "ret_pct": 100.0
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2022-10-14",
+  "grade_day_before": "2022-10-13",
+  "grade": "C",
+  "ret_pct": 0.0
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2023-01-10",
+  "grade_day_before": "2023-01-09",
+  "grade": "C",
+  "ret_pct": 4.33
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2023-04-06",
+  "grade_day_before": "2023-04-05",
+  "grade": "C",
+  "ret_pct": 16.28
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2023-07-24",
+  "grade_day_before": "2023-07-21",
+  "grade": "C",
+  "ret_pct": 13.73
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2023-10-10",
+  "grade_day_before": "2023-10-09",
+  "grade": "C",
+  "ret_pct": 12.58
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2024-01-16",
+  "grade_day_before": "2024-01-12",
+  "grade": "C",
+  "ret_pct": -26.17
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2024-04-12",
+  "grade_day_before": "2024-04-11",
+  "grade": "C",
+  "ret_pct": -11.73
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2024-08-29",
+  "grade_day_before": "2024-08-28",
+  "grade": "C",
+  "ret_pct": -13.38
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2024-10-10",
+  "grade_day_before": "2024-10-09",
+  "grade": "C",
+  "ret_pct": -6.89
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2025-01-15",
+  "grade_day_before": "2025-01-14",
+  "grade": "B",
+  "ret_pct": -1.99
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2025-04-15",
+  "grade_day_before": "2025-04-14",
+  "grade": "C",
+  "ret_pct": -35.94
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2025-07-31",
+  "grade_day_before": "2025-07-30",
+  "grade": "C",
+  "ret_pct": 31.01
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2025-10-10",
+  "grade_day_before": "2025-10-09",
+  "grade": "C",
+  "ret_pct": 16.05
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2026-01-08",
+  "grade_day_before": "2026-01-07",
+  "grade": "C",
+  "ret_pct": 8.05
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2026-04-09",
+  "grade_day_before": "2026-04-08",
+  "grade": "C",
+  "ret_pct": -7.99
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2026-07-28",
+  "grade_day_before": "2026-07-27",
+  "grade": "C",
+  "ret_pct": 0.93
+ },
+ {
+  "ticker": "APLD",
+  "reaction": "2026-10-08",
+  "grade_day_before": "2026-10-07",
+  "grade": "B",
+  "ret_pct": 0.17
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2023-11-09",
+  "grade_day_before": "2023-11-08",
+  "grade": "C",
+  "ret_pct": -5.18
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2024-02-08",
+  "grade_day_before": "2024-02-07",
+  "grade": "C",
+  "ret_pct": 47.89
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2024-05-09",
+  "grade_day_before": "2024-05-08",
+  "grade": "C",
+  "ret_pct": -2.34
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2024-08-01",
+  "grade_day_before": "2024-07-31",
+  "grade": "C",
+  "ret_pct": -15.72
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2024-11-07",
+  "grade_day_before": "2024-11-06",
+  "grade": "C",
+  "ret_pct": 4.13
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2025-02-06",
+  "grade_day_before": "2025-02-05",
+  "grade": "C",
+  "ret_pct": -3.34
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2025-05-08",
+  "grade_day_before": "2025-05-07",
+  "grade": "C",
+  "ret_pct": -6.18
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2025-07-31",
+  "grade_day_before": "2025-07-30",
+  "grade": "C",
+  "ret_pct": -13.44
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2025-11-06",
+  "grade_day_before": "2025-11-05",
+  "grade": "C",
+  "ret_pct": -1.21
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2026-02-05",
+  "grade_day_before": "2026-02-04",
+  "grade": "C",
+  "ret_pct": 5.7
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2026-05-07",
+  "grade_day_before": "2026-05-06",
+  "grade": "C",
+  "ret_pct": -10.11
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2026-07-30",
+  "grade_day_before": "2026-07-29",
+  "grade": "C",
+  "ret_pct": 7.4
+ },
+ {
+  "ticker": "ARM",
+  "reaction": "2026-11-05",
+  "grade_day_before": "2026-11-04",
+  "grade": "C",
+  "ret_pct": -13.08
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2022-01-19",
+  "grade_day_before": "2022-01-18",
+  "grade": "C",
+  "ret_pct": -2.29
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2022-04-20",
+  "grade_day_before": "2022-04-19",
+  "grade": "B",
+  "ret_pct": 2.72
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2022-07-20",
+  "grade_day_before": "2022-07-19",
+  "grade": "C",
+  "ret_pct": 3.22
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2022-10-19",
+  "grade_day_before": "2022-10-18",
+  "grade": "C",
+  "ret_pct": 6.27
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2023-01-25",
+  "grade_day_before": "2023-01-24",
+  "grade": "A",
+  "ret_pct": 1.72
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2023-04-19",
+  "grade_day_before": "2023-04-18",
+  "grade": "A",
+  "ret_pct": -3.07
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2023-07-19",
+  "grade_day_before": "2023-07-18",
+  "grade": "C",
+  "ret_pct": -5.45
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2023-10-18",
+  "grade_day_before": "2023-10-17",
+  "grade": "C",
+  "ret_pct": -4.17
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2024-01-24",
+  "grade_day_before": "2024-01-23",
+  "grade": "C",
+  "ret_pct": 8.85
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2024-04-17",
+  "grade_day_before": "2024-04-16",
+  "grade": "C",
+  "ret_pct": -7.09
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2024-07-17",
+  "grade_day_before": "2024-07-16",
+  "grade": "B",
+  "ret_pct": -12.74
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2024-10-15",
+  "grade_day_before": "2024-10-14",
+  "grade": "C",
+  "ret_pct": -16.26
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2025-01-29",
+  "grade_day_before": "2025-01-28",
+  "grade": "C",
+  "ret_pct": 4.29
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2025-04-16",
+  "grade_day_before": "2025-04-15",
+  "grade": "C",
+  "ret_pct": -7.06
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2025-07-16",
+  "grade_day_before": "2025-07-15",
+  "grade": "B",
+  "ret_pct": -8.33
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2025-10-15",
+  "grade_day_before": "2025-10-14",
+  "grade": "C",
+  "ret_pct": 2.71
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2026-01-28",
+  "grade_day_before": "2026-01-27",
+  "grade": "B",
+  "ret_pct": -2.18
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2026-04-15",
+  "grade_day_before": "2026-04-14",
+  "grade": "A",
+  "ret_pct": -2.41
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2026-07-15",
+  "grade_day_before": "2026-07-14",
+  "grade": "B",
+  "ret_pct": 2.23
+ },
+ {
+  "ticker": "ASML",
+  "reaction": "2026-10-14",
+  "grade_day_before": "2026-10-13",
+  "grade": "B",
+  "ret_pct": -3.94
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2022-03-04",
+  "grade_day_before": "2022-03-03",
+  "grade": "A",
+  "ret_pct": 3.01
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2022-05-26",
+  "grade_day_before": "2022-05-25",
+  "grade": "A+",
+  "ret_pct": 3.58
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2022-09-02",
+  "grade_day_before": "2022-09-01",
+  "grade": "A+",
+  "ret_pct": 1.67
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2022-12-09",
+  "grade_day_before": "2022-12-08",
+  "grade": "A+",
+  "ret_pct": 2.57
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2023-03-03",
+  "grade_day_before": "2023-03-02",
+  "grade": "A",
+  "ret_pct": 5.7
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2023-06-02",
+  "grade_day_before": "2023-06-01",
+  "grade": "A",
+  "ret_pct": 2.79
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2023-09-01",
+  "grade_day_before": "2023-08-31",
+  "grade": "A",
+  "ret_pct": -5.46
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2023-12-08",
+  "grade_day_before": "2023-12-07",
+  "grade": "A+",
+  "ret_pct": 2.39
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2024-03-08",
+  "grade_day_before": "2024-03-07",
+  "grade": "A+",
+  "ret_pct": -6.99
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2024-06-13",
+  "grade_day_before": "2024-06-12",
+  "grade": "A",
+  "ret_pct": 12.27
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2024-09-06",
+  "grade_day_before": "2024-09-05",
+  "grade": "A+",
+  "ret_pct": -10.35
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2024-12-13",
+  "grade_day_before": "2024-12-12",
+  "grade": "C",
+  "ret_pct": 24.43
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2025-03-07",
+  "grade_day_before": "2025-03-06",
+  "grade": "C",
+  "ret_pct": 8.64
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2025-06-06",
+  "grade_day_before": "2025-06-05",
+  "grade": "C",
+  "ret_pct": -5.0
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2025-09-05",
+  "grade_day_before": "2025-09-04",
+  "grade": "C",
+  "ret_pct": 9.41
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2025-12-12",
+  "grade_day_before": "2025-12-11",
+  "grade": "C",
+  "ret_pct": -11.43
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2026-03-05",
+  "grade_day_before": "2026-03-04",
+  "grade": "C",
+  "ret_pct": 4.8
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2026-06-04",
+  "grade_day_before": "2026-06-03",
+  "grade": "C",
+  "ret_pct": -12.59
+ },
+ {
+  "ticker": "AVGO",
+  "reaction": "2026-09-03",
+  "grade_day_before": "2026-09-02",
+  "grade": "C",
+  "ret_pct": -2.74
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2022-01-28",
+  "grade_day_before": "2022-01-27",
+  "grade": "C",
+  "ret_pct": -5.19
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2022-04-28",
+  "grade_day_before": "2022-04-27",
+  "grade": "B",
+  "ret_pct": -0.71
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2022-08-02",
+  "grade_day_before": "2022-08-01",
+  "grade": "C",
+  "ret_pct": -5.82
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2022-10-27",
+  "grade_day_before": "2022-10-26",
+  "grade": "C",
+  "ret_pct": 7.71
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2023-01-31",
+  "grade_day_before": "2023-01-30",
+  "grade": "B",
+  "ret_pct": -3.52
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2023-04-27",
+  "grade_day_before": "2023-04-26",
+  "grade": "B",
+  "ret_pct": -0.86
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2023-08-01",
+  "grade_day_before": "2023-07-31",
+  "grade": "C",
+  "ret_pct": 8.85
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2023-10-31",
+  "grade_day_before": "2023-10-30",
+  "grade": "B",
+  "ret_pct": -6.65
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2024-02-05",
+  "grade_day_before": "2024-02-02",
+  "grade": "C",
+  "ret_pct": 2.0
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2024-04-25",
+  "grade_day_before": "2024-04-24",
+  "grade": "C",
+  "ret_pct": -7.02
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2024-08-06",
+  "grade_day_before": "2024-08-05",
+  "grade": "C",
+  "ret_pct": 3.04
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2024-10-11",
+  "grade_day_before": "2024-10-10",
+  "grade": "C",
+  "ret_pct": 1.36
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2024-10-30",
+  "grade_day_before": "2024-10-29",
+  "grade": "C",
+  "ret_pct": -2.13
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2025-01-30",
+  "grade_day_before": "2025-01-29",
+  "grade": "C",
+  "ret_pct": -4.64
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2025-04-30",
+  "grade_day_before": "2025-04-29",
+  "grade": "C",
+  "ret_pct": 0.61
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2025-08-05",
+  "grade_day_before": "2025-08-04",
+  "grade": "C",
+  "ret_pct": 0.12
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2025-10-29",
+  "grade_day_before": "2025-10-28",
+  "grade": "B",
+  "ret_pct": 11.63
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2026-01-29",
+  "grade_day_before": "2026-01-28",
+  "grade": "B",
+  "ret_pct": 3.41
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "B",
+  "ret_pct": 9.88
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2026-08-04",
+  "grade_day_before": "2026-08-03",
+  "grade": "C",
+  "ret_pct": 5.6
+ },
+ {
+  "ticker": "CAT",
+  "reaction": "2026-10-29",
+  "grade_day_before": "2026-10-28",
+  "grade": "C",
+  "ret_pct": -9.25
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2022-02-23",
+  "grade_day_before": "2022-02-22",
+  "grade": "C",
+  "ret_pct": 4.19
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2022-04-26",
+  "grade_day_before": "2022-04-25",
+  "grade": "C",
+  "ret_pct": 0.29
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2022-07-26",
+  "grade_day_before": "2022-07-25",
+  "grade": "C",
+  "ret_pct": 1.84
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2022-10-25",
+  "grade_day_before": "2022-10-24",
+  "grade": "C",
+  "ret_pct": -5.55
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2023-02-14",
+  "grade_day_before": "2023-02-13",
+  "grade": "C",
+  "ret_pct": 7.21
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2023-04-25",
+  "grade_day_before": "2023-04-24",
+  "grade": "C",
+  "ret_pct": -4.26
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2023-07-25",
+  "grade_day_before": "2023-07-24",
+  "grade": "C",
+  "ret_pct": -1.24
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2023-10-24",
+  "grade_day_before": "2023-10-23",
+  "grade": "C",
+  "ret_pct": -1.05
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2024-02-13",
+  "grade_day_before": "2024-02-12",
+  "grade": "C",
+  "ret_pct": -4.0
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2024-04-23",
+  "grade_day_before": "2024-04-22",
+  "grade": "C",
+  "ret_pct": -1.14
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2024-07-23",
+  "grade_day_before": "2024-07-22",
+  "grade": "C",
+  "ret_pct": -1.42
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2024-10-29",
+  "grade_day_before": "2024-10-28",
+  "grade": "C",
+  "ret_pct": 12.53
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2025-02-19",
+  "grade_day_before": "2025-02-18",
+  "grade": "C",
+  "ret_pct": -8.78
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2025-04-29",
+  "grade_day_before": "2025-04-28",
+  "grade": "C",
+  "ret_pct": 5.77
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2025-07-29",
+  "grade_day_before": "2025-07-28",
+  "grade": "C",
+  "ret_pct": 9.74
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2025-10-28",
+  "grade_day_before": "2025-10-27",
+  "grade": "C",
+  "ret_pct": -2.87
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2026-02-18",
+  "grade_day_before": "2026-02-17",
+  "grade": "C",
+  "ret_pct": 7.6
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2026-04-28",
+  "grade_day_before": "2026-04-27",
+  "grade": "C",
+  "ret_pct": -3.34
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2026-07-28",
+  "grade_day_before": "2026-07-27",
+  "grade": "C",
+  "ret_pct": 1.8
+ },
+ {
+  "ticker": "CDNS",
+  "reaction": "2026-10-27",
+  "grade_day_before": "2026-10-26",
+  "grade": "C",
+  "ret_pct": 6.49
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2022-03-04",
+  "grade_day_before": "2022-03-03",
+  "grade": "C",
+  "ret_pct": 0.76
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2022-05-10",
+  "grade_day_before": "2022-05-09",
+  "grade": "C",
+  "ret_pct": -46.75
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2022-08-09",
+  "grade_day_before": "2022-08-08",
+  "grade": "C",
+  "ret_pct": 2.36
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2022-11-14",
+  "grade_day_before": "2022-11-11",
+  "grade": "C",
+  "ret_pct": -1.14
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2023-03-14",
+  "grade_day_before": "2023-03-13",
+  "grade": "C",
+  "ret_pct": -7.69
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2023-05-09",
+  "grade_day_before": "2023-05-08",
+  "grade": "C",
+  "ret_pct": 2.56
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2023-08-08",
+  "grade_day_before": "2023-08-07",
+  "grade": "C",
+  "ret_pct": 11.68
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2023-11-08",
+  "grade_day_before": "2023-11-07",
+  "grade": "C",
+  "ret_pct": -7.27
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2024-03-05",
+  "grade_day_before": "2024-03-04",
+  "grade": "C",
+  "ret_pct": -0.7
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2024-05-07",
+  "grade_day_before": "2024-05-06",
+  "grade": "C",
+  "ret_pct": -15.21
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2024-08-13",
+  "grade_day_before": "2024-08-12",
+  "grade": "C",
+  "ret_pct": -0.25
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "C",
+  "ret_pct": -6.63
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2025-02-25",
+  "grade_day_before": "2025-02-24",
+  "grade": "C",
+  "ret_pct": -17.42
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2025-05-06",
+  "grade_day_before": "2025-05-05",
+  "grade": "C",
+  "ret_pct": 2.01
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2025-08-07",
+  "grade_day_before": "2025-08-06",
+  "grade": "C",
+  "ret_pct": -6.53
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2025-11-03",
+  "grade_day_before": "2025-10-31",
+  "grade": "B",
+  "ret_pct": 22.04
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2026-02-24",
+  "grade_day_before": "2026-02-23",
+  "grade": "C",
+  "ret_pct": 12.48
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2026-05-05",
+  "grade_day_before": "2026-05-04",
+  "grade": "C",
+  "ret_pct": 23.53
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2026-08-04",
+  "grade_day_before": "2026-08-03",
+  "grade": "C",
+  "ret_pct": -15.65
+ },
+ {
+  "ticker": "CIFR",
+  "reaction": "2026-11-02",
+  "grade_day_before": "2026-10-30",
+  "grade": "C",
+  "ret_pct": -5.9
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2025-01-30",
+  "grade_day_before": "2025-01-29",
+  "grade": "B",
+  "ret_pct": 13.59
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2025-04-25",
+  "grade_day_before": "2025-04-24",
+  "grade": "B",
+  "ret_pct": -3.35
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2025-07-29",
+  "grade_day_before": "2025-07-28",
+  "grade": "A",
+  "ret_pct": 16.51
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2025-10-28",
+  "grade_day_before": "2025-10-27",
+  "grade": "A",
+  "ret_pct": 8.16
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2026-01-29",
+  "grade_day_before": "2026-01-28",
+  "grade": "C",
+  "ret_pct": -13.1
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2026-04-28",
+  "grade_day_before": "2026-04-27",
+  "grade": "A+",
+  "ret_pct": -14.37
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2026-07-28",
+  "grade_day_before": "2026-07-27",
+  "grade": "B",
+  "ret_pct": 10.04
+ },
+ {
+  "ticker": "CLS",
+  "reaction": "2026-10-27",
+  "grade_day_before": "2026-10-26",
+  "grade": "A+",
+  "ret_pct": 12.12
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2022-02-09",
+  "grade_day_before": "2022-02-08",
+  "grade": "C",
+  "ret_pct": 5.15
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2022-05-10",
+  "grade_day_before": "2022-05-09",
+  "grade": "C",
+  "ret_pct": 4.68
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2022-08-24",
+  "grade_day_before": "2022-08-23",
+  "grade": "C",
+  "ret_pct": -1.37
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2022-11-09",
+  "grade_day_before": "2022-11-08",
+  "grade": "B",
+  "ret_pct": 7.55
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2023-02-08",
+  "grade_day_before": "2023-02-07",
+  "grade": "B",
+  "ret_pct": -2.73
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2023-05-10",
+  "grade_day_before": "2023-05-09",
+  "grade": "B",
+  "ret_pct": -4.98
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2023-08-16",
+  "grade_day_before": "2023-08-15",
+  "grade": "B",
+  "ret_pct": -29.87
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2023-11-07",
+  "grade_day_before": "2023-11-06",
+  "grade": "B",
+  "ret_pct": 0.0
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2024-02-06",
+  "grade_day_before": "2024-02-05",
+  "grade": "B",
+  "ret_pct": 17.36
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2024-05-07",
+  "grade_day_before": "2024-05-06",
+  "grade": "C",
+  "ret_pct": -4.52
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2024-08-16",
+  "grade_day_before": "2024-08-15",
+  "grade": "B",
+  "ret_pct": 7.51
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2024-11-07",
+  "grade_day_before": "2024-11-06",
+  "grade": "A",
+  "ret_pct": 10.08
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2025-02-06",
+  "grade_day_before": "2025-02-05",
+  "grade": "B",
+  "ret_pct": 11.5
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2025-05-08",
+  "grade_day_before": "2025-05-07",
+  "grade": "B",
+  "ret_pct": 1.39
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2025-08-14",
+  "grade_day_before": "2025-08-13",
+  "grade": "B",
+  "ret_pct": -19.61
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2025-11-06",
+  "grade_day_before": "2025-11-05",
+  "grade": "B",
+  "ret_pct": 18.32
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2026-02-05",
+  "grade_day_before": "2026-02-04",
+  "grade": "A+",
+  "ret_pct": -0.83
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2026-05-07",
+  "grade_day_before": "2026-05-06",
+  "grade": "B",
+  "ret_pct": -7.39
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2026-08-13",
+  "grade_day_before": "2026-08-12",
+  "grade": "C",
+  "ret_pct": -7.99
+ },
+ {
+  "ticker": "COHR",
+  "reaction": "2026-11-05",
+  "grade_day_before": "2026-11-04",
+  "grade": "B",
+  "ret_pct": -12.98
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2022-02-03",
+  "grade_day_before": "2022-02-02",
+  "grade": "B",
+  "ret_pct": -1.45
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2022-05-05",
+  "grade_day_before": "2022-05-04",
+  "grade": "B",
+  "ret_pct": -0.96
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2022-08-04",
+  "grade_day_before": "2022-08-03",
+  "grade": "B",
+  "ret_pct": -1.58
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2022-11-03",
+  "grade_day_before": "2022-11-02",
+  "grade": "B",
+  "ret_pct": 5.78
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2023-02-02",
+  "grade_day_before": "2023-02-01",
+  "grade": "C",
+  "ret_pct": -5.44
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2023-05-04",
+  "grade_day_before": "2023-05-03",
+  "grade": "C",
+  "ret_pct": 1.32
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2023-08-03",
+  "grade_day_before": "2023-08-02",
+  "grade": "C",
+  "ret_pct": -0.52
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2023-11-02",
+  "grade_day_before": "2023-11-01",
+  "grade": "C",
+  "ret_pct": 4.59
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2024-02-08",
+  "grade_day_before": "2024-02-07",
+  "grade": "C",
+  "ret_pct": 1.41
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2024-05-02",
+  "grade_day_before": "2024-05-01",
+  "grade": "C",
+  "ret_pct": -1.68
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2024-08-01",
+  "grade_day_before": "2024-07-31",
+  "grade": "C",
+  "ret_pct": -2.53
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "C",
+  "ret_pct": 6.37
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2025-02-06",
+  "grade_day_before": "2025-02-05",
+  "grade": "C",
+  "ret_pct": -0.27
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2025-05-08",
+  "grade_day_before": "2025-05-07",
+  "grade": "C",
+  "ret_pct": 1.27
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2025-08-07",
+  "grade_day_before": "2025-08-06",
+  "grade": "C",
+  "ret_pct": -0.55
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2025-11-06",
+  "grade_day_before": "2025-11-05",
+  "grade": "C",
+  "ret_pct": -2.33
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2026-02-05",
+  "grade_day_before": "2026-02-04",
+  "grade": "C",
+  "ret_pct": -2.43
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "C",
+  "ret_pct": -1.93
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2026-08-06",
+  "grade_day_before": "2026-08-05",
+  "grade": "C",
+  "ret_pct": 1.5
+ },
+ {
+  "ticker": "COP",
+  "reaction": "2026-11-05",
+  "grade_day_before": "2026-11-04",
+  "grade": "B",
+  "ret_pct": -1.08
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2024-03-13",
+  "grade_day_before": "2024-03-12",
+  "grade": "C",
+  "ret_pct": -6.21
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2024-05-09",
+  "grade_day_before": "2024-05-08",
+  "grade": "A",
+  "ret_pct": 12.07
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2024-08-08",
+  "grade_day_before": "2024-08-07",
+  "grade": "B",
+  "ret_pct": 3.26
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2024-11-07",
+  "grade_day_before": "2024-11-06",
+  "grade": "C",
+  "ret_pct": 14.86
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2025-02-27",
+  "grade_day_before": "2025-02-26",
+  "grade": "C",
+  "ret_pct": 6.89
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2025-05-08",
+  "grade_day_before": "2025-05-07",
+  "grade": "C",
+  "ret_pct": 6.18
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2025-08-11",
+  "grade_day_before": "2025-08-08",
+  "grade": "C",
+  "ret_pct": 0.83
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2025-10-27",
+  "grade_day_before": "2025-10-24",
+  "grade": "C",
+  "ret_pct": 2.74
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2026-03-03",
+  "grade_day_before": "2026-03-02",
+  "grade": "C",
+  "ret_pct": -7.22
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2026-05-07",
+  "grade_day_before": "2026-05-06",
+  "grade": "C",
+  "ret_pct": -9.22
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2026-07-28",
+  "grade_day_before": "2026-07-27",
+  "grade": "C",
+  "ret_pct": 0.02
+ },
+ {
+  "ticker": "CORZ",
+  "reaction": "2026-11-05",
+  "grade_day_before": "2026-11-04",
+  "grade": "C",
+  "ret_pct": -10.82
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2022-03-04",
+  "grade_day_before": "2022-03-03",
+  "grade": "C",
+  "ret_pct": -1.42
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2022-05-27",
+  "grade_day_before": "2022-05-26",
+  "grade": "C",
+  "ret_pct": 1.24
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2022-09-23",
+  "grade_day_before": "2022-09-22",
+  "grade": "C",
+  "ret_pct": -4.26
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2022-12-09",
+  "grade_day_before": "2022-12-08",
+  "grade": "C",
+  "ret_pct": 0.33
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2023-03-03",
+  "grade_day_before": "2023-03-02",
+  "grade": "C",
+  "ret_pct": -2.15
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2023-05-26",
+  "grade_day_before": "2023-05-25",
+  "grade": "C",
+  "ret_pct": 4.26
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2023-09-27",
+  "grade_day_before": "2023-09-26",
+  "grade": "C",
+  "ret_pct": 1.91
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2023-12-15",
+  "grade_day_before": "2023-12-14",
+  "grade": "B",
+  "ret_pct": 4.45
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2024-03-08",
+  "grade_day_before": "2024-03-07",
+  "grade": "C",
+  "ret_pct": -7.64
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2024-05-31",
+  "grade_day_before": "2024-05-30",
+  "grade": "C",
+  "ret_pct": -0.67
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2024-09-27",
+  "grade_day_before": "2024-09-26",
+  "grade": "C",
+  "ret_pct": -1.75
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2024-12-13",
+  "grade_day_before": "2024-12-12",
+  "grade": "C",
+  "ret_pct": 0.1
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2025-03-07",
+  "grade_day_before": "2025-03-06",
+  "grade": "C",
+  "ret_pct": -6.07
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2025-05-30",
+  "grade_day_before": "2025-05-29",
+  "grade": "C",
+  "ret_pct": 3.12
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2025-09-26",
+  "grade_day_before": "2025-09-25",
+  "grade": "C",
+  "ret_pct": -2.9
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2025-12-12",
+  "grade_day_before": "2025-12-11",
+  "grade": "C",
+  "ret_pct": -0.0
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2026-03-06",
+  "grade_day_before": "2026-03-05",
+  "grade": "C",
+  "ret_pct": 1.58
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2026-05-29",
+  "grade_day_before": "2026-05-28",
+  "grade": "C",
+  "ret_pct": -3.91
+ },
+ {
+  "ticker": "COST",
+  "reaction": "2026-09-25",
+  "grade_day_before": "2026-09-24",
+  "grade": "C",
+  "ret_pct": 2.93
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2022-03-10",
+  "grade_day_before": "2022-03-09",
+  "grade": "C",
+  "ret_pct": -1.7
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2022-09-01",
+  "grade_day_before": "2022-08-31",
+  "grade": "A",
+  "ret_pct": -5.87
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2022-12-01",
+  "grade_day_before": "2022-11-30",
+  "grade": "C",
+  "ret_pct": 4.09
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2023-03-02",
+  "grade_day_before": "2023-03-01",
+  "grade": "C",
+  "ret_pct": -3.02
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2023-06-01",
+  "grade_day_before": "2023-05-31",
+  "grade": "C",
+  "ret_pct": 23.25
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2023-08-25",
+  "grade_day_before": "2023-08-24",
+  "grade": "C",
+  "ret_pct": 5.17
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2023-11-30",
+  "grade_day_before": "2023-11-29",
+  "grade": "C",
+  "ret_pct": -6.96
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2024-02-28",
+  "grade_day_before": "2024-02-27",
+  "grade": "C",
+  "ret_pct": 0.68
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2024-05-30",
+  "grade_day_before": "2024-05-29",
+  "grade": "C",
+  "ret_pct": 27.05
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2024-09-05",
+  "grade_day_before": "2024-09-04",
+  "grade": "C",
+  "ret_pct": -14.86
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2024-12-03",
+  "grade_day_before": "2024-12-02",
+  "grade": "C",
+  "ret_pct": 47.89
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2025-03-05",
+  "grade_day_before": "2025-03-04",
+  "grade": "C",
+  "ret_pct": -13.97
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2025-06-03",
+  "grade_day_before": "2025-06-02",
+  "grade": "C",
+  "ret_pct": 14.8
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2025-09-04",
+  "grade_day_before": "2025-09-03",
+  "grade": "C",
+  "ret_pct": 7.4
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2026-02-10",
+  "grade_day_before": "2026-02-09",
+  "grade": "C",
+  "ret_pct": 9.16
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2026-03-03",
+  "grade_day_before": "2026-03-02",
+  "grade": "C",
+  "ret_pct": -14.81
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2026-06-02",
+  "grade_day_before": "2026-06-01",
+  "grade": "C",
+  "ret_pct": 1.28
+ },
+ {
+  "ticker": "CRDO",
+  "reaction": "2026-09-02",
+  "grade_day_before": "2026-09-01",
+  "grade": "C",
+  "ret_pct": -20.04
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2022-01-28",
+  "grade_day_before": "2022-01-27",
+  "grade": "B",
+  "ret_pct": -3.52
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2022-04-29",
+  "grade_day_before": "2022-04-28",
+  "grade": "A",
+  "ret_pct": -3.16
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2022-07-29",
+  "grade_day_before": "2022-07-28",
+  "grade": "B",
+  "ret_pct": 8.9
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2022-10-28",
+  "grade_day_before": "2022-10-27",
+  "grade": "B",
+  "ret_pct": 1.17
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2023-01-27",
+  "grade_day_before": "2023-01-26",
+  "grade": "B",
+  "ret_pct": -4.44
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2023-04-28",
+  "grade_day_before": "2023-04-27",
+  "grade": "C",
+  "ret_pct": 0.98
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2023-07-24",
+  "grade_day_before": "2023-07-21",
+  "grade": "C",
+  "ret_pct": 1.97
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2023-07-28",
+  "grade_day_before": "2023-07-27",
+  "grade": "C",
+  "ret_pct": -0.49
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2023-10-27",
+  "grade_day_before": "2023-10-26",
+  "grade": "C",
+  "ret_pct": -6.72
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2024-02-02",
+  "grade_day_before": "2024-02-01",
+  "grade": "C",
+  "ret_pct": 2.94
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2024-04-26",
+  "grade_day_before": "2024-04-25",
+  "grade": "C",
+  "ret_pct": 0.37
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2024-08-02",
+  "grade_day_before": "2024-08-01",
+  "grade": "C",
+  "ret_pct": -2.67
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2024-11-01",
+  "grade_day_before": "2024-10-31",
+  "grade": "C",
+  "ret_pct": 2.86
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2025-01-31",
+  "grade_day_before": "2025-01-30",
+  "grade": "C",
+  "ret_pct": -4.56
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2025-05-02",
+  "grade_day_before": "2025-05-01",
+  "grade": "C",
+  "ret_pct": 1.64
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2025-08-01",
+  "grade_day_before": "2025-07-31",
+  "grade": "C",
+  "ret_pct": -0.16
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2025-10-31",
+  "grade_day_before": "2025-10-30",
+  "grade": "C",
+  "ret_pct": 2.74
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2026-01-30",
+  "grade_day_before": "2026-01-29",
+  "grade": "C",
+  "ret_pct": 3.34
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2026-05-01",
+  "grade_day_before": "2026-04-30",
+  "grade": "C",
+  "ret_pct": -1.39
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2026-07-31",
+  "grade_day_before": "2026-07-30",
+  "grade": "C",
+  "ret_pct": 2.35
+ },
+ {
+  "ticker": "CVX",
+  "reaction": "2026-10-30",
+  "grade_day_before": "2026-10-29",
+  "grade": "B",
+  "ret_pct": 1.75
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2022-02-25",
+  "grade_day_before": "2022-02-24",
+  "grade": "B",
+  "ret_pct": -2.56
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2022-05-06",
+  "grade_day_before": "2022-05-05",
+  "grade": "C",
+  "ret_pct": 7.13
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2022-08-05",
+  "grade_day_before": "2022-08-04",
+  "grade": "C",
+  "ret_pct": 7.2
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2022-11-04",
+  "grade_day_before": "2022-11-03",
+  "grade": "B",
+  "ret_pct": 2.78
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2023-02-24",
+  "grade_day_before": "2023-02-23",
+  "grade": "C",
+  "ret_pct": -4.41
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2023-05-05",
+  "grade_day_before": "2023-05-04",
+  "grade": "C",
+  "ret_pct": 2.57
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2023-08-04",
+  "grade_day_before": "2023-08-03",
+  "grade": "C",
+  "ret_pct": -1.44
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2023-11-03",
+  "grade_day_before": "2023-11-02",
+  "grade": "C",
+  "ret_pct": -0.38
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2024-02-23",
+  "grade_day_before": "2024-02-22",
+  "grade": "C",
+  "ret_pct": -3.9
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2024-05-03",
+  "grade_day_before": "2024-05-02",
+  "grade": "C",
+  "ret_pct": -1.35
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2024-08-02",
+  "grade_day_before": "2024-08-01",
+  "grade": "C",
+  "ret_pct": -0.15
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2024-11-08",
+  "grade_day_before": "2024-11-07",
+  "grade": "C",
+  "ret_pct": 6.06
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2025-02-28",
+  "grade_day_before": "2025-02-27",
+  "grade": "C",
+  "ret_pct": -2.81
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2025-05-02",
+  "grade_day_before": "2025-05-01",
+  "grade": "C",
+  "ret_pct": -0.73
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2025-08-08",
+  "grade_day_before": "2025-08-07",
+  "grade": "C",
+  "ret_pct": 0.27
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2025-11-07",
+  "grade_day_before": "2025-11-06",
+  "grade": "C",
+  "ret_pct": 0.39
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2026-02-25",
+  "grade_day_before": "2026-02-24",
+  "grade": "C",
+  "ret_pct": -0.97
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2026-05-06",
+  "grade_day_before": "2026-05-05",
+  "grade": "C",
+  "ret_pct": -4.35
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2026-08-05",
+  "grade_day_before": "2026-08-04",
+  "grade": "B",
+  "ret_pct": -6.47
+ },
+ {
+  "ticker": "EOG",
+  "reaction": "2026-11-06",
+  "grade_day_before": "2026-11-05",
+  "grade": "B",
+  "ret_pct": 1.55
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2022-02-04",
+  "grade_day_before": "2022-02-03",
+  "grade": "C",
+  "ret_pct": -3.72
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2022-05-03",
+  "grade_day_before": "2022-05-02",
+  "grade": "C",
+  "ret_pct": 0.05
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2022-08-02",
+  "grade_day_before": "2022-08-01",
+  "grade": "C",
+  "ret_pct": -0.75
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2022-11-01",
+  "grade_day_before": "2022-10-31",
+  "grade": "B",
+  "ret_pct": 1.05
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2023-02-08",
+  "grade_day_before": "2023-02-07",
+  "grade": "B",
+  "ret_pct": 2.67
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2023-05-02",
+  "grade_day_before": "2023-05-01",
+  "grade": "C",
+  "ret_pct": 2.65
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2023-08-01",
+  "grade_day_before": "2023-07-31",
+  "grade": "A",
+  "ret_pct": 6.66
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2023-10-31",
+  "grade_day_before": "2023-10-30",
+  "grade": "B",
+  "ret_pct": 5.12
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2024-02-01",
+  "grade_day_before": "2024-01-31",
+  "grade": "A+",
+  "ret_pct": 7.51
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2024-04-30",
+  "grade_day_before": "2024-04-29",
+  "grade": "A",
+  "ret_pct": -2.53
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2024-08-01",
+  "grade_day_before": "2024-07-31",
+  "grade": "B",
+  "ret_pct": -2.27
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "A+",
+  "ret_pct": -3.28
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2025-01-31",
+  "grade_day_before": "2025-01-30",
+  "grade": "A",
+  "ret_pct": -0.2
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2025-05-02",
+  "grade_day_before": "2025-05-01",
+  "grade": "B",
+  "ret_pct": -0.65
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2025-08-05",
+  "grade_day_before": "2025-08-04",
+  "grade": "B",
+  "ret_pct": -7.36
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2025-11-04",
+  "grade_day_before": "2025-11-03",
+  "grade": "B",
+  "ret_pct": -2.29
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2026-02-03",
+  "grade_day_before": "2026-02-02",
+  "grade": "C",
+  "ret_pct": 0.86
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2026-05-05",
+  "grade_day_before": "2026-05-04",
+  "grade": "B",
+  "ret_pct": -2.74
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2026-07-31",
+  "grade_day_before": "2026-07-30",
+  "grade": "B",
+  "ret_pct": 7.32
+ },
+ {
+  "ticker": "ETN",
+  "reaction": "2026-11-03",
+  "grade_day_before": "2026-11-02",
+  "grade": "A+",
+  "ret_pct": 7.0
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2022-01-25",
+  "grade_day_before": "2022-01-24",
+  "grade": "C",
+  "ret_pct": -5.98
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2022-04-26",
+  "grade_day_before": "2022-04-25",
+  "grade": "C",
+  "ret_pct": -10.34
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2022-07-26",
+  "grade_day_before": "2022-07-25",
+  "grade": "C",
+  "ret_pct": 4.61
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2022-10-25",
+  "grade_day_before": "2022-10-24",
+  "grade": "C",
+  "ret_pct": -0.49
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2023-01-10",
+  "grade_day_before": "2023-01-09",
+  "grade": "B",
+  "ret_pct": 3.58
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2023-01-24",
+  "grade_day_before": "2023-01-23",
+  "grade": "A",
+  "ret_pct": 1.17
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2023-04-25",
+  "grade_day_before": "2023-04-24",
+  "grade": "A+",
+  "ret_pct": -1.71
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2023-07-25",
+  "grade_day_before": "2023-07-24",
+  "grade": "B",
+  "ret_pct": 6.27
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2023-10-24",
+  "grade_day_before": "2023-10-23",
+  "grade": "A",
+  "ret_pct": 6.5
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2024-01-23",
+  "grade_day_before": "2024-01-22",
+  "grade": "A",
+  "ret_pct": -0.98
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2024-04-23",
+  "grade_day_before": "2024-04-22",
+  "grade": "A",
+  "ret_pct": 8.28
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2024-07-23",
+  "grade_day_before": "2024-07-22",
+  "grade": "B",
+  "ret_pct": 5.68
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2024-10-22",
+  "grade_day_before": "2024-10-21",
+  "grade": "B",
+  "ret_pct": -9.05
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2025-01-23",
+  "grade_day_before": "2025-01-22",
+  "grade": "B",
+  "ret_pct": 6.6
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2025-04-22",
+  "grade_day_before": "2025-04-21",
+  "grade": "B",
+  "ret_pct": 6.07
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2025-07-17",
+  "grade_day_before": "2025-07-16",
+  "grade": "B",
+  "ret_pct": -2.22
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2025-10-21",
+  "grade_day_before": "2025-10-20",
+  "grade": "A+",
+  "ret_pct": 1.31
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2026-01-22",
+  "grade_day_before": "2026-01-21",
+  "grade": "B",
+  "ret_pct": -7.38
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2026-04-21",
+  "grade_day_before": "2026-04-20",
+  "grade": "C",
+  "ret_pct": -5.56
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2026-07-16",
+  "grade_day_before": "2026-07-15",
+  "grade": "C",
+  "ret_pct": -4.06
+ },
+ {
+  "ticker": "GE",
+  "reaction": "2026-10-20",
+  "grade_day_before": "2026-10-19",
+  "grade": "C",
+  "ret_pct": -3.67
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2022-02-02",
+  "grade_day_before": "2022-02-01",
+  "grade": "A",
+  "ret_pct": 7.52
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2022-04-27",
+  "grade_day_before": "2022-04-26",
+  "grade": "A",
+  "ret_pct": -3.67
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2022-07-27",
+  "grade_day_before": "2022-07-26",
+  "grade": "B",
+  "ret_pct": 7.66
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2022-10-26",
+  "grade_day_before": "2022-10-25",
+  "grade": "C",
+  "ret_pct": -9.14
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2023-02-03",
+  "grade_day_before": "2023-02-02",
+  "grade": "C",
+  "ret_pct": -2.75
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2023-04-21",
+  "grade_day_before": "2023-04-20",
+  "grade": "B",
+  "ret_pct": 0.11
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2023-04-26",
+  "grade_day_before": "2023-04-25",
+  "grade": "C",
+  "ret_pct": -0.13
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2023-07-26",
+  "grade_day_before": "2023-07-25",
+  "grade": "C",
+  "ret_pct": 5.78
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2023-10-25",
+  "grade_day_before": "2023-10-24",
+  "grade": "B",
+  "ret_pct": -9.51
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2024-01-31",
+  "grade_day_before": "2024-01-30",
+  "grade": "C",
+  "ret_pct": -7.5
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2024-04-26",
+  "grade_day_before": "2024-04-25",
+  "grade": "C",
+  "ret_pct": 10.22
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2024-07-24",
+  "grade_day_before": "2024-07-23",
+  "grade": "C",
+  "ret_pct": -5.04
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2024-10-30",
+  "grade_day_before": "2024-10-29",
+  "grade": "C",
+  "ret_pct": 2.82
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2025-02-05",
+  "grade_day_before": "2025-02-04",
+  "grade": "B",
+  "ret_pct": -7.29
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2025-04-25",
+  "grade_day_before": "2025-04-24",
+  "grade": "A+",
+  "ret_pct": 1.68
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2025-07-24",
+  "grade_day_before": "2025-07-23",
+  "grade": "B",
+  "ret_pct": 1.02
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2025-10-30",
+  "grade_day_before": "2025-10-29",
+  "grade": "C",
+  "ret_pct": 2.52
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2026-02-05",
+  "grade_day_before": "2026-02-04",
+  "grade": "C",
+  "ret_pct": -0.54
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "C",
+  "ret_pct": 9.96
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2026-07-23",
+  "grade_day_before": "2026-07-22",
+  "grade": "C",
+  "ret_pct": -7.13
+ },
+ {
+  "ticker": "GOOGL",
+  "reaction": "2026-10-29",
+  "grade_day_before": "2026-10-28",
+  "grade": "C",
+  "ret_pct": -12.64
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2022-01-25",
+  "grade_day_before": "2022-01-24",
+  "grade": "C",
+  "ret_pct": 2.86
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2022-04-19",
+  "grade_day_before": "2022-04-18",
+  "grade": "C",
+  "ret_pct": 3.05
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2022-07-19",
+  "grade_day_before": "2022-07-18",
+  "grade": "C",
+  "ret_pct": -1.46
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2022-10-18",
+  "grade_day_before": "2022-10-17",
+  "grade": "C",
+  "ret_pct": -0.35
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2023-01-24",
+  "grade_day_before": "2023-01-23",
+  "grade": "C",
+  "ret_pct": 0.0
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2023-04-18",
+  "grade_day_before": "2023-04-17",
+  "grade": "B",
+  "ret_pct": -2.81
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2023-07-20",
+  "grade_day_before": "2023-07-19",
+  "grade": "C",
+  "ret_pct": 6.07
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2023-08-30",
+  "grade_day_before": "2023-08-29",
+  "grade": "B",
+  "ret_pct": -0.35
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2023-10-17",
+  "grade_day_before": "2023-10-16",
+  "grade": "C",
+  "ret_pct": -0.91
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2024-01-23",
+  "grade_day_before": "2024-01-22",
+  "grade": "C",
+  "ret_pct": -1.64
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2024-04-16",
+  "grade_day_before": "2024-04-15",
+  "grade": "C",
+  "ret_pct": -2.13
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2024-05-01",
+  "grade_day_before": "2024-04-30",
+  "grade": "C",
+  "ret_pct": 4.56
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2024-07-17",
+  "grade_day_before": "2024-07-16",
+  "grade": "C",
+  "ret_pct": 3.69
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2024-10-15",
+  "grade_day_before": "2024-10-14",
+  "grade": "B",
+  "ret_pct": 1.55
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2025-01-22",
+  "grade_day_before": "2025-01-21",
+  "grade": "C",
+  "ret_pct": -1.94
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2025-04-15",
+  "grade_day_before": "2025-04-14",
+  "grade": "B",
+  "ret_pct": -0.48
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2025-07-16",
+  "grade_day_before": "2025-07-15",
+  "grade": "B",
+  "ret_pct": 6.19
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2025-10-14",
+  "grade_day_before": "2025-10-13",
+  "grade": "A",
+  "ret_pct": -0.03
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2026-01-21",
+  "grade_day_before": "2026-01-20",
+  "grade": "C",
+  "ret_pct": -0.09
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2026-04-14",
+  "grade_day_before": "2026-04-13",
+  "grade": "B",
+  "ret_pct": 0.9
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2026-07-15",
+  "grade_day_before": "2026-07-14",
+  "grade": "C",
+  "ret_pct": -2.69
+ },
+ {
+  "ticker": "JNJ",
+  "reaction": "2026-10-13",
+  "grade_day_before": "2026-10-12",
+  "grade": "C",
+  "ret_pct": -5.73
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2022-01-14",
+  "grade_day_before": "2022-01-13",
+  "grade": "C",
+  "ret_pct": -6.15
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2022-04-13",
+  "grade_day_before": "2022-04-12",
+  "grade": "C",
+  "ret_pct": -3.22
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2022-07-14",
+  "grade_day_before": "2022-07-13",
+  "grade": "C",
+  "ret_pct": -3.49
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2022-10-14",
+  "grade_day_before": "2022-10-13",
+  "grade": "C",
+  "ret_pct": 1.66
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2023-01-13",
+  "grade_day_before": "2023-01-12",
+  "grade": "C",
+  "ret_pct": 2.52
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2023-04-14",
+  "grade_day_before": "2023-04-13",
+  "grade": "C",
+  "ret_pct": 7.55
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2023-07-14",
+  "grade_day_before": "2023-07-13",
+  "grade": "C",
+  "ret_pct": 0.6
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2023-10-13",
+  "grade_day_before": "2023-10-12",
+  "grade": "C",
+  "ret_pct": 1.5
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2024-01-12",
+  "grade_day_before": "2024-01-11",
+  "grade": "C",
+  "ret_pct": -0.73
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2024-04-12",
+  "grade_day_before": "2024-04-11",
+  "grade": "C",
+  "ret_pct": -6.47
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2024-07-12",
+  "grade_day_before": "2024-07-11",
+  "grade": "C",
+  "ret_pct": -1.21
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2024-10-11",
+  "grade_day_before": "2024-10-10",
+  "grade": "C",
+  "ret_pct": 4.44
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2025-01-15",
+  "grade_day_before": "2025-01-14",
+  "grade": "C",
+  "ret_pct": 1.97
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2025-04-11",
+  "grade_day_before": "2025-04-10",
+  "grade": "C",
+  "ret_pct": 4.0
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2025-07-15",
+  "grade_day_before": "2025-07-14",
+  "grade": "C",
+  "ret_pct": -0.74
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2025-10-14",
+  "grade_day_before": "2025-10-13",
+  "grade": "C",
+  "ret_pct": -1.91
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2026-01-13",
+  "grade_day_before": "2026-01-12",
+  "grade": "C",
+  "ret_pct": -4.19
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2026-04-14",
+  "grade_day_before": "2026-04-13",
+  "grade": "C",
+  "ret_pct": -0.82
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2026-07-14",
+  "grade_day_before": "2026-07-13",
+  "grade": "C",
+  "ret_pct": 2.5
+ },
+ {
+  "ticker": "JPM",
+  "reaction": "2026-10-13",
+  "grade_day_before": "2026-10-12",
+  "grade": "C",
+  "ret_pct": -0.86
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2022-01-28",
+  "grade_day_before": "2022-01-27",
+  "grade": "B",
+  "ret_pct": 1.34
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2022-04-29",
+  "grade_day_before": "2022-04-28",
+  "grade": "B",
+  "ret_pct": -4.06
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2022-07-29",
+  "grade_day_before": "2022-07-28",
+  "grade": "A+",
+  "ret_pct": 3.67
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2022-10-27",
+  "grade_day_before": "2022-10-26",
+  "grade": "A",
+  "ret_pct": 0.82
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2023-01-27",
+  "grade_day_before": "2023-01-26",
+  "grade": "A",
+  "ret_pct": -6.85
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2023-04-27",
+  "grade_day_before": "2023-04-26",
+  "grade": "B",
+  "ret_pct": 7.63
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2023-07-28",
+  "grade_day_before": "2023-07-27",
+  "grade": "B",
+  "ret_pct": 5.94
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2023-10-26",
+  "grade_day_before": "2023-10-25",
+  "grade": "B",
+  "ret_pct": 0.75
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2024-01-26",
+  "grade_day_before": "2024-01-25",
+  "grade": "B",
+  "ret_pct": -6.6
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2024-04-26",
+  "grade_day_before": "2024-04-25",
+  "grade": "B",
+  "ret_pct": 4.95
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2024-07-25",
+  "grade_day_before": "2024-07-24",
+  "grade": "A+",
+  "ret_pct": 0.93
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "B",
+  "ret_pct": -3.7
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2025-01-31",
+  "grade_day_before": "2025-01-30",
+  "grade": "A",
+  "ret_pct": -0.56
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2025-05-01",
+  "grade_day_before": "2025-04-30",
+  "grade": "B",
+  "ret_pct": -3.75
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2025-08-01",
+  "grade_day_before": "2025-07-31",
+  "grade": "A",
+  "ret_pct": 0.87
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2025-10-30",
+  "grade_day_before": "2025-10-29",
+  "grade": "B",
+  "ret_pct": -1.69
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2026-01-30",
+  "grade_day_before": "2026-01-29",
+  "grade": "B",
+  "ret_pct": -15.24
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "B",
+  "ret_pct": -3.63
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2026-07-29",
+  "grade_day_before": "2026-07-28",
+  "grade": "A",
+  "ret_pct": -10.8
+ },
+ {
+  "ticker": "KLAC",
+  "reaction": "2026-10-29",
+  "grade_day_before": "2026-10-28",
+  "grade": "B",
+  "ret_pct": 5.45
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2022-02-10",
+  "grade_day_before": "2022-02-09",
+  "grade": "C",
+  "ret_pct": 0.56
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2022-04-25",
+  "grade_day_before": "2022-04-22",
+  "grade": "C",
+  "ret_pct": 1.06
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2022-07-26",
+  "grade_day_before": "2022-07-25",
+  "grade": "A",
+  "ret_pct": 1.64
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2022-10-25",
+  "grade_day_before": "2022-10-24",
+  "grade": "A",
+  "ret_pct": 2.4
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2023-02-14",
+  "grade_day_before": "2023-02-13",
+  "grade": "C",
+  "ret_pct": -1.67
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2023-04-24",
+  "grade_day_before": "2023-04-21",
+  "grade": "B",
+  "ret_pct": -0.16
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2023-07-26",
+  "grade_day_before": "2023-07-25",
+  "grade": "C",
+  "ret_pct": 1.29
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2023-10-24",
+  "grade_day_before": "2023-10-23",
+  "grade": "C",
+  "ret_pct": 2.88
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2024-02-13",
+  "grade_day_before": "2024-02-12",
+  "grade": "B",
+  "ret_pct": -0.59
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2024-04-30",
+  "grade_day_before": "2024-04-29",
+  "grade": "C",
+  "ret_pct": -0.44
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2024-07-23",
+  "grade_day_before": "2024-07-22",
+  "grade": "B",
+  "ret_pct": 0.29
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2024-10-23",
+  "grade_day_before": "2024-10-22",
+  "grade": "A",
+  "ret_pct": -2.07
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2025-02-11",
+  "grade_day_before": "2025-02-10",
+  "grade": "C",
+  "ret_pct": 4.73
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2025-04-29",
+  "grade_day_before": "2025-04-28",
+  "grade": "B",
+  "ret_pct": 0.78
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2025-07-22",
+  "grade_day_before": "2025-07-21",
+  "grade": "C",
+  "ret_pct": -0.59
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2025-10-21",
+  "grade_day_before": "2025-10-20",
+  "grade": "C",
+  "ret_pct": 4.06
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2026-02-10",
+  "grade_day_before": "2026-02-09",
+  "grade": "C",
+  "ret_pct": -1.49
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2026-04-28",
+  "grade_day_before": "2026-04-27",
+  "grade": "C",
+  "ret_pct": 3.86
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2026-07-28",
+  "grade_day_before": "2026-07-27",
+  "grade": "B",
+  "ret_pct": 5.0
+ },
+ {
+  "ticker": "KO",
+  "reaction": "2026-10-27",
+  "grade_day_before": "2026-10-26",
+  "grade": "B",
+  "ret_pct": -1.64
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2022-02-10",
+  "grade_day_before": "2022-02-09",
+  "grade": "C",
+  "ret_pct": 1.55
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2022-07-28",
+  "grade_day_before": "2022-07-27",
+  "grade": "B",
+  "ret_pct": 2.23
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2022-10-27",
+  "grade_day_before": "2022-10-26",
+  "grade": "B",
+  "ret_pct": -0.54
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2023-02-07",
+  "grade_day_before": "2023-02-06",
+  "grade": "A+",
+  "ret_pct": 4.42
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2023-04-27",
+  "grade_day_before": "2023-04-26",
+  "grade": "C",
+  "ret_pct": 0.18
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2023-07-27",
+  "grade_day_before": "2023-07-26",
+  "grade": "A+",
+  "ret_pct": -0.92
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2023-10-26",
+  "grade_day_before": "2023-10-25",
+  "grade": "C",
+  "ret_pct": 1.63
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2024-02-06",
+  "grade_day_before": "2024-02-05",
+  "grade": "C",
+  "ret_pct": 3.73
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2024-05-02",
+  "grade_day_before": "2024-05-01",
+  "grade": "B",
+  "ret_pct": -5.2
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2024-08-02",
+  "grade_day_before": "2024-08-01",
+  "grade": "C",
+  "ret_pct": 0.15
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "C",
+  "ret_pct": -3.64
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2025-02-06",
+  "grade_day_before": "2025-02-05",
+  "grade": "C",
+  "ret_pct": 1.54
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2025-05-01",
+  "grade_day_before": "2025-04-30",
+  "grade": "B",
+  "ret_pct": -1.14
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2025-08-01",
+  "grade_day_before": "2025-07-31",
+  "grade": "C",
+  "ret_pct": -0.18
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2025-10-31",
+  "grade_day_before": "2025-10-30",
+  "grade": "C",
+  "ret_pct": -2.7
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2026-02-05",
+  "grade_day_before": "2026-02-04",
+  "grade": "C",
+  "ret_pct": -2.88
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2026-05-01",
+  "grade_day_before": "2026-04-30",
+  "grade": "A",
+  "ret_pct": 1.35
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2026-07-31",
+  "grade_day_before": "2026-07-30",
+  "grade": "C",
+  "ret_pct": -5.95
+ },
+ {
+  "ticker": "LIN",
+  "reaction": "2026-10-29",
+  "grade_day_before": "2026-10-28",
+  "grade": "C",
+  "ret_pct": -0.99
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2022-02-03",
+  "grade_day_before": "2022-02-02",
+  "grade": "C",
+  "ret_pct": -2.4
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2022-04-28",
+  "grade_day_before": "2022-04-27",
+  "grade": "C",
+  "ret_pct": 4.27
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2022-08-04",
+  "grade_day_before": "2022-08-03",
+  "grade": "B",
+  "ret_pct": -2.56
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2022-11-01",
+  "grade_day_before": "2022-10-31",
+  "grade": "C",
+  "ret_pct": -2.63
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2022-12-13",
+  "grade_day_before": "2022-12-12",
+  "grade": "B",
+  "ret_pct": -2.34
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2023-02-02",
+  "grade_day_before": "2023-02-01",
+  "grade": "B",
+  "ret_pct": -3.46
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2023-04-27",
+  "grade_day_before": "2023-04-26",
+  "grade": "C",
+  "ret_pct": 3.74
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2023-08-08",
+  "grade_day_before": "2023-08-07",
+  "grade": "B",
+  "ret_pct": 14.87
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2023-11-02",
+  "grade_day_before": "2023-11-01",
+  "grade": "A+",
+  "ret_pct": 4.66
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2024-02-06",
+  "grade_day_before": "2024-02-05",
+  "grade": "B",
+  "ret_pct": -0.17
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2024-04-30",
+  "grade_day_before": "2024-04-29",
+  "grade": "A",
+  "ret_pct": 5.95
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2024-08-08",
+  "grade_day_before": "2024-08-07",
+  "grade": "B",
+  "ret_pct": 9.48
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2024-10-30",
+  "grade_day_before": "2024-10-29",
+  "grade": "A",
+  "ret_pct": -6.28
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2025-01-14",
+  "grade_day_before": "2025-01-13",
+  "grade": "C",
+  "ret_pct": -6.59
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2025-02-06",
+  "grade_day_before": "2025-02-05",
+  "grade": "B",
+  "ret_pct": 3.35
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2025-05-01",
+  "grade_day_before": "2025-04-30",
+  "grade": "A+",
+  "ret_pct": -11.66
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2025-08-07",
+  "grade_day_before": "2025-08-06",
+  "grade": "C",
+  "ret_pct": -14.14
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2025-10-30",
+  "grade_day_before": "2025-10-29",
+  "grade": "A",
+  "ret_pct": 3.81
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2026-02-04",
+  "grade_day_before": "2026-02-03",
+  "grade": "B",
+  "ret_pct": 10.33
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "C",
+  "ret_pct": 9.8
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2026-08-05",
+  "grade_day_before": "2026-08-04",
+  "grade": "B",
+  "ret_pct": 4.86
+ },
+ {
+  "ticker": "LLY",
+  "reaction": "2026-10-29",
+  "grade_day_before": "2026-10-28",
+  "grade": "B",
+  "ret_pct": 6.63
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2022-01-27",
+  "grade_day_before": "2022-01-26",
+  "grade": "A",
+  "ret_pct": -6.93
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2022-04-21",
+  "grade_day_before": "2022-04-20",
+  "grade": "B",
+  "ret_pct": -2.48
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2022-07-28",
+  "grade_day_before": "2022-07-27",
+  "grade": "B",
+  "ret_pct": 3.69
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2022-10-20",
+  "grade_day_before": "2022-10-19",
+  "grade": "A+",
+  "ret_pct": 7.81
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2023-01-26",
+  "grade_day_before": "2023-01-25",
+  "grade": "B",
+  "ret_pct": 1.91
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2023-04-20",
+  "grade_day_before": "2023-04-19",
+  "grade": "B",
+  "ret_pct": 7.23
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2023-07-27",
+  "grade_day_before": "2023-07-26",
+  "grade": "B",
+  "ret_pct": 9.28
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2023-10-19",
+  "grade_day_before": "2023-10-18",
+  "grade": "C",
+  "ret_pct": -6.27
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2024-01-25",
+  "grade_day_before": "2024-01-24",
+  "grade": "A",
+  "ret_pct": 2.06
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2024-04-25",
+  "grade_day_before": "2024-04-24",
+  "grade": "B",
+  "ret_pct": 1.87
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2024-08-01",
+  "grade_day_before": "2024-07-31",
+  "grade": "B",
+  "ret_pct": -9.87
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2024-10-24",
+  "grade_day_before": "2024-10-23",
+  "grade": "B",
+  "ret_pct": 5.09
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2025-01-30",
+  "grade_day_before": "2025-01-29",
+  "grade": "C",
+  "ret_pct": 7.43
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2025-04-24",
+  "grade_day_before": "2025-04-23",
+  "grade": "C",
+  "ret_pct": 6.25
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2025-07-31",
+  "grade_day_before": "2025-07-30",
+  "grade": "B",
+  "ret_pct": -4.29
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2025-10-23",
+  "grade_day_before": "2025-10-22",
+  "grade": "B",
+  "ret_pct": 4.45
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2026-01-29",
+  "grade_day_before": "2026-01-28",
+  "grade": "C",
+  "ret_pct": 3.59
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2026-04-23",
+  "grade_day_before": "2026-04-22",
+  "grade": "B",
+  "ret_pct": -2.63
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2026-07-30",
+  "grade_day_before": "2026-07-29",
+  "grade": "B",
+  "ret_pct": 17.98
+ },
+ {
+  "ticker": "LRCX",
+  "reaction": "2026-10-22",
+  "grade_day_before": "2026-10-21",
+  "grade": "B",
+  "ret_pct": -11.76
+ },
+ {
+  "ticker": "META",
+  "reaction": "2022-02-03",
+  "grade_day_before": "2022-02-02",
+  "grade": "C",
+  "ret_pct": -26.39
+ },
+ {
+  "ticker": "META",
+  "reaction": "2022-04-28",
+  "grade_day_before": "2022-04-27",
+  "grade": "C",
+  "ret_pct": 17.59
+ },
+ {
+  "ticker": "META",
+  "reaction": "2022-07-28",
+  "grade_day_before": "2022-07-27",
+  "grade": "C",
+  "ret_pct": -5.22
+ },
+ {
+  "ticker": "META",
+  "reaction": "2022-10-27",
+  "grade_day_before": "2022-10-26",
+  "grade": "C",
+  "ret_pct": -24.56
+ },
+ {
+  "ticker": "META",
+  "reaction": "2023-02-02",
+  "grade_day_before": "2023-02-01",
+  "grade": "B",
+  "ret_pct": 23.28
+ },
+ {
+  "ticker": "META",
+  "reaction": "2023-04-27",
+  "grade_day_before": "2023-04-26",
+  "grade": "C",
+  "ret_pct": 13.93
+ },
+ {
+  "ticker": "META",
+  "reaction": "2023-07-27",
+  "grade_day_before": "2023-07-26",
+  "grade": "C",
+  "ret_pct": 4.4
+ },
+ {
+  "ticker": "META",
+  "reaction": "2023-10-26",
+  "grade_day_before": "2023-10-25",
+  "grade": "B",
+  "ret_pct": -3.73
+ },
+ {
+  "ticker": "META",
+  "reaction": "2024-02-02",
+  "grade_day_before": "2024-02-01",
+  "grade": "C",
+  "ret_pct": 20.32
+ },
+ {
+  "ticker": "META",
+  "reaction": "2024-04-25",
+  "grade_day_before": "2024-04-24",
+  "grade": "C",
+  "ret_pct": -10.56
+ },
+ {
+  "ticker": "META",
+  "reaction": "2024-08-01",
+  "grade_day_before": "2024-07-31",
+  "grade": "C",
+  "ret_pct": 4.82
+ },
+ {
+  "ticker": "META",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "A",
+  "ret_pct": -4.09
+ },
+ {
+  "ticker": "META",
+  "reaction": "2025-01-30",
+  "grade_day_before": "2025-01-29",
+  "grade": "A+",
+  "ret_pct": 1.55
+ },
+ {
+  "ticker": "META",
+  "reaction": "2025-05-01",
+  "grade_day_before": "2025-04-30",
+  "grade": "B",
+  "ret_pct": 4.23
+ },
+ {
+  "ticker": "META",
+  "reaction": "2025-07-31",
+  "grade_day_before": "2025-07-30",
+  "grade": "C",
+  "ret_pct": 11.25
+ },
+ {
+  "ticker": "META",
+  "reaction": "2025-10-30",
+  "grade_day_before": "2025-10-29",
+  "grade": "C",
+  "ret_pct": -11.33
+ },
+ {
+  "ticker": "META",
+  "reaction": "2026-01-29",
+  "grade_day_before": "2026-01-28",
+  "grade": "B",
+  "ret_pct": 10.4
+ },
+ {
+  "ticker": "META",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "B",
+  "ret_pct": -8.55
+ },
+ {
+  "ticker": "META",
+  "reaction": "2026-07-30",
+  "grade_day_before": "2026-07-29",
+  "grade": "B",
+  "ret_pct": -7.95
+ },
+ {
+  "ticker": "META",
+  "reaction": "2026-10-22",
+  "grade_day_before": "2026-10-21",
+  "grade": "B",
+  "ret_pct": -6.98
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2022-01-26",
+  "grade_day_before": "2022-01-25",
+  "grade": "C",
+  "ret_pct": 2.85
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2022-04-27",
+  "grade_day_before": "2022-04-26",
+  "grade": "C",
+  "ret_pct": 4.81
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2022-07-27",
+  "grade_day_before": "2022-07-26",
+  "grade": "C",
+  "ret_pct": 6.69
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2022-10-26",
+  "grade_day_before": "2022-10-25",
+  "grade": "C",
+  "ret_pct": -7.72
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2023-01-25",
+  "grade_day_before": "2023-01-24",
+  "grade": "C",
+  "ret_pct": -0.59
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2023-04-26",
+  "grade_day_before": "2023-04-25",
+  "grade": "C",
+  "ret_pct": 7.24
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2023-07-26",
+  "grade_day_before": "2023-07-25",
+  "grade": "C",
+  "ret_pct": -3.76
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2023-10-25",
+  "grade_day_before": "2023-10-24",
+  "grade": "C",
+  "ret_pct": 3.07
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2024-01-31",
+  "grade_day_before": "2024-01-30",
+  "grade": "C",
+  "ret_pct": -2.69
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2024-04-26",
+  "grade_day_before": "2024-04-25",
+  "grade": "C",
+  "ret_pct": 1.82
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2024-07-31",
+  "grade_day_before": "2024-07-30",
+  "grade": "C",
+  "ret_pct": -1.08
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "C",
+  "ret_pct": -6.05
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2025-01-30",
+  "grade_day_before": "2025-01-29",
+  "grade": "C",
+  "ret_pct": -6.18
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2025-05-01",
+  "grade_day_before": "2025-04-30",
+  "grade": "C",
+  "ret_pct": 7.63
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2025-07-31",
+  "grade_day_before": "2025-07-30",
+  "grade": "C",
+  "ret_pct": 3.95
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2025-10-30",
+  "grade_day_before": "2025-10-29",
+  "grade": "C",
+  "ret_pct": -2.92
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2026-01-29",
+  "grade_day_before": "2026-01-28",
+  "grade": "C",
+  "ret_pct": -9.99
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2026-04-30",
+  "grade_day_before": "2026-04-29",
+  "grade": "C",
+  "ret_pct": -3.93
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2026-07-30",
+  "grade_day_before": "2026-07-29",
+  "grade": "C",
+  "ret_pct": 15.51
+ },
+ {
+  "ticker": "MSFT",
+  "reaction": "2026-10-29",
+  "grade_day_before": "2026-10-28",
+  "grade": "C",
+  "ret_pct": -0.16
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2022-03-30",
+  "grade_day_before": "2022-03-29",
+  "grade": "C",
+  "ret_pct": -3.52
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2022-07-01",
+  "grade_day_before": "2022-06-30",
+  "grade": "C",
+  "ret_pct": -2.95
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2022-09-30",
+  "grade_day_before": "2022-09-29",
+  "grade": "C",
+  "ret_pct": 0.18
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2022-12-22",
+  "grade_day_before": "2022-12-21",
+  "grade": "C",
+  "ret_pct": -3.44
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2023-03-29",
+  "grade_day_before": "2023-03-28",
+  "grade": "B",
+  "ret_pct": 7.19
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2023-06-29",
+  "grade_day_before": "2023-06-28",
+  "grade": "C",
+  "ret_pct": -4.09
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2023-09-28",
+  "grade_day_before": "2023-09-27",
+  "grade": "C",
+  "ret_pct": -4.41
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2023-12-21",
+  "grade_day_before": "2023-12-20",
+  "grade": "B",
+  "ret_pct": 8.63
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2024-03-21",
+  "grade_day_before": "2024-03-20",
+  "grade": "A",
+  "ret_pct": 14.13
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2024-06-27",
+  "grade_day_before": "2024-06-26",
+  "grade": "A",
+  "ret_pct": -7.12
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2024-09-26",
+  "grade_day_before": "2024-09-25",
+  "grade": "B",
+  "ret_pct": 14.73
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2024-12-19",
+  "grade_day_before": "2024-12-18",
+  "grade": "B",
+  "ret_pct": -16.18
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2025-03-21",
+  "grade_day_before": "2025-03-20",
+  "grade": "A",
+  "ret_pct": -8.04
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2025-06-26",
+  "grade_day_before": "2025-06-25",
+  "grade": "A+",
+  "ret_pct": -0.98
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2025-09-24",
+  "grade_day_before": "2025-09-23",
+  "grade": "A+",
+  "ret_pct": -2.82
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2025-12-18",
+  "grade_day_before": "2025-12-17",
+  "grade": "A+",
+  "ret_pct": 10.21
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2026-03-19",
+  "grade_day_before": "2026-03-18",
+  "grade": "A+",
+  "ret_pct": -3.78
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2026-06-25",
+  "grade_day_before": "2026-06-24",
+  "grade": "A+",
+  "ret_pct": 15.74
+ },
+ {
+  "ticker": "MU",
+  "reaction": "2026-10-01",
+  "grade_day_before": "2026-09-30",
+  "grade": "A+",
+  "ret_pct": 3.03
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2022-01-25",
+  "grade_day_before": "2022-01-24",
+  "grade": "B",
+  "ret_pct": -8.33
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2022-04-21",
+  "grade_day_before": "2022-04-20",
+  "grade": "A",
+  "ret_pct": -6.54
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2022-07-22",
+  "grade_day_before": "2022-07-21",
+  "grade": "B",
+  "ret_pct": 1.75
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2022-10-28",
+  "grade_day_before": "2022-10-27",
+  "grade": "A+",
+  "ret_pct": 4.72
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2023-01-25",
+  "grade_day_before": "2023-01-24",
+  "grade": "A",
+  "ret_pct": -8.71
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2023-04-25",
+  "grade_day_before": "2023-04-24",
+  "grade": "A",
+  "ret_pct": -1.54
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2023-07-25",
+  "grade_day_before": "2023-07-24",
+  "grade": "C",
+  "ret_pct": -0.08
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2023-10-24",
+  "grade_day_before": "2023-10-23",
+  "grade": "C",
+  "ret_pct": 6.99
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2024-01-25",
+  "grade_day_before": "2024-01-24",
+  "grade": "B",
+  "ret_pct": 1.7
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2024-04-23",
+  "grade_day_before": "2024-04-22",
+  "grade": "B",
+  "ret_pct": 1.36
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2024-07-24",
+  "grade_day_before": "2024-07-23",
+  "grade": "B",
+  "ret_pct": 4.58
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2024-10-23",
+  "grade_day_before": "2024-10-22",
+  "grade": "B",
+  "ret_pct": 1.51
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2025-01-24",
+  "grade_day_before": "2025-01-23",
+  "grade": "B",
+  "ret_pct": 5.2
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2025-04-23",
+  "grade_day_before": "2025-04-22",
+  "grade": "B",
+  "ret_pct": 0.95
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2025-07-23",
+  "grade_day_before": "2025-07-22",
+  "grade": "A",
+  "ret_pct": -6.09
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2025-10-28",
+  "grade_day_before": "2025-10-27",
+  "grade": "B",
+  "ret_pct": -2.86
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2026-01-27",
+  "grade_day_before": "2026-01-26",
+  "grade": "B",
+  "ret_pct": 1.97
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2026-04-23",
+  "grade_day_before": "2026-04-22",
+  "grade": "B",
+  "ret_pct": 6.94
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2026-07-24",
+  "grade_day_before": "2026-07-23",
+  "grade": "B",
+  "ret_pct": -0.01
+ },
+ {
+  "ticker": "NEE",
+  "reaction": "2026-10-21",
+  "grade_day_before": "2026-10-20",
+  "grade": "C",
+  "ret_pct": -0.74
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2022-03-11",
+  "grade_day_before": "2022-03-10",
+  "grade": "C",
+  "ret_pct": 1.53
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2022-06-14",
+  "grade_day_before": "2022-06-13",
+  "grade": "C",
+  "ret_pct": 10.41
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2022-07-12",
+  "grade_day_before": "2022-07-11",
+  "grade": "C",
+  "ret_pct": -1.62
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2022-09-13",
+  "grade_day_before": "2022-09-12",
+  "grade": "C",
+  "ret_pct": -1.35
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2022-12-13",
+  "grade_day_before": "2022-12-12",
+  "grade": "B",
+  "ret_pct": -0.89
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2023-03-10",
+  "grade_day_before": "2023-03-09",
+  "grade": "B",
+  "ret_pct": -3.22
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2023-06-13",
+  "grade_day_before": "2023-06-12",
+  "grade": "A+",
+  "ret_pct": 0.21
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2023-09-12",
+  "grade_day_before": "2023-09-11",
+  "grade": "A+",
+  "ret_pct": -13.5
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2023-12-12",
+  "grade_day_before": "2023-12-11",
+  "grade": "C",
+  "ret_pct": -12.44
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2024-03-12",
+  "grade_day_before": "2024-03-11",
+  "grade": "C",
+  "ret_pct": 11.75
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2024-06-12",
+  "grade_day_before": "2024-06-11",
+  "grade": "B",
+  "ret_pct": 13.32
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2024-09-10",
+  "grade_day_before": "2024-09-09",
+  "grade": "C",
+  "ret_pct": 11.44
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2024-12-10",
+  "grade_day_before": "2024-12-09",
+  "grade": "B",
+  "ret_pct": -6.67
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2025-03-11",
+  "grade_day_before": "2025-03-10",
+  "grade": "A",
+  "ret_pct": -3.1
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2025-06-12",
+  "grade_day_before": "2025-06-11",
+  "grade": "A",
+  "ret_pct": 13.31
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2025-09-10",
+  "grade_day_before": "2025-09-09",
+  "grade": "A",
+  "ret_pct": 35.95
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2025-12-11",
+  "grade_day_before": "2025-12-10",
+  "grade": "C",
+  "ret_pct": -10.83
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2026-03-11",
+  "grade_day_before": "2026-03-10",
+  "grade": "B",
+  "ret_pct": 9.18
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2026-06-11",
+  "grade_day_before": "2026-06-10",
+  "grade": "A+",
+  "ret_pct": -8.53
+ },
+ {
+  "ticker": "ORCL",
+  "reaction": "2026-09-11",
+  "grade_day_before": "2026-09-10",
+  "grade": "B",
+  "ret_pct": -1.74
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2022-01-19",
+  "grade_day_before": "2022-01-18",
+  "grade": "C",
+  "ret_pct": 3.36
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2022-04-20",
+  "grade_day_before": "2022-04-19",
+  "grade": "B",
+  "ret_pct": 2.66
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2022-07-29",
+  "grade_day_before": "2022-07-28",
+  "grade": "B",
+  "ret_pct": -6.18
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2022-10-19",
+  "grade_day_before": "2022-10-18",
+  "grade": "C",
+  "ret_pct": 0.93
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2023-01-19",
+  "grade_day_before": "2023-01-18",
+  "grade": "C",
+  "ret_pct": -2.73
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2023-04-21",
+  "grade_day_before": "2023-04-20",
+  "grade": "A",
+  "ret_pct": 3.46
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2023-07-28",
+  "grade_day_before": "2023-07-27",
+  "grade": "B",
+  "ret_pct": 2.83
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2023-10-18",
+  "grade_day_before": "2023-10-17",
+  "grade": "C",
+  "ret_pct": 2.58
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2024-01-23",
+  "grade_day_before": "2024-01-22",
+  "grade": "C",
+  "ret_pct": 4.14
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2024-04-19",
+  "grade_day_before": "2024-04-18",
+  "grade": "C",
+  "ret_pct": 0.54
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2024-07-30",
+  "grade_day_before": "2024-07-29",
+  "grade": "B",
+  "ret_pct": -4.84
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2024-10-18",
+  "grade_day_before": "2024-10-17",
+  "grade": "C",
+  "ret_pct": -0.58
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2025-01-22",
+  "grade_day_before": "2025-01-21",
+  "grade": "C",
+  "ret_pct": 1.87
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2025-04-24",
+  "grade_day_before": "2025-04-23",
+  "grade": "C",
+  "ret_pct": -3.74
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2025-07-29",
+  "grade_day_before": "2025-07-28",
+  "grade": "C",
+  "ret_pct": -0.32
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2025-10-24",
+  "grade_day_before": "2025-10-23",
+  "grade": "C",
+  "ret_pct": 0.18
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2026-01-22",
+  "grade_day_before": "2026-01-21",
+  "grade": "C",
+  "ret_pct": 2.65
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2026-04-24",
+  "grade_day_before": "2026-04-23",
+  "grade": "C",
+  "ret_pct": 1.7
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2026-07-29",
+  "grade_day_before": "2026-07-28",
+  "grade": "C",
+  "ret_pct": -1.87
+ },
+ {
+  "ticker": "PG",
+  "reaction": "2026-10-22",
+  "grade_day_before": "2026-10-21",
+  "grade": "C",
+  "ret_pct": 5.58
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2022-02-17",
+  "grade_day_before": "2022-02-16",
+  "grade": "C",
+  "ret_pct": -15.75
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2022-05-09",
+  "grade_day_before": "2022-05-06",
+  "grade": "C",
+  "ret_pct": -21.31
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2022-08-08",
+  "grade_day_before": "2022-08-05",
+  "grade": "C",
+  "ret_pct": -14.24
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2022-11-07",
+  "grade_day_before": "2022-11-04",
+  "grade": "C",
+  "ret_pct": -11.48
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2023-02-14",
+  "grade_day_before": "2023-02-13",
+  "grade": "C",
+  "ret_pct": 21.16
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2023-05-09",
+  "grade_day_before": "2023-05-08",
+  "grade": "C",
+  "ret_pct": 23.39
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2023-08-08",
+  "grade_day_before": "2023-08-07",
+  "grade": "C",
+  "ret_pct": -5.28
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2023-11-02",
+  "grade_day_before": "2023-11-01",
+  "grade": "C",
+  "ret_pct": 20.44
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2024-02-06",
+  "grade_day_before": "2024-02-05",
+  "grade": "C",
+  "ret_pct": 30.8
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2024-05-07",
+  "grade_day_before": "2024-05-06",
+  "grade": "C",
+  "ret_pct": -15.11
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2024-08-06",
+  "grade_day_before": "2024-08-05",
+  "grade": "C",
+  "ret_pct": 10.38
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2024-11-05",
+  "grade_day_before": "2024-11-04",
+  "grade": "C",
+  "ret_pct": 23.47
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2025-02-04",
+  "grade_day_before": "2025-02-03",
+  "grade": "C",
+  "ret_pct": 23.99
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2025-05-06",
+  "grade_day_before": "2025-05-05",
+  "grade": "C",
+  "ret_pct": -12.05
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2025-08-05",
+  "grade_day_before": "2025-08-04",
+  "grade": "C",
+  "ret_pct": 7.85
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2025-11-04",
+  "grade_day_before": "2025-11-03",
+  "grade": "C",
+  "ret_pct": -7.94
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2026-02-03",
+  "grade_day_before": "2026-02-02",
+  "grade": "C",
+  "ret_pct": 6.85
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2026-05-05",
+  "grade_day_before": "2026-05-04",
+  "grade": "C",
+  "ret_pct": -6.93
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2026-08-04",
+  "grade_day_before": "2026-08-03",
+  "grade": "C",
+  "ret_pct": 29.45
+ },
+ {
+  "ticker": "PLTR",
+  "reaction": "2026-11-03",
+  "grade_day_before": "2026-11-02",
+  "grade": "C",
+  "ret_pct": -1.65
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2022-01-21",
+  "grade_day_before": "2022-01-20",
+  "grade": "C",
+  "ret_pct": -1.86
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2022-04-22",
+  "grade_day_before": "2022-04-21",
+  "grade": "B",
+  "ret_pct": 2.46
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2022-07-22",
+  "grade_day_before": "2022-07-21",
+  "grade": "B",
+  "ret_pct": 4.28
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2022-10-21",
+  "grade_day_before": "2022-10-20",
+  "grade": "A",
+  "ret_pct": 10.33
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2023-01-20",
+  "grade_day_before": "2023-01-19",
+  "grade": "A",
+  "ret_pct": -0.05
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2023-04-21",
+  "grade_day_before": "2023-04-20",
+  "grade": "B",
+  "ret_pct": -4.18
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2023-07-21",
+  "grade_day_before": "2023-07-20",
+  "grade": "B",
+  "ret_pct": -2.18
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2023-10-20",
+  "grade_day_before": "2023-10-19",
+  "grade": "A",
+  "ret_pct": -2.93
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2024-01-19",
+  "grade_day_before": "2024-01-18",
+  "grade": "C",
+  "ret_pct": 2.22
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2024-04-19",
+  "grade_day_before": "2024-04-18",
+  "grade": "C",
+  "ret_pct": -2.14
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2024-07-19",
+  "grade_day_before": "2024-07-18",
+  "grade": "C",
+  "ret_pct": 1.95
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2024-10-18",
+  "grade_day_before": "2024-10-17",
+  "grade": "C",
+  "ret_pct": -4.71
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2025-01-17",
+  "grade_day_before": "2025-01-16",
+  "grade": "C",
+  "ret_pct": 6.06
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2025-04-25",
+  "grade_day_before": "2025-04-24",
+  "grade": "C",
+  "ret_pct": -1.17
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2025-07-18",
+  "grade_day_before": "2025-07-17",
+  "grade": "C",
+  "ret_pct": -3.89
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2025-10-17",
+  "grade_day_before": "2025-10-16",
+  "grade": "C",
+  "ret_pct": -0.88
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2026-01-23",
+  "grade_day_before": "2026-01-22",
+  "grade": "B",
+  "ret_pct": -0.34
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2026-04-24",
+  "grade_day_before": "2026-04-23",
+  "grade": "C",
+  "ret_pct": 2.58
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2026-07-24",
+  "grade_day_before": "2026-07-23",
+  "grade": "C",
+  "ret_pct": 11.01
+ },
+ {
+  "ticker": "SLB",
+  "reaction": "2026-10-23",
+  "grade_day_before": "2026-10-22",
+  "grade": "C",
+  "ret_pct": 7.08
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2025-05-08",
+  "grade_day_before": "2025-05-07",
+  "grade": "C",
+  "ret_pct": 4.83
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2025-08-15",
+  "grade_day_before": "2025-08-14",
+  "grade": "C",
+  "ret_pct": -4.58
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2025-11-07",
+  "grade_day_before": "2025-11-06",
+  "grade": "A+",
+  "ret_pct": 15.31
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2026-01-30",
+  "grade_day_before": "2026-01-29",
+  "grade": "A+",
+  "ret_pct": 6.85
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2026-05-01",
+  "grade_day_before": "2026-04-30",
+  "grade": "A+",
+  "ret_pct": 8.25
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2026-08-06",
+  "grade_day_before": "2026-08-05",
+  "grade": "A+",
+  "ret_pct": -6.81
+ },
+ {
+  "ticker": "SNDK",
+  "reaction": "2026-10-30",
+  "grade_day_before": "2026-10-29",
+  "grade": "A+",
+  "ret_pct": -13.47
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2022-02-17",
+  "grade_day_before": "2022-02-16",
+  "grade": "C",
+  "ret_pct": -4.39
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2022-05-19",
+  "grade_day_before": "2022-05-18",
+  "grade": "C",
+  "ret_pct": 10.25
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2022-08-18",
+  "grade_day_before": "2022-08-17",
+  "grade": "C",
+  "ret_pct": -2.02
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2022-12-01",
+  "grade_day_before": "2022-11-30",
+  "grade": "C",
+  "ret_pct": 5.39
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2023-02-16",
+  "grade_day_before": "2023-02-15",
+  "grade": "C",
+  "ret_pct": -5.21
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2023-05-18",
+  "grade_day_before": "2023-05-17",
+  "grade": "C",
+  "ret_pct": 8.65
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2023-08-17",
+  "grade_day_before": "2023-08-16",
+  "grade": "C",
+  "ret_pct": -0.96
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2023-11-30",
+  "grade_day_before": "2023-11-29",
+  "grade": "C",
+  "ret_pct": -1.67
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2024-02-22",
+  "grade_day_before": "2024-02-21",
+  "grade": "C",
+  "ret_pct": 6.87
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2024-05-23",
+  "grade_day_before": "2024-05-22",
+  "grade": "C",
+  "ret_pct": 2.3
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2024-08-22",
+  "grade_day_before": "2024-08-21",
+  "grade": "C",
+  "ret_pct": -2.94
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2024-12-05",
+  "grade_day_before": "2024-12-04",
+  "grade": "C",
+  "ret_pct": -12.37
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2025-02-27",
+  "grade_day_before": "2025-02-26",
+  "grade": "C",
+  "ret_pct": -3.35
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2025-05-29",
+  "grade_day_before": "2025-05-28",
+  "grade": "C",
+  "ret_pct": -1.61
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2025-09-10",
+  "grade_day_before": "2025-09-09",
+  "grade": "B",
+  "ret_pct": -35.84
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2025-12-11",
+  "grade_day_before": "2025-12-10",
+  "grade": "C",
+  "ret_pct": 0.3
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2026-02-26",
+  "grade_day_before": "2026-02-25",
+  "grade": "C",
+  "ret_pct": -5.16
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2026-05-28",
+  "grade_day_before": "2026-05-27",
+  "grade": "C",
+  "ret_pct": -8.61
+ },
+ {
+  "ticker": "SNPS",
+  "reaction": "2026-08-27",
+  "grade_day_before": "2026-08-26",
+  "grade": "B",
+  "ret_pct": 13.39
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2022-01-27",
+  "grade_day_before": "2022-01-26",
+  "grade": "C",
+  "ret_pct": 7.65
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2022-04-27",
+  "grade_day_before": "2022-04-26",
+  "grade": "C",
+  "ret_pct": 3.04
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2022-07-22",
+  "grade_day_before": "2022-07-21",
+  "grade": "B",
+  "ret_pct": -8.11
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2022-10-26",
+  "grade_day_before": "2022-10-25",
+  "grade": "C",
+  "ret_pct": -7.95
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2023-01-26",
+  "grade_day_before": "2023-01-25",
+  "grade": "B",
+  "ret_pct": 10.86
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2023-04-20",
+  "grade_day_before": "2023-04-19",
+  "grade": "B",
+  "ret_pct": -9.2
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2023-04-20",
+  "grade_day_before": "2023-04-19",
+  "grade": "B",
+  "ret_pct": -9.2
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2023-07-27",
+  "grade_day_before": "2023-07-26",
+  "grade": "C",
+  "ret_pct": 7.21
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2023-10-26",
+  "grade_day_before": "2023-10-25",
+  "grade": "C",
+  "ret_pct": -1.88
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2024-01-25",
+  "grade_day_before": "2024-01-24",
+  "grade": "C",
+  "ret_pct": 2.04
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2024-04-24",
+  "grade_day_before": "2024-04-23",
+  "grade": "C",
+  "ret_pct": 0.67
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2024-07-24",
+  "grade_day_before": "2024-07-23",
+  "grade": "B",
+  "ret_pct": 4.02
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2024-10-23",
+  "grade_day_before": "2024-10-22",
+  "grade": "B",
+  "ret_pct": -8.1
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2025-01-22",
+  "grade_day_before": "2025-01-21",
+  "grade": "B",
+  "ret_pct": 6.84
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2025-04-30",
+  "grade_day_before": "2025-04-29",
+  "grade": "B",
+  "ret_pct": 11.56
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2025-07-30",
+  "grade_day_before": "2025-07-29",
+  "grade": "B",
+  "ret_pct": -3.45
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2025-07-30",
+  "grade_day_before": "2025-07-29",
+  "grade": "B",
+  "ret_pct": -3.45
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2025-10-29",
+  "grade_day_before": "2025-10-28",
+  "grade": "B",
+  "ret_pct": 19.11
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2026-01-28",
+  "grade_day_before": "2026-01-27",
+  "grade": "B",
+  "ret_pct": 19.14
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2026-04-29",
+  "grade_day_before": "2026-04-28",
+  "grade": "A",
+  "ret_pct": 11.1
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2026-07-29",
+  "grade_day_before": "2026-07-28",
+  "grade": "A+",
+  "ret_pct": 2.29
+ },
+ {
+  "ticker": "STX",
+  "reaction": "2026-10-28",
+  "grade_day_before": "2026-10-27",
+  "grade": "B",
+  "ret_pct": 4.51
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2022-01-13",
+  "grade_day_before": "2022-01-12",
+  "grade": "C",
+  "ret_pct": 5.26
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2022-04-14",
+  "grade_day_before": "2022-04-13",
+  "grade": "B",
+  "ret_pct": -3.09
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2022-07-14",
+  "grade_day_before": "2022-07-13",
+  "grade": "C",
+  "ret_pct": 2.93
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2022-10-13",
+  "grade_day_before": "2022-10-12",
+  "grade": "C",
+  "ret_pct": 3.92
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2023-01-12",
+  "grade_day_before": "2023-01-11",
+  "grade": "C",
+  "ret_pct": 6.38
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2023-04-20",
+  "grade_day_before": "2023-04-19",
+  "grade": "C",
+  "ret_pct": 2.36
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2023-07-20",
+  "grade_day_before": "2023-07-19",
+  "grade": "C",
+  "ret_pct": -5.05
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2023-10-19",
+  "grade_day_before": "2023-10-18",
+  "grade": "C",
+  "ret_pct": 3.69
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2024-01-18",
+  "grade_day_before": "2024-01-17",
+  "grade": "B",
+  "ret_pct": 9.79
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2024-04-18",
+  "grade_day_before": "2024-04-17",
+  "grade": "C",
+  "ret_pct": -4.86
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2024-07-18",
+  "grade_day_before": "2024-07-17",
+  "grade": "A",
+  "ret_pct": 0.39
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2024-10-17",
+  "grade_day_before": "2024-10-16",
+  "grade": "A",
+  "ret_pct": 9.79
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2025-01-16",
+  "grade_day_before": "2025-01-15",
+  "grade": "A",
+  "ret_pct": 3.86
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2025-04-17",
+  "grade_day_before": "2025-04-16",
+  "grade": "C",
+  "ret_pct": 0.05
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2025-07-17",
+  "grade_day_before": "2025-07-16",
+  "grade": "B",
+  "ret_pct": 3.38
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2025-10-16",
+  "grade_day_before": "2025-10-15",
+  "grade": "B",
+  "ret_pct": -1.6
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2026-01-15",
+  "grade_day_before": "2026-01-14",
+  "grade": "B",
+  "ret_pct": 4.44
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2026-04-16",
+  "grade_day_before": "2026-04-15",
+  "grade": "A",
+  "ret_pct": -3.13
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2026-07-16",
+  "grade_day_before": "2026-07-15",
+  "grade": "C",
+  "ret_pct": -2.32
+ },
+ {
+  "ticker": "TSM",
+  "reaction": "2026-10-15",
+  "grade_day_before": "2026-10-14",
+  "grade": "B",
+  "ret_pct": -1.8
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2022-01-19",
+  "grade_day_before": "2022-01-18",
+  "grade": "C",
+  "ret_pct": 0.33
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2022-04-14",
+  "grade_day_before": "2022-04-13",
+  "grade": "B",
+  "ret_pct": -0.41
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2022-07-15",
+  "grade_day_before": "2022-07-14",
+  "grade": "C",
+  "ret_pct": 5.44
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2022-10-14",
+  "grade_day_before": "2022-10-13",
+  "grade": "A",
+  "ret_pct": 0.63
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2023-01-13",
+  "grade_day_before": "2023-01-12",
+  "grade": "C",
+  "ret_pct": -1.23
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2023-04-14",
+  "grade_day_before": "2023-04-13",
+  "grade": "C",
+  "ret_pct": -2.74
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2023-07-14",
+  "grade_day_before": "2023-07-13",
+  "grade": "C",
+  "ret_pct": 7.24
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2023-10-13",
+  "grade_day_before": "2023-10-12",
+  "grade": "C",
+  "ret_pct": 2.64
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2024-01-12",
+  "grade_day_before": "2024-01-11",
+  "grade": "A",
+  "ret_pct": -3.37
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2024-04-16",
+  "grade_day_before": "2024-04-15",
+  "grade": "C",
+  "ret_pct": 5.22
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2024-07-16",
+  "grade_day_before": "2024-07-15",
+  "grade": "C",
+  "ret_pct": 6.5
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2024-10-15",
+  "grade_day_before": "2024-10-14",
+  "grade": "C",
+  "ret_pct": -8.11
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2025-01-16",
+  "grade_day_before": "2025-01-15",
+  "grade": "C",
+  "ret_pct": -6.04
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2025-04-17",
+  "grade_day_before": "2025-04-16",
+  "grade": "C",
+  "ret_pct": -22.38
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2025-07-29",
+  "grade_day_before": "2025-07-28",
+  "grade": "C",
+  "ret_pct": -7.46
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2025-10-28",
+  "grade_day_before": "2025-10-27",
+  "grade": "C",
+  "ret_pct": 0.51
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2026-01-27",
+  "grade_day_before": "2026-01-26",
+  "grade": "B",
+  "ret_pct": -19.61
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2026-04-21",
+  "grade_day_before": "2026-04-20",
+  "grade": "C",
+  "ret_pct": 6.96
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2026-07-16",
+  "grade_day_before": "2026-07-15",
+  "grade": "B",
+  "ret_pct": 1.16
+ },
+ {
+  "ticker": "UNH",
+  "reaction": "2026-10-13",
+  "grade_day_before": "2026-10-12",
+  "grade": "C",
+  "ret_pct": -0.2
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2022-01-28",
+  "grade_day_before": "2022-01-27",
+  "grade": "A",
+  "ret_pct": -7.32
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2022-04-29",
+  "grade_day_before": "2022-04-28",
+  "grade": "B",
+  "ret_pct": 0.87
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2022-08-05",
+  "grade_day_before": "2022-08-04",
+  "grade": "B",
+  "ret_pct": -5.65
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2022-10-27",
+  "grade_day_before": "2022-10-26",
+  "grade": "C",
+  "ret_pct": -2.66
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2023-02-01",
+  "grade_day_before": "2023-01-31",
+  "grade": "B",
+  "ret_pct": -1.43
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2023-05-09",
+  "grade_day_before": "2023-05-08",
+  "grade": "C",
+  "ret_pct": -1.7
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2023-08-01",
+  "grade_day_before": "2023-07-31",
+  "grade": "C",
+  "ret_pct": 0.73
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2023-10-30",
+  "grade_day_before": "2023-10-27",
+  "grade": "B",
+  "ret_pct": 7.26
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2024-01-26",
+  "grade_day_before": "2024-01-25",
+  "grade": "B",
+  "ret_pct": -3.48
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2024-04-26",
+  "grade_day_before": "2024-04-25",
+  "grade": "A",
+  "ret_pct": 2.76
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2024-08-01",
+  "grade_day_before": "2024-07-31",
+  "grade": "B",
+  "ret_pct": -9.72
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2024-10-25",
+  "grade_day_before": "2024-10-24",
+  "grade": "B",
+  "ret_pct": 4.72
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2025-01-30",
+  "grade_day_before": "2025-01-29",
+  "grade": "B",
+  "ret_pct": 4.75
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2025-04-30",
+  "grade_day_before": "2025-04-29",
+  "grade": "B",
+  "ret_pct": 7.98
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2025-07-31",
+  "grade_day_before": "2025-07-30",
+  "grade": "B",
+  "ret_pct": 10.16
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2025-10-31",
+  "grade_day_before": "2025-10-30",
+  "grade": "A+",
+  "ret_pct": 8.75
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2026-01-30",
+  "grade_day_before": "2026-01-29",
+  "grade": "B",
+  "ret_pct": -10.12
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2026-05-01",
+  "grade_day_before": "2026-04-30",
+  "grade": "B",
+  "ret_pct": -0.69
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2026-08-06",
+  "grade_day_before": "2026-08-05",
+  "grade": "B",
+  "ret_pct": -13.03
+ },
+ {
+  "ticker": "WDC",
+  "reaction": "2026-10-23",
+  "grade_day_before": "2026-10-22",
+  "grade": "C",
+  "ret_pct": -2.97
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2022-11-15",
+  "grade_day_before": "2022-11-14",
+  "grade": "C",
+  "ret_pct": 6.9
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2022-11-28",
+  "grade_day_before": "2022-11-25",
+  "grade": "C",
+  "ret_pct": -11.24
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2022-12-05",
+  "grade_day_before": "2022-12-02",
+  "grade": "C",
+  "ret_pct": -12.36
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2023-03-31",
+  "grade_day_before": "2023-03-30",
+  "grade": "C",
+  "ret_pct": 18.99
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2023-05-15",
+  "grade_day_before": "2023-05-12",
+  "grade": "C",
+  "ret_pct": -1.25
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2023-08-14",
+  "grade_day_before": "2023-08-11",
+  "grade": "C",
+  "ret_pct": -1.18
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2023-11-14",
+  "grade_day_before": "2023-11-13",
+  "grade": "C",
+  "ret_pct": -4.95
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2024-03-20",
+  "grade_day_before": "2024-03-19",
+  "grade": "C",
+  "ret_pct": 35.47
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2024-05-14",
+  "grade_day_before": "2024-05-13",
+  "grade": "C",
+  "ret_pct": -8.93
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2024-08-13",
+  "grade_day_before": "2024-08-12",
+  "grade": "C",
+  "ret_pct": -7.28
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2024-11-13",
+  "grade_day_before": "2024-11-12",
+  "grade": "C",
+  "ret_pct": -13.83
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2025-02-28",
+  "grade_day_before": "2025-02-27",
+  "grade": "C",
+  "ret_pct": 16.07
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2025-05-09",
+  "grade_day_before": "2025-05-08",
+  "grade": "C",
+  "ret_pct": -8.79
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2025-08-08",
+  "grade_day_before": "2025-08-07",
+  "grade": "C",
+  "ret_pct": 1.82
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2025-08-14",
+  "grade_day_before": "2025-08-13",
+  "grade": "C",
+  "ret_pct": 59.52
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2025-10-28",
+  "grade_day_before": "2025-10-27",
+  "grade": "C",
+  "ret_pct": 16.86
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2025-11-11",
+  "grade_day_before": "2025-11-10",
+  "grade": "C",
+  "ret_pct": -13.5
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2026-02-27",
+  "grade_day_before": "2026-02-26",
+  "grade": "C",
+  "ret_pct": -9.28
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2026-04-15",
+  "grade_day_before": "2026-04-14",
+  "grade": "C",
+  "ret_pct": -6.11
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2026-05-08",
+  "grade_day_before": "2026-05-07",
+  "grade": "C",
+  "ret_pct": -2.62
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2026-08-05",
+  "grade_day_before": "2026-08-04",
+  "grade": "C",
+  "ret_pct": -4.29
+ },
+ {
+  "ticker": "WULF",
+  "reaction": "2026-11-06",
+  "grade_day_before": "2026-11-05",
+  "grade": "C",
+  "ret_pct": 12.8
+ },
+ {
+  "ticker": "XOM",
+  "reaction": "2026-07-31",
+  "grade_day_before": "2026-07-30",
+  "grade": "B",
+  "ret_pct": -0.97
+ },
+ {
+  "ticker": "XOM",
+  "reaction": "2026-10-30",
+  "grade_day_before": "2026-10-29",
+  "grade": "C",
+  "ret_pct": 2.16
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2025-05-15",
+  "grade_day_before": "2025-05-14",
+  "grade": "C",
+  "ret_pct": -2.51
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2025-08-13",
+  "grade_day_before": "2025-08-12",
+  "grade": "C",
+  "ret_pct": -20.83
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2025-11-11",
+  "grade_day_before": "2025-11-10",
+  "grade": "C",
+  "ret_pct": -16.31
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2026-02-27",
+  "grade_day_before": "2026-02-26",
+  "grade": "A",
+  "ret_pct": -18.51
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2026-05-08",
+  "grade_day_before": "2026-05-07",
+  "grade": "A",
+  "ret_pct": -11.4
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2026-08-12",
+  "grade_day_before": "2026-08-11",
+  "grade": "B",
+  "ret_pct": 19.28
+ },
+ {
+  "ticker": "CRWV",
+  "reaction": "2026-11-11",
+  "grade_day_before": "2026-11-10",
+  "grade": "B",
+  "ret_pct": 24.71
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2024-10-31",
+  "grade_day_before": "2024-10-30",
+  "grade": "C",
+  "ret_pct": -3.08
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2025-02-20",
+  "grade_day_before": "2025-02-19",
+  "grade": "C",
+  "ret_pct": 3.17
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2025-05-21",
+  "grade_day_before": "2025-05-20",
+  "grade": "B",
+  "ret_pct": -0.56
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2025-08-07",
+  "grade_day_before": "2025-08-06",
+  "grade": "C",
+  "ret_pct": 18.55
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2025-11-12",
+  "grade_day_before": "2025-11-11",
+  "grade": "B",
+  "ret_pct": -7.69
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2026-02-12",
+  "grade_day_before": "2026-02-11",
+  "grade": "C",
+  "ret_pct": 1.26
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2026-05-13",
+  "grade_day_before": "2026-05-12",
+  "grade": "C",
+  "ret_pct": 15.72
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2026-08-12",
+  "grade_day_before": "2026-08-11",
+  "grade": "C",
+  "ret_pct": 34.14
+ },
+ {
+  "ticker": "NBIS",
+  "reaction": "2026-11-12",
+  "grade_day_before": "2026-11-11",
+  "grade": "C",
+  "ret_pct": -16.84
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2022-02-17",
+  "grade_day_before": "2022-02-16",
+  "grade": "C",
+  "ret_pct": -3.19
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2022-05-20",
+  "grade_day_before": "2022-05-19",
+  "grade": "C",
+  "ret_pct": -3.86
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2022-08-19",
+  "grade_day_before": "2022-08-18",
+  "grade": "C",
+  "ret_pct": -3.36
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2022-11-18",
+  "grade_day_before": "2022-11-17",
+  "grade": "C",
+  "ret_pct": 0.24
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2023-02-17",
+  "grade_day_before": "2023-02-16",
+  "grade": "C",
+  "ret_pct": 0.04
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2023-05-19",
+  "grade_day_before": "2023-05-18",
+  "grade": "C",
+  "ret_pct": -2.29
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2023-08-18",
+  "grade_day_before": "2023-08-17",
+  "grade": "C",
+  "ret_pct": 3.68
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2023-11-17",
+  "grade_day_before": "2023-11-16",
+  "grade": "C",
+  "ret_pct": -4.02
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2024-02-16",
+  "grade_day_before": "2024-02-15",
+  "grade": "C",
+  "ret_pct": 6.35
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2024-08-16",
+  "grade_day_before": "2024-08-15",
+  "grade": "C",
+  "ret_pct": -1.86
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2024-11-15",
+  "grade_day_before": "2024-11-14",
+  "grade": "B",
+  "ret_pct": -9.2
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2025-02-14",
+  "grade_day_before": "2025-02-13",
+  "grade": "C",
+  "ret_pct": -8.18
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2025-05-16",
+  "grade_day_before": "2025-05-15",
+  "grade": "C",
+  "ret_pct": -5.25
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2025-08-15",
+  "grade_day_before": "2025-08-14",
+  "grade": "B",
+  "ret_pct": -14.07
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2025-11-14",
+  "grade_day_before": "2025-11-13",
+  "grade": "B",
+  "ret_pct": 1.25
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2026-02-13",
+  "grade_day_before": "2026-02-12",
+  "grade": "B",
+  "ret_pct": 8.08
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2026-05-15",
+  "grade_day_before": "2026-05-14",
+  "grade": "B",
+  "ret_pct": -0.89
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2026-08-14",
+  "grade_day_before": "2026-08-13",
+  "grade": "A",
+  "ret_pct": -5.12
+ },
+ {
+  "ticker": "AMAT",
+  "reaction": "2026-11-13",
+  "grade_day_before": "2026-11-12",
+  "grade": "C",
+  "ret_pct": -2.74
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2022-02-22",
+  "grade_day_before": "2022-02-18",
+  "grade": "C",
+  "ret_pct": -8.85
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2022-05-17",
+  "grade_day_before": "2022-05-16",
+  "grade": "C",
+  "ret_pct": 1.68
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2022-08-16",
+  "grade_day_before": "2022-08-15",
+  "grade": "C",
+  "ret_pct": 4.06
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2022-11-15",
+  "grade_day_before": "2022-11-14",
+  "grade": "C",
+  "ret_pct": 1.63
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2023-02-21",
+  "grade_day_before": "2023-02-17",
+  "grade": "C",
+  "ret_pct": -7.06
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2023-05-16",
+  "grade_day_before": "2023-05-15",
+  "grade": "C",
+  "ret_pct": -2.15
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2023-08-15",
+  "grade_day_before": "2023-08-14",
+  "grade": "C",
+  "ret_pct": 0.66
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2023-11-14",
+  "grade_day_before": "2023-11-13",
+  "grade": "C",
+  "ret_pct": 5.4
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2024-02-20",
+  "grade_day_before": "2024-02-16",
+  "grade": "C",
+  "ret_pct": 0.06
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2024-05-14",
+  "grade_day_before": "2024-05-13",
+  "grade": "C",
+  "ret_pct": -0.13
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2024-08-13",
+  "grade_day_before": "2024-08-12",
+  "grade": "C",
+  "ret_pct": 1.23
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2024-11-12",
+  "grade_day_before": "2024-11-11",
+  "grade": "C",
+  "ret_pct": -1.28
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2025-02-25",
+  "grade_day_before": "2025-02-24",
+  "grade": "C",
+  "ret_pct": 2.84
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2025-05-20",
+  "grade_day_before": "2025-05-19",
+  "grade": "C",
+  "ret_pct": -0.61
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2025-08-19",
+  "grade_day_before": "2025-08-18",
+  "grade": "C",
+  "ret_pct": 3.17
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2025-11-18",
+  "grade_day_before": "2025-11-17",
+  "grade": "C",
+  "ret_pct": -6.02
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2026-02-24",
+  "grade_day_before": "2026-02-23",
+  "grade": "C",
+  "ret_pct": 1.99
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2026-05-19",
+  "grade_day_before": "2026-05-18",
+  "grade": "C",
+  "ret_pct": 0.88
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2026-08-18",
+  "grade_day_before": "2026-08-17",
+  "grade": "C",
+  "ret_pct": -0.12
+ },
+ {
+  "ticker": "HD",
+  "reaction": "2026-11-17",
+  "grade_day_before": "2026-11-16",
+  "grade": "C",
+  "ret_pct": -2.45
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2022-02-17",
+  "grade_day_before": "2022-02-16",
+  "grade": "A",
+  "ret_pct": -7.56
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2022-05-26",
+  "grade_day_before": "2022-05-25",
+  "grade": "B",
+  "ret_pct": 5.16
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2022-08-08",
+  "grade_day_before": "2022-08-05",
+  "grade": "B",
+  "ret_pct": -6.3
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2022-08-25",
+  "grade_day_before": "2022-08-24",
+  "grade": "B",
+  "ret_pct": 4.01
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2022-11-17",
+  "grade_day_before": "2022-11-16",
+  "grade": "C",
+  "ret_pct": -1.46
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2023-02-23",
+  "grade_day_before": "2023-02-22",
+  "grade": "B",
+  "ret_pct": 14.02
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2023-05-25",
+  "grade_day_before": "2023-05-24",
+  "grade": "A",
+  "ret_pct": 24.37
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2023-08-24",
+  "grade_day_before": "2023-08-23",
+  "grade": "A+",
+  "ret_pct": 0.1
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2023-11-22",
+  "grade_day_before": "2023-11-21",
+  "grade": "A+",
+  "ret_pct": -2.46
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2024-02-22",
+  "grade_day_before": "2024-02-21",
+  "grade": "A+",
+  "ret_pct": 16.4
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2024-05-23",
+  "grade_day_before": "2024-05-22",
+  "grade": "A+",
+  "ret_pct": 9.32
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2024-08-29",
+  "grade_day_before": "2024-08-28",
+  "grade": "A",
+  "ret_pct": -6.38
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2024-11-21",
+  "grade_day_before": "2024-11-20",
+  "grade": "A+",
+  "ret_pct": 0.53
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2025-02-27",
+  "grade_day_before": "2025-02-26",
+  "grade": "B",
+  "ret_pct": -8.48
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2025-05-29",
+  "grade_day_before": "2025-05-28",
+  "grade": "C",
+  "ret_pct": 3.25
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2025-08-28",
+  "grade_day_before": "2025-08-27",
+  "grade": "C",
+  "ret_pct": -0.79
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2025-11-20",
+  "grade_day_before": "2025-11-19",
+  "grade": "C",
+  "ret_pct": -3.15
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2026-02-26",
+  "grade_day_before": "2026-02-25",
+  "grade": "C",
+  "ret_pct": -5.46
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2026-05-21",
+  "grade_day_before": "2026-05-20",
+  "grade": "C",
+  "ret_pct": -1.77
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2026-08-27",
+  "grade_day_before": "2026-08-26",
+  "grade": "C",
+  "ret_pct": 8.74
+ },
+ {
+  "ticker": "NVDA",
+  "reaction": "2026-11-18",
+  "grade_day_before": "2026-11-17",
+  "grade": "B",
+  "ret_pct": -2.89
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2022-02-17",
+  "grade_day_before": "2022-02-16",
+  "grade": "C",
+  "ret_pct": 4.01
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2022-05-17",
+  "grade_day_before": "2022-05-16",
+  "grade": "C",
+  "ret_pct": -11.38
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2022-08-16",
+  "grade_day_before": "2022-08-15",
+  "grade": "C",
+  "ret_pct": 5.11
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2022-11-15",
+  "grade_day_before": "2022-11-14",
+  "grade": "B",
+  "ret_pct": 6.54
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2023-02-21",
+  "grade_day_before": "2023-02-17",
+  "grade": "C",
+  "ret_pct": 0.61
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2023-05-18",
+  "grade_day_before": "2023-05-17",
+  "grade": "B",
+  "ret_pct": 1.3
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2023-08-17",
+  "grade_day_before": "2023-08-16",
+  "grade": "A",
+  "ret_pct": -2.24
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2023-11-16",
+  "grade_day_before": "2023-11-15",
+  "grade": "B",
+  "ret_pct": -8.09
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2024-02-20",
+  "grade_day_before": "2024-02-16",
+  "grade": "B",
+  "ret_pct": 3.23
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2024-05-16",
+  "grade_day_before": "2024-05-15",
+  "grade": "C",
+  "ret_pct": 6.99
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2024-08-15",
+  "grade_day_before": "2024-08-14",
+  "grade": "C",
+  "ret_pct": 6.58
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2024-11-19",
+  "grade_day_before": "2024-11-18",
+  "grade": "B",
+  "ret_pct": 3.0
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2025-02-20",
+  "grade_day_before": "2025-02-19",
+  "grade": "B",
+  "ret_pct": -6.53
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2025-05-15",
+  "grade_day_before": "2025-05-14",
+  "grade": "B",
+  "ret_pct": -0.5
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2025-08-21",
+  "grade_day_before": "2025-08-20",
+  "grade": "C",
+  "ret_pct": -4.49
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2025-11-20",
+  "grade_day_before": "2025-11-19",
+  "grade": "C",
+  "ret_pct": 6.46
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2026-02-19",
+  "grade_day_before": "2026-02-18",
+  "grade": "C",
+  "ret_pct": -1.38
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2026-05-21",
+  "grade_day_before": "2026-05-20",
+  "grade": "C",
+  "ret_pct": -7.27
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2026-08-20",
+  "grade_day_before": "2026-08-19",
+  "grade": "C",
+  "ret_pct": -9.15
+ },
+ {
+  "ticker": "WMT",
+  "reaction": "2026-11-19",
+  "grade_day_before": "2026-11-18",
+  "grade": "C",
+  "ret_pct": -1.04
+ }
+]

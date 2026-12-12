@@ -1,0 +1,1243 @@
+{
+ "test": 75,
+ "title": "Valuation channel: entry exception (A) + held-name richness flag (B)",
+ "registered": "2026-11-13 before running, incl. data-construction amendment A1-A4; see experiment-register.md #75",
+ "formulation": "trailing PIT P/S from EDGAR companyfacts (frozen snapshot downloaded 2026-11-13); NOT EV/Sales",
+ "window": [
+  "2022-10-03",
+  "2026-11-04"
+ ],
+ "active_universe": [
+  "AAPL",
+  "AMAT",
+  "AMD",
+  "ANET",
+  "APLD",
+  "ARM",
+  "AVGO",
+  "CDNS",
+  "CIFR",
+  "COHR",
+  "CORZ",
+  "CRDO",
+  "CRWV",
+  "GOOGL",
+  "IREN",
+  "LRCX",
+  "META",
+  "MSFT",
+  "MU",
+  "NVDA",
+  "ORCL",
+  "PLTR",
+  "SNDK",
+  "SNPS",
+  "STX",
+  "TSM",
+  "WDC",
+  "WULF"
+ ],
+ "excluded": {
+  "ASML": "by registration (EUR revenue, USD price, no PIT FX series)",
+  "KLAC": "Amendment 3: EDGAR share record internally inconsistent by 10x across the window",
+  "NBIS": "registered share-step audit fired"
+ },
+ "audits": {
+  "share_logs": {
+   "AAPL": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "AMAT": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "AMD": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "ANET": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": [],
+    "split_basis_steps": [
+     {
+      "filed": "2022-02-15",
+      "end": "2022-02-08",
+      "raw": 307766578.0,
+      "ratio": 4.006287325863621
+     }
+    ]
+   },
+   "APLD": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "ARM": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "AVGO": {
+    "island_flips": [
+     {
+      "segment_filed_from": "2024-09-11",
+      "segment_filed_to": "2024-09-11",
+      "flip_applied": 0.1
+     }
+    ],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "CDNS": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "CIFR": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "COHR": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "CORZ": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "CRDO": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "CRWV": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "GOOGL": {
+    "island_flips": [
+     {
+      "segment_filed_from": "2022-07-27",
+      "segment_filed_to": "2022-07-27",
+      "flip_applied": 0.05
+     }
+    ],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "IREN": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": [
+     [
+      "2025-08-28",
+      "ifrs-full.WeightedAverageShares",
+      "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+     ]
+    ]
+   },
+   "LRCX": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "META": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "MSFT": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "MU": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "NBIS": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "NVDA": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "ORCL": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "PLTR": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "SNDK": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "SNPS": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "STX": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "TSM": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "WDC": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   },
+   "WULF": {
+    "island_flips": [],
+    "island_warnings": [],
+    "guard_firings": [],
+    "seams": []
+   }
+  },
+  "share_steps_outside_0.80_1.25": {
+   "APLD": [
+    [
+     "2024-08-30",
+     1.283
+    ],
+    [
+     "2024-10-09",
+     1.368
+    ]
+   ],
+   "CORZ": [
+    [
+     "2024-03-13",
+     0.46
+    ],
+    [
+     "2024-08-07",
+     1.452
+    ]
+   ],
+   "CRWV": [
+    [
+     "2025-08-13",
+     1.981
+    ]
+   ],
+   "IREN": [
+    [
+     "2023-02-15",
+     1.295
+    ],
+    [
+     "2024-02-15",
+     1.327
+    ],
+    [
+     "2024-05-15",
+     1.438
+    ],
+    [
+     "2024-11-26",
+     1.899
+    ],
+    [
+     "2025-11-06",
+     1.261
+    ]
+   ],
+   "NBIS": [
+    [
+     "2025-04-30",
+     0.758
+    ]
+   ],
+   "SNDK": [
+    [
+     "2025-03-17",
+     1.261
+    ]
+   ],
+   "WULF": [
+    [
+     "2023-03-31",
+     1.451
+    ],
+    [
+     "2024-03-20",
+     1.269
+    ]
+   ]
+  },
+  "nbis_excluded_by_share_step_audit": true,
+  "C2_split_checks": {
+   "GOOGL@2022-07-18": {
+    "step_found": true,
+    "no_big_step_near_exdate": true,
+    "near_steps": [
+     19.752,
+     1.013,
+     0.98,
+     1.021
+    ]
+   },
+   "NVDA@2024-06-10": {
+    "step_found": true,
+    "no_big_step_near_exdate": true,
+    "near_steps": [
+     0.984,
+     9.972
+    ]
+   },
+   "LRCX@2024-10-03": {
+    "step_found": true,
+    "no_big_step_near_exdate": true,
+    "near_steps": [
+     0.993,
+     9.907,
+     0.998
+    ]
+   },
+   "AVGO@2024-10-14": {
+    "step_found": true,
+    "no_big_step_near_exdate": true,
+    "near_steps": [
+     10.034,
+     1.004
+    ]
+   },
+   "ANET@2024-12-12": {
+    "step_found": true,
+    "no_big_step_near_exdate": true,
+    "near_steps": [
+     1.003,
+     4.004
+    ]
+   }
+  },
+  "C3_hand_rebuild_2026-11-04": {
+   "IREN": {
+    "price": 21.709999084472656,
+    "share_fact_selected": {
+     "val": 316123145.0,
+     "end": "2026-06-30",
+     "filed": "2026-08-27",
+     "concept": "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+    },
+    "shares_adj_panel": 316123145.0,
+    "ttm": 707007000.0,
+    "vintage": "Q",
+    "ps_hand": 9.707164410720992,
+    "ps_panel": 9.707164410720992,
+    "agree": true
+   },
+   "CRWV": {
+    "price": 48.41999816894531,
+    "share_fact_selected": {
+     "val": 551000000.0,
+     "end": "2026-06-30",
+     "filed": "2026-08-12",
+     "concept": "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+    },
+    "shares_adj_panel": 551000000.0,
+    "ttm": 7589580000.0,
+    "vintage": "Q",
+    "ps_hand": 3.515269486729024,
+    "ps_panel": 3.515269486729024,
+    "agree": true
+   },
+   "NVDA": {
+    "price": 200.1300048828125,
+    "share_fact_selected": {
+     "val": 24100000000.0,
+     "end": "2026-08-21",
+     "filed": "2026-08-26",
+     "concept": "dei.EntityCommonStockSharesOutstanding"
+    },
+    "shares_adj_panel": 24100000000.0,
+    "ttm": 302969000000.0,
+    "vintage": "Q",
+    "ps_hand": 15.91955981528071,
+    "ps_panel": 15.91955981528071,
+    "agree": true
+   }
+  },
+  "C1_fidelity": {
+   "n_r5": 433,
+   "median_abs_diff_r5": 4.163336342344337e-17,
+   "n_r20": 425,
+   "median_abs_diff_r20": 4.163336342344337e-17,
+   "events_over_1pp_r20": []
+  },
+  "controls": {
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "C4": "asserted in build (filed<=t by construction; states assert)"
+  },
+  "levels_2026-11-04": {
+   "AAPL": {
+    "price": 349.510009765625,
+    "shares_adj": 14532182000.0,
+    "ttm_rev": 478834000000.0,
+    "mktcap": 5079143072735.84,
+    "ps": 10.607315004230777,
+    "vintage": "Q",
+    "sector_median": 9.073685532329968,
+    "ratio": 1.1690194647408063
+   },
+   "AMAT": {
+    "price": 369.3999938964844,
+    "shares_adj": 793597443.0,
+    "ttm_rev": 30837000000.0,
+    "mktcap": 293154890600.4656,
+    "ps": 9.506595667557336,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 0.5665084471578945
+   },
+   "AMD": {
+    "price": 488.7799987792969,
+    "shares_adj": 1640087251.0,
+    "ttm_rev": 45436000000.0,
+    "mktcap": 801641844541.7203,
+    "ps": 17.64331905409192,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 1.0513847048480902
+   },
+   "ANET": {
+    "price": 178.47999572753906,
+    "shares_adj": 1263402335.0,
+    "ttm_rev": 11890100000.0,
+    "mktcap": 225492043352.9629,
+    "ps": 18.96468855206961,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 1.130126560355393
+   },
+   "APLD": {
+    "price": 16.610000610351562,
+    "shares_adj": 302387140.0,
+    "ttm_rev": 774730000.0,
+    "mktcap": 5022650579.962463,
+    "ps": 6.483098085736274,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 0.6817333087169377
+   },
+   "ARM": {
+    "price": 191.8000030517578,
+    "shares_adj": 1070000000.0,
+    "ttm_rev": 5464000000.0,
+    "mktcap": 205226003265.38086,
+    "ps": 37.55966384798332,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 2.2382215028779866
+   },
+   "AVGO": {
+    "price": 325.4800109863281,
+    "shares_adj": 4773629865.0,
+    "ttm_rev": 89104000000.0,
+    "mktcap": 1553721100904.864,
+    "ps": 17.437164447217455,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 1.0390997260503219
+   },
+   "CDNS": {
+    "price": 329.5199890136719,
+    "shares_adj": 274379000.0,
+    "ttm_rev": 6132096000.0,
+    "mktcap": 90413365065.58228,
+    "ps": 14.744284020599526,
+    "vintage": "Q",
+    "sector_median": 12.082943123297822,
+    "ratio": 1.2202560146269512
+   },
+   "CIFR": {
+    "price": 6.5,
+    "shares_adj": 456365113.0,
+    "ttm_rev": 146087000.0,
+    "mktcap": 2966373234.5,
+    "ps": 20.305525026183027,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 2.1352372859807223
+   },
+   "COHR": {
+    "price": 195.08999633789065,
+    "shares_adj": 196958669.0,
+    "ttm_rev": 7907127000.0,
+    "mktcap": 38424666013.92582,
+    "ps": 4.8594977687756655,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 0.5110028336450462
+   },
+   "CORZ": {
+    "price": 12.760000228881836,
+    "shares_adj": 321340441.0,
+    "ttm_rev": 440311000.0,
+    "mktcap": 4100304100.70899,
+    "ps": 9.312290859662808,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 0.9792384405628554
+   },
+   "CRDO": {
+    "price": 136.5,
+    "shares_adj": 187951918.0,
+    "ttm_rev": 1591045000.0,
+    "mktcap": 25655436807.0,
+    "ps": 16.124897037481656,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 0.9609002739496779
+   },
+   "CRWV": {
+    "price": 48.41999816894531,
+    "shares_adj": 551000000.0,
+    "ttm_rev": 7589580000.0,
+    "mktcap": 26679418991.088867,
+    "ps": 3.515269486729024,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 0.3696498597625807
+   },
+   "GOOGL": {
+    "price": 288.92999267578125,
+    "shares_adj": 12294000000.0,
+    "ttm_rev": 471098000000.0,
+    "mktcap": 3552105329956.0547,
+    "ps": 7.540056060429157,
+    "vintage": "Q",
+    "sector_median": 9.073685532329968,
+    "ratio": 0.8309805352591935
+   },
+   "IREN": {
+    "price": 21.709999084472656,
+    "shares_adj": 316123145.0,
+    "ttm_rev": 707007000.0,
+    "mktcap": 6863033188.530617,
+    "ps": 9.707164410720992,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 1.0207615594371444
+   },
+   "LRCX": {
+    "price": 221.42999267578125,
+    "shares_adj": 1249171000.0,
+    "ttm_rev": 26127935000.0,
+    "mktcap": 276603925380.79834,
+    "ps": 10.586520725070631,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 0.6308623640354755
+   },
+   "META": {
+    "price": 630.0,
+    "shares_adj": 2552000000.0,
+    "ttm_rev": 241606000000.0,
+    "mktcap": 1607760000000.0,
+    "ps": 6.654470501560391,
+    "vintage": "Q",
+    "sector_median": 9.073685532329968,
+    "ratio": 0.7333812129426571
+   },
+   "MSFT": {
+    "price": 555.7999877929688,
+    "shares_adj": 7426194552.0,
+    "ttm_rev": 346445000000.0,
+    "mktcap": 4127478841349.811,
+    "ps": 11.913806928516246,
+    "vintage": "Q",
+    "sector_median": 9.073685532329968,
+    "ratio": 1.313006372776177
+   },
+   "MU": {
+    "price": 795.22998046875,
+    "shares_adj": 1131423212.0,
+    "ttm_rev": 133188000000.0,
+    "mktcap": 899741658780.6504,
+    "ps": 6.755425855036868,
+    "vintage": "Q",
+    "sector_median": 7.562808189704478,
+    "ratio": 0.8932430501454831
+   },
+   "NVDA": {
+    "price": 200.1300048828125,
+    "shares_adj": 24100000000.0,
+    "ttm_rev": 302969000000.0,
+    "mktcap": 4823133117675.781,
+    "ps": 15.91955981528071,
+    "vintage": "Q",
+    "sector_median": 16.781030742349557,
+    "ratio": 0.9486640039997787
+   },
+   "ORCL": {
+    "price": 123.7300033569336,
+    "shares_adj": 3023736000.0,
+    "ttm_rev": 71777000000.0,
+    "mktcap": 374126865430.48096,
+    "ps": 5.212350271402831,
+    "vintage": "Q",
+    "sector_median": 12.082943123297822,
+    "ratio": 0.4313808496998216
+   },
+   "PLTR": {
+    "price": 171.6999969482422,
+    "shares_adj": 2409153000.0,
+    "ttm_rev": 7288260000.0,
+    "mktcap": 413651562747.8485,
+    "ps": 56.75587352095679,
+    "vintage": "Q",
+    "sector_median": 12.082943123297822,
+    "ratio": 4.697189496118914
+   },
+   "SNDK": {
+    "price": 1037.4000244140625,
+    "shares_adj": 142289365.0,
+    "ttm_rev": 28971000000.0,
+    "mktcap": 147610990724.86145,
+    "ps": 5.095129292218475,
+    "vintage": "Q",
+    "sector_median": 7.562808189704478,
+    "ratio": 0.6737086495403463
+   },
+   "SNPS": {
+    "price": 462.9500122070313,
+    "shares_adj": 191636646.0,
+    "ttm_rev": 9416465000.0,
+    "mktcap": 88718187605.01454,
+    "ps": 9.421602225996118,
+    "vintage": "Q",
+    "sector_median": 12.082943123297822,
+    "ratio": 0.7797439853730488
+   },
+   "STX": {
+    "price": 557.0599975585938,
+    "shares_adj": 229561109.0,
+    "ttm_rev": 13799000000.0,
+    "mktcap": 127879310819.08807,
+    "ps": 9.267288268649038,
+    "vintage": "Q",
+    "sector_median": 7.562808189704478,
+    "ratio": 1.2253766109346698
+   },
+   "WDC": {
+    "price": 323.8299865722656,
+    "shares_adj": 374323269.0,
+    "ttm_rev": 14482000000.0,
+    "mktcap": 121217099173.95657,
+    "ps": 8.370190524372088,
+    "vintage": "Q",
+    "sector_median": 7.562808189704478,
+    "ratio": 1.1067569498545167
+   },
+   "WULF": {
+    "price": 11.699999809265137,
+    "shares_adj": 498968677.0,
+    "ttm_rev": 165193000.0,
+    "mktcap": 5837933425.729278,
+    "ps": 35.34007751980579,
+    "vintage": "Q",
+    "sector_median": 9.5097276351919,
+    "ratio": 3.716202910904151
+   }
+  }
+ },
+ "coverage": {
+  "AAPL": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "AMAT": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "AMD": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "ANET": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "APLD": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "A": 68,
+    "Q": 959
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "ARM": {
+   "sessions_with_ps": 612,
+   "window_sessions": 1027,
+   "share": 0.596,
+   "vintage_mix": {
+    "A": 44,
+    "Q": 568
+   },
+   "concepts": [
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "AVGO": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "CDNS": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "CIFR": {
+   "sessions_with_ps": 916,
+   "window_sessions": 1027,
+   "share": 0.892,
+   "vintage_mix": {
+    "A": 245,
+    "Q": 671
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "COHR": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "CORZ": {
+   "sessions_with_ps": 699,
+   "window_sessions": 1027,
+   "share": 0.681,
+   "vintage_mix": {
+    "Q": 699
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "CRDO": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "A": 42,
+    "Q": 985
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "CRWV": {
+   "sessions_with_ps": 173,
+   "window_sessions": 1027,
+   "share": 0.168,
+   "vintage_mix": {
+    "Q": 173
+   },
+   "concepts": [
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "GOOGL": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "IREN": {
+   "sessions_with_ps": 864,
+   "window_sessions": 1027,
+   "share": 0.841,
+   "vintage_mix": {
+    "A": 739,
+    "Q": 125
+   },
+   "concepts": [
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic",
+    "ifrs-full.WeightedAverageShares"
+   ],
+   "seams": [
+    [
+     "2025-08-28",
+     "ifrs-full.WeightedAverageShares",
+     "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+    ]
+   ]
+  },
+  "LRCX": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "META": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "MSFT": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "MU": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "NBIS": {
+   "sessions_with_ps": 512,
+   "window_sessions": 1027,
+   "share": 0.499,
+   "vintage_mix": {
+    "A": 512
+   },
+   "concepts": [
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "NVDA": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "ORCL": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "PLTR": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "SNDK": {
+   "sessions_with_ps": 304,
+   "window_sessions": 1027,
+   "share": 0.296,
+   "vintage_mix": {
+    "A": 55,
+    "Q": 249
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "SNPS": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "STX": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "TSM": {
+   "sessions_with_ps": 940,
+   "window_sessions": 1027,
+   "share": 0.915,
+   "vintage_mix": {
+    "A": 940
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "ifrs-full.WeightedAverageShares"
+   ],
+   "seams": []
+  },
+  "WDC": {
+   "sessions_with_ps": 1027,
+   "window_sessions": 1027,
+   "share": 1.0,
+   "vintage_mix": {
+    "Q": 1027
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  },
+  "WULF": {
+   "sessions_with_ps": 903,
+   "window_sessions": 1027,
+   "share": 0.879,
+   "vintage_mix": {
+    "Q": 903
+   },
+   "concepts": [
+    "dei.EntityCommonStockSharesOutstanding",
+    "us-gaap.CommonStockSharesOutstanding",
+    "us-gaap.WeightedAverageNumberOfSharesOutstandingBasic"
+   ],
+   "seams": []
+  }
+ },
+ "armA_funnel": {
+  "events_in_window": 439,
+  "A_baseline_i_B_notcheap": 60,
+  "A_baseline_ii_A": 58,
+  "A_other_grade": 288,
+  "event_outside_window": 5,
+  "event_name_excluded": 8,
+  "A_excluded_multiple_missing": 10,
+  "A_exception": 20
+ },
+ "armA": {
+  "exception": {
+   "5": {
+    "n": 20,
+    "mean": 0.03035894305996873,
+    "median": 0.020398845855007397,
+    "p10": -0.09313429219652386,
+    "hit": 0.6,
+    "tail_lt_-10pct": 0.1
+   },
+   "10": {
+    "n": 20,
+    "mean": 0.04632080190597191,
+    "median": 0.06875286992794638,
+    "p10": -0.02233062128405715,
+    "hit": 0.65,
+    "tail_lt_-10pct": 0.05
+   },
+   "20": {
+    "n": 20,
+    "mean": 0.08079478497102907,
+    "median": 0.11721405135458318,
+    "p10": -0.05425827893748092,
+    "hit": 0.7,
+    "tail_lt_-10pct": 0.1
+   }
+  },
+  "baseline_i_B_notcheap": {
+   "5": {
+    "n": 60,
+    "mean": 0.020829721171523968,
+    "median": 0.02555961247263594,
+    "p10": -0.1977592964646271,
+    "hit": 0.5333333333333333,
+    "tail_lt_-10pct": 0.23333333333333334
+   },
+   "10": {
+    "n": 59,
+    "mean": 0.043874304591393284,
+    "median": 0.008175020719992432,
+    "p10": -0.17053016865939133,
+    "hit": 0.5423728813559322,
+    "tail_lt_-10pct": 0.22033898305084745
+   },
+   "20": {
+    "n": 59,
+    "mean": 0.11418579518904555,
+    "median": 0.06362388991264112,
+    "p10": -0.15083648948651224,
+    "hit": 0.6271186440677966,
+    "tail_lt_-10pct": 0.2033898305084746
+   }
+  },
+  "baseline_ii_A": {
+   "5": {
+    "n": 58,
+    "mean": 0.02089086512064066,
+    "median": 0.00836059787309118,
+    "p10": -0.17850886453156842,
+    "hit": 0.5344827586206896,
+    "tail_lt_-10pct": 0.1724137931034483
+   },
+   "10": {
+    "n": 57,
+    "mean": 0.03602760831695638,
+    "median": 0.03277260541886107,
+    "p10": -0.13857273472187898,
+    "hit": 0.5789473684210527,
+    "tail_lt_-10pct": 0.19298245614035087
+   },
+   "20": {
+    "n": 57,
+    "mean": 0.06695392384599284,
+    "median": 0.04945978993372724,
+    "p10": -0.1755880068021794,
+    "hit": 0.5789473684210527,
+    "tail_lt_-10pct": 0.24561403508771928
+   }
+  },
+  "exception_and_holds_above_preprint": {
+   "5": {
+    "n": 9,
+    "mean": -0.006194539750060087,
+    "median": 0.014951515487874767,
+    "p10": -0.13417929852196037,
+    "hit": 0.6666666666666666,
+    "tail_lt_-10pct": 0.2222222222222222
+   },
+   "10": {
+    "n": 9,
+    "mean": 0.03809608545549889,
+    "median": 0.07404848145231502,
+    "p10": -0.05427325958585884,
+    "hit": 0.6666666666666666,
+    "tail_lt_-10pct": 0.1111111111111111
+   },
+   "20": {
+    "n": 9,
+    "mean": 0.08291643124905694,
+    "median": 0.12830821930371994,
+    "p10": -0.07231012009692822,
+    "hit": 0.7777777777777778,
+    "tail_lt_-10pct": 0.1111111111111111
+   }
+  },
+  "verdict": "PASS"
+ },
+ "armB": {
+  "flag_gt2x": {
+   "n": 68,
+   "mean_excess": 0.024549155453688964,
+   "median_excess": 0.030177915145238952,
+   "share_negative": 0.4411764705882353,
+   "p10_excess": -0.2148684457760306
+  },
+  "baseline_le1x": {
+   "n": 213,
+   "mean_excess": -0.00318024283472546,
+   "median_excess": -0.012319728748585543,
+   "share_negative": 0.5305164319248826,
+   "p10_excess": -0.1883769381463345
+  },
+  "verdict": "FAIL",
+  "censored_flag_runs": 2,
+  "censored_baseline_runs": 4
+ }
+}

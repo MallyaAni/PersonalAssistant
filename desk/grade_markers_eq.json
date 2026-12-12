@@ -1,0 +1,693 @@
+{
+ "generated_at": "2026-11-10T18:02:12-05:00",
+ "source": "Completed-grades C5-EQ sleeve simulated over grades_completed_history_deepseek.json (tests #41/#46, adopted 2026-11-10); reset grid anchored 2022-10-03, every 20 sessions",
+ "latest_close": "2026-11-10",
+ "last_reset": "2026-10-27",
+ "reset_anchor": "2022-10-03",
+ "reset_every_sessions": 20,
+ "marker_types_allowed": [
+  "Buy",
+  "Hold",
+  "Sell",
+  "Trim"
+ ],
+ "marker_rules": "Buy = position opened at a reset (graded A/A+). Hold = still held through a reset while still graded A/A+. Sell = FULL exit, grade fell below A, shares to 0. Trim = PARTIAL exit only \u2014 shares sold fewer than purchased, position reduced but not closed. No other marker types exist. Markers are placed by DATE at the chart bar's own close for that date; the `price` field here is the Adj Close for reference only and must not be used to position a marker, because the chart's price scale is unadjusted closes. Grade letters and conviction never appear in a marker.",
+ "markers": {
+  "AVGO": [
+   {
+    "date": "2022-10-03",
+    "type": "Buy",
+    "price": 43.07,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2022-10-31",
+    "type": "Hold",
+    "price": 44.33,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2022-11-29",
+    "type": "Hold",
+    "price": 49.17,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2022-12-28",
+    "type": "Hold",
+    "price": 51.81,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-01-27",
+    "type": "Hold",
+    "price": 56.2,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-02-27",
+    "type": "Hold",
+    "price": 55.67,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-03-27",
+    "type": "Hold",
+    "price": 60.03,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-04-25",
+    "type": "Hold",
+    "price": 59.57,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-05-23",
+    "type": "Hold",
+    "price": 65.75,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-06-22",
+    "type": "Hold",
+    "price": 81.11,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-07-21",
+    "type": "Hold",
+    "price": 86.34,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-08-18",
+    "type": "Sell",
+    "price": 79.51,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ],
+  "LLY": [
+   {
+    "date": "2023-08-18",
+    "type": "Buy",
+    "price": 535.29,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-09-18",
+    "type": "Hold",
+    "price": 559.63,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-10-16",
+    "type": "Hold",
+    "price": 604.07,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-11-13",
+    "type": "Hold",
+    "price": 600.22,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2023-12-12",
+    "type": "Sell",
+    "price": 573.89,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-03-25",
+    "type": "Buy",
+    "price": 843.42,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-04-23",
+    "type": "Hold",
+    "price": 820.73,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-05-21",
+    "type": "Sell",
+    "price": 718.83,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ],
+  "ANET": [
+   {
+    "date": "2023-12-12",
+    "type": "Buy",
+    "price": 57.47,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-01-11",
+    "type": "Hold",
+    "price": 62.94,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-02-09",
+    "type": "Hold",
+    "price": 70.61,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-03-11",
+    "type": "Sell",
+    "price": 67.75,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ],
+  "NVDA": [
+   {
+    "date": "2024-03-11",
+    "type": "Buy",
+    "price": 85.53,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-04-09",
+    "type": "Hold",
+    "price": 85.11,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-05-07",
+    "type": "Hold",
+    "price": 90.3,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-06-05",
+    "type": "Hold",
+    "price": 122.09,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-07-05",
+    "type": "Hold",
+    "price": 125.48,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-08-02",
+    "type": "Hold",
+    "price": 106.97,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-08-30",
+    "type": "Hold",
+    "price": 119.04,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-09-30",
+    "type": "Hold",
+    "price": 121.12,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-10-28",
+    "type": "Hold",
+    "price": 140.14,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-11-25",
+    "type": "Hold",
+    "price": 135.66,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2024-12-24",
+    "type": "Hold",
+    "price": 139.85,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-01-27",
+    "type": "Hold",
+    "price": 118.11,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-02-25",
+    "type": "Hold",
+    "price": 126.3,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-03-25",
+    "type": "Sell",
+    "price": 120.39,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ],
+  "KLAC": [
+   {
+    "date": "2025-05-21",
+    "type": "Buy",
+    "price": 77.31,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-06-20",
+    "type": "Hold",
+    "price": 84.36,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-07-21",
+    "type": "Hold",
+    "price": 93.07,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-08-18",
+    "type": "Sell",
+    "price": 87.86,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ],
+  "WDC": [
+   {
+    "date": "2025-08-18",
+    "type": "Buy",
+    "price": 76.06,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-09-16",
+    "type": "Hold",
+    "price": 102.9,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-10-14",
+    "type": "Hold",
+    "price": 112.92,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-11-11",
+    "type": "Sell",
+    "price": 169.67,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 0.0,
+    "reason": "Exited at the reset \u2014 grade fell below A, full exit (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ],
+  "SNDK": [
+   {
+    "date": "2025-11-11",
+    "type": "Buy",
+    "price": 271.58,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 0.0,
+    "pct_account_after": 20.0,
+    "reason": "Entered at the reset \u2014 graded A/A+, highest-conviction A/A+ name (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2025-12-10",
+    "type": "Hold",
+    "price": 232.86,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-01-09",
+    "type": "Hold",
+    "price": 377.41,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-02-09",
+    "type": "Hold",
+    "price": 583.4,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-03-10",
+    "type": "Hold",
+    "price": 618.89,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-04-08",
+    "type": "Hold",
+    "price": 780.9,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-05-06",
+    "type": "Hold",
+    "price": 1409.98,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-06-04",
+    "type": "Hold",
+    "price": 1759.68,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-07-06",
+    "type": "Hold",
+    "price": 1744.43,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-08-03",
+    "type": "Hold",
+    "price": 1288.03,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-08-31",
+    "type": "Hold",
+    "price": 1566.7,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-09-29",
+    "type": "Hold",
+    "price": 1729.76,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   },
+   {
+    "date": "2026-10-27",
+    "type": "Hold",
+    "price": 1304.84,
+    "shares_before": null,
+    "shares_after": null,
+    "pct_account_before": 20.0,
+    "pct_account_after": 20.0,
+    "reason": "Held through the reset \u2014 still graded A/A+ (completed grades).",
+    "source": "grades_completed_history_deepseek.json (C5-EQ sleeve)"
+   }
+  ]
+ },
+ "marker_counts": {
+  "ANET": 4,
+  "AVGO": 12,
+  "KLAC": 4,
+  "LLY": 8,
+  "NVDA": 14,
+  "SNDK": 13,
+  "WDC": 4
+ },
+ "total_markers": 59,
+ "trim_markers": 0,
+ "skipped": [],
+ "fetch_notes": []
+}

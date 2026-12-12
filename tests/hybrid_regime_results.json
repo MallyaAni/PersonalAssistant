@@ -1,0 +1,1723 @@
+{
+  "test": 33,
+  "amended": "2026-11-09 14:13 ET \u2014 profit-lock primary (Ani); plain hybrid = ablation",
+  "primary_variant": "HYB+PL (hybrid + profit-lock, daily form)",
+  "lock_threshold": 0.1,
+  "window": [
+    "2022-10-03",
+    "2026-11-06"
+  ],
+  "price_only": true,
+  "benchmarks": {
+    "SPY": {
+      "overall": {
+        "total": 1.1124174450005206,
+        "sharpe": 1.242136182435465,
+        "maxDD": -0.18755220835437258,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.32224946060720927,
+        "sharpe": 1.4876932202596291,
+        "maxDD": -0.09974311897076638,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.4557820152213823,
+        "sharpe": 1.3224430547512807,
+        "maxDD": -0.18755220835437236,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.0974127384508281,
+        "sharpe": 0.734234677241198,
+        "maxDD": -0.08884972983911399,
+        "n": 260
+      },
+      "tune": {
+        "total": 0.6513105826722219,
+        "sharpe": 1.6110942155834165,
+        "maxDD": -0.09974311897076638,
+        "n": 564
+      },
+      "test": {
+        "total": 0.2792369086511406,
+        "sharpe": 0.8671100688040793,
+        "maxDD": -0.1875522083543727,
+        "n": 464
+      }
+    },
+    "QQQ": {
+      "overall": {
+        "total": 1.4560689364528487,
+        "sharpe": 1.1417958109305226,
+        "maxDD": -0.22768301939488944,
+        "n": 1028
+      },
+      "G1": {
+        "total": 0.511119440522499,
+        "sharpe": 1.6681731744212704,
+        "maxDD": -0.11234248606185493,
+        "n": 312
+      },
+      "G2": {
+        "total": 0.5215685669709809,
+        "sharpe": 1.1959561074096203,
+        "maxDD": -0.22768301939488944,
+        "n": 456
+      },
+      "G3": {
+        "total": 0.06819423957427917,
+        "sharpe": 0.4077319606249684,
+        "maxDD": -0.1482373553070402,
+        "n": 260
+      },
+      "tune": {
+        "total": 0.8976377664905502,
+        "sharpe": 1.537104217397027,
+        "maxDD": -0.13557738528670726,
+        "n": 564
+      },
+      "test": {
+        "total": 0.29427701104149384,
+        "sharpe": 0.7273095425064359,
+        "maxDD": -0.22768301939488955,
+        "n": 464
+      }
+    }
+  },
+  "primary_profitlock": {
+    "overall": {
+      "total": 6.335061247383689,
+      "sharpe": 1.26098146957602,
+      "maxDD": -0.3610246430375914,
+      "n": 1028
+    },
+    "G1": {
+      "total": 0.9439877332476618,
+      "sharpe": 1.3666961836589753,
+      "maxDD": -0.3610246430375914,
+      "n": 312
+    },
+    "G2": {
+      "total": 3.3232039949521504,
+      "sharpe": 1.8315015948717759,
+      "maxDD": -0.3278423901668148,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.12722058280351678,
+      "sharpe": -0.12320892371945638,
+      "maxDD": -0.2652159611867949,
+      "n": 260
+    },
+    "tune": {
+      "total": 3.433742468395902,
+      "sharpe": 1.59386673665745,
+      "maxDD": -0.3610246430375914,
+      "n": 564
+    },
+    "test": {
+      "total": 0.6543724178092551,
+      "sharpe": 0.8252260574149248,
+      "maxDD": -0.3278423901668148,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "primary_diagnostics": {
+    "days_total": 1028,
+    "days_vol": 374,
+    "days_index": 654,
+    "switches": 330,
+    "implied_oneway_turnover_x": 660.0,
+    "whipsaws_flipback_within_2d": 228,
+    "avg_stint_days": 3.105740181268882,
+    "median_stint_days": 2.0,
+    "riskon_hit_rate_basket_beats_qqq_c2c": 0.5828877005347594,
+    "riskon_mean_excess_c2c": 0.01159330229394696,
+    "log_return_contribution": {
+      "VOL": 3.7550093618592832,
+      "INDEX": -1.7623436002809743
+    },
+    "best_month_removed": {
+      "month": "2023-12",
+      "month_log_contrib": 0.39074717314147295,
+      "overall_after": {
+        "total": 3.962544376975174,
+        "sharpe": 1.0791059263907958,
+        "maxDD": -0.4759551171872022,
+        "n": 1008
+      },
+      "gate_after": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 1,
+        "consistency_ok": false,
+        "drawdown_ok": false,
+        "sharpe_ok": false,
+        "PASS": false
+      }
+    }
+  },
+  "lock_diagnostics": {
+    "lock_events": 191,
+    "lock_events_by_name": {
+      "CIFR": 40,
+      "IREN": 38,
+      "WULF": 37,
+      "APLD": 31,
+      "NBIS": 15,
+      "CRWV": 12,
+      "COHR": 10,
+      "CORZ": 8
+    },
+    "name_days_locked_out": 688,
+    "first_day_out_mean_ret": 0.018873367477080724,
+    "first_day_out_median_ret": 0.0076628280158579365,
+    "first_day_out_share_negative": 0.4712041884816754,
+    "n_first_day_out": 191
+  },
+  "lock_events": [
+    {
+      "date": "2022-11-23",
+      "name": "WULF",
+      "ret": 0.3478261019797466
+    },
+    {
+      "date": "2023-01-20",
+      "name": "CIFR",
+      "ret": 0.16033756096665397
+    },
+    {
+      "date": "2023-01-26",
+      "name": "CIFR",
+      "ret": 0.11504424405327618
+    },
+    {
+      "date": "2023-02-02",
+      "name": "IREN",
+      "ret": 0.13551399422291754
+    },
+    {
+      "date": "2023-02-02",
+      "name": "CIFR",
+      "ret": 0.44927536732658213
+    },
+    {
+      "date": "2023-02-13",
+      "name": "IREN",
+      "ret": 0.21022734430826429
+    },
+    {
+      "date": "2023-03-21",
+      "name": "CIFR",
+      "ret": 0.17370885712661077
+    },
+    {
+      "date": "2023-03-21",
+      "name": "WULF",
+      "ret": 0.15625004074536353
+    },
+    {
+      "date": "2023-03-23",
+      "name": "CIFR",
+      "ret": 0.141463399316355
+    },
+    {
+      "date": "2023-03-29",
+      "name": "CIFR",
+      "ret": 0.1578947764684624
+    },
+    {
+      "date": "2023-03-31",
+      "name": "CIFR",
+      "ret": 0.11483254516406682
+    },
+    {
+      "date": "2023-03-31",
+      "name": "WULF",
+      "ret": 0.1898733823846852
+    },
+    {
+      "date": "2023-04-13",
+      "name": "IREN",
+      "ret": 0.15068484918555547
+    },
+    {
+      "date": "2023-04-13",
+      "name": "APLD",
+      "ret": 0.12380947767562023
+    },
+    {
+      "date": "2023-04-13",
+      "name": "CIFR",
+      "ret": 0.12288144625524722
+    },
+    {
+      "date": "2023-04-13",
+      "name": "WULF",
+      "ret": 0.12592589191285075
+    },
+    {
+      "date": "2023-05-15",
+      "name": "APLD",
+      "ret": 0.1857638285253913
+    },
+    {
+      "date": "2023-05-15",
+      "name": "CIFR",
+      "ret": 0.1476191406077041
+    },
+    {
+      "date": "2023-05-17",
+      "name": "APLD",
+      "ret": 0.1538461598493912
+    },
+    {
+      "date": "2023-05-19",
+      "name": "APLD",
+      "ret": 0.15967521646245797
+    },
+    {
+      "date": "2023-05-26",
+      "name": "COHR",
+      "ret": 0.14016674902989612
+    },
+    {
+      "date": "2023-05-30",
+      "name": "APLD",
+      "ret": 0.1639343936997364
+    },
+    {
+      "date": "2023-06-14",
+      "name": "COHR",
+      "ret": 0.14222326473589408
+    },
+    {
+      "date": "2023-06-16",
+      "name": "CIFR",
+      "ret": 0.22489957455210097
+    },
+    {
+      "date": "2023-06-16",
+      "name": "WULF",
+      "ret": 0.10606059100892895
+    },
+    {
+      "date": "2023-06-30",
+      "name": "APLD",
+      "ret": 0.12110314273416845
+    },
+    {
+      "date": "2023-07-03",
+      "name": "IREN",
+      "ret": 0.21459228170476052
+    },
+    {
+      "date": "2023-07-03",
+      "name": "CIFR",
+      "ret": 0.1258741771745211
+    },
+    {
+      "date": "2023-07-03",
+      "name": "WULF",
+      "ret": 0.1542857033865792
+    },
+    {
+      "date": "2023-07-13",
+      "name": "IREN",
+      "ret": 0.11350574102343769
+    },
+    {
+      "date": "2023-07-13",
+      "name": "CIFR",
+      "ret": 0.22877366023371315
+    },
+    {
+      "date": "2023-07-13",
+      "name": "WULF",
+      "ret": 0.22082012379113514
+    },
+    {
+      "date": "2023-07-19",
+      "name": "IREN",
+      "ret": 0.11607146341683205
+    },
+    {
+      "date": "2023-07-24",
+      "name": "APLD",
+      "ret": 0.13730569580147955
+    },
+    {
+      "date": "2023-09-14",
+      "name": "IREN",
+      "ret": 0.1309256033900863
+    },
+    {
+      "date": "2023-10-10",
+      "name": "APLD",
+      "ret": 0.12577963124130043
+    },
+    {
+      "date": "2023-11-14",
+      "name": "APLD",
+      "ret": 0.1065990025873862
+    },
+    {
+      "date": "2023-11-15",
+      "name": "WULF",
+      "ret": 0.13541672681458405
+    },
+    {
+      "date": "2023-11-22",
+      "name": "IREN",
+      "ret": 0.10104536997746738
+    },
+    {
+      "date": "2023-11-29",
+      "name": "IREN",
+      "ret": 0.10755155133572236
+    },
+    {
+      "date": "2023-12-13",
+      "name": "IREN",
+      "ret": 0.12427181643380814
+    },
+    {
+      "date": "2023-12-13",
+      "name": "WULF",
+      "ret": 0.12413789077831505
+    },
+    {
+      "date": "2023-12-18",
+      "name": "CIFR",
+      "ret": 0.2076923923379601
+    },
+    {
+      "date": "2023-12-21",
+      "name": "IREN",
+      "ret": 0.3887883430306027
+    },
+    {
+      "date": "2023-12-26",
+      "name": "CIFR",
+      "ret": 0.23573195032421967
+    },
+    {
+      "date": "2023-12-27",
+      "name": "WULF",
+      "ret": 0.2972973321283532
+    },
+    {
+      "date": "2024-01-29",
+      "name": "CIFR",
+      "ret": 0.13090905276211817
+    },
+    {
+      "date": "2024-01-29",
+      "name": "WULF",
+      "ret": 0.11242599501662864
+    },
+    {
+      "date": "2024-02-02",
+      "name": "CORZ",
+      "ret": 0.11610484416533495
+    },
+    {
+      "date": "2024-02-06",
+      "name": "COHR",
+      "ret": 0.17361396497271042
+    },
+    {
+      "date": "2024-02-08",
+      "name": "IREN",
+      "ret": 0.237864088906522
+    },
+    {
+      "date": "2024-02-08",
+      "name": "CIFR",
+      "ret": 0.15537852844062972
+    },
+    {
+      "date": "2024-02-08",
+      "name": "WULF",
+      "ret": 0.18023252187386474
+    },
+    {
+      "date": "2024-02-26",
+      "name": "IREN",
+      "ret": 0.1181229837136959
+    },
+    {
+      "date": "2024-02-26",
+      "name": "CIFR",
+      "ret": 0.12211225329086517
+    },
+    {
+      "date": "2024-02-26",
+      "name": "WULF",
+      "ret": 0.15270933357073413
+    },
+    {
+      "date": "2024-02-27",
+      "name": "CORZ",
+      "ret": 0.10479046468424702
+    },
+    {
+      "date": "2024-03-06",
+      "name": "CIFR",
+      "ret": 0.27368429330137456
+    },
+    {
+      "date": "2024-03-08",
+      "name": "APLD",
+      "ret": 0.10336546176636996
+    },
+    {
+      "date": "2024-03-20",
+      "name": "IREN",
+      "ret": 0.2628063174448494
+    },
+    {
+      "date": "2024-03-20",
+      "name": "CIFR",
+      "ret": 0.10975616989499004
+    },
+    {
+      "date": "2024-03-20",
+      "name": "WULF",
+      "ret": 0.35465109590068367
+    },
+    {
+      "date": "2024-04-01",
+      "name": "IREN",
+      "ret": 0.19814808813469353
+    },
+    {
+      "date": "2024-05-06",
+      "name": "IREN",
+      "ret": 0.12050743538327269
+    },
+    {
+      "date": "2024-05-06",
+      "name": "WULF",
+      "ret": 0.1050228370155395
+    },
+    {
+      "date": "2024-05-09",
+      "name": "CORZ",
+      "ret": 0.12068967643447492
+    },
+    {
+      "date": "2024-05-15",
+      "name": "CIFR",
+      "ret": 0.12129374788090219
+    },
+    {
+      "date": "2024-05-17",
+      "name": "APLD",
+      "ret": 0.13114747797771265
+    },
+    {
+      "date": "2024-05-24",
+      "name": "IREN",
+      "ret": 0.10749642625059308
+    },
+    {
+      "date": "2024-05-24",
+      "name": "CORZ",
+      "ret": 0.1558753197781988
+    },
+    {
+      "date": "2024-06-03",
+      "name": "COHR",
+      "ret": 0.2285313141778842
+    },
+    {
+      "date": "2024-06-05",
+      "name": "WULF",
+      "ret": 0.1115537738859087
+    },
+    {
+      "date": "2024-06-06",
+      "name": "IREN",
+      "ret": 0.13355408191009377
+    },
+    {
+      "date": "2024-06-12",
+      "name": "WULF",
+      "ret": 0.10344824515020323
+    },
+    {
+      "date": "2024-06-17",
+      "name": "APLD",
+      "ret": 0.17419353250906489
+    },
+    {
+      "date": "2024-06-17",
+      "name": "WULF",
+      "ret": 0.11989790332759354
+    },
+    {
+      "date": "2024-06-20",
+      "name": "APLD",
+      "ret": 0.17054266288055486
+    },
+    {
+      "date": "2024-06-25",
+      "name": "WULF",
+      "ret": 0.13744086004252432
+    },
+    {
+      "date": "2024-07-01",
+      "name": "IREN",
+      "ret": 0.11780335945083231
+    },
+    {
+      "date": "2024-07-01",
+      "name": "CIFR",
+      "ret": 0.137349320897727
+    },
+    {
+      "date": "2024-07-01",
+      "name": "WULF",
+      "ret": 0.17078657560826738
+    },
+    {
+      "date": "2024-07-12",
+      "name": "WULF",
+      "ret": 0.11789472479569274
+    },
+    {
+      "date": "2024-07-15",
+      "name": "CIFR",
+      "ret": 0.2777778287219206
+    },
+    {
+      "date": "2024-08-23",
+      "name": "APLD",
+      "ret": 0.11246944278374027
+    },
+    {
+      "date": "2024-09-23",
+      "name": "APLD",
+      "ret": 0.11295678247393726
+    },
+    {
+      "date": "2024-09-24",
+      "name": "IREN",
+      "ret": 0.13240854181931128
+    },
+    {
+      "date": "2024-09-24",
+      "name": "CIFR",
+      "ret": 0.1505016877085017
+    },
+    {
+      "date": "2024-10-04",
+      "name": "IREN",
+      "ret": 0.10714287452030424
+    },
+    {
+      "date": "2024-10-14",
+      "name": "IREN",
+      "ret": 0.10206718155224181
+    },
+    {
+      "date": "2024-10-16",
+      "name": "APLD",
+      "ret": 0.10273972334300718
+    },
+    {
+      "date": "2024-10-16",
+      "name": "CIFR",
+      "ret": 0.14383563880827288
+    },
+    {
+      "date": "2024-10-16",
+      "name": "WULF",
+      "ret": 0.12798257237813782
+    },
+    {
+      "date": "2024-10-25",
+      "name": "NBIS",
+      "ret": 0.11003974057893595
+    },
+    {
+      "date": "2024-10-28",
+      "name": "IREN",
+      "ret": 0.17837833713840778
+    },
+    {
+      "date": "2024-11-06",
+      "name": "IREN",
+      "ret": 0.23489938255452247
+    },
+    {
+      "date": "2024-11-06",
+      "name": "APLD",
+      "ret": 0.10989015677837122
+    },
+    {
+      "date": "2024-11-06",
+      "name": "CIFR",
+      "ret": 0.31015029422733953
+    },
+    {
+      "date": "2024-11-06",
+      "name": "WULF",
+      "ret": 0.23510467458590023
+    },
+    {
+      "date": "2024-11-06",
+      "name": "CORZ",
+      "ret": 0.1006143947684155
+    },
+    {
+      "date": "2024-11-07",
+      "name": "COHR",
+      "ret": 0.10077438008963613
+    },
+    {
+      "date": "2024-11-11",
+      "name": "IREN",
+      "ret": 0.1601456110588042
+    },
+    {
+      "date": "2024-12-02",
+      "name": "NBIS",
+      "ret": 0.17098682437551682
+    },
+    {
+      "date": "2024-12-04",
+      "name": "IREN",
+      "ret": 0.10363496681833029
+    },
+    {
+      "date": "2024-12-04",
+      "name": "NBIS",
+      "ret": 0.10160250451198838
+    },
+    {
+      "date": "2024-12-04",
+      "name": "CIFR",
+      "ret": 0.10662356079338609
+    },
+    {
+      "date": "2024-12-04",
+      "name": "WULF",
+      "ret": 0.11691883175551832
+    },
+    {
+      "date": "2024-12-06",
+      "name": "NBIS",
+      "ret": 0.1800385313807209
+    },
+    {
+      "date": "2024-12-16",
+      "name": "APLD",
+      "ret": 0.12471917504810692
+    },
+    {
+      "date": "2024-12-16",
+      "name": "CIFR",
+      "ret": 0.20554644837222735
+    },
+    {
+      "date": "2024-12-16",
+      "name": "WULF",
+      "ret": 0.17045451928515076
+    },
+    {
+      "date": "2024-12-24",
+      "name": "APLD",
+      "ret": 0.10732327945474873
+    },
+    {
+      "date": "2025-01-30",
+      "name": "APLD",
+      "ret": 0.10313902112388584
+    },
+    {
+      "date": "2025-01-31",
+      "name": "CIFR",
+      "ret": 0.2191489897037664
+    },
+    {
+      "date": "2025-02-06",
+      "name": "COHR",
+      "ret": 0.11498336055274416
+    },
+    {
+      "date": "2025-02-07",
+      "name": "NBIS",
+      "ret": 0.10361800029258905
+    },
+    {
+      "date": "2025-02-14",
+      "name": "APLD",
+      "ret": 0.15170667919263447
+    },
+    {
+      "date": "2025-05-01",
+      "name": "APLD",
+      "ret": 0.14757711055585143
+    },
+    {
+      "date": "2025-05-01",
+      "name": "WULF",
+      "ret": 0.16546764132411496
+    },
+    {
+      "date": "2025-05-02",
+      "name": "CRWV",
+      "ret": 0.16358303361736426
+    },
+    {
+      "date": "2025-05-12",
+      "name": "CRWV",
+      "ret": 0.138602353409097
+    },
+    {
+      "date": "2025-05-12",
+      "name": "NBIS",
+      "ret": 0.1793420450204437
+    },
+    {
+      "date": "2025-05-12",
+      "name": "WULF",
+      "ret": 0.15614618940177927
+    },
+    {
+      "date": "2025-05-12",
+      "name": "COHR",
+      "ret": 0.10202631400564188
+    },
+    {
+      "date": "2025-05-16",
+      "name": "CRWV",
+      "ret": 0.22092150144914413
+    },
+    {
+      "date": "2025-05-16",
+      "name": "APLD",
+      "ret": 0.2218246399410393
+    },
+    {
+      "date": "2025-05-16",
+      "name": "CIFR",
+      "ret": 0.21766555274300203
+    },
+    {
+      "date": "2025-05-16",
+      "name": "WULF",
+      "ret": 0.10511367215413214
+    },
+    {
+      "date": "2025-05-27",
+      "name": "CRWV",
+      "ret": 0.20663815260230023
+    },
+    {
+      "date": "2025-06-03",
+      "name": "CRWV",
+      "ret": 0.2519134737776687
+    },
+    {
+      "date": "2025-06-04",
+      "name": "APLD",
+      "ret": 0.29268292682926833
+    },
+    {
+      "date": "2025-06-04",
+      "name": "WULF",
+      "ret": 0.1216930696322911
+    },
+    {
+      "date": "2025-06-05",
+      "name": "NBIS",
+      "ret": 0.17542523367563279
+    },
+    {
+      "date": "2025-06-06",
+      "name": "CIFR",
+      "ret": 0.10481589999333396
+    },
+    {
+      "date": "2025-06-06",
+      "name": "WULF",
+      "ret": 0.1357702327114778
+    },
+    {
+      "date": "2025-06-09",
+      "name": "CRWV",
+      "ret": 0.15653540145659606
+    },
+    {
+      "date": "2025-06-26",
+      "name": "IREN",
+      "ret": 0.10446501963548749
+    },
+    {
+      "date": "2025-06-26",
+      "name": "WULF",
+      "ret": 0.15526313725600915
+    },
+    {
+      "date": "2025-06-26",
+      "name": "CORZ",
+      "ret": 0.330081329809649
+    },
+    {
+      "date": "2025-06-30",
+      "name": "CIFR",
+      "ret": 0.12206571666382349
+    },
+    {
+      "date": "2025-07-22",
+      "name": "CIFR",
+      "ret": 0.11040000915527348
+    },
+    {
+      "date": "2025-07-31",
+      "name": "CRWV",
+      "ret": 0.10924286063219046
+    },
+    {
+      "date": "2025-07-31",
+      "name": "APLD",
+      "ret": 0.31006985973570766
+    },
+    {
+      "date": "2025-08-06",
+      "name": "IREN",
+      "ret": 0.11367774134684083
+    },
+    {
+      "date": "2025-08-07",
+      "name": "NBIS",
+      "ret": 0.18551456485203466
+    },
+    {
+      "date": "2025-09-09",
+      "name": "IREN",
+      "ret": 0.15273004652284672
+    },
+    {
+      "date": "2025-09-09",
+      "name": "NBIS",
+      "ret": 0.4942242408478228
+    },
+    {
+      "date": "2025-09-09",
+      "name": "CIFR",
+      "ret": 0.19430058518174143
+    },
+    {
+      "date": "2025-09-09",
+      "name": "WULF",
+      "ret": 0.11956526133423817
+    },
+    {
+      "date": "2025-09-10",
+      "name": "CRWV",
+      "ret": 0.16882855680358966
+    },
+    {
+      "date": "2025-09-10",
+      "name": "APLD",
+      "ret": 0.11710524705968717
+    },
+    {
+      "date": "2025-09-10",
+      "name": "CORZ",
+      "ret": 0.10048176634401229
+    },
+    {
+      "date": "2025-09-24",
+      "name": "IREN",
+      "ret": 0.12856114132233998
+    },
+    {
+      "date": "2025-09-29",
+      "name": "CIFR",
+      "ret": 0.10287701168529528
+    },
+    {
+      "date": "2025-10-06",
+      "name": "IREN",
+      "ret": 0.14447088877911995
+    },
+    {
+      "date": "2025-10-08",
+      "name": "CIFR",
+      "ret": 0.11746034168061747
+    },
+    {
+      "date": "2025-10-09",
+      "name": "WULF",
+      "ret": 0.10487804405277457
+    },
+    {
+      "date": "2025-10-10",
+      "name": "APLD",
+      "ret": 0.16046434332638992
+    },
+    {
+      "date": "2025-10-24",
+      "name": "IREN",
+      "ret": 0.12602937412468873
+    },
+    {
+      "date": "2025-10-24",
+      "name": "NBIS",
+      "ret": 0.10455913801068295
+    },
+    {
+      "date": "2025-10-24",
+      "name": "CIFR",
+      "ret": 0.1973341554479815
+    },
+    {
+      "date": "2025-10-28",
+      "name": "WULF",
+      "ret": 0.1686216407015324
+    },
+    {
+      "date": "2025-11-03",
+      "name": "IREN",
+      "ret": 0.11522633744855959
+    },
+    {
+      "date": "2025-11-03",
+      "name": "CIFR",
+      "ret": 0.2203753723548576
+    },
+    {
+      "date": "2026-01-09",
+      "name": "APLD",
+      "ret": 0.17971194975396454
+    },
+    {
+      "date": "2026-01-16",
+      "name": "IREN",
+      "ret": 0.11428021535800514
+    },
+    {
+      "date": "2026-01-27",
+      "name": "IREN",
+      "ret": 0.14572194383448478
+    },
+    {
+      "date": "2026-01-27",
+      "name": "CRWV",
+      "ret": 0.10731363354444068
+    },
+    {
+      "date": "2026-01-27",
+      "name": "APLD",
+      "ret": 0.14289657615634965
+    },
+    {
+      "date": "2026-01-27",
+      "name": "CIFR",
+      "ret": 0.1370527750303654
+    },
+    {
+      "date": "2026-01-27",
+      "name": "WULF",
+      "ret": 0.1102248340803782
+    },
+    {
+      "date": "2026-02-03",
+      "name": "WULF",
+      "ret": 0.10119052476285684
+    },
+    {
+      "date": "2026-04-10",
+      "name": "CRWV",
+      "ret": 0.10869565217391308
+    },
+    {
+      "date": "2026-04-14",
+      "name": "APLD",
+      "ret": 0.14021735066652496
+    },
+    {
+      "date": "2026-04-17",
+      "name": "CIFR",
+      "ret": 0.11707039612352843
+    },
+    {
+      "date": "2026-05-01",
+      "name": "NBIS",
+      "ret": 0.1176301111784348
+    },
+    {
+      "date": "2026-05-05",
+      "name": "IREN",
+      "ret": 0.10630562216841799
+    },
+    {
+      "date": "2026-05-05",
+      "name": "APLD",
+      "ret": 0.11928150077444877
+    },
+    {
+      "date": "2026-05-05",
+      "name": "CIFR",
+      "ret": 0.23532706179170093
+    },
+    {
+      "date": "2026-05-06",
+      "name": "NBIS",
+      "ret": 0.10896997708319311
+    },
+    {
+      "date": "2026-05-06",
+      "name": "CORZ",
+      "ret": 0.10995937665544586
+    },
+    {
+      "date": "2026-05-13",
+      "name": "NBIS",
+      "ret": 0.15722183890429764
+    },
+    {
+      "date": "2026-05-20",
+      "name": "IREN",
+      "ret": 0.10410551385144973
+    },
+    {
+      "date": "2026-05-26",
+      "name": "WULF",
+      "ret": 0.10341808246767115
+    },
+    {
+      "date": "2026-05-27",
+      "name": "IREN",
+      "ret": 0.1348276634857526
+    },
+    {
+      "date": "2026-06-15",
+      "name": "NBIS",
+      "ret": 0.11925463350438936
+    },
+    {
+      "date": "2026-08-04",
+      "name": "COHR",
+      "ret": 0.12351632723179495
+    },
+    {
+      "date": "2026-08-07",
+      "name": "COHR",
+      "ret": 0.13437257943294934
+    },
+    {
+      "date": "2026-08-12",
+      "name": "CRWV",
+      "ret": 0.1927591200280645
+    },
+    {
+      "date": "2026-08-12",
+      "name": "NBIS",
+      "ret": 0.34140670671292783
+    },
+    {
+      "date": "2026-09-08",
+      "name": "CRWV",
+      "ret": 0.1171665303177074
+    },
+    {
+      "date": "2026-10-01",
+      "name": "COHR",
+      "ret": 0.10903028091101685
+    }
+  ],
+  "robustness_primary": {
+    "R-a gap>=-0.25%": {
+      "overall": {
+        "total": 9.185862572243922,
+        "sharpe": 1.327039304367466,
+        "maxDD": -0.41398859833541024,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 290,
+      "days_vol": 495,
+      "locks": 233
+    },
+    "R-b gap>=+0.25%": {
+      "overall": {
+        "total": 2.654610471234622,
+        "sharpe": 0.9991160444530951,
+        "maxDD": -0.34982023492151504,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": false,
+        "PASS": false
+      },
+      "switches": 310,
+      "days_vol": 222,
+      "locks": 134
+    },
+    "R-c VIX<20": {
+      "overall": {
+        "total": 5.850331109711032,
+        "sharpe": 1.2572446749898671,
+        "maxDD": -0.3610246430375915,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 306,
+      "days_vol": 342,
+      "locks": 169
+    },
+    "R-d VIX<30": {
+      "overall": {
+        "total": 6.371875558779762,
+        "sharpe": 1.259893834262222,
+        "maxDD": -0.36102464303759185,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 338,
+      "days_vol": 379,
+      "locks": 196
+    },
+    "R-e dVIX<=+5%": {
+      "overall": {
+        "total": 6.730883711376264,
+        "sharpe": 1.31875935502721,
+        "maxDD": -0.34412291972160347,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 326,
+      "days_vol": 339,
+      "locks": 180
+    },
+    "R-f dVIX<=+20%": {
+      "overall": {
+        "total": 6.953238088561782,
+        "sharpe": 1.3001031160196121,
+        "maxDD": -0.3497683965277143,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 336,
+      "days_vol": 384,
+      "locks": 200
+    },
+    "R-g trend SMA200": {
+      "overall": {
+        "total": 1.8256580667560023,
+        "sharpe": 0.7407916775625452,
+        "maxDD": -0.5449184343532878,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": false,
+        "PASS": false
+      },
+      "switches": 394,
+      "days_vol": 462,
+      "locks": 232
+    },
+    "R-h trend EMA21&SMA200": {
+      "overall": {
+        "total": 6.627316293298138,
+        "sharpe": 1.3057532730334251,
+        "maxDD": -0.3610246430375913,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 304,
+      "days_vol": 353,
+      "locks": 182
+    }
+  },
+  "robustness_pass_count": 0,
+  "robustness_bar": ">=5 of 8",
+  "ablation_plain_hybrid": {
+    "overall": {
+      "total": 10.178131714641543,
+      "sharpe": 1.432953441054721,
+      "maxDD": -0.3621302328330145,
+      "n": 1028
+    },
+    "G1": {
+      "total": 1.393832205150078,
+      "sharpe": 1.6700288941639978,
+      "maxDD": -0.3621302328330145,
+      "n": 312
+    },
+    "G2": {
+      "total": 4.532207258536765,
+      "sharpe": 2.016591788193475,
+      "maxDD": -0.3336070903253219,
+      "n": 456
+    },
+    "G3": {
+      "total": -0.1559327008746454,
+      "sharpe": -0.18412212910001127,
+      "maxDD": -0.27861682408336474,
+      "n": 260
+    },
+    "tune": {
+      "total": 5.744575818500284,
+      "sharpe": 1.901607118353504,
+      "maxDD": -0.3621302328330145,
+      "n": 564
+    },
+    "test": {
+      "total": 0.657351331714602,
+      "sharpe": 0.813364446011348,
+      "maxDD": -0.3336070903253223,
+      "n": 464
+    },
+    "gate": {
+      "beats_both_overall": true,
+      "subperiods_beaten": 2,
+      "consistency_ok": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    }
+  },
+  "ablation_diagnostics": {
+    "days_total": 1028,
+    "days_vol": 374,
+    "days_index": 654,
+    "switches": 330,
+    "implied_oneway_turnover_x": 660.0,
+    "whipsaws_flipback_within_2d": 228,
+    "avg_stint_days": 3.105740181268882,
+    "median_stint_days": 2.0,
+    "riskon_hit_rate_basket_beats_qqq_c2c": 0.5828877005347594,
+    "riskon_mean_excess_c2c": 0.01159330229394696,
+    "log_return_contribution": {
+      "VOL": 4.132862561740334,
+      "INDEX": -1.718903217580472
+    },
+    "best_month_removed": {
+      "month": "2023-12",
+      "month_log_contrib": 0.4808974661562404,
+      "overall_after": {
+        "total": 5.9106374093450915,
+        "sharpe": 1.2203482240559473,
+        "maxDD": -0.4687572135798479,
+        "n": 1008
+      },
+      "gate_after": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 1,
+        "consistency_ok": false,
+        "drawdown_ok": false,
+        "sharpe_ok": false,
+        "PASS": false
+      }
+    }
+  },
+  "robustness_ablation": {
+    "R-a gap>=-0.25%": {
+      "overall": {
+        "total": 13.842095016000398,
+        "sharpe": 1.449340902387284,
+        "maxDD": -0.42160658379767857,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 290,
+      "days_vol": 495
+    },
+    "R-b gap>=+0.25%": {
+      "overall": {
+        "total": 3.2812676879201863,
+        "sharpe": 1.0783368420949084,
+        "maxDD": -0.3332881199143092,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": false,
+        "PASS": false
+      },
+      "switches": 310,
+      "days_vol": 222
+    },
+    "R-c VIX<20": {
+      "overall": {
+        "total": 8.768733588480861,
+        "sharpe": 1.4061407273775304,
+        "maxDD": -0.36213023283301427,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 306,
+      "days_vol": 342
+    },
+    "R-d VIX<30": {
+      "overall": {
+        "total": 10.33900999107393,
+        "sharpe": 1.4360152594418552,
+        "maxDD": -0.3621302328330144,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 338,
+      "days_vol": 379
+    },
+    "R-e dVIX<=+5%": {
+      "overall": {
+        "total": 9.970637426399197,
+        "sharpe": 1.4606035374858837,
+        "maxDD": -0.3452577537947914,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 326,
+      "days_vol": 339
+    },
+    "R-f dVIX<=+20%": {
+      "overall": {
+        "total": 10.511529717053351,
+        "sharpe": 1.4435298804969388,
+        "maxDD": -0.3539813723650601,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 336,
+      "days_vol": 384
+    },
+    "R-g trend SMA200": {
+      "overall": {
+        "total": 2.62685575393691,
+        "sharpe": 0.8412821246717253,
+        "maxDD": -0.5738626598673744,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": false,
+        "PASS": false
+      },
+      "switches": 394,
+      "days_vol": 462
+    },
+    "R-h trend EMA21&SMA200": {
+      "overall": {
+        "total": 10.249272263841219,
+        "sharpe": 1.4636116773403278,
+        "maxDD": -0.3621302328330148,
+        "n": 1028
+      },
+      "gate": {
+        "beats_both_overall": true,
+        "subperiods_beaten": 2,
+        "consistency_ok": true,
+        "drawdown_ok": false,
+        "sharpe_ok": true,
+        "PASS": false
+      },
+      "switches": 304,
+      "days_vol": 353
+    }
+  },
+  "robustness_ablation_pass_count": 0,
+  "context_always_basket": {
+    "total": 20.253842125798638,
+    "sharpe": 1.3272391740288454,
+    "maxDD": -0.6488132475037328,
+    "n": 1028
+  },
+  "intraday_window": [
+    "2024-11-11",
+    "2026-11-06"
+  ],
+  "intraday_benchmarks": {
+    "SPY": {
+      "total": 0.2563606499249118,
+      "sharpe": 0.7702789724080963,
+      "maxDD": -0.18755220835437247,
+      "n": 498
+    },
+    "QQQ": {
+      "total": 0.2897794065286128,
+      "sharpe": 0.6843049622196793,
+      "maxDD": -0.22768301939488966,
+      "n": 498
+    }
+  },
+  "intraday_profitlock": {
+    "overall": {
+      "total": 0.9644051328438847,
+      "sharpe": 1.0054065211063052,
+      "maxDD": -0.31819234154811515,
+      "n": 498
+    },
+    "first_half": {
+      "total": 1.189583607949388,
+      "sharpe": 1.9285452550324735,
+      "maxDD": -0.31819234154811515,
+      "n": 249
+    },
+    "second_half": {
+      "total": -0.10284077497108657,
+      "sharpe": -0.08779385408669442,
+      "maxDD": -0.24429674081941366,
+      "n": 249
+    },
+    "gate_vs_window_benchmarks": {
+      "beats_both": true,
+      "drawdown_ok": false,
+      "sharpe_ok": true,
+      "PASS": false
+    },
+    "exit_events": 128,
+    "switches": 154,
+    "days_vol": 181,
+    "days_total": 498
+  },
+  "intraday_exit_events_sample": [
+    {
+      "date": "2024-11-29",
+      "name": "CIFR",
+      "bar": "2024-11-29 10:30:00-05:00",
+      "ret_at_exit": 0.10077521156415159
+    },
+    {
+      "date": "2024-12-02",
+      "name": "NBIS",
+      "bar": "2024-12-02 09:30:00-05:00",
+      "ret_at_exit": 0.1577989699623379
+    },
+    {
+      "date": "2024-12-04",
+      "name": "IREN",
+      "bar": "2024-12-04 13:30:00-05:00",
+      "ret_at_exit": 0.10286155393002328
+    },
+    {
+      "date": "2024-12-04",
+      "name": "NBIS",
+      "bar": "2024-12-04 11:30:00-05:00",
+      "ret_at_exit": 0.10194339512089434
+    },
+    {
+      "date": "2024-12-04",
+      "name": "CIFR",
+      "bar": "2024-12-04 15:30:00-05:00",
+      "ret_at_exit": 0.10581578787017176
+    },
+    {
+      "date": "2024-12-04",
+      "name": "WULF",
+      "bar": "2024-12-04 15:30:00-05:00",
+      "ret_at_exit": 0.11554328445041895
+    },
+    {
+      "date": "2024-12-06",
+      "name": "IREN",
+      "bar": "2024-12-06 09:30:00-05:00",
+      "ret_at_exit": 0.1053004074177668
+    },
+    {
+      "date": "2024-12-06",
+      "name": "NBIS",
+      "bar": "2024-12-06 09:30:00-05:00",
+      "ret_at_exit": 0.12275673824773903
+    },
+    {
+      "date": "2024-12-06",
+      "name": "WULF",
+      "bar": "2024-12-06 09:30:00-05:00",
+      "ret_at_exit": 0.1348897479516722
+    },
+    {
+      "date": "2024-12-16",
+      "name": "IREN",
+      "bar": "2024-12-16 10:30:00-05:00",
+      "ret_at_exit": 0.10373765415461933
+    },
+    {
+      "date": "2024-12-16",
+      "name": "NBIS",
+      "bar": "2024-12-16 12:30:00-05:00",
+      "ret_at_exit": 0.10764232108263472
+    },
+    {
+      "date": "2024-12-16",
+      "name": "APLD",
+      "bar": "2024-12-16 10:30:00-05:00",
+      "ret_at_exit": 0.1050562314261203
+    },
+    {
+      "date": "2024-12-16",
+      "name": "CIFR",
+      "bar": "2024-12-16 09:30:00-05:00",
+      "ret_at_exit": 0.14518757746658983
+    },
+    {
+      "date": "2024-12-16",
+      "name": "WULF",
+      "bar": "2024-12-16 09:30:00-05:00",
+      "ret_at_exit": 0.11363639134513459
+    },
+    {
+      "date": "2025-01-16",
+      "name": "APLD",
+      "bar": "2025-01-16 09:30:00-05:00",
+      "ret_at_exit": 0.11356039441782628
+    },
+    {
+      "date": "2025-01-24",
+      "name": "NBIS",
+      "bar": "2025-01-24 10:30:00-05:00",
+      "ret_at_exit": 0.11050725996925337
+    },
+    {
+      "date": "2025-01-24",
+      "name": "CIFR",
+      "bar": "2025-01-24 11:30:00-05:00",
+      "ret_at_exit": 0.15191677751908617
+    },
+    {
+      "date": "2025-01-24",
+      "name": "WULF",
+      "bar": "2025-01-24 11:30:00-05:00",
+      "ret_at_exit": 0.1016667002304481
+    },
+    {
+      "date": "2025-01-30",
+      "name": "APLD",
+      "bar": "2025-01-30 15:30:00-05:00",
+      "ret_at_exit": 0.10313902112388584
+    },
+    {
+      "date": "2025-01-31",
+      "name": "CIFR",
+      "bar": "2025-01-31 09:30:00-05:00",
+      "ret_at_exit": 0.2640851107692763
+    }
+  ],
+  "intraday_shape_diagnostic": {
+    "n_name_days": 3837,
+    "n_up_at_midday": 1915,
+    "share_up_at_midday": 0.4990878290330988,
+    "on_up_at_midday_days": {
+      "mean_first_hour_ret": 0.018251464738677888,
+      "mean_final_90m_ret": -0.00011283932917118283,
+      "mean_final_30m_ret": 0.0001472898115516967,
+      "mean_mid_to_close_ret": 0.0005112398197865926,
+      "share_faded_from_postmid_high": 0.7451697127937337,
+      "mean_giveback_vs_postmid_high": -0.014006351717756103,
+      "share_down_mid_to_close": 0.49921671018276764
+    },
+    "on_all_days": {
+      "mean_first_hour_ret": -0.001033886045233895,
+      "mean_final_90m_ret": -4.4971829720271046e-05,
+      "mean_final_30m_ret": 0.00033267161137075484
+    },
+    "definitions": "midday = close of the 11:30-start bar (12:30 ET); first hour = 09:30->10:30 bar; final_90m = close vs close of the 13:30-start bar (14:30 ET) \u2014 60m bars do not split at 15:00; final_30m = last bar (15:30->16:00); up at midday = midday price above prior day close."
+  }
+}

@@ -1,0 +1,296 @@
+{
+ "WDC": {
+  "n_bad": 599,
+  "bad_first": "2022-10-03",
+  "bad_last": "2025-02-21",
+  "bad_ratio_min": 1.0129288212564609,
+  "bad_ratio_max": 1.0130727638933272,
+  "bad_ratio_unique_rounded": [
+   1.0129,
+   1.013,
+   1.0131
+  ],
+  "nasdaq_eq_adjclose_on_bad_days": 0,
+  "sample_bad": [
+   {
+    "date": "2022-10-03",
+    "arch_close": 25.736961364746094,
+    "arch_adj": 25.61144256591797,
+    "ndq_close": 26.0734,
+    "ndq_open": 25.4914
+   },
+   {
+    "date": "2022-10-04",
+    "arch_close": 27.558578491210938,
+    "arch_adj": 27.42417526245117,
+    "ndq_close": 27.9188,
+    "ndq_open": 26.7855
+   },
+   {
+    "date": "2022-10-05",
+    "arch_close": 28.095237731933597,
+    "arch_adj": 27.95821952819824,
+    "ndq_close": 28.4625,
+    "ndq_open": 27.5512
+   }
+  ],
+  "sample_good": [
+   {
+    "date": "2025-02-24",
+    "arch_close": 49.02000045776367,
+    "ndq_close": 49.02
+   },
+   {
+    "date": "2025-02-25",
+    "arch_close": 49.06999969482422,
+    "ndq_close": 49.07
+   }
+  ]
+ },
+ "GE": {
+  "n_bad": 375,
+  "bad_first": "2022-10-03",
+  "bad_last": "2024-04-01",
+  "bad_ratio_min": 1.0041284332860614,
+  "bad_ratio_max": 1.0354806475931855,
+  "bad_ratio_unique_rounded": [
+   1.0041,
+   1.0355
+  ],
+  "nasdaq_eq_adjclose_on_bad_days": 0,
+  "sample_bad": [
+   {
+    "date": "2022-10-03",
+    "arch_close": 39.623870849609375,
+    "arch_adj": 38.82147979736328,
+    "ndq_close": 41.0297,
+    "ndq_open": 40.4878
+   },
+   {
+    "date": "2022-10-04",
+    "arch_close": 42.07855987548828,
+    "arch_adj": 41.22645568847656,
+    "ndq_close": 43.5715,
+    "ndq_open": 41.8555
+   },
+   {
+    "date": "2022-10-05",
+    "arch_close": 42.016258239746094,
+    "arch_adj": 41.16542434692383,
+    "ndq_close": 43.507,
+    "ndq_open": 43.0231
+   }
+  ],
+  "sample_good": [
+   {
+    "date": "2024-04-02",
+    "arch_close": 136.47000122070312,
+    "ndq_close": 136.47
+   },
+   {
+    "date": "2024-04-03",
+    "arch_close": 145.6199951171875,
+    "ndq_close": 145.62
+   }
+  ]
+ },
+ "SNDK": {
+  "n_bad": 435,
+  "bad_first": "2025-02-13",
+  "bad_last": "2026-11-05",
+  "bad_ratio_min": 0.12499832494989291,
+  "bad_ratio_max": 0.12500156580049335,
+  "bad_ratio_unique_rounded": [
+   0.125
+  ],
+  "nasdaq_eq_adjclose_on_bad_days": 0,
+  "sample_bad": [
+   {
+    "date": "2025-02-13",
+    "arch_close": 36.0,
+    "arch_adj": 36.0,
+    "ndq_close": 4.5,
+    "ndq_open": 4.3825
+   },
+   {
+    "date": "2025-02-14",
+    "arch_close": 36.650001525878906,
+    "arch_adj": 36.650001525878906,
+    "ndq_close": 4.5812,
+    "ndq_open": 4.625
+   },
+   {
+    "date": "2025-02-18",
+    "arch_close": 47.150001525878906,
+    "arch_adj": 47.150001525878906,
+    "ndq_close": 5.8937,
+    "ndq_open": 5.0663
+   }
+  ],
+  "sample_good": [
+   {
+    "date": "2026-11-06",
+    "arch_close": 104.38249969482422,
+    "ndq_close": 104.3825
+   },
+   {
+    "date": "2026-11-09",
+    "arch_close": 110.81375122070312,
+    "ndq_close": 110.8138
+   }
+  ]
+ },
+ "WULF": {
+  "n_bad": 88,
+  "bad_first": "2022-11-21",
+  "bad_last": "2025-03-11",
+  "bad_ratio_min": 0.9920689940636855,
+  "bad_ratio_max": 1.0075000225193804,
+  "bad_ratio_unique_rounded": [
+   0.9921,
+   0.9923,
+   0.9924,
+   0.9933,
+   0.9934,
+   0.9938,
+   0.994,
+   0.9942,
+   0.9943,
+   0.9947
+  ],
+  "nasdaq_eq_adjclose_on_bad_days": 0,
+  "sample_bad": [
+   {
+    "date": "2022-11-21",
+    "arch_close": 0.8299999833106995,
+    "arch_adj": 0.8299999833106995,
+    "ndq_close": 0.8323,
+    "ndq_open": 0.96
+   },
+   {
+    "date": "2022-11-22",
+    "arch_close": 0.6899999976158142,
+    "arch_adj": 0.6899999976158142,
+    "ndq_close": 0.6942,
+    "ndq_open": 0.8469
+   },
+   {
+    "date": "2022-11-23",
+    "arch_close": 0.9300000071525574,
+    "arch_adj": 0.9300000071525574,
+    "ndq_close": 0.9274,
+    "ndq_open": 0.7267
+   }
+  ],
+  "sample_good": [
+   {
+    "date": "2022-10-03",
+    "arch_close": 1.4199999570846558,
+    "ndq_close": 1.42
+   },
+   {
+    "date": "2022-10-04",
+    "arch_close": 1.5499999523162842,
+    "ndq_close": 1.55
+   }
+  ]
+ },
+ "CLS": {
+  "n_bad": 3,
+  "bad_first": "2024-05-17",
+  "bad_last": "2025-08-01",
+  "bad_ratio_min": 1.0080236901143118,
+  "bad_ratio_max": 1.0344561688279887,
+  "bad_ratio_unique_rounded": [
+   1.008,
+   1.0211,
+   1.0345
+  ],
+  "nasdaq_eq_adjclose_on_bad_days": 0,
+  "sample_bad": [
+   {
+    "date": "2024-05-17",
+    "arch_close": 51.58000183105469,
+    "arch_adj": 51.58000183105469,
+    "ndq_close": 52.67,
+    "ndq_open": 51.85
+   },
+   {
+    "date": "2024-06-28",
+    "arch_close": 57.33000183105469,
+    "arch_adj": 57.33000183105469,
+    "ndq_close": 57.79,
+    "ndq_open": 58.0
+   },
+   {
+    "date": "2025-08-01",
+    "arch_close": 194.7400054931641,
+    "arch_adj": 194.7400054931641,
+    "ndq_close": 201.45,
+    "ndq_open": 199.05
+   }
+  ],
+  "sample_good": [
+   {
+    "date": "2022-10-03",
+    "arch_close": 8.699999809265137,
+    "ndq_close": 8.7
+   },
+   {
+    "date": "2022-10-04",
+    "arch_close": 9.119999885559082,
+    "ndq_close": 9.12
+   }
+  ]
+ },
+ "JNJ": {
+  "n_bad": 1,
+  "bad_first": "2023-08-23",
+  "bad_last": "2023-08-23",
+  "bad_ratio_min": 0.9919163751950125,
+  "bad_ratio_max": 0.9919163751950125,
+  "bad_ratio_unique_rounded": [
+   0.9919
+  ],
+  "nasdaq_eq_adjclose_on_bad_days": 0,
+  "sample_bad": [
+   {
+    "date": "2023-08-23",
+    "arch_close": 164.52999877929688,
+    "arch_adj": 149.9956512451172,
+    "ndq_close": 163.2,
+    "ndq_open": 168.93
+   }
+  ],
+  "sample_good": [
+   {
+    "date": "2022-10-03",
+    "arch_close": 163.1999969482422,
+    "ndq_close": 163.2
+   },
+   {
+    "date": "2022-10-04",
+    "arch_close": 165.6199951171875,
+    "ndq_close": 165.62
+   }
+  ]
+ },
+ "QQQ": {
+  "etf_fetch": "OK",
+  "days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.672522448381639e-08
+ },
+ "SCHD": {
+  "etf_fetch": "OK",
+  "days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 0.0006445154016093875
+ },
+ "XLE": {
+  "etf_fetch": "OK",
+  "days": 1050,
+  "close_mismatch_gt_0.1pct": 0,
+  "close_max_rel_diff": 5.372812766508693e-08
+ }
+}

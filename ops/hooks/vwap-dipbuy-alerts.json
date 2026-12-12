@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "id": "vwap-dipbuy-alerts",
+ "enabled": true,
+ "script_path": "~/hooks/scripts/vwap-dipbuy-alerts.sh",
+ "prompt": "Downside VWAP \"dip-buy window\" alert for Ani \u2014 adopted by Ani on 2026-12-07 as ALERT-ONLY, hypothesis-grade (he executes; nothing trades automatically). It is the trend-gated mirror of the IREN VWAP-extension profit-take alert: fade the extension that fights the trend. The payload reports the moment a name in the 12-name universe (QQQ SPY IREN CRWV NBIS APLD CIFR WULF CORZ NVDA AMD MU) first satisfied ALL THREE gates on the same 1-minute bar close inside 09:30\u201311:30 ET: (1) SIZE \u2014 bar close at or below \u2212T% vs the running regular-session VWAP (1m bars, typical price hlc3, cumulative from 09:30 \u2014 the house method), T = max(2.0, 0.20 \u00d7 ATR14%) capped at 5.0, ATR14 computed fresh per session from daily bars; (2) TREND \u2014 the name's #84 trend state in force at the open is \"trend_up\"; (3) ZONE \u2014 price within 0.5\u00d7ATR of the top of the nearest support zone below price in zones_trendlines.json. Ani's doctrine: the alert times a decision, it does not make one \u2014 entries still need grade + zone, closes decide WHAT, and the entry cue is the reclaim-and-hold, never the stretch print. Evidence status, stated plainly if asked and never inflated: hypothesis-grade \u2014 the sell-side claim (test #80) stood at 13/40 forward claim-cell events as of Dec 5, and the buy-side mirror is being scored by a companion logging test registered separately.\n\nThe payload's fire object carries the three alert lines pre-formatted in `lines`, built from the fire bar's close, VWAP, stretch, zone and episode low. Verify the current price with a fresh public source before alerting. Then send ONE alert: the payload's 3 lines verbatim. If the fresh price check shows price already back within +1% of VWAP, append \" Already reclaimed.\" to line 3. Do NOT trade. Do NOT soften the action framing into a caution. Do NOT add fundamentals, valuation, or sentiment. If the payload's fire cannot be verified against a fresh price (source unreachable), report the fire with its payload values and say the live check failed \u2014 never invent a price.\n\nBREVITY OVERRIDE (Ani, Dec 11, 2026: \"your alerts are too wordy\") \u2014 this supersedes every line-count and format instruction above. MAXIMUM 2 short lines, telegraphic. Line 1: action word + ticker + price + level crossed. Line 2: your lean + the one next number that matters. No options list, no touches or provenance, no explanation, no repeated context. Example: \"Watch \u2014 <TICKER> <price>, faded below <level> resistance. Lean: wait for close, hold. Floor <level>.\" If the payload carries pre-formatted lines, compress them into this 2-line form instead of sending them verbatim.",
+ "poll_interval_secs": 30,
+ "script_timeout_secs": 120,
+ "delivery": {
+  "surface": "main"
+ },
+ "presentation_locale": "en-US",
+ "created_at_ms": 1796676027602,
+ "updated_at_ms": 1796676039321
+}

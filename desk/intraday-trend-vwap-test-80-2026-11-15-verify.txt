@@ -1,0 +1,13 @@
+Trend-label sanity (sessions carrying >= 1 touch, by month):
+QQQ: session trend labels by month {'2026-08': {'FLAT': 4, 'DOWN': 1}, '2026-09': {'FLAT': 2, 'UP': 6, 'DOWN': 1}, '2026-10': {'UP': 5, 'DOWN': 6}, '2026-11': {'DOWN': 4}}
+SPY: session trend labels by month {'2026-08': {'UP': 5}, '2026-09': {'FLAT': 5, 'UP': 5, 'DOWN': 4}, '2026-10': {'FLAT': 5, 'UP': 5, 'DOWN': 4}, '2026-11': {'DOWN': 5, 'FLAT': 2}}
+IREN: session trend labels by month {'2026-08': {'UP': 2, 'FLAT': 1, 'DOWN': 1}, '2026-09': {'DOWN': 3, 'FLAT': 4, 'UP': 8}, '2026-10': {'DOWN': 11}, '2026-11': {'DOWN': 7}}
+CRWV: session trend labels by month {'2026-08': {'FLAT': 1, 'DOWN': 2}, '2026-09': {'DOWN': 6, 'UP': 3, 'FLAT': 5}, '2026-10': {'UP': 4, 'DOWN': 5}, '2026-11': {'DOWN': 6, 'FLAT': 1}}
+NBIS: session trend labels by month {'2026-08': {'FLAT': 3, 'DOWN': 2}, '2026-09': {'DOWN': 5, 'UP': 6, 'FLAT': 2}, '2026-10': {'UP': 6, 'DOWN': 5}, '2026-11': {'DOWN': 6}}
+APLD: session trend labels by month {'2026-08': {'DOWN': 4}, '2026-09': {'DOWN': 7, 'FLAT': 2, 'UP': 3}, '2026-10': {'DOWN': 12}, '2026-11': {'DOWN': 7}}
+CIFR: session trend labels by month {'2026-08': {'DOWN': 4}, '2026-09': {'DOWN': 5, 'FLAT': 6, 'UP': 4}, '2026-10': {'DOWN': 7}, '2026-11': {'DOWN': 7}}
+WULF: session trend labels by month {'2026-08': {'DOWN': 5}, '2026-09': {'DOWN': 7, 'UP': 2, 'FLAT': 7}, '2026-10': {'DOWN': 13, 'FLAT': 1}, '2026-11': {'DOWN': 5, 'FLAT': 2, 'UP': 1}}
+CORZ: session trend labels by month {'2026-08': {'DOWN': 4}, '2026-09': {'DOWN': 11, 'FLAT': 4, 'UP': 2}, '2026-10': {'DOWN': 12, 'FLAT': 1}, '2026-11': {'DOWN': 6, 'FLAT': 2}}
+NVDA: session trend labels by month {'2026-08': {'UP': 3, 'FLAT': 2, 'DOWN': 1}, '2026-09': {'UP': 10, 'FLAT': 2, 'DOWN': 2}, '2026-10': {'UP': 5, 'FLAT': 1, 'DOWN': 5}, '2026-11': {'DOWN': 3}}
+AMD: session trend labels by month {'2026-08': {'DOWN': 5}, '2026-09': {'DOWN': 3, 'FLAT': 1, 'UP': 8}, '2026-10': {'UP': 6, 'FLAT': 2, 'DOWN': 5}, '2026-11': {'DOWN': 5, 'UP': 1}}
+MU: session trend labels by month {'2026-08': {'UP': 5, 'FLAT': 1}, '2026-09': {'UP': 9, 'FLAT': 2}, '2026-10': {'UP': 4, 'FLAT': 2, 'DOWN': 2}, '2026-11': {'DOWN': 4}}

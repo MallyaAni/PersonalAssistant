@@ -1,0 +1,2136 @@
+{
+ "part1_tracked": {
+  "pooled": {
+   "real": {
+    "events": 261,
+    "success": 117,
+    "fail": 129,
+    "none": 15,
+    "rate": 0.4482758620689655
+   },
+   "placebo": {
+    "events": 31,
+    "success": 12,
+    "fail": 18,
+    "none": 1,
+    "rate": 0.3870967741935484
+   }
+  },
+  "n_events": 292,
+  "placebo_lag_mean": 30.8,
+  "real_lag_mean": 9.4
+ },
+ "part1_daily_reference": {
+  "real": {
+   "events": 322,
+   "success": 133,
+   "fail": 163,
+   "none": 26,
+   "rate": 0.41304347826086957
+  },
+  "placebo": {
+   "events": 0,
+   "success": 0,
+   "fail": 0,
+   "none": 0,
+   "rate": null
+  }
+ },
+ "per_ticker_tracked": {
+  "IREN": {
+   "tracked": {
+    "real": {
+     "events": 16,
+     "success": 9,
+     "fail": 6,
+     "none": 1,
+     "rate": 0.5625
+    },
+    "placebo": {
+     "events": 2,
+     "success": 1,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.5
+    }
+   },
+   "daily_real_rate": 0.47368421052631576,
+   "daily_real_events": 19,
+   "tracked_stats": {
+    "placebo_offered": 1402,
+    "placebo_dropped": 409,
+    "defined": {
+     "real": 117,
+     "placebo": 494
+    },
+    "expired": {
+     "real": 20,
+     "placebo": 313
+    },
+    "gapped": {
+     "real": 73,
+     "placebo": 148
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "QQQ": {
+   "tracked": {
+    "real": {
+     "events": 6,
+     "success": 2,
+     "fail": 4,
+     "none": 0,
+     "rate": 0.3333333333333333
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.5454545454545454,
+   "daily_real_events": 11,
+   "tracked_stats": {
+    "placebo_offered": 1231,
+    "placebo_dropped": 309,
+    "defined": {
+     "real": 94,
+     "placebo": 459
+    },
+    "expired": {
+     "real": 21,
+     "placebo": 246
+    },
+    "gapped": {
+     "real": 59,
+     "placebo": 181
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "CRWV": {
+   "tracked": {
+    "real": {
+     "events": 16,
+     "success": 5,
+     "fail": 9,
+     "none": 2,
+     "rate": 0.3125
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.17647058823529413,
+   "daily_real_events": 17,
+   "tracked_stats": {
+    "placebo_offered": 862,
+    "placebo_dropped": 372,
+    "defined": {
+     "real": 87,
+     "placebo": 208
+    },
+    "expired": {
+     "real": 12,
+     "placebo": 118
+    },
+    "gapped": {
+     "real": 54,
+     "placebo": 62
+    }
+   },
+   "bars": 406,
+   "span": [
+    "2025-03-28",
+    "2026-11-06"
+   ]
+  },
+  "NBIS": {
+   "tracked": {
+    "real": {
+     "events": 5,
+     "success": 0,
+     "fail": 5,
+     "none": 0,
+     "rate": 0.0
+    },
+    "placebo": {
+     "events": 2,
+     "success": 0,
+     "fail": 2,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.0,
+   "daily_real_events": 5,
+   "tracked_stats": {
+    "placebo_offered": 1320,
+    "placebo_dropped": 521,
+    "defined": {
+     "real": 82,
+     "placebo": 490
+    },
+    "expired": {
+     "real": 19,
+     "placebo": 245
+    },
+    "gapped": {
+     "real": 49,
+     "placebo": 132
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "APLD": {
+   "tracked": {
+    "real": {
+     "events": 10,
+     "success": 6,
+     "fail": 4,
+     "none": 0,
+     "rate": 0.6
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.4166666666666667,
+   "daily_real_events": 12,
+   "tracked_stats": {
+    "placebo_offered": 1319,
+    "placebo_dropped": 730,
+    "defined": {
+     "real": 102,
+     "placebo": 410
+    },
+    "expired": {
+     "real": 20,
+     "placebo": 192
+    },
+    "gapped": {
+     "real": 69,
+     "placebo": 195
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "CIFR": {
+   "tracked": {
+    "real": {
+     "events": 21,
+     "success": 10,
+     "fail": 9,
+     "none": 2,
+     "rate": 0.47619047619047616
+    },
+    "placebo": {
+     "events": 1,
+     "success": 0,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.4642857142857143,
+   "daily_real_events": 28,
+   "tracked_stats": {
+    "placebo_offered": 1343,
+    "placebo_dropped": 409,
+    "defined": {
+     "real": 109,
+     "placebo": 480
+    },
+    "expired": {
+     "real": 21,
+     "placebo": 383
+    },
+    "gapped": {
+     "real": 65,
+     "placebo": 90
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "WULF": {
+   "tracked": {
+    "real": {
+     "events": 21,
+     "success": 15,
+     "fail": 5,
+     "none": 1,
+     "rate": 0.7142857142857143
+    },
+    "placebo": {
+     "events": 1,
+     "success": 1,
+     "fail": 0,
+     "none": 0,
+     "rate": 1.0
+    }
+   },
+   "daily_real_rate": 0.68,
+   "daily_real_events": 25,
+   "tracked_stats": {
+    "placebo_offered": 1204,
+    "placebo_dropped": 464,
+    "defined": {
+     "real": 93,
+     "placebo": 361
+    },
+    "expired": {
+     "real": 20,
+     "placebo": 224
+    },
+    "gapped": {
+     "real": 45,
+     "placebo": 40
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "CORZ": {
+   "tracked": {
+    "real": {
+     "events": 22,
+     "success": 9,
+     "fail": 12,
+     "none": 1,
+     "rate": 0.4090909090909091
+    },
+    "placebo": {
+     "events": 2,
+     "success": 0,
+     "fail": 2,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.32,
+   "daily_real_events": 25,
+   "tracked_stats": {
+    "placebo_offered": 1325,
+    "placebo_dropped": 549,
+    "defined": {
+     "real": 113,
+     "placebo": 364
+    },
+    "expired": {
+     "real": 18,
+     "placebo": 197
+    },
+    "gapped": {
+     "real": 68,
+     "placebo": 111
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "NVDA": {
+   "tracked": {
+    "real": {
+     "events": 15,
+     "success": 6,
+     "fail": 8,
+     "none": 1,
+     "rate": 0.4
+    },
+    "placebo": {
+     "events": 2,
+     "success": 0,
+     "fail": 1,
+     "none": 1,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.38095238095238093,
+   "daily_real_events": 21,
+   "tracked_stats": {
+    "placebo_offered": 1345,
+    "placebo_dropped": 338,
+    "defined": {
+     "real": 108,
+     "placebo": 430
+    },
+    "expired": {
+     "real": 18,
+     "placebo": 257
+    },
+    "gapped": {
+     "real": 65,
+     "placebo": 94
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "MSFT": {
+   "tracked": {
+    "real": {
+     "events": 9,
+     "success": 1,
+     "fail": 8,
+     "none": 0,
+     "rate": 0.1111111111111111
+    },
+    "placebo": {
+     "events": 4,
+     "success": 2,
+     "fail": 2,
+     "none": 0,
+     "rate": 0.5
+    }
+   },
+   "daily_real_rate": 0.16666666666666666,
+   "daily_real_events": 12,
+   "tracked_stats": {
+    "placebo_offered": 1384,
+    "placebo_dropped": 296,
+    "defined": {
+     "real": 99,
+     "placebo": 821
+    },
+    "expired": {
+     "real": 22,
+     "placebo": 360
+    },
+    "gapped": {
+     "real": 62,
+     "placebo": 282
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "MU": {
+   "tracked": {
+    "real": {
+     "events": 3,
+     "success": 2,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.6666666666666666
+    },
+    "placebo": {
+     "events": 1,
+     "success": 1,
+     "fail": 0,
+     "none": 0,
+     "rate": 1.0
+    }
+   },
+   "daily_real_rate": 0.5,
+   "daily_real_events": 2,
+   "tracked_stats": {
+    "placebo_offered": 1103,
+    "placebo_dropped": 360,
+    "defined": {
+     "real": 62,
+     "placebo": 562
+    },
+    "expired": {
+     "real": 17,
+     "placebo": 240
+    },
+    "gapped": {
+     "real": 34,
+     "placebo": 184
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "WDC": {
+   "tracked": {
+    "real": {
+     "events": 1,
+     "success": 0,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.0
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.2,
+   "daily_real_events": 5,
+   "tracked_stats": {
+    "placebo_offered": 1104,
+    "placebo_dropped": 386,
+    "defined": {
+     "real": 65,
+     "placebo": 542
+    },
+    "expired": {
+     "real": 16,
+     "placebo": 292
+    },
+    "gapped": {
+     "real": 38,
+     "placebo": 145
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "STX": {
+   "tracked": {
+    "real": {
+     "events": 5,
+     "success": 4,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.8
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.75,
+   "daily_real_events": 8,
+   "tracked_stats": {
+    "placebo_offered": 1108,
+    "placebo_dropped": 251,
+    "defined": {
+     "real": 70,
+     "placebo": 516
+    },
+    "expired": {
+     "real": 15,
+     "placebo": 282
+    },
+    "gapped": {
+     "real": 40,
+     "placebo": 105
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "SNDK": {
+   "tracked": {
+    "real": {
+     "events": 3,
+     "success": 1,
+     "fail": 1,
+     "none": 1,
+     "rate": 0.3333333333333333
+    },
+    "placebo": {
+     "events": 2,
+     "success": 0,
+     "fail": 2,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.0,
+   "daily_real_events": 3,
+   "tracked_stats": {
+    "placebo_offered": 875,
+    "placebo_dropped": 153,
+    "defined": {
+     "real": 61,
+     "placebo": 398
+    },
+    "expired": {
+     "real": 10,
+     "placebo": 157
+    },
+    "gapped": {
+     "real": 38,
+     "placebo": 111
+    }
+   },
+   "bars": 436,
+   "span": [
+    "2025-02-13",
+    "2026-11-06"
+   ]
+  },
+  "AMD": {
+   "tracked": {
+    "real": {
+     "events": 12,
+     "success": 9,
+     "fail": 2,
+     "none": 1,
+     "rate": 0.75
+    },
+    "placebo": {
+     "events": 3,
+     "success": 2,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.6666666666666666
+    }
+   },
+   "daily_real_rate": 0.8461538461538461,
+   "daily_real_events": 13,
+   "tracked_stats": {
+    "placebo_offered": 1163,
+    "placebo_dropped": 376,
+    "defined": {
+     "real": 87,
+     "placebo": 388
+    },
+    "expired": {
+     "real": 16,
+     "placebo": 177
+    },
+    "gapped": {
+     "real": 50,
+     "placebo": 143
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "AVGO": {
+   "tracked": {
+    "real": {
+     "events": 9,
+     "success": 4,
+     "fail": 3,
+     "none": 2,
+     "rate": 0.4444444444444444
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.5,
+   "daily_real_events": 14,
+   "tracked_stats": {
+    "placebo_offered": 1385,
+    "placebo_dropped": 755,
+    "defined": {
+     "real": 138,
+     "placebo": 440
+    },
+    "expired": {
+     "real": 20,
+     "placebo": 252
+    },
+    "gapped": {
+     "real": 101,
+     "placebo": 113
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "PLTR": {
+   "tracked": {
+    "real": {
+     "events": 16,
+     "success": 10,
+     "fail": 6,
+     "none": 0,
+     "rate": 0.625
+    },
+    "placebo": {
+     "events": 0,
+     "success": 0,
+     "fail": 0,
+     "none": 0,
+     "rate": null
+    }
+   },
+   "daily_real_rate": 0.5333333333333333,
+   "daily_real_events": 15,
+   "tracked_stats": {
+    "placebo_offered": 1384,
+    "placebo_dropped": 682,
+    "defined": {
+     "real": 120,
+     "placebo": 378
+    },
+    "expired": {
+     "real": 17,
+     "placebo": 227
+    },
+    "gapped": {
+     "real": 79,
+     "placebo": 68
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "AAPL": {
+   "tracked": {
+    "real": {
+     "events": 1,
+     "success": 1,
+     "fail": 0,
+     "none": 0,
+     "rate": 1.0
+    },
+    "placebo": {
+     "events": 1,
+     "success": 0,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.5714285714285714,
+   "daily_real_events": 7,
+   "tracked_stats": {
+    "placebo_offered": 1187,
+    "placebo_dropped": 524,
+    "defined": {
+     "real": 65,
+     "placebo": 452
+    },
+    "expired": {
+     "real": 16,
+     "placebo": 145
+    },
+    "gapped": {
+     "real": 42,
+     "placebo": 155
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "ETN": {
+   "tracked": {
+    "real": {
+     "events": 25,
+     "success": 8,
+     "fail": 15,
+     "none": 2,
+     "rate": 0.32
+    },
+    "placebo": {
+     "events": 4,
+     "success": 2,
+     "fail": 2,
+     "none": 0,
+     "rate": 0.5
+    }
+   },
+   "daily_real_rate": 0.37037037037037035,
+   "daily_real_events": 27,
+   "tracked_stats": {
+    "placebo_offered": 1294,
+    "placebo_dropped": 579,
+    "defined": {
+     "real": 121,
+     "placebo": 295
+    },
+    "expired": {
+     "real": 14,
+     "placebo": 187
+    },
+    "gapped": {
+     "real": 70,
+     "placebo": 51
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "CRDO": {
+   "tracked": {
+    "real": {
+     "events": 6,
+     "success": 2,
+     "fail": 3,
+     "none": 1,
+     "rate": 0.3333333333333333
+    },
+    "placebo": {
+     "events": 1,
+     "success": 0,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.1111111111111111,
+   "daily_real_events": 9,
+   "tracked_stats": {
+    "placebo_offered": 1339,
+    "placebo_dropped": 526,
+    "defined": {
+     "real": 115,
+     "placebo": 520
+    },
+    "expired": {
+     "real": 18,
+     "placebo": 296
+    },
+    "gapped": {
+     "real": 79,
+     "placebo": 136
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "COHR": {
+   "tracked": {
+    "real": {
+     "events": 4,
+     "success": 2,
+     "fail": 2,
+     "none": 0,
+     "rate": 0.5
+    },
+    "placebo": {
+     "events": 1,
+     "success": 1,
+     "fail": 0,
+     "none": 0,
+     "rate": 1.0
+    }
+   },
+   "daily_real_rate": 0.5,
+   "daily_real_events": 4,
+   "tracked_stats": {
+    "placebo_offered": 1136,
+    "placebo_dropped": 756,
+    "defined": {
+     "real": 90,
+     "placebo": 334
+    },
+    "expired": {
+     "real": 17,
+     "placebo": 162
+    },
+    "gapped": {
+     "real": 59,
+     "placebo": 77
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "ANET": {
+   "tracked": {
+    "real": {
+     "events": 12,
+     "success": 3,
+     "fail": 9,
+     "none": 0,
+     "rate": 0.25
+    },
+    "placebo": {
+     "events": 3,
+     "success": 2,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.6666666666666666
+    }
+   },
+   "daily_real_rate": 0.21428571428571427,
+   "daily_real_events": 14,
+   "tracked_stats": {
+    "placebo_offered": 1297,
+    "placebo_dropped": 436,
+    "defined": {
+     "real": 102,
+     "placebo": 460
+    },
+    "expired": {
+     "real": 17,
+     "placebo": 203
+    },
+    "gapped": {
+     "real": 64,
+     "placebo": 134
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  },
+  "CLS": {
+   "tracked": {
+    "real": {
+     "events": 23,
+     "success": 8,
+     "fail": 15,
+     "none": 0,
+     "rate": 0.34782608695652173
+    },
+    "placebo": {
+     "events": 1,
+     "success": 0,
+     "fail": 1,
+     "none": 0,
+     "rate": 0.0
+    }
+   },
+   "daily_real_rate": 0.3076923076923077,
+   "daily_real_events": 26,
+   "tracked_stats": {
+    "placebo_offered": 1299,
+    "placebo_dropped": 659,
+    "defined": {
+     "real": 123,
+     "placebo": 384
+    },
+    "expired": {
+     "real": 17,
+     "placebo": 251
+    },
+    "gapped": {
+     "real": 74,
+     "placebo": 68
+    }
+   },
+   "bars": 499,
+   "span": [
+    "2024-11-11",
+    "2026-11-06"
+   ]
+  }
+ },
+ "age": {
+  "trailing252": {
+   "real": {
+    "<3mo": {
+     "events": 147,
+     "success": 61,
+     "rate": 0.41496598639455784
+    },
+    "3-12mo": {
+     "events": 114,
+     "success": 56,
+     "rate": 0.49122807017543857
+    },
+    ">12mo": {
+     "events": 0,
+     "success": 0,
+     "rate": null
+    }
+   },
+   "placebo": {
+    "<3mo": {
+     "events": 21,
+     "success": 9,
+     "rate": 0.42857142857142855
+    },
+    "3-12mo": {
+     "events": 10,
+     "success": 3,
+     "rate": 0.3
+    },
+    ">12mo": {
+     "events": 0,
+     "success": 0,
+     "rate": null
+    }
+   }
+  },
+  "expanding": {
+   "real": {
+    "<3mo": {
+     "events": 156,
+     "success": 65,
+     "rate": 0.4166666666666667
+    },
+    "3-12mo": {
+     "events": 144,
+     "success": 74,
+     "rate": 0.5138888888888888
+    },
+    ">12mo": {
+     "events": 12,
+     "success": 7,
+     "rate": 0.5833333333333334
+    }
+   },
+   "placebo": {
+    "<3mo": {
+     "events": 21,
+     "success": 10,
+     "rate": 0.47619047619047616
+    },
+    "3-12mo": {
+     "events": 10,
+     "success": 3,
+     "rate": 0.3
+    },
+    ">12mo": {
+     "events": 0,
+     "success": 0,
+     "rate": null
+    }
+   }
+  },
+  "expanding_pooled": {
+   "real": {
+    "events": 312,
+    "success": 146,
+    "fail": 148,
+    "none": 18,
+    "rate": 0.46794871794871795
+   },
+   "placebo": {
+    "events": 31,
+    "success": 13,
+    "fail": 17,
+    "none": 1,
+    "rate": 0.41935483870967744
+   }
+  }
+ },
+ "sensitivity": {
+  "cluster_0.35": {
+   "real": {
+    "events": 168,
+    "success": 62,
+    "fail": 97,
+    "none": 9,
+    "rate": 0.36904761904761907
+   },
+   "placebo": {
+    "events": 23,
+    "success": 12,
+    "fail": 10,
+    "none": 1,
+    "rate": 0.5217391304347826
+   }
+  },
+  "cluster_0.75": {
+   "real": {
+    "events": 367,
+    "success": 171,
+    "fail": 158,
+    "none": 38,
+    "rate": 0.4659400544959128
+   },
+   "placebo": {
+    "events": 18,
+    "success": 9,
+    "fail": 8,
+    "none": 1,
+    "rate": 0.5
+   }
+  },
+  "fractal_3": {
+   "real": {
+    "events": 416,
+    "success": 173,
+    "fail": 211,
+    "none": 32,
+    "rate": 0.41586538461538464
+   },
+   "placebo": {
+    "events": 32,
+    "success": 15,
+    "fail": 14,
+    "none": 3,
+    "rate": 0.46875
+   }
+  },
+  "fractal_8": {
+   "real": {
+    "events": 133,
+    "success": 56,
+    "fail": 68,
+    "none": 9,
+    "rate": 0.42105263157894735
+   },
+   "placebo": {
+    "events": 21,
+    "success": 11,
+    "fail": 9,
+    "none": 1,
+    "rate": 0.5238095238095238
+   }
+  }
+ },
+ "part2a": {
+  "IREN": {
+   "as_of": "2026-11-06",
+   "last_close": 21.64,
+   "atr": 2.84,
+   "provisional_pivots": {
+    "highs": [],
+    "lows": [
+     [
+      "2026-11-05",
+      17.16
+     ]
+    ]
+   },
+   "confirmed_support": [],
+   "confirmed_resistance": [
+    {
+     "lo": 28.88,
+     "hi": 28.88,
+     "touches": 1,
+     "last_touch": "2026-10-28"
+    },
+    {
+     "lo": 42.24,
+     "hi": 43.72,
+     "touches": 3,
+     "last_touch": "2026-08-04"
+    },
+    {
+     "lo": 45.35,
+     "hi": 45.54,
+     "touches": 2,
+     "last_touch": "2026-07-09"
+    }
+   ],
+   "with_provisional_support": [
+    {
+     "lo": 17.16,
+     "hi": 17.16,
+     "touches": 1,
+     "last_touch": "2026-11-05"
+    }
+   ],
+   "with_provisional_resistance": [
+    {
+     "lo": 28.88,
+     "hi": 28.88,
+     "touches": 1,
+     "last_touch": "2026-10-28"
+    },
+    {
+     "lo": 42.24,
+     "hi": 43.72,
+     "touches": 3,
+     "last_touch": "2026-08-04"
+    },
+    {
+     "lo": 45.35,
+     "hi": 45.54,
+     "touches": 2,
+     "last_touch": "2026-07-09"
+    }
+   ]
+  },
+  "QQQ": {
+   "as_of": "2026-11-06",
+   "last_close": 656.1,
+   "atr": 16.61,
+   "provisional_pivots": {
+    "highs": [],
+    "lows": [
+     [
+      "2026-11-05",
+      647.05
+     ]
+    ]
+   },
+   "confirmed_support": [
+    {
+     "lo": 610.15,
+     "hi": 610.15,
+     "touches": 1,
+     "last_touch": "2026-01-02"
+    },
+    {
+     "lo": 593.34,
+     "hi": 607.05,
+     "touches": 4,
+     "last_touch": "2026-02-17"
+    },
+    {
+     "lo": 591.33,
+     "hi": 591.33,
+     "touches": 1,
+     "last_touch": "2026-03-09"
+    }
+   ],
+   "confirmed_resistance": [
+    {
+     "lo": 721.89,
+     "hi": 728.54,
+     "touches": 4,
+     "last_touch": "2026-09-08"
+    },
+    {
+     "lo": 734.58,
+     "hi": 737.62,
+     "touches": 2,
+     "last_touch": "2026-08-17"
+    },
+    {
+     "lo": 745.45,
+     "hi": 748.65,
+     "touches": 3,
+     "last_touch": "2026-09-22"
+    }
+   ],
+   "with_provisional_support": [
+    {
+     "lo": 647.05,
+     "hi": 647.05,
+     "touches": 1,
+     "last_touch": "2026-11-05"
+    },
+    {
+     "lo": 610.15,
+     "hi": 610.15,
+     "touches": 1,
+     "last_touch": "2026-01-02"
+    },
+    {
+     "lo": 593.34,
+     "hi": 607.05,
+     "touches": 4,
+     "last_touch": "2026-02-17"
+    }
+   ],
+   "with_provisional_resistance": [
+    {
+     "lo": 721.89,
+     "hi": 728.54,
+     "touches": 4,
+     "last_touch": "2026-09-08"
+    },
+    {
+     "lo": 734.58,
+     "hi": 737.62,
+     "touches": 2,
+     "last_touch": "2026-08-17"
+    },
+    {
+     "lo": 745.45,
+     "hi": 748.65,
+     "touches": 3,
+     "last_touch": "2026-09-22"
+    }
+   ]
+  }
+ },
+ "part2b": {
+  "IREN": {
+   "levels": [
+    17.16,
+    15.23,
+    23.34,
+    24.5,
+    27.59,
+    30.68
+   ],
+   "windows": {
+    "1y": {
+     "bars": 250,
+     "span": [
+      "2025-11-10",
+      "2026-11-06"
+     ],
+     "atr": 2.84,
+     "n_clusters": 20,
+     "support_kept": [],
+     "resistance_kept": [
+      {
+       "lo": 28.88,
+       "hi": 28.88,
+       "touches": 1,
+       "last_touch": "2026-10-28"
+      },
+      {
+       "lo": 42.24,
+       "hi": 43.72,
+       "touches": 3,
+       "last_touch": "2026-08-04"
+      },
+      {
+       "lo": 45.35,
+       "hi": 45.54,
+       "touches": 2,
+       "last_touch": "2026-07-09"
+      }
+     ],
+     "scores": {
+      "17.16": {
+       "status": "absent",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 11.72,
+       "distance_atr": 4.13,
+       "touches": 1
+      },
+      "15.23": {
+       "status": "absent",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 13.65,
+       "distance_atr": 4.81,
+       "touches": 1
+      },
+      "23.34": {
+       "status": "absent",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 5.54,
+       "distance_atr": 1.95,
+       "touches": 1
+      },
+      "24.5": {
+       "status": "absent",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 4.38,
+       "distance_atr": 1.54,
+       "touches": 1
+      },
+      "27.59": {
+       "status": "near",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 1.29,
+       "distance_atr": 0.45,
+       "touches": 1
+      },
+      "30.68": {
+       "status": "near",
+       "nearest_band": [
+        30.76,
+        30.76
+       ],
+       "distance": 0.08,
+       "distance_atr": 0.03,
+       "touches": 1
+      }
+     }
+    },
+    "2y": {
+     "bars": 499,
+     "span": [
+      "2024-11-11",
+      "2026-11-06"
+     ],
+     "atr": 2.84,
+     "n_clusters": 32,
+     "support_kept": [
+      {
+       "lo": 17.22,
+       "hi": 17.22,
+       "touches": 1,
+       "last_touch": "2025-08-20"
+      },
+      {
+       "lo": 14.72,
+       "hi": 14.72,
+       "touches": 1,
+       "last_touch": "2025-08-01"
+      },
+      {
+       "lo": 8.28,
+       "hi": 9.97,
+       "touches": 6,
+       "last_touch": "2025-06-17"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 28.88,
+       "hi": 28.88,
+       "touches": 1,
+       "last_touch": "2026-10-28"
+      },
+      {
+       "lo": 42.24,
+       "hi": 43.72,
+       "touches": 3,
+       "last_touch": "2026-08-04"
+      },
+      {
+       "lo": 45.35,
+       "hi": 45.54,
+       "touches": 2,
+       "last_touch": "2026-07-09"
+      }
+     ],
+     "scores": {
+      "17.16": {
+       "status": "near",
+       "nearest_band": [
+        17.22,
+        17.22
+       ],
+       "distance": 0.06,
+       "distance_atr": 0.02,
+       "touches": 1
+      },
+      "15.23": {
+       "status": "near",
+       "nearest_band": [
+        14.72,
+        14.72
+       ],
+       "distance": 0.51,
+       "distance_atr": 0.18,
+       "touches": 1
+      },
+      "23.34": {
+       "status": "absent",
+       "nearest_band": [
+        21.54,
+        21.54
+       ],
+       "distance": 1.8,
+       "distance_atr": 0.63,
+       "touches": 1
+      },
+      "24.5": {
+       "status": "absent",
+       "nearest_band": [
+        21.54,
+        21.54
+       ],
+       "distance": 2.96,
+       "distance_atr": 1.04,
+       "touches": 1
+      },
+      "27.59": {
+       "status": "near",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 1.29,
+       "distance_atr": 0.45,
+       "touches": 1
+      },
+      "30.68": {
+       "status": "near",
+       "nearest_band": [
+        30.76,
+        30.76
+       ],
+       "distance": 0.08,
+       "distance_atr": 0.03,
+       "touches": 1
+      }
+     }
+    },
+    "full_daily": {
+     "bars": 1248,
+     "span": [
+      "2021-11-17",
+      "2026-11-06"
+     ],
+     "atr": 2.84,
+     "n_clusters": 40,
+     "support_kept": [
+      {
+       "lo": 17.22,
+       "hi": 17.22,
+       "touches": 1,
+       "last_touch": "2025-08-20"
+      },
+      {
+       "lo": 14.72,
+       "hi": 14.72,
+       "touches": 1,
+       "last_touch": "2025-08-01"
+      },
+      {
+       "lo": 11.21,
+       "hi": 13.56,
+       "touches": 5,
+       "last_touch": "2024-06-28"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 28.88,
+       "hi": 28.88,
+       "touches": 1,
+       "last_touch": "2026-10-28"
+      },
+      {
+       "lo": 42.24,
+       "hi": 43.72,
+       "touches": 3,
+       "last_touch": "2026-08-04"
+      },
+      {
+       "lo": 45.35,
+       "hi": 45.54,
+       "touches": 2,
+       "last_touch": "2026-07-09"
+      }
+     ],
+     "scores": {
+      "17.16": {
+       "status": "near",
+       "nearest_band": [
+        17.22,
+        17.22
+       ],
+       "distance": 0.06,
+       "distance_atr": 0.02,
+       "touches": 1
+      },
+      "15.23": {
+       "status": "zone",
+       "nearest_band": [
+        14.95,
+        16.09
+       ],
+       "distance": 0.0,
+       "distance_atr": 0.0,
+       "touches": 6
+      },
+      "23.34": {
+       "status": "absent",
+       "nearest_band": [
+        21.54,
+        21.54
+       ],
+       "distance": 1.8,
+       "distance_atr": 0.63,
+       "touches": 1
+      },
+      "24.5": {
+       "status": "absent",
+       "nearest_band": [
+        21.54,
+        21.54
+       ],
+       "distance": 2.96,
+       "distance_atr": 1.04,
+       "touches": 1
+      },
+      "27.59": {
+       "status": "near",
+       "nearest_band": [
+        28.88,
+        28.88
+       ],
+       "distance": 1.29,
+       "distance_atr": 0.45,
+       "touches": 1
+      },
+      "30.68": {
+       "status": "near",
+       "nearest_band": [
+        30.76,
+        30.76
+       ],
+       "distance": 0.08,
+       "distance_atr": 0.03,
+       "touches": 1
+      }
+     }
+    },
+    "weekly_full": {
+     "bars": 260,
+     "span": [
+      "2021-11-19",
+      "2026-11-06"
+     ],
+     "atr_weekly": 7.08,
+     "n_clusters": 10,
+     "support_kept": [
+      {
+       "lo": 5.12,
+       "hi": 8.55,
+       "touches": 3,
+       "last_touch": "2025-04-11"
+      },
+      {
+       "lo": 1.02,
+       "hi": 4.15,
+       "touches": 6,
+       "last_touch": "2024-05-03"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 49.37,
+       "hi": 49.37,
+       "touches": 1,
+       "last_touch": "2026-09-25"
+      },
+      {
+       "lo": 63.59,
+       "hi": 63.59,
+       "touches": 1,
+       "last_touch": "2026-01-30"
+      },
+      {
+       "lo": 70.71,
+       "hi": 70.71,
+       "touches": 1,
+       "last_touch": "2026-06-05"
+      }
+     ],
+     "scores": {
+      "17.16": {
+       "status": "zone",
+       "nearest_band": [
+        15.75,
+        17.97
+       ],
+       "distance": 0.0,
+       "distance_atr": 0.0,
+       "touches": 3
+      },
+      "15.23": {
+       "status": "near",
+       "nearest_band": [
+        15.75,
+        17.97
+       ],
+       "distance": 0.52,
+       "distance_atr": 0.07,
+       "touches": 3
+      },
+      "23.34": {
+       "status": "absent",
+       "nearest_band": [
+        15.75,
+        17.97
+       ],
+       "distance": 5.37,
+       "distance_atr": 0.76,
+       "touches": 3
+      },
+      "24.5": {
+       "status": "absent",
+       "nearest_band": [
+        28.93,
+        28.93
+       ],
+       "distance": 4.43,
+       "distance_atr": 0.63,
+       "touches": 1
+      },
+      "27.59": {
+       "status": "near",
+       "nearest_band": [
+        28.93,
+        28.93
+       ],
+       "distance": 1.34,
+       "distance_atr": 0.19,
+       "touches": 1
+      },
+      "30.68": {
+       "status": "near",
+       "nearest_band": [
+        30.76,
+        33.34
+       ],
+       "distance": 0.08,
+       "distance_atr": 0.01,
+       "touches": 2
+      }
+     }
+    }
+   }
+  },
+  "QQQ": {
+   "levels": [
+    608,
+    647.05,
+    658.21,
+    662.41
+   ],
+   "windows": {
+    "1y": {
+     "bars": 250,
+     "span": [
+      "2025-11-10",
+      "2026-11-06"
+     ],
+     "atr": 16.61,
+     "n_clusters": 15,
+     "support_kept": [
+      {
+       "lo": 610.15,
+       "hi": 610.15,
+       "touches": 1,
+       "last_touch": "2026-01-02"
+      },
+      {
+       "lo": 593.34,
+       "hi": 607.05,
+       "touches": 4,
+       "last_touch": "2026-02-17"
+      },
+      {
+       "lo": 591.33,
+       "hi": 591.33,
+       "touches": 1,
+       "last_touch": "2026-03-09"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 721.89,
+       "hi": 728.54,
+       "touches": 4,
+       "last_touch": "2026-09-08"
+      },
+      {
+       "lo": 734.58,
+       "hi": 737.62,
+       "touches": 2,
+       "last_touch": "2026-08-17"
+      },
+      {
+       "lo": 745.45,
+       "hi": 748.65,
+       "touches": 3,
+       "last_touch": "2026-09-22"
+      }
+     ],
+     "scores": {
+      "608": {
+       "status": "near",
+       "nearest_band": [
+        593.34,
+        607.05
+       ],
+       "distance": 0.95,
+       "distance_atr": 0.06,
+       "touches": 4
+      },
+      "647.05": {
+       "status": "absent",
+       "nearest_band": [
+        625.52,
+        636.6
+       ],
+       "distance": 10.45,
+       "distance_atr": 0.63,
+       "touches": 4
+      },
+      "658.21": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 2.93,
+       "distance_atr": 0.18,
+       "touches": 1
+      },
+      "662.41": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 1.27,
+       "distance_atr": 0.08,
+       "touches": 1
+      }
+     }
+    },
+    "2y": {
+     "bars": 499,
+     "span": [
+      "2024-11-11",
+      "2026-11-06"
+     ],
+     "atr": 16.61,
+     "n_clusters": 27,
+     "support_kept": [
+      {
+       "lo": 610.15,
+       "hi": 610.15,
+       "touches": 1,
+       "last_touch": "2026-01-02"
+      },
+      {
+       "lo": 600.28,
+       "hi": 607.05,
+       "touches": 2,
+       "last_touch": "2026-01-20"
+      },
+      {
+       "lo": 580.74,
+       "hi": 594.76,
+       "touches": 6,
+       "last_touch": "2026-03-09"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 721.89,
+       "hi": 728.54,
+       "touches": 4,
+       "last_touch": "2026-09-08"
+      },
+      {
+       "lo": 734.58,
+       "hi": 737.62,
+       "touches": 2,
+       "last_touch": "2026-08-17"
+      },
+      {
+       "lo": 745.45,
+       "hi": 748.65,
+       "touches": 3,
+       "last_touch": "2026-09-22"
+      }
+     ],
+     "scores": {
+      "608": {
+       "status": "near",
+       "nearest_band": [
+        600.28,
+        607.05
+       ],
+       "distance": 0.95,
+       "distance_atr": 0.06,
+       "touches": 2
+      },
+      "647.05": {
+       "status": "absent",
+       "nearest_band": [
+        629.21,
+        637.01
+       ],
+       "distance": 10.04,
+       "distance_atr": 0.6,
+       "touches": 4
+      },
+      "658.21": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 2.93,
+       "distance_atr": 0.18,
+       "touches": 1
+      },
+      "662.41": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 1.27,
+       "distance_atr": 0.08,
+       "touches": 1
+      }
+     }
+    },
+    "full_daily": {
+     "bars": 1253,
+     "span": [
+      "2021-11-10",
+      "2026-11-06"
+     ],
+     "atr": 16.61,
+     "n_clusters": 57,
+     "support_kept": [
+      {
+       "lo": 610.15,
+       "hi": 610.15,
+       "touches": 1,
+       "last_touch": "2026-01-02"
+      },
+      {
+       "lo": 600.28,
+       "hi": 607.05,
+       "touches": 2,
+       "last_touch": "2026-01-20"
+      },
+      {
+       "lo": 580.74,
+       "hi": 594.76,
+       "touches": 6,
+       "last_touch": "2026-03-09"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 721.89,
+       "hi": 728.54,
+       "touches": 4,
+       "last_touch": "2026-09-08"
+      },
+      {
+       "lo": 734.58,
+       "hi": 737.62,
+       "touches": 2,
+       "last_touch": "2026-08-17"
+      },
+      {
+       "lo": 745.45,
+       "hi": 748.65,
+       "touches": 3,
+       "last_touch": "2026-09-22"
+      }
+     ],
+     "scores": {
+      "608": {
+       "status": "near",
+       "nearest_band": [
+        600.28,
+        607.05
+       ],
+       "distance": 0.95,
+       "distance_atr": 0.06,
+       "touches": 2
+      },
+      "647.05": {
+       "status": "absent",
+       "nearest_band": [
+        629.21,
+        637.01
+       ],
+       "distance": 10.04,
+       "distance_atr": 0.6,
+       "touches": 4
+      },
+      "658.21": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 2.93,
+       "distance_atr": 0.18,
+       "touches": 1
+      },
+      "662.41": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 1.27,
+       "distance_atr": 0.08,
+       "touches": 1
+      }
+     }
+    },
+    "weekly_full": {
+     "bars": 261,
+     "span": [
+      "2021-11-12",
+      "2026-11-06"
+     ],
+     "atr_weekly": 28.6,
+     "n_clusters": 21,
+     "support_kept": [
+      {
+       "lo": 580.74,
+       "hi": 580.74,
+       "touches": 1,
+       "last_touch": "2025-11-21"
+      },
+      {
+       "lo": 555.6,
+       "hi": 555.6,
+       "touches": 1,
+       "last_touch": "2026-04-02"
+      },
+      {
+       "lo": 499.7,
+       "hi": 499.7,
+       "touches": 1,
+       "last_touch": "2025-01-17"
+      }
+     ],
+     "resistance_kept": [
+      {
+       "lo": 748.65,
+       "hi": 748.65,
+       "touches": 1,
+       "last_touch": "2026-06-05"
+      }
+     ],
+     "scores": {
+      "608": {
+       "status": "absent",
+       "nearest_band": [
+        580.74,
+        580.74
+       ],
+       "distance": 27.26,
+       "distance_atr": 0.95,
+       "touches": 1
+      },
+      "647.05": {
+       "status": "near",
+       "nearest_band": [
+        636.6,
+        637.01
+       ],
+       "distance": 10.04,
+       "distance_atr": 0.35,
+       "touches": 2
+      },
+      "658.21": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 2.93,
+       "distance_atr": 0.1,
+       "touches": 1
+      },
+      "662.41": {
+       "status": "near",
+       "nearest_band": [
+        661.14,
+        661.14
+       ],
+       "distance": 1.27,
+       "distance_atr": 0.04,
+       "touches": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "part2c": {
+  "IREN": {
+   "as_of": "2026-11-06",
+   "sessions": 120,
+   "atr": 2.84,
+   "last_close": 21.64,
+   "congestion_bands": [
+    {
+     "lo": 39.34,
+     "hi": 42.18,
+     "closes_inside": 26,
+     "share_pct": 21.7
+    },
+    {
+     "lo": 42.89,
+     "hi": 45.73,
+     "closes_inside": 14,
+     "share_pct": 11.7
+    }
+   ]
+  },
+  "QQQ": {
+   "as_of": "2026-11-06",
+   "sessions": 120,
+   "atr": 16.61,
+   "last_close": 656.1,
+   "congestion_bands": [
+    {
+     "lo": 709.35,
+     "hi": 725.97,
+     "closes_inside": 52,
+     "share_pct": 43.3
+    },
+    {
+     "lo": 734.27,
+     "hi": 750.89,
+     "closes_inside": 23,
+     "share_pct": 19.2
+    }
+   ]
+  }
+ }
+}

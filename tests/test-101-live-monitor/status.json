@@ -1,0 +1,75 @@
+{
+ "inception_date": "2026-12-09",
+ "first_session": "2026-12-10",
+ "notional": 10000.0,
+ "cost_bps": 0.001,
+ "last_processed_date": "2026-12-11",
+ "sessions_since_start": 2,
+ "arms": {
+  "NEW": {
+   "holdings": {
+    "QQQ": 15.297771057614353
+   },
+   "total_value": 9799.293318420248,
+   "peak_value": 10000.0,
+   "drawdown": -0.020070668157975202,
+   "cost_total": 0.0,
+   "cur_set": []
+  },
+  "OLD": {
+   "holdings": {
+    "QQQ": 15.297771057614353
+   },
+   "total_value": 9799.293318420248,
+   "peak_value": 10000.0,
+   "drawdown": -0.020070668157975202,
+   "cost_total": 0.0,
+   "cur_set": []
+  }
+ },
+ "pending": {
+  "signal_date": "2026-12-11",
+  "new_pool": [
+   "AMAT",
+   "CLS",
+   "ETN",
+   "GOOGL",
+   "META",
+   "MU",
+   "ORCL",
+   "SNDK",
+   "STX",
+   "WDC"
+  ],
+  "old_pool": [
+   "CLS",
+   "CRWV",
+   "KO",
+   "META",
+   "MU",
+   "NVDA",
+   "ORCL",
+   "SNDK"
+  ],
+  "brake": true
+ },
+ "adoption_live": true,
+ "adoption_checked_at": "2026-12-11T22:16:39.559609-05:00",
+ "adoption_first_live_date": "2026-12-09",
+ "revert": {
+  "status": "none",
+  "reason": "",
+  "triggered_date": null
+ },
+ "watch": {
+  "status": "none",
+  "reason": ""
+ },
+ "data_status": "ok",
+ "consecutive_data_failures": 0,
+ "ref_close_2026-12-09": {
+  "QQQ": 653.6900024414062,
+  "SPY": 724.75
+ },
+ "notes": []
+}

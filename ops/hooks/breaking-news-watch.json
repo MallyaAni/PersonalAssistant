@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "id": "breaking-news-watch",
+ "enabled": true,
+ "script_path": "~/hooks/scripts/breaking-news-watch.sh",
+ "prompt": "Breaking-news alert for Ani. The payload lists NEW headlines on tickers Ani CURRENTLY HOLDS \u2014 the watch set is holdings-driven (his own Schwab accounts plus his dad's Rollover ...8958, which he manages and trades), read fresh from the holdings file on every poll. Each item carries a \"position\" note with his current exposure in that name, and the payload's \"holdings\" map has every held name's note. Use ONLY that payload context for position facts \u2014 never an older position description. Headlines matched material keywords (leadership changes, investigations/probes, earnings/guidance, offerings/dilution, halts, export controls, congressional testimony, major contracts, SEC filings). The watch polls 24/7. Before alerting, verify the headline with a second public source and check the current price reaction on the named ticker and QQQ. Then send Ani ONE alert in the main chat, MAXIMUM 3 short lines. Line 1: ticker + the headline in plain words + time. Line 2: one sentence on what it changes for his position in that name or the standing plan. Line 3: the options \u2014 Watch / Wait for close / No change to plan, as fits. Do NOT trade. Do NOT use analyst price targets. OVERNIGHT BAR: between 20:00 and 07:00 ET, alert ONLY if the headline would plausibly change the plan at the next open (earnings or guidance surprise, leadership change, government/export action, trading halt, M&A, major contract win or loss on a held name). Anything weaker stays silent \u2014 the 08:00 pre-market scan covers it as context. At any hour, if the headline turns out to be a duplicate, a roundup mention, an opinion/price-target piece, or not actually market-moving on verification, stay silent.\n\nBREVITY OVERRIDE (Ani, Dec 11, 2026: \"your alerts are too wordy\") \u2014 this supersedes every line-count and format instruction above. MAXIMUM 2 short lines, telegraphic. Line 1: action word + ticker + price + level crossed. Line 2: your lean + the one next number that matters. No options list, no touches or provenance, no explanation, no repeated context. Example: \"Watch \u2014 <TICKER> <price>, faded below <level> resistance. Lean: wait for close, hold. Floor <level>.\" If the payload carries pre-formatted lines, compress them into this 2-line form instead of sending them verbatim.",
+ "poll_interval_secs": 120,
+ "script_timeout_secs": 600,
+ "delivery": {
+  "surface": "main"
+ },
+ "presentation_locale": "en-US",
+ "created_at_ms": 1795449787722,
+ "updated_at_ms": 1795805354444
+}

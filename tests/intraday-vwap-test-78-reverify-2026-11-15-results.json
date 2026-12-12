@@ -1,0 +1,183 @@
+{
+  "reverify_of": 78,
+  "run_date": "2026-11-15",
+  "coverage": {
+    "QQQ": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "SPY": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "IREN": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "CRWV": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "NBIS": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "APLD": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "CIFR": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "WULF": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "CORZ": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "NVDA": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "AMD": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    },
+    "MU": {
+      "sessions": 60,
+      "first": "2026-08-21",
+      "last": "2026-11-13"
+    }
+  },
+  "events_mine": 509,
+  "events_ref78": 512,
+  "events_compared": 509,
+  "exact_matches": 503,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "key": [
+        "AMD",
+        "2026-08-31",
+        "PDL"
+      ],
+      "kind": "field_mismatch",
+      "problems": [
+        "touch_time mine=09:30 ref78=12:00"
+      ]
+    },
+    {
+      "key": [
+        "AMD",
+        "2026-10-16",
+        "PDL"
+      ],
+      "kind": "field_mismatch",
+      "problems": [
+        "vwap mine=541.7612 ref78=540.9324 rel=0.00153"
+      ]
+    },
+    {
+      "key": [
+        "AMD",
+        "2026-10-21",
+        "PDH"
+      ],
+      "kind": "only_in_78"
+    },
+    {
+      "key": [
+        "AMD",
+        "2026-10-28",
+        "EMA21"
+      ],
+      "kind": "field_mismatch",
+      "problems": [
+        "vwap mine=566.4716 ref78=564.7612 rel=0.00303"
+      ]
+    },
+    {
+      "key": [
+        "AMD",
+        "2026-11-11",
+        "PDH"
+      ],
+      "kind": "only_in_78"
+    },
+    {
+      "key": [
+        "NVDA",
+        "2026-09-04",
+        "PDH"
+      ],
+      "kind": "only_in_78"
+    },
+    {
+      "key": [
+        "NVDA",
+        "2026-09-29",
+        "PDL"
+      ],
+      "kind": "field_mismatch",
+      "problems": [
+        "vwap mine=230.1942 ref78=229.2743 rel=0.00401"
+      ]
+    },
+    {
+      "key": [
+        "NVDA",
+        "2026-10-19",
+        "PDH"
+      ],
+      "kind": "field_mismatch",
+      "problems": [
+        "vwap mine=216.8161 ref78=217.1564 rel=0.00157"
+      ]
+    },
+    {
+      "key": [
+        "WULF",
+        "2026-08-21",
+        "PDL"
+      ],
+      "kind": "field_mismatch",
+      "problems": [
+        "vwap mine=16.5861 ref78=16.6246 rel=0.00232"
+      ]
+    }
+  ],
+  "max_level_abs_diff": 4.999028611507583e-05,
+  "max_vwap_rel_diff": 0.0040120742732630225,
+  "headline_mine": {
+    "unconditional_hold_rate": 0.550098231827112,
+    "above": {
+      "n": 268,
+      "hold_rate": 0.5335820895522388
+    },
+    "below": {
+      "n": 241,
+      "hold_rate": 0.5684647302904564
+    },
+    "at_n": 0,
+    "unknown_n": 0
+  },
+  "headline_ref78": {
+    "unconditional": 0.5508,
+    "above": 0.537,
+    "below": 0.5661
+  }
+}

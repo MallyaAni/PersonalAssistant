@@ -1,0 +1,1532 @@
+{
+ "generated_at": "2026-11-10T17:58:47.202839-05:00",
+ "source": "Completed grades \u2014 C5-EQ (5 analysts incl. DeepSeek-read sentiment, equal weights, veto); panels via h3-paper-trading build_panels + DeepSeek tone layer (tone_layer_deepseek/); paper block from the H3 benchmark track ledger (frozen no-sentiment engine)",
+ "grades_engine": "C5-EQ completed (DeepSeek tone)",
+ "tone_stale": false,
+ "tone_updated_at": "2026-11-10T17:58:37-05:00",
+ "tone_status": "ok",
+ "latest_close": "2026-11-10",
+ "last_reset": "2026-10-27",
+ "next_reset_projected": "2026-11-24",
+ "reset_anchor": "2022-10-03",
+ "reset_every_sessions": 20,
+ "display": "Lead with ACTION + SIZE per name; the grade letter and conviction are the reason behind the action, not the headline. Actions are as of the last reset \u2014 grades drive action ONLY at resets. The per-name action comes from the GRADE itself: A + not held = Buy, A + held = Hold, below A + held = Sell, below A + not held = Wait. A Buy signal stands even when the paper sleeve is occupied. Sizes are in SHARES or % OF THE ACCOUNT, never dollars. Each Buy shows the size it would carry IF taken alone as the sleeve's single position (20% of account); the Buys are alternatives, not additive. No size is shown as decided for real holdings (IREN/QQQ); action+size applies to the paper trade, where sizes are defined. Predicted forward risk (vol and drawdown probability, as of the last reset) sits under action + size as supporting detail; it never changes an action or a size.",
+ "buy_sizes_note": "Each Buy shows the size it would carry IF taken alone as the sleeve's single position: 20% of the account. These Buys are ALTERNATIVES, not additive \u2014 taking all of them would not mean 100% of the account; the sleeve holds one position at 20%. Shares are paper-notional shares (the paper trade's $10,000 notional) at the reset close, shown for scale only \u2014 not shares of a real account and not a recommendation to buy. The paper trade itself holds only MU. Real-money decisions are Ani's own judgement.",
+ "guard_state": {
+  "active": true,
+  "entry_blocked": false,
+  "reasons": [
+   "QQQ below its 200-day (681.42)"
+  ],
+  "clears": null,
+  "also_in_window": [
+   "CRWV earnings Tue Nov 10, 2026 (after close; own-earnings guard blocks CRWV only)",
+   "AMAT earnings Thu Nov 12, 2026 \u2014 own-earnings guard blocks AMAT only",
+   "NBIS earnings Thu Nov 12, 2026 \u2014 own-earnings guard blocks NBIS only",
+   "HD earnings Tue Nov 17, 2026 \u2014 own-earnings guard blocks HD only",
+   "NVDA earnings Tue Nov 17, 2026 \u2014 own-earnings guard blocks NVDA only",
+   "CPI Tue Nov 10, 2026 \u2014 context only, not a guard event",
+   "PPI Fri Nov 13, 2026 \u2014 context only, not a guard event"
+  ],
+  "name_blocks": {
+   "NBIS": [
+    {
+     "earnings_date": "2026-11-12",
+     "window_start": "2026-11-05",
+     "window_end": "2026-11-13",
+     "blocked_now": true,
+     "clears": "2026-11-16"
+    }
+   ],
+   "CRWV": [
+    {
+     "earnings_date": "2026-11-10",
+     "window_start": "2026-11-03",
+     "window_end": "2026-11-11",
+     "blocked_now": true,
+     "clears": "2026-11-12"
+    }
+   ],
+   "NVDA": [
+    {
+     "earnings_date": "2026-11-17",
+     "window_start": "2026-11-10",
+     "window_end": "2026-11-18",
+     "blocked_now": true,
+     "clears": "2026-11-19"
+    }
+   ],
+   "AMAT": [
+    {
+     "earnings_date": "2026-11-12",
+     "window_start": "2026-11-05",
+     "window_end": "2026-11-13",
+     "blocked_now": true,
+     "clears": "2026-11-16"
+    }
+   ],
+   "HD": [
+    {
+     "earnings_date": "2026-11-17",
+     "window_start": "2026-11-10",
+     "window_end": "2026-11-18",
+     "blocked_now": true,
+     "clears": "2026-11-19"
+    }
+   ]
+  },
+  "qqq_below_200d": true,
+  "qqq_close": 674.76,
+  "qqq_200d": 681.42,
+  "calendar_ends": "2027-03-17",
+  "note": "Guard active \u2014 also in the window: CRWV earnings Tue Nov 10, 2026 (after close; own-earnings guard blocks CRWV only); AMAT earnings Thu Nov 12, 2026 \u2014 own-earnings guard blocks AMAT only; NBIS earnings Thu Nov 12, 2026 \u2014 own-earnings guard blocks NBIS only; HD earnings Tue Nov 17, 2026 \u2014 own-earnings guard blocks HD only; NVDA earnings Tue Nov 17, 2026 \u2014 own-earnings guard blocks NVDA only; CPI Tue Nov 10, 2026 \u2014 context only, not a guard event; PPI Fri Nov 13, 2026 \u2014 context only, not a guard event; QQQ below its 200-day, which downgrades strong setups. Buy signals stay visible so Ani can judge them \u2014 a Buy with the guard active is a signal to watch, not a buy-now."
+ },
+ "risk_note": "Predicted 20-session forward risk, as of the last reset (2026-10-27; next reset 2026-11-24) \u2014 estimates, not guarantees. Forward vol is the trailing 20-session annualised realised vol (volatility persists; the risk test showed trailing ATR/vol matches or beats the 23-feature ridge, forward-vol IC 0.888). The drawdown probability is the risk test's exact tune-trained logistic P(drawdown worse than 15% over the next 20 sessions), AUC 0.786 out-of-sample. Risk sits under action + size as supporting detail, like the grade letter: it never changes an action, a size, or any rule, and it is not on its own a reason to buy, sell, or trim. What the backtest refuted was automatic sizing/exiting on these predictions \u2014 the predictions themselves are real information for Ani's own judgement.",
+ "risk_as_of": "2026-10-27",
+ "risk_next_reset": "2026-11-24",
+ "risk_error": null,
+ "signals_vs_paper": "Two different things, labelled so they never look like a contradiction. The grades view is the PER-NAME SIGNAL from the grade: any name grading A shows Buy, even if the paper trade holds something else \u2014 a Buy here is a signal to consider. The paper-trade tracker is what the system ACTUALLY HOLDS: the paper sleeve holds one position at a time and takes only the highest-conviction A name when flat. `paper_took_position` on each name says whether the paper trade took that signal.",
+ "names_at_last_reset": [
+  {
+   "ticker": "IREN",
+   "grade": "C",
+   "conviction": -1.612,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 84.7,
+    "p_mdd_worse_15_pct": 70.4,
+    "atr_frac": 0.0929
+   }
+  },
+  {
+   "ticker": "QQQ",
+   "grade": "B",
+   "conviction": 0.74,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 19.9,
+    "p_mdd_worse_15_pct": 2.0,
+    "atr_frac": 0.0169
+   }
+  },
+  {
+   "ticker": "WULF",
+   "grade": "C",
+   "conviction": -3.146,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 93.8,
+    "p_mdd_worse_15_pct": 85.1,
+    "atr_frac": 0.0904
+   }
+  },
+  {
+   "ticker": "CIFR",
+   "grade": "C",
+   "conviction": -1.246,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 90.1,
+    "p_mdd_worse_15_pct": 53.1,
+    "atr_frac": 0.1151
+   }
+  },
+  {
+   "ticker": "CORZ",
+   "grade": "C",
+   "conviction": -0.476,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 75.7,
+    "p_mdd_worse_15_pct": 65.3,
+    "atr_frac": 0.0737
+   }
+  },
+  {
+   "ticker": "APLD",
+   "grade": "C",
+   "conviction": -1.246,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 92.1,
+    "p_mdd_worse_15_pct": 72.4,
+    "atr_frac": 0.092
+   }
+  },
+  {
+   "ticker": "NBIS",
+   "grade": "C",
+   "conviction": -1.097,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 92.4,
+    "p_mdd_worse_15_pct": 79.4,
+    "atr_frac": 0.0928
+   }
+  },
+  {
+   "ticker": "CRWV",
+   "grade": "B",
+   "conviction": 0.647,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 95.7,
+    "p_mdd_worse_15_pct": 88.2,
+    "atr_frac": 0.1013
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "grade": "C",
+   "conviction": -0.728,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 20.0,
+    "p_mdd_worse_15_pct": 3.1,
+    "atr_frac": 0.0198
+   }
+  },
+  {
+   "ticker": "AAPL",
+   "grade": "C",
+   "conviction": -1.249,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 13.3,
+    "p_mdd_worse_15_pct": 0.9,
+    "atr_frac": 0.0177
+   }
+  },
+  {
+   "ticker": "ANET",
+   "grade": "C",
+   "conviction": 0.229,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 55.2,
+    "p_mdd_worse_15_pct": 31.7,
+    "atr_frac": 0.0498
+   }
+  },
+  {
+   "ticker": "SNPS",
+   "grade": "A",
+   "conviction": 0.7,
+   "action": "Buy",
+   "size_shares": 4.348,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (4.3 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 65.1,
+    "p_mdd_worse_15_pct": 28.2,
+    "atr_frac": 0.0411
+   }
+  },
+  {
+   "ticker": "CDNS",
+   "grade": "C",
+   "conviction": -0.643,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 47.2,
+    "p_mdd_worse_15_pct": 25.0,
+    "atr_frac": 0.0424
+   }
+  },
+  {
+   "ticker": "GOOGL",
+   "grade": "C",
+   "conviction": -1.063,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 21.9,
+    "p_mdd_worse_15_pct": 2.7,
+    "atr_frac": 0.0248
+   }
+  },
+  {
+   "ticker": "META",
+   "grade": "A",
+   "conviction": 1.624,
+   "action": "Buy",
+   "size_shares": 3.326,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (3.3 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 37.3,
+    "p_mdd_worse_15_pct": 7.6,
+    "atr_frac": 0.0392
+   }
+  },
+  {
+   "ticker": "TSM",
+   "grade": "C",
+   "conviction": 0.695,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 36.6,
+    "p_mdd_worse_15_pct": 6.2,
+    "atr_frac": 0.0307
+   }
+  },
+  {
+   "ticker": "ETN",
+   "grade": "A+",
+   "conviction": 0.48,
+   "action": "Buy",
+   "size_shares": 5.369,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A+ at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (5.4 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 41.2,
+    "p_mdd_worse_15_pct": 16.8,
+    "atr_frac": 0.0409
+   }
+  },
+  {
+   "ticker": "COHR",
+   "grade": "B",
+   "conviction": 0.937,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 99.3,
+    "p_mdd_worse_15_pct": 78.6,
+    "atr_frac": 0.0822
+   }
+  },
+  {
+   "ticker": "AMD",
+   "grade": "B",
+   "conviction": 1.583,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 57.3,
+    "p_mdd_worse_15_pct": 33.3,
+    "atr_frac": 0.05
+   }
+  },
+  {
+   "ticker": "AVGO",
+   "grade": "C",
+   "conviction": -0.025,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 42.9,
+    "p_mdd_worse_15_pct": 24.1,
+    "atr_frac": 0.0345
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "grade": "C",
+   "conviction": 0.317,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 31.0,
+    "p_mdd_worse_15_pct": 3.6,
+    "atr_frac": 0.0271
+   }
+  },
+  {
+   "ticker": "MU",
+   "grade": "A+",
+   "conviction": 3.049,
+   "paper_took_position": true,
+   "action": "Hold",
+   "size_shares": 2.814,
+   "size_pct_account": 20.0,
+   "reason": "Graded A+ at the last reset \u2014 held. 2.8 shares (20.0% of account). The rule holds through B and exits only below A.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 53.5,
+    "p_mdd_worse_15_pct": 32.2,
+    "atr_frac": 0.048
+   }
+  },
+  {
+   "ticker": "STX",
+   "grade": "A",
+   "conviction": 0.918,
+   "action": "Buy",
+   "size_shares": 3.089,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (3.1 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 74.6,
+    "p_mdd_worse_15_pct": 38.8,
+    "atr_frac": 0.0696
+   }
+  },
+  {
+   "ticker": "WDC",
+   "grade": "B",
+   "conviction": 1.496,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 79.4,
+    "p_mdd_worse_15_pct": 49.8,
+    "atr_frac": 0.065
+   }
+  },
+  {
+   "ticker": "SNDK",
+   "grade": "A+",
+   "conviction": 3.027,
+   "action": "Buy",
+   "size_shares": 1.581,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A+ at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (1.6 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 60.0,
+    "p_mdd_worse_15_pct": 51.7,
+    "atr_frac": 0.0655
+   }
+  },
+  {
+   "ticker": "LRCX",
+   "grade": "C",
+   "conviction": 0.034,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 57.6,
+    "p_mdd_worse_15_pct": 24.8,
+    "atr_frac": 0.0576
+   }
+  },
+  {
+   "ticker": "ASML",
+   "grade": "C",
+   "conviction": -1.216,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 38.2,
+    "p_mdd_worse_15_pct": 8.5,
+    "atr_frac": 0.0338
+   }
+  },
+  {
+   "ticker": "PLTR",
+   "grade": "B",
+   "conviction": 1.486,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 46.3,
+    "p_mdd_worse_15_pct": 13.9,
+    "atr_frac": 0.0408
+   }
+  },
+  {
+   "ticker": "ORCL",
+   "grade": "C",
+   "conviction": -1.07,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 55.5,
+    "p_mdd_worse_15_pct": 27.4,
+    "atr_frac": 0.0464
+   }
+  },
+  {
+   "ticker": "AMAT",
+   "grade": "A",
+   "conviction": 1.375,
+   "action": "Buy",
+   "size_shares": 5.21,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (5.2 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 50.5,
+    "p_mdd_worse_15_pct": 8.9,
+    "atr_frac": 0.0464
+   }
+  },
+  {
+   "ticker": "KLAC",
+   "grade": "A",
+   "conviction": -0.829,
+   "action": "Buy",
+   "size_shares": 13.425,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (13.4 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 51.1,
+    "p_mdd_worse_15_pct": 17.5,
+    "atr_frac": 0.0484
+   }
+  },
+  {
+   "ticker": "CRDO",
+   "grade": "C",
+   "conviction": -0.91,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 95.8,
+    "p_mdd_worse_15_pct": 87.2,
+    "atr_frac": 0.0954
+   }
+  },
+  {
+   "ticker": "CLS",
+   "grade": "A+",
+   "conviction": 1.781,
+   "action": "Buy",
+   "size_shares": 7.46,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A+ at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (7.5 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 83.3,
+    "p_mdd_worse_15_pct": 79.7,
+    "atr_frac": 0.0878
+   }
+  },
+  {
+   "ticker": "KO",
+   "grade": "B",
+   "conviction": 1.138,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 22.6,
+    "p_mdd_worse_15_pct": 0.6,
+    "atr_frac": 0.0187
+   }
+  },
+  {
+   "ticker": "PG",
+   "grade": "C",
+   "conviction": -0.571,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 28.2,
+    "p_mdd_worse_15_pct": 0.9,
+    "atr_frac": 0.0209
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "grade": "C",
+   "conviction": -1.027,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 32.9,
+    "p_mdd_worse_15_pct": 1.7,
+    "atr_frac": 0.0247
+   }
+  },
+  {
+   "ticker": "NEE",
+   "grade": "C",
+   "conviction": -0.997,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 22.0,
+    "p_mdd_worse_15_pct": 3.5,
+    "atr_frac": 0.0179
+   }
+  },
+  {
+   "ticker": "HD",
+   "grade": "C",
+   "conviction": -1.65,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 28.9,
+    "p_mdd_worse_15_pct": 3.4,
+    "atr_frac": 0.0225
+   }
+  },
+  {
+   "ticker": "WMT",
+   "grade": "C",
+   "conviction": -0.681,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 20.0,
+    "p_mdd_worse_15_pct": 1.0,
+    "atr_frac": 0.0204
+   }
+  },
+  {
+   "ticker": "GE",
+   "grade": "C",
+   "conviction": -0.815,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 25.0,
+    "p_mdd_worse_15_pct": 7.6,
+    "atr_frac": 0.0326
+   }
+  },
+  {
+   "ticker": "COST",
+   "grade": "C",
+   "conviction": -1.092,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 16.5,
+    "p_mdd_worse_15_pct": 1.0,
+    "atr_frac": 0.0166
+   }
+  },
+  {
+   "ticker": "LIN",
+   "grade": "C",
+   "conviction": 0.087,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 14.8,
+    "p_mdd_worse_15_pct": 1.2,
+    "atr_frac": 0.0137
+   }
+  },
+  {
+   "ticker": "LLY",
+   "grade": "B",
+   "conviction": 1.87,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 30.0,
+    "p_mdd_worse_15_pct": 2.2,
+    "atr_frac": 0.0288
+   }
+  },
+  {
+   "ticker": "SCHD",
+   "grade": "B",
+   "conviction": 0.813,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 12.0,
+    "p_mdd_worse_15_pct": 0.8,
+    "atr_frac": 0.0101
+   }
+  },
+  {
+   "ticker": "JPM",
+   "grade": "C",
+   "conviction": -2.773,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 12.9,
+    "p_mdd_worse_15_pct": 2.7,
+    "atr_frac": 0.0172
+   }
+  },
+  {
+   "ticker": "UNH",
+   "grade": "C",
+   "conviction": 0.093,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 28.9,
+    "p_mdd_worse_15_pct": 1.8,
+    "atr_frac": 0.027
+   }
+  },
+  {
+   "ticker": "SLB",
+   "grade": "C",
+   "conviction": -0.256,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 38.0,
+    "p_mdd_worse_15_pct": 5.3,
+    "atr_frac": 0.0325
+   }
+  },
+  {
+   "ticker": "COP",
+   "grade": "A",
+   "conviction": 1.941,
+   "action": "Buy",
+   "size_shares": 13.942,
+   "size_pct_account": 20.0,
+   "paper_took_position": false,
+   "reason": "Graded A at the last reset \u2014 Buy signal. Standard sleeve size 20% of account (13.9 shares at the reset close). The paper sleeve is holding MU, so the paper trade did not take this position \u2014 the signal stands on its own.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 25.0,
+    "p_mdd_worse_15_pct": 4.9,
+    "atr_frac": 0.0258
+   }
+  },
+  {
+   "ticker": "EOG",
+   "grade": "B",
+   "conviction": 0.68,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 23.2,
+    "p_mdd_worse_15_pct": 5.3,
+    "atr_frac": 0.0253
+   }
+  },
+  {
+   "ticker": "CVX",
+   "grade": "B",
+   "conviction": 0.905,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 21.9,
+    "p_mdd_worse_15_pct": 3.2,
+    "atr_frac": 0.0213
+   }
+  },
+  {
+   "ticker": "XOM",
+   "grade": "C",
+   "conviction": -0.048,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 21.5,
+    "p_mdd_worse_15_pct": 2.0,
+    "atr_frac": 0.023
+   }
+  },
+  {
+   "ticker": "CAT",
+   "grade": "C",
+   "conviction": -1.076,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 39.4,
+    "p_mdd_worse_15_pct": 9.0,
+    "atr_frac": 0.0368
+   }
+  },
+  {
+   "ticker": "XLE",
+   "grade": "B",
+   "conviction": 0.88,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded B \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 22.3,
+    "p_mdd_worse_15_pct": 2.0,
+    "atr_frac": 0.0225
+   }
+  },
+  {
+   "ticker": "ARM",
+   "grade": "C",
+   "conviction": -1.949,
+   "action": "Wait",
+   "size_shares": null,
+   "size_pct_account": null,
+   "paper_took_position": false,
+   "reason": "Graded C \u2014 below A, no action.",
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 63.9,
+    "p_mdd_worse_15_pct": 23.0,
+    "atr_frac": 0.0577
+   }
+  }
+ ],
+ "a_list_at_last_reset": [
+  {
+   "ticker": "MU",
+   "grade": "A+",
+   "conviction": 3.049,
+   "action": "Hold",
+   "paper_took_position": true,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 2.814,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 53.5,
+    "p_mdd_worse_15_pct": 32.2,
+    "atr_frac": 0.048
+   }
+  },
+  {
+   "ticker": "SNDK",
+   "grade": "A+",
+   "conviction": 3.027,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 1.581,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 60.0,
+    "p_mdd_worse_15_pct": 51.7,
+    "atr_frac": 0.0655
+   }
+  },
+  {
+   "ticker": "COP",
+   "grade": "A",
+   "conviction": 1.941,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 13.942,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 25.0,
+    "p_mdd_worse_15_pct": 4.9,
+    "atr_frac": 0.0258
+   }
+  },
+  {
+   "ticker": "CLS",
+   "grade": "A+",
+   "conviction": 1.781,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 7.46,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 83.3,
+    "p_mdd_worse_15_pct": 79.7,
+    "atr_frac": 0.0878
+   }
+  },
+  {
+   "ticker": "META",
+   "grade": "A",
+   "conviction": 1.624,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 3.326,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 37.3,
+    "p_mdd_worse_15_pct": 7.6,
+    "atr_frac": 0.0392
+   }
+  },
+  {
+   "ticker": "AMAT",
+   "grade": "A",
+   "conviction": 1.375,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 5.21,
+   "guard": {
+    "entry_blocked": true,
+    "reasons": [
+     "own earnings Thu Nov 12, 2026"
+    ],
+    "qqq_below_200d": true,
+    "clears": "2026-11-16"
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 50.5,
+    "p_mdd_worse_15_pct": 8.9,
+    "atr_frac": 0.0464
+   }
+  },
+  {
+   "ticker": "STX",
+   "grade": "A",
+   "conviction": 0.918,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 3.089,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 74.6,
+    "p_mdd_worse_15_pct": 38.8,
+    "atr_frac": 0.0696
+   }
+  },
+  {
+   "ticker": "SNPS",
+   "grade": "A",
+   "conviction": 0.7,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 4.348,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 65.1,
+    "p_mdd_worse_15_pct": 28.2,
+    "atr_frac": 0.0411
+   }
+  },
+  {
+   "ticker": "ETN",
+   "grade": "A+",
+   "conviction": 0.48,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 5.369,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 41.2,
+    "p_mdd_worse_15_pct": 16.8,
+    "atr_frac": 0.0409
+   }
+  },
+  {
+   "ticker": "KLAC",
+   "grade": "A",
+   "conviction": -0.829,
+   "action": "Buy",
+   "paper_took_position": false,
+   "size_if_taken_pct_account": 20.0,
+   "size_if_taken_shares": 13.425,
+   "guard": {
+    "entry_blocked": false,
+    "reasons": [],
+    "qqq_below_200d": true,
+    "clears": null
+   },
+   "risk": {
+    "as_of": "2026-10-27",
+    "next_reset": "2026-11-24",
+    "pred_fwd_vol_ann_pct": 51.1,
+    "p_mdd_worse_15_pct": 17.5,
+    "atr_frac": 0.0484
+   }
+  }
+ ],
+ "live_grades_informational": [
+  {
+   "ticker": "IREN",
+   "grade": "C",
+   "conviction": -0.115
+  },
+  {
+   "ticker": "QQQ",
+   "grade": "C",
+   "conviction": -0.307
+  },
+  {
+   "ticker": "WULF",
+   "grade": "C",
+   "conviction": -1.689
+  },
+  {
+   "ticker": "CIFR",
+   "grade": "C",
+   "conviction": -0.189
+  },
+  {
+   "ticker": "CORZ",
+   "grade": "C",
+   "conviction": 0.189
+  },
+  {
+   "ticker": "APLD",
+   "grade": "C",
+   "conviction": -1.497
+  },
+  {
+   "ticker": "NBIS",
+   "grade": "C",
+   "conviction": -0.822
+  },
+  {
+   "ticker": "CRWV",
+   "grade": "B",
+   "conviction": 0.34
+  },
+  {
+   "ticker": "MSFT",
+   "grade": "C",
+   "conviction": -0.7
+  },
+  {
+   "ticker": "AAPL",
+   "grade": "C",
+   "conviction": -0.982
+  },
+  {
+   "ticker": "ANET",
+   "grade": "C",
+   "conviction": -0.866
+  },
+  {
+   "ticker": "SNPS",
+   "grade": "A",
+   "conviction": 1.481
+  },
+  {
+   "ticker": "CDNS",
+   "grade": "C",
+   "conviction": -0.849
+  },
+  {
+   "ticker": "GOOGL",
+   "grade": "C",
+   "conviction": -1.069
+  },
+  {
+   "ticker": "META",
+   "grade": "B",
+   "conviction": 0.806
+  },
+  {
+   "ticker": "TSM",
+   "grade": "C",
+   "conviction": -0.154
+  },
+  {
+   "ticker": "ETN",
+   "grade": "C",
+   "conviction": -1.068
+  },
+  {
+   "ticker": "COHR",
+   "grade": "B",
+   "conviction": 1.214
+  },
+  {
+   "ticker": "AMD",
+   "grade": "C",
+   "conviction": 0.288
+  },
+  {
+   "ticker": "AVGO",
+   "grade": "C",
+   "conviction": 0.027
+  },
+  {
+   "ticker": "NVDA",
+   "grade": "C",
+   "conviction": -0.021
+  },
+  {
+   "ticker": "MU",
+   "grade": "A+",
+   "conviction": 3.219
+  },
+  {
+   "ticker": "STX",
+   "grade": "A+",
+   "conviction": 2.567
+  },
+  {
+   "ticker": "WDC",
+   "grade": "A+",
+   "conviction": 1.675
+  },
+  {
+   "ticker": "SNDK",
+   "grade": "A+",
+   "conviction": 3.198
+  },
+  {
+   "ticker": "LRCX",
+   "grade": "C",
+   "conviction": -0.936
+  },
+  {
+   "ticker": "ASML",
+   "grade": "C",
+   "conviction": -1.262
+  },
+  {
+   "ticker": "PLTR",
+   "grade": "B",
+   "conviction": 1.168
+  },
+  {
+   "ticker": "ORCL",
+   "grade": "C",
+   "conviction": -0.995
+  },
+  {
+   "ticker": "AMAT",
+   "grade": "A",
+   "conviction": 0.814
+  },
+  {
+   "ticker": "KLAC",
+   "grade": "C",
+   "conviction": -0.704
+  },
+  {
+   "ticker": "CRDO",
+   "grade": "C",
+   "conviction": -0.648
+  },
+  {
+   "ticker": "CLS",
+   "grade": "B",
+   "conviction": 1.604
+  },
+  {
+   "ticker": "KO",
+   "grade": "B",
+   "conviction": 1.096
+  },
+  {
+   "ticker": "PG",
+   "grade": "C",
+   "conviction": -0.651
+  },
+  {
+   "ticker": "JNJ",
+   "grade": "C",
+   "conviction": -0.821
+  },
+  {
+   "ticker": "NEE",
+   "grade": "C",
+   "conviction": 0.05
+  },
+  {
+   "ticker": "HD",
+   "grade": "C",
+   "conviction": -1.378
+  },
+  {
+   "ticker": "WMT",
+   "grade": "C",
+   "conviction": -0.779
+  },
+  {
+   "ticker": "GE",
+   "grade": "C",
+   "conviction": -0.121
+  },
+  {
+   "ticker": "COST",
+   "grade": "C",
+   "conviction": -0.91
+  },
+  {
+   "ticker": "LIN",
+   "grade": "C",
+   "conviction": 0.403
+  },
+  {
+   "ticker": "LLY",
+   "grade": "B",
+   "conviction": 1.517
+  },
+  {
+   "ticker": "SCHD",
+   "grade": "B",
+   "conviction": 0.789
+  },
+  {
+   "ticker": "JPM",
+   "grade": "C",
+   "conviction": -1.46
+  },
+  {
+   "ticker": "UNH",
+   "grade": "C",
+   "conviction": -0.06
+  },
+  {
+   "ticker": "SLB",
+   "grade": "C",
+   "conviction": -0.858
+  },
+  {
+   "ticker": "COP",
+   "grade": "B",
+   "conviction": 0.578
+  },
+  {
+   "ticker": "EOG",
+   "grade": "C",
+   "conviction": -0.887
+  },
+  {
+   "ticker": "CVX",
+   "grade": "C",
+   "conviction": 0.422
+  },
+  {
+   "ticker": "XOM",
+   "grade": "C",
+   "conviction": 0.132
+  },
+  {
+   "ticker": "CAT",
+   "grade": "C",
+   "conviction": -0.747
+  },
+  {
+   "ticker": "XLE",
+   "grade": "B",
+   "conviction": 0.942
+  },
+  {
+   "ticker": "ARM",
+   "grade": "C",
+   "conviction": -0.95
+  }
+ ],
+ "live_grades_note": "Informational only. Grades drive action ONLY at resets (every 20 sessions). A mid-cycle grade change is not a buy or sell signal.",
+ "limitations": "Completed grades (test #47, adopted 2026-11-10): the sentiment analyst reads EDGAR earnings releases via DeepSeek (deepseek-v4.1-flash-1017, local vLLM on Ani's Spark; release_tone/3 rubric verbatim; point-in-time by reaction date). A+ can fire. tone_expiry HARD is not applied (as in tests #41/#46). If the DeepSeek endpoint is unreachable at refresh time, the snapshot uses the last completed tone layer and flags tone_stale \u2014 no-sentiment grades are never substituted. Grade determination only \u2014 no sizing from the repo.",
+ "paper": {
+  "action_state": "Holding MU",
+  "next_action": "Reset \u2014 re-grade all names; sell MU if below A, else hold; buy the highest-conviction A name only if flat.",
+  "next_action_date": "2026-11-24",
+  "as_of": "2026-11-09",
+  "spy_leg": {
+   "shares": 10.963,
+   "pct_account": 80.0
+  },
+  "sleeve": {
+   "ticker": "MU",
+   "shares": 2.814,
+   "pct_account": 20.0,
+   "entry_date": "2025-10-14",
+   "entry_px": 186.85,
+   "current_px": 733.15,
+   "unrealised_pct": 292.4
+  },
+  "drawdown_pct": 0.0,
+  "last_reset_action": null
+ },
+ "fetch_notes": [
+  "tone pickup: ok (detected 335, scored 1)",
+  "completed history extended: ['2022-01-03', '2022-01-04', '2022-01-05', '2022-01-06', '2022-01-07', '2022-01-10', '2022-01-11', '2022-01-12', '2022-01-13', '2022-01-14', '2022-01-18', '2022-01-19', '2022-01-20', '2022-01-21', '2022-01-24', '2022-01-25', '2022-01-26', '2022-01-27', '2022-01-28', '2022-01-31', '2022-02-01', '2022-02-02', '2022-02-03', '2022-02-04', '2022-02-07', '2022-02-08', '2022-02-09', '2022-02-10', '2022-02-11', '2022-02-14', '2022-02-15', '2022-02-16', '2022-02-17', '2022-02-18', '2022-02-22', '2022-02-23', '2022-02-24', '2022-02-25', '2022-02-28', '2022-03-01', '2022-03-02', '2022-03-03', '2022-03-04', '2022-03-07', '2022-03-08', '2022-03-09', '2022-03-10', '2022-03-11', '2022-03-14', '2022-03-15', '2022-03-16', '2022-03-17', '2022-03-18', '2022-03-21', '2022-03-22', '2022-03-23', '2022-03-24', '2022-03-25', '2022-03-28', '2022-03-29', '2022-03-30', '2022-03-31', '2022-04-01', '2022-04-04', '2022-04-05', '2022-04-06', '2022-04-07', '2022-04-08', '2022-04-11', '2022-04-12', '2022-04-13', '2022-04-14', '2022-04-18', '2022-04-19', '2022-04-20', '2022-04-21', '2022-04-22', '2022-04-25', '2022-04-26', '2022-04-27', '2022-04-28', '2022-04-29', '2022-05-02', '2022-05-03', '2022-05-04', '2022-05-05', '2022-05-06', '2022-05-09', '2022-05-10', '2022-05-11', '2022-05-12', '2022-05-13', '2022-05-16', '2022-05-17', '2022-05-18', '2022-05-19', '2022-05-20', '2022-05-23', '2022-05-24', '2022-05-25', '2022-05-26', '2022-05-27', '2022-05-31', '2022-06-01', '2022-06-02', '2022-06-03', '2022-06-06', '2022-06-07', '2022-06-08', '2022-06-09', '2022-06-10', '2022-06-13', '2022-06-14', '2022-06-15', '2022-06-16', '2022-06-17', '2022-06-21', '2022-06-22', '2022-06-23', '2022-06-24', '2022-06-27', '2022-06-28', '2022-06-29', '2022-06-30', '2022-07-01', '2022-07-05', '2022-07-06', '2022-07-07', '2022-07-08', '2022-07-11', '2022-07-12', '2022-07-13', '2022-07-14', '2022-07-15', '2022-07-18', '2022-07-19', '2022-07-20', '2022-07-21', '2022-07-22', '2022-07-25', '2022-07-26', '2022-07-27', '2022-07-28', '2022-07-29', '2022-08-01', '2022-08-02', '2022-08-03', '2022-08-04', '2022-08-05', '2022-08-08', '2022-08-09', '2022-08-10', '2022-08-11', '2022-08-12', '2022-08-15', '2022-08-16', '2022-08-17', '2022-08-18', '2022-08-19', '2022-08-22', '2022-08-23', '2022-08-24', '2022-08-25', '2022-08-26', '2022-08-29', '2022-08-30', '2022-08-31', '2022-09-01', '2022-09-02', '2022-09-06', '2022-09-07', '2022-09-08', '2022-09-09', '2022-09-12', '2022-09-13', '2022-09-14', '2022-09-15', '2022-09-16', '2022-09-19', '2022-09-20', '2022-09-21', '2022-09-22', '2022-09-23', '2022-09-26', '2022-09-27', '2022-09-28', '2022-09-29', '2022-09-30']"
+ ]
+}

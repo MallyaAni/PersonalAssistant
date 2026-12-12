@@ -1,0 +1,784 @@
+{
+ "status": "OK",
+ "controls": {
+  "C1_published_window_priceonly": {
+   "got": {
+    "total": 10.178131714641543,
+    "sharpe": 1.432953441054721,
+    "maxDD": -0.3621302328330145,
+    "n": 1028
+   },
+   "reference": {
+    "total": 10.178,
+    "sharpe": 1.43,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C1_engine_window_priceonly": {
+   "got": {
+    "total": 10.788917336097217,
+    "sharpe": 1.4627995207557933,
+    "maxDD": -0.3621302328330145,
+    "n": 1026
+   },
+   "reference": {
+    "total": 10.789,
+    "sharpe": 1.46,
+    "maxDD": -0.362
+   },
+   "reproduces": true
+  },
+  "C2_costed_engine_window": {
+   "got": {
+    "total": 6.181715114427421,
+    "sharpe": 1.2164682336396884,
+    "maxDD": -0.3800661744173829,
+    "n": 1026
+   },
+   "reference": {
+    "total": 6.1817
+   },
+   "reproduces": true
+  },
+  "E_adjopen_nvda": {
+   "max_abs_dAdjOpen": 0.005017071740127221,
+   "days": 1367,
+   "reference": "< $0.02",
+   "reproduces": true
+  },
+  "FIDELITY_forced_builders_vs_verbatim": {
+   "max_abs_dret": 0.0,
+   "reproduces": true
+  },
+  "R72_costed": {
+   "got_total": 7.068454449907604,
+   "reference_total": 7.068454449907604,
+   "reproduces": true
+  },
+  "R72_priceonly": {
+   "got_total": 12.913654968999866,
+   "reference_total": 12.913654968999866,
+   "reproduces": true
+  },
+  "R72_switches": {
+   "got": 70,
+   "reference": 70,
+   "reproduces": true
+  },
+  "ALL_PASS": true
+ },
+ "warmup": {
+  "20": {
+   "genuine_at_window_start": true,
+   "window_start_pos_in_full_cal": 339
+  },
+  "40": {
+   "genuine_at_window_start": true,
+   "window_start_pos_in_full_cal": 339
+  },
+  "60": {
+   "genuine_at_window_start": true,
+   "window_start_pos_in_full_cal": 339
+  }
+ },
+ "benchmarks": {
+  "SPY": {
+   "overall": {
+    "total": 1.2029714320182703,
+    "sharpe": 1.3203865765574814,
+    "maxDD": -0.18755220835437258,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.32224946060720927,
+    "sharpe": 1.4876932202596291,
+    "maxDD": -0.09974311897076638,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.4557820152213823,
+    "sharpe": 1.3224430547512807,
+    "maxDD": -0.18755220835437236,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.14445604379086951,
+    "sharpe": 1.091556290703218,
+    "maxDD": -0.08884972983911399,
+    "n": 258
+   }
+  },
+  "QQQ": {
+   "overall": {
+    "total": 1.5902712906552416,
+    "sharpe": 1.2165865617351006,
+    "maxDD": -0.22768301939488944,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.511119440522499,
+    "sharpe": 1.6681731744212704,
+    "maxDD": -0.11234248606185493,
+    "n": 312
+   },
+   "G2": {
+    "total": 0.5215685669709809,
+    "sharpe": 1.1959561074096203,
+    "maxDD": -0.22768301939488944,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.12656156777449712,
+    "sharpe": 0.6763264764812176,
+    "maxDD": -0.11964360224241655,
+    "n": 258
+   }
+  }
+ },
+ "riskon_days": 374,
+ "lookbacks": [
+  20,
+  40,
+  60
+ ],
+ "groups": {
+  "Builders": [
+   "IREN",
+   "CRWV",
+   "NBIS",
+   "APLD",
+   "CIFR",
+   "WULF",
+   "CORZ",
+   "COHR"
+  ],
+  "Chips": [
+   "NVDA",
+   "AMD",
+   "AVGO",
+   "ARM",
+   "TSM",
+   "ASML",
+   "AMAT",
+   "KLAC",
+   "LRCX",
+   "ANET",
+   "CRDO"
+  ],
+  "Memory": [
+   "MU",
+   "SNDK",
+   "WDC",
+   "STX"
+  ]
+ },
+ "fidelity_max_diff": 0.0,
+ "ref72": {
+  "costed": {
+   "overall": {
+    "total": 7.068454449907604,
+    "sharpe": 1.369982611205836,
+    "maxDD": -0.33595312828052837,
+    "n": 1026
+   },
+   "G1": {
+    "total": 0.8708594070720659,
+    "sharpe": 1.4028944956259217,
+    "maxDD": -0.21241410203813504,
+    "n": 312
+   },
+   "G2": {
+    "total": 2.8927830767014293,
+    "sharpe": 1.856210367541716,
+    "maxDD": -0.23330864392829398,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.10787049418362926,
+    "sharpe": 0.44383317110204057,
+    "maxDD": -0.3359531282805287,
+    "n": 258
+   }
+  },
+  "price_only": {
+   "overall": {
+    "total": 12.913654968999866,
+    "sharpe": 1.6719366691541775,
+    "maxDD": -0.30644154688330427,
+    "n": 1026
+   },
+   "G1": {
+    "total": 1.1804096372572217,
+    "sharpe": 1.6960462739376834,
+    "maxDD": -0.19387239923509259,
+    "n": 312
+   },
+   "G2": {
+    "total": 4.054709038542885,
+    "sharpe": 2.1712780281774466,
+    "maxDD": -0.22109144910175615,
+    "n": 456
+   },
+   "G3": {
+    "total": 0.2624290366244124,
+    "sharpe": 0.7309143868760138,
+    "maxDD": -0.3064415468833044,
+    "n": 258
+   }
+  },
+  "diagnostics": {
+   "riskon_days": 374,
+   "riskoff_days": 652,
+   "days_by_basket": {
+    "Builders": 197,
+    "Chips": 75,
+    "Memory": 102
+   },
+   "days_by_period": {
+    "G1": {
+     "Builders": 64,
+     "Chips": 25,
+     "Memory": 9,
+     "riskon_total": 98
+    },
+    "G2": {
+     "Builders": 122,
+     "Chips": 41,
+     "Memory": 38,
+     "riskon_total": 201
+    },
+    "G3": {
+     "Builders": 11,
+     "Chips": 9,
+     "Memory": 55,
+     "riskon_total": 75
+    }
+   },
+   "switches_total": 70,
+   "switches_by_year": {
+    "2023": 19,
+    "2024": 15,
+    "2025": 25,
+    "2026": 11
+   },
+   "leadership_spells": 71,
+   "avg_spell_riskon_days": 5.267605633802817,
+   "avg_breadth_riskon": 6.540106951871658,
+   "total_cost": 0.5445,
+   "total_delta": 726.0,
+   "persistence": {
+    "20d": {
+     "hits": 186,
+     "n": 374,
+     "fraction": 0.49732620320855614
+    }
+   }
+  }
+ },
+ "control33_costed": {
+  "overall": {
+   "total": 6.181715114427421,
+   "sharpe": 1.2164682336396884,
+   "maxDD": -0.3800661744173829,
+   "n": 1026
+  },
+  "G1": {
+   "total": 1.0787976195944173,
+   "sharpe": 1.4387026973581354,
+   "maxDD": -0.3800661744173829,
+   "n": 312
+  },
+  "G2": {
+   "total": 3.3826882755898655,
+   "sharpe": 1.775301929160598,
+   "maxDD": -0.34993350710391613,
+   "n": 456
+  },
+  "G3": {
+   "total": -0.21172930640185517,
+   "sharpe": -0.34838596727759885,
+   "maxDD": -0.3030981759220346,
+   "n": 258
+  }
+ },
+ "arms": {
+  "20": {
+   "costed": {
+    "overall": {
+     "total": 7.068454449907604,
+     "sharpe": 1.369982611205836,
+     "maxDD": -0.33595312828052837,
+     "n": 1026
+    },
+    "G1": {
+     "total": 0.8708594070720659,
+     "sharpe": 1.4028944956259217,
+     "maxDD": -0.21241410203813504,
+     "n": 312
+    },
+    "G2": {
+     "total": 2.8927830767014293,
+     "sharpe": 1.856210367541716,
+     "maxDD": -0.23330864392829398,
+     "n": 456
+    },
+    "G3": {
+     "total": 0.10787049418362926,
+     "sharpe": 0.44383317110204057,
+     "maxDD": -0.3359531282805287,
+     "n": 258
+    }
+   },
+   "price_only": {
+    "overall": {
+     "total": 12.913654968999866,
+     "sharpe": 1.6719366691541775,
+     "maxDD": -0.30644154688330427,
+     "n": 1026
+    },
+    "G1": {
+     "total": 1.1804096372572217,
+     "sharpe": 1.6960462739376834,
+     "maxDD": -0.19387239923509259,
+     "n": 312
+    },
+    "G2": {
+     "total": 4.054709038542885,
+     "sharpe": 2.1712780281774466,
+     "maxDD": -0.22109144910175615,
+     "n": 456
+    },
+    "G3": {
+     "total": 0.2624290366244124,
+     "sharpe": 0.7309143868760138,
+     "maxDD": -0.3064415468833044,
+     "n": 258
+    }
+   },
+   "bars": null,
+   "diagnostics": {
+    "riskon_days": 374,
+    "riskoff_days": 652,
+    "days_by_basket": {
+     "Builders": 197,
+     "Chips": 75,
+     "Memory": 102
+    },
+    "days_by_period": {
+     "G1": {
+      "Builders": 64,
+      "Chips": 25,
+      "Memory": 9,
+      "riskon_total": 98
+     },
+     "G2": {
+      "Builders": 122,
+      "Chips": 41,
+      "Memory": 38,
+      "riskon_total": 201
+     },
+     "G3": {
+      "Builders": 11,
+      "Chips": 9,
+      "Memory": 55,
+      "riskon_total": 75
+     }
+    },
+    "switches_total": 70,
+    "switches_by_year": {
+     "2023": 19,
+     "2024": 15,
+     "2025": 25,
+     "2026": 11
+    },
+    "leadership_spells": 71,
+    "avg_spell_riskon_days": 5.267605633802817,
+    "avg_breadth_riskon": 6.540106951871658,
+    "total_cost": 0.5445,
+    "total_delta": 726.0,
+    "persistence": {
+     "20d": {
+      "hits": 186,
+      "n": 374,
+      "fraction": 0.49732620320855614
+     }
+    }
+   }
+  },
+  "40": {
+   "costed": {
+    "overall": {
+     "total": 7.26992964955034,
+     "sharpe": 1.348093769185603,
+     "maxDD": -0.4076784649039866,
+     "n": 1026
+    },
+    "G1": {
+     "total": 1.3068748084228519,
+     "sharpe": 1.7578118402368188,
+     "maxDD": -0.20349529647821152,
+     "n": 312
+    },
+    "G2": {
+     "total": 1.8711360772567054,
+     "sharpe": 1.4664416553870236,
+     "maxDD": -0.31875980158299966,
+     "n": 456
+    },
+    "G3": {
+     "total": 0.2486019599460969,
+     "sharpe": 0.6879937351033591,
+     "maxDD": -0.40767846490398674,
+     "n": 258
+    }
+   },
+   "price_only": {
+    "overall": {
+     "total": 12.96800073359491,
+     "sharpe": 1.6282771108169833,
+     "maxDD": -0.3822516631566819,
+     "n": 1026
+    },
+    "G1": {
+     "total": 1.6724724953409367,
+     "sharpe": 2.031249492341186,
+     "maxDD": -0.19387239923509303,
+     "n": 312
+    },
+    "G2": {
+     "total": 2.7011668832204627,
+     "sharpe": 1.7658878597458414,
+     "maxDD": -0.2968414486551735,
+     "n": 456
+    },
+    "G3": {
+     "total": 0.412154900154482,
+     "sharpe": 0.9407072058582334,
+     "maxDD": -0.38225166315668224,
+     "n": 258
+    }
+   },
+   "bars": {
+    "1a_beats_72_costed": true,
+    "1a2_beats_33_costed": true,
+    "1b_beats_72_priceonly": true,
+    "2_beats_QQQ_and_SPY": true,
+    "3_subperiods_vs_72_ge2": true,
+    "subperiods_beat_72": {
+     "G1": true,
+     "G2": false,
+     "G3": true
+    },
+    "subperiods_won_vs_72": 2,
+    "4_sharpe_ge_SPY": true,
+    "5_drawdown_rule": true,
+    "drawdown_note": "beyond -40%: excess return over #72 +0.2015 vs 5x excess DD 0.0384",
+    "PASS": true
+   },
+   "diagnostics": {
+    "riskon_days": 374,
+    "riskoff_days": 652,
+    "days_by_basket": {
+     "Builders": 193,
+     "Chips": 76,
+     "Memory": 105
+    },
+    "days_by_period": {
+     "G1": {
+      "Builders": 64,
+      "Chips": 17,
+      "Memory": 17,
+      "riskon_total": 98
+     },
+     "G2": {
+      "Builders": 126,
+      "Chips": 50,
+      "Memory": 25,
+      "riskon_total": 201
+     },
+     "G3": {
+      "Builders": 3,
+      "Chips": 9,
+      "Memory": 63,
+      "riskon_total": 75
+     }
+    },
+    "switches_total": 39,
+    "switches_by_year": {
+     "2023": 10,
+     "2024": 8,
+     "2025": 17,
+     "2026": 4
+    },
+    "leadership_spells": 40,
+    "avg_spell_riskon_days": 9.35,
+    "avg_breadth_riskon": 6.5588235294117645,
+    "total_cost": 0.5237499999999999,
+    "total_delta": 698.3333333333334,
+    "persistence": {
+     "40d": {
+      "hits": 161,
+      "n": 365,
+      "fraction": 0.4410958904109589
+     },
+     "20d": {
+      "hits": 231,
+      "n": 374,
+      "fraction": 0.6176470588235294
+     }
+    }
+   }
+  },
+  "60": {
+   "costed": {
+    "overall": {
+     "total": 4.633064642692146,
+     "sharpe": 1.1546917937024628,
+     "maxDD": -0.45769951081578875,
+     "n": 1026
+    },
+    "G1": {
+     "total": 0.9220658422253192,
+     "sharpe": 1.422897482675502,
+     "maxDD": -0.3276530820904573,
+     "n": 312
+    },
+    "G2": {
+     "total": 1.6196056557989884,
+     "sharpe": 1.3841214189364215,
+     "maxDD": -0.33190475989941315,
+     "n": 456
+    },
+    "G3": {
+     "total": 0.118769337156166,
+     "sharpe": 0.465739004628632,
+     "maxDD": -0.4576995108157884,
+     "n": 258
+    }
+   },
+   "price_only": {
+    "overall": {
+     "total": 8.412501671822122,
+     "sharpe": 1.4325274636461516,
+     "maxDD": -0.4335703361849379,
+     "n": 1026
+    },
+    "G1": {
+     "total": 1.2266783090380518,
+     "sharpe": 1.6959328507566198,
+     "maxDD": -0.3092384224687581,
+     "n": 312
+    },
+    "G2": {
+     "total": 2.340786391546505,
+     "sharpe": 1.6788035601888123,
+     "maxDD": -0.315125551223262,
+     "n": 456
+    },
+    "G3": {
+     "total": 0.2653156508547079,
+     "sharpe": 0.7184249017742277,
+     "maxDD": -0.433570336184938,
+     "n": 258
+    }
+   },
+   "bars": {
+    "1a_beats_72_costed": false,
+    "1a2_beats_33_costed": false,
+    "1b_beats_72_priceonly": false,
+    "2_beats_QQQ_and_SPY": true,
+    "3_subperiods_vs_72_ge2": true,
+    "subperiods_beat_72": {
+     "G1": true,
+     "G2": false,
+     "G3": true
+    },
+    "subperiods_won_vs_72": 2,
+    "4_sharpe_ge_SPY": false,
+    "5_drawdown_rule": false,
+    "drawdown_note": "beyond -40%: excess return over #72 -2.4354 vs 5x excess DD 0.2885",
+    "PASS": false
+   },
+   "diagnostics": {
+    "riskon_days": 374,
+    "riskoff_days": 652,
+    "days_by_basket": {
+     "Builders": 201,
+     "Chips": 70,
+     "Memory": 103
+    },
+    "days_by_period": {
+     "G1": {
+      "Builders": 63,
+      "Chips": 18,
+      "Memory": 17,
+      "riskon_total": 98
+     },
+     "G2": {
+      "Builders": 135,
+      "Chips": 42,
+      "Memory": 24,
+      "riskon_total": 201
+     },
+     "G3": {
+      "Builders": 3,
+      "Chips": 10,
+      "Memory": 62,
+      "riskon_total": 75
+     }
+    },
+    "switches_total": 27,
+    "switches_by_year": {
+     "2023": 8,
+     "2024": 7,
+     "2025": 7,
+     "2026": 5
+    },
+    "leadership_spells": 28,
+    "avg_spell_riskon_days": 13.357142857142858,
+    "avg_breadth_riskon": 6.518716577540107,
+    "total_cost": 0.513,
+    "total_delta": 684.0,
+    "persistence": {
+     "60d": {
+      "hits": 159,
+      "n": 361,
+      "fraction": 0.4404432132963989
+     },
+     "20d": {
+      "hits": 252,
+      "n": 374,
+      "fraction": 0.6737967914438503
+     }
+    }
+   }
+  }
+ },
+ "episode_edges": [
+  {
+   "episode": "2022-10-04..2022-10-20",
+   "note": "no risk-on day on one side"
+  },
+  {
+   "episode": "2024-08-06..2024-08-06",
+   "last_riskoff_day": "2024-08-06",
+   "first_riskon_after": "2024-08-14",
+   "n_riskon_after_available": 20,
+   "L20": {
+    "pre_episode_leader": "Builders",
+    "first_reentry_leader": "Chips",
+    "settled_leader": "Builders",
+    "flipped_across_episode": true,
+    "switches_first_20_riskon": 1,
+    "days_to_settle": 7
+   },
+   "L40": {
+    "pre_episode_leader": "Builders",
+    "first_reentry_leader": "Chips",
+    "settled_leader": "Builders",
+    "flipped_across_episode": true,
+    "switches_first_20_riskon": 1,
+    "days_to_settle": 11
+   },
+   "L60": {
+    "pre_episode_leader": "Builders",
+    "first_reentry_leader": "Builders",
+    "settled_leader": "Builders",
+    "flipped_across_episode": false,
+    "switches_first_20_riskon": 2,
+    "days_to_settle": 0
+   }
+  },
+  {
+   "episode": "2025-04-04..2025-04-17",
+   "last_riskoff_day": "2025-04-17",
+   "first_riskon_after": "2025-04-28",
+   "n_riskon_after_available": 20,
+   "L20": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Builders",
+    "settled_leader": "Builders",
+    "flipped_across_episode": true,
+    "switches_first_20_riskon": 3,
+    "days_to_settle": 0
+   },
+   "L40": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Chips",
+    "settled_leader": "Builders",
+    "flipped_across_episode": true,
+    "switches_first_20_riskon": 3,
+    "days_to_settle": 3
+   },
+   "L60": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Memory",
+    "settled_leader": "Builders",
+    "flipped_across_episode": false,
+    "switches_first_20_riskon": 2,
+    "days_to_settle": 10
+   }
+  },
+  {
+   "episode": "2025-04-22..2025-04-23",
+   "last_riskoff_day": "2025-04-23",
+   "first_riskon_after": "2025-04-28",
+   "n_riskon_after_available": 20,
+   "L20": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Builders",
+    "settled_leader": "Builders",
+    "flipped_across_episode": true,
+    "switches_first_20_riskon": 3,
+    "days_to_settle": 0
+   },
+   "L40": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Chips",
+    "settled_leader": "Builders",
+    "flipped_across_episode": true,
+    "switches_first_20_riskon": 3,
+    "days_to_settle": 3
+   },
+   "L60": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Memory",
+    "settled_leader": "Builders",
+    "flipped_across_episode": false,
+    "switches_first_20_riskon": 2,
+    "days_to_settle": 10
+   }
+  },
+  {
+   "episode": "2026-03-30..2026-03-31",
+   "last_riskoff_day": "2026-03-31",
+   "first_riskon_after": "2026-04-10",
+   "n_riskon_after_available": 20,
+   "L20": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Memory",
+    "settled_leader": "Memory",
+    "flipped_across_episode": false,
+    "switches_first_20_riskon": 2,
+    "days_to_settle": 0
+   },
+   "L40": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Memory",
+    "settled_leader": "Memory",
+    "flipped_across_episode": false,
+    "switches_first_20_riskon": 2,
+    "days_to_settle": 0
+   },
+   "L60": {
+    "pre_episode_leader": "Memory",
+    "first_reentry_leader": "Memory",
+    "settled_leader": "Memory",
+    "flipped_across_episode": false,
+    "switches_first_20_riskon": 0,
+    "days_to_settle": 0
+   }
+  }
+ ]
+}

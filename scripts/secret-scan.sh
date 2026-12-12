@@ -1,0 +1,13 @@
+#!/bin/bash
+# Fail-closed secret/denylist scan. Exit 1 on any hit.
+set -u; cd "$(git rev-parse --show-toplevel 2>/dev/null || echo .)"
+fail=0
+for pat in 'td1_prod_[A-Za-z0-9]{10,}' 'sk-[A-Za-z0-9]{20,}' 'ghp_[A-Za-z0-9]{20,}' 'AKIA[0-9A-Z]{16}' 'BEGIN.*PRIVATE KEY'; do
+  n=$(grep -rIlE "$pat" --exclude-dir=.git --exclude=secret-scan.sh . 2>/dev/null | wc -l); [ "$n" -gt 0 ] && { echo "SECRET PATTERN HIT: $pat ($n files)"; fail=1; }
+done
+for f in current-holdings.json executions-ledger.csv .env app.db; do
+  [ -n "$(find . -name "$f" -not -path './.git/*')" ] && { echo "DENYLIST FILE: $f"; fail=1; }
+done
+big=$(find . -type f -size +5M -not -path './.git/*' | wc -l); [ "$big" -gt 0 ] && { echo "LARGE FILES: $big"; fail=1; }
+[ $fail -eq 0 ] && echo "secret scan: PASS"
+exit $fail

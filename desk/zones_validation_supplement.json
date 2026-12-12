@@ -1,0 +1,49 @@
+{
+ "daily_sensitivity": {
+  "base_0.5_w5": {
+   "events": 322,
+   "success": 133,
+   "fail": 163,
+   "none": 26,
+   "rate": 0.41304347826086957
+  },
+  "cluster_0.35": {
+   "events": 182,
+   "success": 72,
+   "fail": 94,
+   "none": 16,
+   "rate": 0.3956043956043956
+  },
+  "cluster_0.75": {
+   "events": 458,
+   "success": 206,
+   "fail": 199,
+   "none": 53,
+   "rate": 0.4497816593886463
+  },
+  "fractal_3": {
+   "events": 520,
+   "success": 222,
+   "fail": 252,
+   "none": 46,
+   "rate": 0.4269230769230769
+  },
+  "fractal_8": {
+   "events": 161,
+   "success": 60,
+   "fail": 82,
+   "none": 19,
+   "rate": 0.37267080745341613
+  }
+ },
+ "tracked_totals": {
+  "defined_r": 2223,
+  "defined_p": 10186,
+  "expired_r": 401,
+  "expired_p": 5406,
+  "gapped_r": 1377,
+  "gapped_p": 2825,
+  "offered": 28409,
+  "dropped": 10840
+ }
+}

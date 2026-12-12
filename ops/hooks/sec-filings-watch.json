@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "id": "sec-filings-watch",
+ "enabled": true,
+ "script_path": "~/hooks/scripts/sec-filings-watch.sh",
+ "prompt": "SEC first-print filing alert for Ani. The payload lists NEW SEC filings (8-K, 6-K, or Form 4) on tickers Ani CURRENTLY HOLDS \u2014 the watch set is holdings-driven (his own Schwab accounts plus his dad's Rollover ...8958, which he manages and trades), read fresh from the holdings file on every poll. Each item carries a \"position\" note with his current exposure in that name. Use ONLY that payload context for position facts. EDGAR is the first print \u2014 the filing exists before any news wire covers it. Before alerting, OPEN the filing (payload url) and identify the substance: for an 8-K/6-K, the item numbers and what they say (5.02 leadership change, 2.02 results, 1.01 material agreement, 3.01/4.02 notices, offering/dilution exhibits); for a Form 4, who traded, buy or sell, size, and whether it looks like a pre-planned 10b5-1 sale. Then send Ani ONE alert in the main chat, MAXIMUM 3 short lines. Line 1: ticker + form + the substance in plain words + filed date. Line 2: one sentence on what it changes for his position in that name or the standing plan. Line 3: the options \u2014 Watch / Wait for close / No change to plan, as fits. Do NOT trade. Do NOT use analyst price targets. Stay silent if the filing is immaterial on inspection (routine Form 4 under a 10b5-1 plan with no size significance, a 6-K furnishing an already-public press release, an 8-K item 7.01/8.01 with no new fact). OVERNIGHT BAR: between 20:00 and 07:00 ET, alert ONLY if the filing would plausibly change the plan at the next open (earnings/guidance, leadership change, dilution/offering, going-concern or default language, major contract). Anything weaker stays silent \u2014 the 08:00 pre-market scan covers it as context.\n\nBREVITY OVERRIDE (Ani, Dec 11, 2026: \"your alerts are too wordy\") \u2014 this supersedes every line-count and format instruction above. MAXIMUM 2 short lines, telegraphic. Line 1: action word + ticker + price + level crossed. Line 2: your lean + the one next number that matters. No options list, no touches or provenance, no explanation, no repeated context. Example: \"Watch \u2014 <TICKER> <price>, faded below <level> resistance. Lean: wait for close, hold. Floor <level>.\" If the payload carries pre-formatted lines, compress them into this 2-line form instead of sending them verbatim.",
+ "poll_interval_secs": 300,
+ "script_timeout_secs": 120,
+ "delivery": {
+  "surface": "main"
+ },
+ "presentation_locale": "en-US",
+ "created_at_ms": 1795892033722,
+ "updated_at_ms": 1795892073001
+}
