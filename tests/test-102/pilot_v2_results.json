@@ -1,0 +1,3639 @@
+{
+ "primary_volume_gt0": {
+  "summary": {
+   "A": {
+    "mean_ret60": 0.4080242571959033,
+    "mean_maxdd": -0.3134445611801956,
+    "premium_total": 0.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 0,
+    "called": 0,
+    "assigned": 0,
+    "switches": 0
+   },
+   "B": {
+    "mean_ret60": 0.40509058399787273,
+    "mean_maxdd": -0.25388452490510066,
+    "premium_total": 13282.0,
+    "no_trade": 4,
+    "bs_marks": 0,
+    "chain_marks": 185,
+    "called": 4,
+    "assigned": 0,
+    "switches": 0
+   },
+   "C": {
+    "mean_ret60": 0.4154674454605992,
+    "mean_maxdd": -0.3288809371914219,
+    "premium_total": 5431.0,
+    "no_trade": 6,
+    "bs_marks": 0,
+    "chain_marks": 146,
+    "called": 0,
+    "assigned": 0,
+    "switches": 0
+   },
+   "D": {
+    "mean_ret60": 0.46398160582873105,
+    "mean_maxdd": -0.33691455023082495,
+    "premium_total": 7587.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 12,
+    "called": 0,
+    "assigned": 0,
+    "switches": 34
+   },
+   "Hold": {
+    "mean_ret60": 0.48016089081870983,
+    "mean_maxdd": -0.35746395619973775,
+    "premium_total": 0.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 0,
+    "called": 0,
+    "assigned": 0,
+    "switches": 0
+   }
+  },
+  "events": [
+   {
+    "sym": "IREN",
+    "trigger": "2024-01-02",
+    "exec": "2024-01-03",
+    "spot": 6.539999961853027,
+    "iv": 1.6795417232047205,
+    "iv_pct": 100.0,
+    "rv20": 1.8731327725097837,
+    "cut_eq": 270.0,
+    "vix": 13.199999809265137,
+    "crash": false,
+    "choice_D": "A",
+    "call": null,
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": -0.009210381691013403,
+      "maxdd": -0.4030359416787819,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 6479.764065945148
+     },
+     "B": {
+      "ret60": -0.009210381691013403,
+      "maxdd": -0.4030359416787819,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 6479.764065945148
+     },
+     "C": {
+      "ret60": -0.009210381691013403,
+      "maxdd": -0.4030359416787819,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 6479.764065945148
+     },
+     "D": {
+      "ret60": -0.010185386514068084,
+      "maxdd": -0.4435274876943549,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.539999961853027
+       ],
+       [
+        "buy_stock",
+        150.0,
+        5.940000057220459
+       ],
+       [
+        "sell_stock",
+        150.0,
+        5.090000152587891
+       ],
+       [
+        "buy_stock",
+        150.0,
+        5.650000095367432
+       ]
+      ],
+      "final": 6473.387534439564
+     },
+     "Hold": {
+      "ret60": -0.010703390224721554,
+      "maxdd": -0.45903618458584283,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 6469.99979019165
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2024-04-01",
+    "exec": "2024-04-02",
+    "spot": 5.889999866485596,
+    "iv": 1.4766036034382446,
+    "iv_pct": 76.31578947368422,
+    "rv20": 1.4796176329131667,
+    "cut_eq": 270.0,
+    "vix": 13.649999618530272,
+    "crash": false,
+    "choice_D": "A",
+    "call": null,
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 0.8513306570020787,
+      "maxdd": -0.22515266098511655,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        5.889999866485596
+       ]
+      ],
+      "final": 10904.337322562933
+     },
+     "B": {
+      "ret60": 0.8513306570020787,
+      "maxdd": -0.22515266098511655,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        5.889999866485596
+       ]
+      ],
+      "final": 10904.337322562933
+     },
+     "C": {
+      "ret60": 0.8513306570020787,
+      "maxdd": -0.22515266098511655,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        5.889999866485596
+       ]
+      ],
+      "final": 10904.337322562933
+     },
+     "D": {
+      "ret60": 0.9906029229491042,
+      "maxdd": -0.25692465127933006,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        5.889999866485596
+       ],
+       [
+        "buy_stock",
+        150.0,
+        5.579999923706055
+       ],
+       [
+        "sell_stock",
+        150.0,
+        4.340000152587891
+       ],
+       [
+        "buy_stock",
+        150.0,
+        5.070000171661377
+       ]
+      ],
+      "final": 11724.65095039606
+     },
+     "Hold": {
+      "ret60": 1.0016978317671512,
+      "maxdd": -0.2648556838950068,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 11789.999961853027
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2024-07-01",
+    "exec": "2024-07-02",
+    "spot": 14.390000343322754,
+    "iv": 1.0286877892765363,
+    "iv_pct": 17.647058823529413,
+    "rv20": 1.202280604786158,
+    "cut_eq": 270.0,
+    "vix": 12.220000267028809,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 10.0,
+     "bid": 4.1,
+     "ask": 5.1000000000000005,
+     "volume": 1.0,
+     "delta": 0.9189509054296918,
+     "exp": "2024-08-02"
+    },
+    "put": {
+     "strike": 7.5,
+     "bid": 0.05,
+     "ask": 0.15,
+     "volume": 44.0,
+     "delta": -0.03615360755639019,
+     "exp": "2024-08-16"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.3108143824099052,
+      "maxdd": -0.48897089815002315,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        14.390000343322754
+       ]
+      ],
+      "final": 9917.381273734569
+     },
+     "B": {
+      "ret60": -0.28019111415468045,
+      "maxdd": -0.4846065045590403,
+      "premium": 1229.9999999999998,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 22,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -5.6852716289075715,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        10.0,
+        "2024-08-02",
+        3,
+        4.1,
+        1.0
+       ]
+      ],
+      "final": 10358.050114440917
+     },
+     "C": {
+      "ret60": -0.3050708106219898,
+      "maxdd": -0.5222248509872245,
+      "premium": 95.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 32,
+      "no_trade": 0,
+      "collateral": 14250.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        14.390000343322754
+       ],
+       [
+        "sell_opt",
+        "P",
+        7.5,
+        "2024-08-16",
+        19,
+        0.05,
+        44.0
+       ]
+      ],
+      "final": 10000.03127373457
+     },
+     "D": {
+      "ret60": -0.29192892003833715,
+      "maxdd": -0.48487709277789415,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        14.390000343322754
+       ],
+       [
+        "buy_stock",
+        150.0,
+        8.100000381469727
+       ],
+       [
+        "sell_stock",
+        150.0,
+        8.520000457763672
+       ],
+       [
+        "buy_stock",
+        150.0,
+        7.71999979019165
+       ]
+      ],
+      "final": 10189.14308374524
+     },
+     "Hold": {
+      "ret60": -0.36553162636459424,
+      "maxdd": -0.5715236080082502,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 9130.000114440918
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2024-10-01",
+    "exec": "2024-10-02",
+    "spot": 7.800000190734863,
+    "iv": 1.2128314379965714,
+    "iv_pct": 55.769230769230774,
+    "rv20": 0.8777591617445731,
+    "cut_eq": 270.0,
+    "vix": 19.26000022888184,
+    "crash": false,
+    "choice_D": "A",
+    "call": null,
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 0.3170028602327357,
+      "maxdd": -0.27914571240361374,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        7.800000190734863
+       ]
+      ],
+      "final": 10272.622561013699
+     },
+     "B": {
+      "ret60": 0.3170028602327357,
+      "maxdd": -0.27914571240361374,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        7.800000190734863
+       ]
+      ],
+      "final": 10272.622561013699
+     },
+     "C": {
+      "ret60": 0.3170028602327357,
+      "maxdd": -0.27914571240361374,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        7.800000190734863
+       ]
+      ],
+      "final": 10272.622561013699
+     },
+     "D": {
+      "ret60": 0.2892982965588986,
+      "maxdd": -0.2834438380056984,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 4,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        7.800000190734863
+       ],
+       [
+        "buy_stock",
+        150.0,
+        8.729999542236328
+       ],
+       [
+        "sell_stock",
+        150.0,
+        8.9399995803833
+       ],
+       [
+        "buy_stock",
+        150.0,
+        12.399999618530272
+       ],
+       [
+        "sell_stock",
+        150.0,
+        10.779999732971191
+       ]
+      ],
+      "final": 10056.526959073544
+     },
+     "Hold": {
+      "ret60": 0.37307689439145375,
+      "maxdd": -0.3040935802971758,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 10710.000038146973
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-01-02",
+    "exec": "2025-01-03",
+    "spot": 11.34000015258789,
+    "iv": 0.9775625789848346,
+    "iv_pct": 0.0,
+    "rv20": 0.8804074913310206,
+    "cut_eq": 270.0,
+    "vix": 17.93000030517578,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 8.0,
+     "bid": 3.2,
+     "ask": 3.9,
+     "volume": 1.0,
+     "delta": 0.9038606205405405,
+     "exp": "2025-02-07"
+    },
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": -0.34341054962672146,
+      "maxdd": -0.47324759673243055,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        11.34000015258789
+       ]
+      ],
+      "final": 7445.724467420578
+     },
+     "B": {
+      "ret60": -0.28659170622929286,
+      "maxdd": -0.3965316622974099,
+      "premium": 960.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 23,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -1.158186162162167,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        8.0,
+        "2025-02-07",
+        3,
+        3.2,
+        1.0
+       ]
+      ],
+      "final": 8090.050160217285
+     },
+     "C": {
+      "ret60": -0.34341054962672146,
+      "maxdd": -0.47324759673243055,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        11.34000015258789
+       ]
+      ],
+      "final": 7445.724467420578
+     },
+     "D": {
+      "ret60": -0.38405394743791277,
+      "maxdd": -0.5224061681075454,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 4,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        11.34000015258789
+       ],
+       [
+        "buy_stock",
+        150.0,
+        10.8100004196167
+       ],
+       [
+        "sell_stock",
+        150.0,
+        10.079999923706056
+       ],
+       [
+        "buy_stock",
+        150.0,
+        12.470000267028809
+       ],
+       [
+        "sell_stock",
+        150.0,
+        10.15999984741211
+       ]
+      ],
+      "final": 6984.828330039978
+     },
+     "Hold": {
+      "ret60": -0.4038800583843781,
+      "maxdd": -0.5442942709660865,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 6760.000228881836
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-04-01",
+    "exec": "2025-04-02",
+    "spot": 6.760000228881836,
+    "iv": 0.9281438588092232,
+    "iv_pct": 5.769230769230769,
+    "rv20": 1.063863574773312,
+    "cut_eq": 270.0,
+    "vix": 21.770000457763672,
+    "crash": false,
+    "choice_D": "A",
+    "call": null,
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 0.9819140268170106,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ]
+      ],
+      "final": 13397.739274907113
+     },
+     "B": {
+      "ret60": 0.9819140268170106,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ]
+      ],
+      "final": 13397.739274907113
+     },
+     "C": {
+      "ret60": 0.9819140268170106,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ]
+      ],
+      "final": 13397.739274907113
+     },
+     "D": {
+      "ret60": 1.1599856494786396,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 1,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ],
+       [
+        "buy_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 14601.503484857085
+     },
+     "Hold": {
+      "ret60": 1.1553253256670715,
+      "maxdd": -0.21597632969140734,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 14569.99969482422
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-07-01",
+    "exec": "2025-07-02",
+    "spot": 15.65999984741211,
+    "iv": 0.8655739763049135,
+    "iv_pct": 13.461538461538462,
+    "rv20": 0.7646199686996017,
+    "cut_eq": 270.0,
+    "vix": 16.829999923706055,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 11.5,
+     "bid": 4.3500000000000005,
+     "ask": 4.75,
+     "volume": 2.0,
+     "delta": 0.8767409757814386,
+     "exp": "2025-08-08"
+    },
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 1.4219820635691534,
+      "maxdd": -0.16504642579296602,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        15.65999984741211
+       ]
+      ],
+      "final": 37928.23874592781
+     },
+     "B": {
+      "ret60": 1.174652028037782,
+      "maxdd": -0.1480104457446194,
+      "premium": 1305.0000000000002,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": 6.9777072655684265,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        11.5,
+        "2025-08-08",
+        3,
+        4.3500000000000005,
+        2.0
+       ]
+      ],
+      "final": 34055.0504272461
+     },
+     "C": {
+      "ret60": 1.4219820635691534,
+      "maxdd": -0.16504642579296602,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        15.65999984741211
+       ]
+      ],
+      "final": 37928.23874592781
+     },
+     "D": {
+      "ret60": 1.6404883763854468,
+      "maxdd": -0.18693682295331548,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        15.65999984741211
+       ],
+       [
+        "buy_stock",
+        150.0,
+        16.229999542236328
+       ],
+       [
+        "sell_stock",
+        150.0,
+        15.789999961853027
+       ],
+       [
+        "buy_stock",
+        150.0,
+        18.56999969482422
+       ]
+      ],
+      "final": 41350.04757128954
+     },
+     "Hold": {
+      "ret60": 1.673052427728416,
+      "maxdd": -0.1890468770856919,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 41860.00061035156
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-10-01",
+    "exec": "2025-10-02",
+    "spot": 47.02000045776367,
+    "iv": 1.0987797743672925,
+    "iv_pct": 71.15384615384616,
+    "rv20": 1.0340049760197159,
+    "cut_eq": 270.0,
+    "vix": 16.290000915527344,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 60.0,
+     "bid": 2.53,
+     "ask": 3.0,
+     "volume": 42.0,
+     "delta": 0.30858971335484725,
+     "exp": "2025-11-07"
+    },
+    "put": {
+     "strike": 39.5,
+     "bid": 2.31,
+     "ask": 2.68,
+     "volume": 7.0,
+     "delta": -0.23731853439900163,
+     "exp": "2025-11-07"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.13768162921787908,
+      "maxdd": -0.5032973600051035,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.02000045776367
+       ]
+      ],
+      "final": 40546.21018891335
+     },
+     "B": {
+      "ret60": 0.28056464054753816,
+      "maxdd": -0.12939172200155158,
+      "premium": 2276.9999999999995,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -7.730742019362538,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        60.0,
+        "2025-11-07",
+        9,
+        2.53,
+        42.0
+       ]
+      ],
+      "final": 60212.14998474121
+     },
+     "C": {
+      "ret60": -0.1082877545572124,
+      "maxdd": -0.4936105883913655,
+      "premium": 1386.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": 23700.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.02000045776367
+       ],
+       [
+        "sell_opt",
+        "P",
+        39.5,
+        "2025-11-07",
+        6,
+        2.31,
+        7.0
+       ]
+      ],
+      "final": 41928.31018891335
+     },
+     "D": {
+      "ret60": -0.2997646780383776,
+      "maxdd": -0.5814808407741854,
+      "premium": 2276.9999999999995,
+      "premium_ledger_diff": 0.0,
+      "switches": 4,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 6,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        60.0,
+        "2025-11-07",
+        9,
+        2.53,
+        42.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        60.0,
+        "2025-11-07",
+        9,
+        10.9
+       ],
+       [
+        "sell_stock",
+        150.0,
+        55.86000061035156
+       ],
+       [
+        "buy_stock",
+        150.0,
+        66.62999725341797
+       ],
+       [
+        "sell_stock",
+        150.0,
+        57.380001068115234
+       ]
+      ],
+      "final": 32925.06515917778
+     },
+     "Hold": {
+      "ret60": -0.1618460343739755,
+      "maxdd": -0.5579113053223437,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 39409.99984741211
+     }
+    }
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q1",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q2",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q3",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q4",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025Q1",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025-04-01",
+    "exec": "2025-04-02",
+    "spot": 47.66999816894531,
+    "iv": 0.5608955399586644,
+    "iv_pct": null,
+    "rv20": 0.7651496110827096,
+    "cut_eq": 270.0,
+    "vix": 21.770000457763672,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 55.0,
+     "bid": 1.5,
+     "ask": 1.7,
+     "volume": 26.0,
+     "delta": 0.28706137438160806,
+     "exp": "2025-05-16"
+    },
+    "put": {
+     "strike": 40.0,
+     "bid": 1.1,
+     "ask": 1.3,
+     "volume": 4.0,
+     "delta": -0.18227149359369632,
+     "exp": "2025-05-16"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.04148023266933454,
+      "maxdd": -0.32188429924140693,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.66999816894531
+       ]
+      ],
+      "final": 45692.63555355071
+     },
+     "B": {
+      "ret60": -0.02047094047215514,
+      "maxdd": -0.3496120891255181,
+      "premium": 1350.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": 11.644763056552733,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        55.0,
+        "2025-05-16",
+        9,
+        1.5,
+        26.0
+       ]
+      ],
+      "final": 46694.14847412109
+     },
+     "C": {
+      "ret60": -0.025422963330090975,
+      "maxdd": -0.4629325160615386,
+      "premium": 770.0000000000001,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": 28000.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.66999816894531
+       ],
+       [
+        "sell_opt",
+        "P",
+        40.0,
+        "2025-05-16",
+        7,
+        1.1,
+        4.0
+       ]
+      ],
+      "final": 46458.085553550714
+     },
+     "D": {
+      "ret60": -0.017238988501212305,
+      "maxdd": -0.32188429924140693,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.66999816894531
+       ],
+       [
+        "buy_stock",
+        150.0,
+        34.61000061035156
+       ],
+       [
+        "sell_stock",
+        150.0,
+        38.63999938964844
+       ],
+       [
+        "buy_stock",
+        150.0,
+        41.59000015258789
+       ]
+      ],
+      "final": 46848.215618658054
+     },
+     "Hold": {
+      "ret60": -0.0486679207874523,
+      "maxdd": -0.37864480853852034,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 45349.99847412109
+     }
+    }
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025-07-01",
+    "exec": "2025-07-02",
+    "spot": 46.209999084472656,
+    "iv": 0.5224494017504011,
+    "iv_pct": null,
+    "rv20": 0.4404344223549666,
+    "cut_eq": 165.16290838311247,
+    "vix": 16.829999923706055,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 50.0,
+     "bid": 1.7,
+     "ask": 1.95,
+     "volume": 19.0,
+     "delta": 0.36612112148297665,
+     "exp": "2025-08-15"
+    },
+    "put": {
+     "strike": 40.0,
+     "bid": 0.95,
+     "ask": 1.15,
+     "volume": 29.0,
+     "delta": -0.1930445156108329,
+     "exp": "2025-08-15"
+    },
+    "arms": {
+     "A": {
+      "ret60": 0.936340734584322,
+      "maxdd": -0.11361456045607854,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        46.209999084472656
+       ]
+      ],
+      "final": 89478.30357236863
+     },
+     "B": {
+      "ret60": 1.1200336439630125,
+      "maxdd": -0.11666146969360713,
+      "premium": 850.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -17.897652358375836,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        50.0,
+        "2025-08-15",
+        5,
+        1.7,
+        19.0
+       ]
+      ],
+      "final": 97966.75274658205
+     },
+     "C": {
+      "ret60": 0.9445077981523198,
+      "maxdd": -0.12190188160234017,
+      "premium": 380.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": 16000.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        46.209999084472656
+       ],
+       [
+        "sell_opt",
+        "P",
+        40.0,
+        "2025-08-15",
+        4,
+        0.95,
+        29.0
+       ]
+      ],
+      "final": 89855.70357236864
+     },
+     "D": {
+      "ret60": 1.0978358626179392,
+      "maxdd": -0.12631760195138986,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        46.209999084472656
+       ],
+       [
+        "buy_stock",
+        150.0,
+        46.09000015258789
+       ],
+       [
+        "sell_stock",
+        150.0,
+        42.18999862670898
+       ],
+       [
+        "buy_stock",
+        150.0,
+        43.369998931884766
+       ]
+      ],
+      "final": 96940.99329094889
+     },
+     "Hold": {
+      "ret60": 1.1017096877462613,
+      "maxdd": -0.13333337666677703,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 97120.00274658205
+     }
+    }
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025-10-01",
+    "exec": "2025-10-02",
+    "spot": 124.13999938964844,
+    "iv": 0.9174093351544015,
+    "iv_pct": 88.0,
+    "rv20": 0.8986460605495289,
+    "cut_eq": 270.0,
+    "vix": 16.290000915527344,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 150.0,
+     "bid": 5.9,
+     "ask": 6.7,
+     "volume": 7.0,
+     "delta": 0.3125443685062591,
+     "exp": "2025-11-07"
+    },
+    "put": {
+     "strike": 99.0,
+     "bid": 3.5,
+     "ask": 4.0,
+     "volume": 2.0,
+     "delta": -0.1716061291784059,
+     "exp": "2025-11-07"
+    },
+    "arms": {
+     "A": {
+      "ret60": 0.8222936625644892,
+      "maxdd": -0.2908941822387132,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        124.13999938964844
+       ]
+      ],
+      "final": 226219.53415851592
+     },
+     "B": {
+      "ret60": 0.32696270992358434,
+      "maxdd": -0.07698103016893143,
+      "premium": 5310.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -11.289931655633211,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        150.0,
+        "2025-11-07",
+        9,
+        5.9,
+        7.0
+       ]
+      ],
+      "final": 164729.15
+     },
+     "C": {
+      "ret60": 0.8448069541203218,
+      "maxdd": -0.2877915991723463,
+      "premium": 2800.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": 79200.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        124.13999938964844
+       ],
+       [
+        "sell_opt",
+        "P",
+        99.0,
+        "2025-11-07",
+        8,
+        3.5,
+        2.0
+       ]
+      ],
+      "final": 229014.33415851594
+     },
+     "D": {
+      "ret60": 0.9287584766559207,
+      "maxdd": -0.3146607144560365,
+      "premium": 5310.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 6,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        150.0,
+        "2025-11-07",
+        9,
+        5.9,
+        7.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        150.0,
+        "2025-11-07",
+        9,
+        10.2
+       ],
+       [
+        "sell_stock",
+        150.0,
+        200.2700042724609
+       ],
+       [
+        "buy_stock",
+        150.0,
+        206.17999267578125
+       ]
+      ],
+      "final": 239436.07611484526
+     },
+     "Hold": {
+      "ret60": 0.9675366618405759,
+      "maxdd": -0.3133874931400129,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 244250.0
+     }
+    }
+   }
+  ]
+ },
+ "sensitivity_zero_vol_ok": {
+  "summary": {
+   "A": {
+    "mean_ret60": 0.4080242571959033,
+    "mean_maxdd": -0.3134445611801956,
+    "premium_total": 0.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 0,
+    "called": 0,
+    "assigned": 0,
+    "switches": 0
+   },
+   "B": {
+    "mean_ret60": 0.36809400382995244,
+    "mean_maxdd": -0.24078139257390999,
+    "premium_total": 18625.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 297,
+    "called": 8,
+    "assigned": 0,
+    "switches": 0
+   },
+   "C": {
+    "mean_ret60": 0.44038645325780124,
+    "mean_maxdd": -0.33288735743731945,
+    "premium_total": 9021.0,
+    "no_trade": 4,
+    "bs_marks": 0,
+    "chain_marks": 190,
+    "called": 0,
+    "assigned": 3,
+    "switches": 0
+   },
+   "D": {
+    "mean_ret60": 0.4593778483413788,
+    "mean_maxdd": -0.3415753823400448,
+    "premium_total": 11127.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 62,
+    "called": 0,
+    "assigned": 0,
+    "switches": 34
+   },
+   "Hold": {
+    "mean_ret60": 0.48016089081870983,
+    "mean_maxdd": -0.35746395619973775,
+    "premium_total": 0.0,
+    "no_trade": 0,
+    "bs_marks": 0,
+    "chain_marks": 0,
+    "called": 0,
+    "assigned": 0,
+    "switches": 0
+   }
+  },
+  "events": [
+   {
+    "sym": "IREN",
+    "trigger": "2024-01-02",
+    "exec": "2024-01-03",
+    "spot": 6.539999961853027,
+    "iv": 1.6795417232047205,
+    "iv_pct": 100.0,
+    "rv20": 1.8731327725097837,
+    "cut_eq": 270.0,
+    "vix": 13.199999809265137,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 3.0,
+     "bid": 3.4,
+     "ask": 3.9,
+     "volume": 0.0,
+     "delta": 0.950645467759269,
+     "exp": "2024-02-09"
+    },
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": -0.009210381691013403,
+      "maxdd": -0.4030359416787819,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 6479.764065945148
+     },
+     "B": {
+      "ret60": -0.014212554932880428,
+      "maxdd": -0.3451064948667518,
+      "premium": 1020.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -15.193640327780713,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        3.0,
+        "2024-02-09",
+        3,
+        3.4,
+        0.0
+       ]
+      ],
+      "final": 6447.0498531341555
+     },
+     "C": {
+      "ret60": -0.009210381691013403,
+      "maxdd": -0.4030359416787819,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 6479.764065945148
+     },
+     "D": {
+      "ret60": 0.030717368205744888,
+      "maxdd": -0.4298209246001746,
+      "premium": 1020.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        3.0,
+        "2024-02-09",
+        3,
+        3.4,
+        0.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        3.0,
+        "2024-02-09",
+        3,
+        2.2
+       ],
+       [
+        "sell_stock",
+        150.0,
+        5.090000152587891
+       ],
+       [
+        "buy_stock",
+        150.0,
+        5.650000095367432
+       ]
+      ],
+      "final": 6740.891548746824
+     },
+     "Hold": {
+      "ret60": -0.010703390224721554,
+      "maxdd": -0.45903618458584283,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 6469.99979019165
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2024-04-01",
+    "exec": "2024-04-02",
+    "spot": 5.889999866485596,
+    "iv": 1.4766036034382446,
+    "iv_pct": 76.31578947368422,
+    "rv20": 1.4796176329131667,
+    "cut_eq": 270.0,
+    "vix": 13.649999618530272,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 1.0,
+     "bid": 4.6000000000000005,
+     "ask": 5.3,
+     "volume": 0.0,
+     "delta": 0.9844340138398231,
+     "exp": "2024-05-10"
+    },
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 0.8513306570020787,
+      "maxdd": -0.22515266098511655,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        5.889999866485596
+       ]
+      ],
+      "final": 10904.337322562933
+     },
+     "B": {
+      "ret60": 0.6860866211229151,
+      "maxdd": -0.2217687850509451,
+      "premium": 1380.0000000000002,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 28,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -25.33020415194693,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        1.0,
+        "2024-05-10",
+        3,
+        4.6000000000000005,
+        0.0
+       ]
+      ],
+      "final": 9931.049973297118
+     },
+     "C": {
+      "ret60": 0.8513306570020787,
+      "maxdd": -0.22515266098511655,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        5.889999866485596
+       ]
+      ],
+      "final": 10904.337322562933
+     },
+     "D": {
+      "ret60": 0.9160512036971074,
+      "maxdd": -0.31919803582572637,
+      "premium": 1380.0000000000002,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 15,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        1.0,
+        "2024-05-10",
+        3,
+        4.6000000000000005,
+        0.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        1.0,
+        "2024-05-10",
+        3,
+        5.9
+       ],
+       [
+        "sell_stock",
+        150.0,
+        4.340000152587891
+       ],
+       [
+        "buy_stock",
+        150.0,
+        5.070000171661377
+       ]
+      ],
+      "final": 11285.541333955527
+     },
+     "Hold": {
+      "ret60": 1.0016978317671512,
+      "maxdd": -0.2648556838950068,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 11789.999961853027
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2024-07-01",
+    "exec": "2024-07-02",
+    "spot": 14.390000343322754,
+    "iv": 1.0286877892765363,
+    "iv_pct": 17.647058823529413,
+    "rv20": 1.202280604786158,
+    "cut_eq": 270.0,
+    "vix": 12.220000267028809,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 10.0,
+     "bid": 4.2,
+     "ask": 5.3,
+     "volume": 0.0,
+     "delta": 0.8890844249873979,
+     "exp": "2024-08-09"
+    },
+    "put": {
+     "strike": 22.0,
+     "bid": 7.4,
+     "ask": 8.4,
+     "volume": 0.0,
+     "delta": -0.8376916655813079,
+     "exp": "2024-08-09"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.3108143824099052,
+      "maxdd": -0.48897089815002315,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        14.390000343322754
+       ]
+      ],
+      "final": 9917.381273734569
+     },
+     "B": {
+      "ret60": -0.2781063331064353,
+      "maxdd": -0.4783829708865851,
+      "premium": 1260.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 27,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": 3.2746725037806073,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        10.0,
+        "2024-08-09",
+        3,
+        4.2,
+        0.0
+       ]
+      ],
+      "final": 10388.050114440917
+     },
+     "C": {
+      "ret60": -0.3869297368907726,
+      "maxdd": -0.5956072752236301,
+      "premium": 1480.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 1,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 27,
+      "no_trade": 0,
+      "collateral": 4400.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        14.390000343322754
+       ],
+       [
+        "sell_opt",
+        "P",
+        22.0,
+        "2024-08-09",
+        2,
+        7.4,
+        0.0
+       ]
+      ],
+      "final": 8822.081296622753
+     },
+     "D": {
+      "ret60": -0.29192892003833715,
+      "maxdd": -0.48487709277789415,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        14.390000343322754
+       ],
+       [
+        "buy_stock",
+        150.0,
+        8.100000381469727
+       ],
+       [
+        "sell_stock",
+        150.0,
+        8.520000457763672
+       ],
+       [
+        "buy_stock",
+        150.0,
+        7.71999979019165
+       ]
+      ],
+      "final": 10189.14308374524
+     },
+     "Hold": {
+      "ret60": -0.36553162636459424,
+      "maxdd": -0.5715236080082502,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 9130.000114440918
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2024-10-01",
+    "exec": "2024-10-02",
+    "spot": 7.800000190734863,
+    "iv": 1.2128314379965714,
+    "iv_pct": 55.769230769230774,
+    "rv20": 0.8777591617445731,
+    "cut_eq": 270.0,
+    "vix": 19.26000022888184,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 4.0,
+     "bid": 3.8,
+     "ask": 4.0,
+     "volume": 0.0,
+     "delta": 0.9534601294556435,
+     "exp": "2024-11-08"
+    },
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 0.3170028602327357,
+      "maxdd": -0.27914571240361374,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        7.800000190734863
+       ]
+      ],
+      "final": 10272.622561013699
+     },
+     "B": {
+      "ret60": 0.2609038187441748,
+      "maxdd": -0.2498655831206401,
+      "premium": 1140.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 27,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -16.03803883669309,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        4.0,
+        "2024-11-08",
+        3,
+        3.8,
+        0.0
+       ]
+      ],
+      "final": 9835.05002670288
+     },
+     "C": {
+      "ret60": 0.3170028602327357,
+      "maxdd": -0.27914571240361374,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        7.800000190734863
+       ]
+      ],
+      "final": 10272.622561013699
+     },
+     "D": {
+      "ret60": 0.2723059287302083,
+      "maxdd": -0.28614616975490115,
+      "premium": 1140.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 4,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 9,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        4.0,
+        "2024-11-08",
+        3,
+        3.8,
+        0.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        4.0,
+        "2024-11-08",
+        3,
+        4.7
+       ],
+       [
+        "sell_stock",
+        150.0,
+        8.9399995803833
+       ],
+       [
+        "buy_stock",
+        150.0,
+        12.399999618530272
+       ],
+       [
+        "sell_stock",
+        150.0,
+        10.779999732971191
+       ]
+      ],
+      "final": 9923.986486768723
+     },
+     "Hold": {
+      "ret60": 0.37307689439145375,
+      "maxdd": -0.3040935802971758,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 10710.000038146973
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-01-02",
+    "exec": "2025-01-03",
+    "spot": 11.34000015258789,
+    "iv": 0.9775625789848346,
+    "iv_pct": 0.0,
+    "rv20": 0.8804074913310206,
+    "cut_eq": 270.0,
+    "vix": 17.93000030517578,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 8.0,
+     "bid": 3.2,
+     "ask": 3.9,
+     "volume": 1.0,
+     "delta": 0.9038606205405405,
+     "exp": "2025-02-07"
+    },
+    "put": {
+     "strike": 7.5,
+     "bid": 0.09,
+     "ask": 0.19,
+     "volume": 0.0,
+     "delta": -0.07413851796640669,
+     "exp": "2025-02-07"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.34341054962672146,
+      "maxdd": -0.47324759673243055,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        11.34000015258789
+       ]
+      ],
+      "final": 7445.724467420578
+     },
+     "B": {
+      "ret60": -0.28659170622929286,
+      "maxdd": -0.3965316622974099,
+      "premium": 960.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 23,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -1.158186162162167,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        8.0,
+        "2025-02-07",
+        3,
+        3.2,
+        1.0
+       ]
+      ],
+      "final": 8090.050160217285
+     },
+     "C": {
+      "ret60": -0.332365576230366,
+      "maxdd": -0.4603655769896621,
+      "premium": 135.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 23,
+      "no_trade": 0,
+      "collateral": 11250.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        11.34000015258789
+       ],
+       [
+        "sell_opt",
+        "P",
+        7.5,
+        "2025-02-07",
+        15,
+        0.09,
+        0.0
+       ]
+      ],
+      "final": 7570.974467420578
+     },
+     "D": {
+      "ret60": -0.38405394743791277,
+      "maxdd": -0.5224061681075454,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 4,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        11.34000015258789
+       ],
+       [
+        "buy_stock",
+        150.0,
+        10.8100004196167
+       ],
+       [
+        "sell_stock",
+        150.0,
+        10.079999923706056
+       ],
+       [
+        "buy_stock",
+        150.0,
+        12.470000267028809
+       ],
+       [
+        "sell_stock",
+        150.0,
+        10.15999984741211
+       ]
+      ],
+      "final": 6984.828330039978
+     },
+     "Hold": {
+      "ret60": -0.4038800583843781,
+      "maxdd": -0.5442942709660865,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 6760.000228881836
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-04-01",
+    "exec": "2025-04-02",
+    "spot": 6.760000228881836,
+    "iv": 0.9281438588092232,
+    "iv_pct": 5.769230769230769,
+    "rv20": 1.063863574773312,
+    "cut_eq": 270.0,
+    "vix": 21.770000457763672,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 4.0,
+     "bid": 2.66,
+     "ask": 2.9,
+     "volume": 0.0,
+     "delta": 0.9928919448789426,
+     "exp": "2025-05-09"
+    },
+    "put": null,
+    "arms": {
+     "A": {
+      "ret60": 0.9819140268170106,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ]
+      ],
+      "final": 13397.739274907113
+     },
+     "B": {
+      "ret60": 0.8040013866085509,
+      "maxdd": -0.16274797136244423,
+      "premium": 798.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -27.867583463682763,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        4.0,
+        "2025-05-09",
+        3,
+        2.66,
+        0.0
+       ]
+      ],
+      "final": 12195.049786376954
+     },
+     "C": {
+      "ret60": 0.9819140268170106,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 1,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ]
+      ],
+      "final": 13397.739274907113
+     },
+     "D": {
+      "ret60": 1.1599856494786396,
+      "maxdd": -0.1836005352979173,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 1,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        6.760000228881836
+       ],
+       [
+        "buy_stock",
+        150.0,
+        6.539999961853027
+       ]
+      ],
+      "final": 14601.503484857085
+     },
+     "Hold": {
+      "ret60": 1.1553253256670715,
+      "maxdd": -0.21597632969140734,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 14569.99969482422
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-07-01",
+    "exec": "2025-07-02",
+    "spot": 15.65999984741211,
+    "iv": 0.8655739763049135,
+    "iv_pct": 13.461538461538462,
+    "rv20": 0.7646199686996017,
+    "cut_eq": 270.0,
+    "vix": 16.829999923706055,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 8.0,
+     "bid": 7.6,
+     "ask": 9.4,
+     "volume": 0.0,
+     "delta": 0.8988782765082897,
+     "exp": "2025-08-08"
+    },
+    "put": {
+     "strike": 24.0,
+     "bid": 8.4,
+     "ask": 8.85,
+     "volume": 0.0,
+     "delta": -0.846143341561833,
+     "exp": "2025-08-08"
+    },
+    "arms": {
+     "A": {
+      "ret60": 1.4219820635691534,
+      "maxdd": -0.16504642579296602,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        15.65999984741211
+       ]
+      ],
+      "final": 37928.23874592781
+     },
+     "B": {
+      "ret60": 1.1698627559604646,
+      "maxdd": -0.12154553973862536,
+      "premium": 2280.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": 0.3365170475130981,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        8.0,
+        "2025-08-08",
+        3,
+        7.6,
+        0.0
+       ]
+      ],
+      "final": 33980.0504272461
+     },
+     "C": {
+      "ret60": 1.7572758166491074,
+      "maxdd": -0.18493806924739054,
+      "premium": 1680.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 1,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": 4800.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        15.65999984741211
+       ],
+       [
+        "sell_opt",
+        "P",
+        24.0,
+        "2025-08-08",
+        2,
+        8.4,
+        0.0
+       ]
+      ],
+      "final": 43178.93886799812
+     },
+     "D": {
+      "ret60": 1.6404883763854468,
+      "maxdd": -0.18693682295331548,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        15.65999984741211
+       ],
+       [
+        "buy_stock",
+        150.0,
+        16.229999542236328
+       ],
+       [
+        "sell_stock",
+        150.0,
+        15.789999961853027
+       ],
+       [
+        "buy_stock",
+        150.0,
+        18.56999969482422
+       ]
+      ],
+      "final": 41350.04757128954
+     },
+     "Hold": {
+      "ret60": 1.673052427728416,
+      "maxdd": -0.1890468770856919,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 41860.00061035156
+     }
+    }
+   },
+   {
+    "sym": "IREN",
+    "trigger": "2025-10-01",
+    "exec": "2025-10-02",
+    "spot": 47.02000045776367,
+    "iv": 1.0987797743672925,
+    "iv_pct": 71.15384615384616,
+    "rv20": 1.0340049760197159,
+    "cut_eq": 270.0,
+    "vix": 16.290000915527344,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 60.0,
+     "bid": 2.53,
+     "ask": 3.0,
+     "volume": 42.0,
+     "delta": 0.30858971335484725,
+     "exp": "2025-11-07"
+    },
+    "put": {
+     "strike": 39.5,
+     "bid": 2.31,
+     "ask": 2.68,
+     "volume": 7.0,
+     "delta": -0.23731853439900163,
+     "exp": "2025-11-07"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.13768162921787908,
+      "maxdd": -0.5032973600051035,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.02000045776367
+       ]
+      ],
+      "final": 40546.21018891335
+     },
+     "B": {
+      "ret60": 0.28056464054753816,
+      "maxdd": -0.12939172200155158,
+      "premium": 2276.9999999999995,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -7.730742019362538,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        60.0,
+        "2025-11-07",
+        9,
+        2.53,
+        42.0
+       ]
+      ],
+      "final": 60212.14998474121
+     },
+     "C": {
+      "ret60": -0.1082877545572124,
+      "maxdd": -0.4936105883913655,
+      "premium": 1386.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": 23700.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.02000045776367
+       ],
+       [
+        "sell_opt",
+        "P",
+        39.5,
+        "2025-11-07",
+        6,
+        2.31,
+        7.0
+       ]
+      ],
+      "final": 41928.31018891335
+     },
+     "D": {
+      "ret60": -0.2997646780383776,
+      "maxdd": -0.5814808407741854,
+      "premium": 2276.9999999999995,
+      "premium_ledger_diff": 0.0,
+      "switches": 4,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 6,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        60.0,
+        "2025-11-07",
+        9,
+        2.53,
+        42.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        60.0,
+        "2025-11-07",
+        9,
+        10.9
+       ],
+       [
+        "sell_stock",
+        150.0,
+        55.86000061035156
+       ],
+       [
+        "buy_stock",
+        150.0,
+        66.62999725341797
+       ],
+       [
+        "sell_stock",
+        150.0,
+        57.380001068115234
+       ]
+      ],
+      "final": 32925.06515917778
+     },
+     "Hold": {
+      "ret60": -0.1618460343739755,
+      "maxdd": -0.5579113053223437,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 39409.99984741211
+     }
+    }
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q1",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q2",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q3",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2024Q4",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025Q1",
+    "excluded": "no price history"
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025-04-01",
+    "exec": "2025-04-02",
+    "spot": 47.66999816894531,
+    "iv": 0.5608955399586644,
+    "iv_pct": null,
+    "rv20": 0.7651496110827096,
+    "cut_eq": 270.0,
+    "vix": 21.770000457763672,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 55.0,
+     "bid": 1.5,
+     "ask": 1.7,
+     "volume": 26.0,
+     "delta": 0.28706137438160806,
+     "exp": "2025-05-16"
+    },
+    "put": {
+     "strike": 45.0,
+     "bid": 2.6,
+     "ask": 2.8000000000000003,
+     "volume": 0.0,
+     "delta": -0.34567495284548744,
+     "exp": "2025-05-16"
+    },
+    "arms": {
+     "A": {
+      "ret60": -0.04148023266933454,
+      "maxdd": -0.32188429924140693,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.66999816894531
+       ]
+      ],
+      "final": 45692.63555355071
+     },
+     "B": {
+      "ret60": -0.02047094047215514,
+      "maxdd": -0.3496120891255181,
+      "premium": 1350.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": 11.644763056552733,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        55.0,
+        "2025-05-16",
+        9,
+        1.5,
+        26.0
+       ]
+      ],
+      "final": 46694.14847412109
+     },
+     "C": {
+      "ret60": -0.016781272424451266,
+      "maxdd": -0.4267456778091766,
+      "premium": 1040.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 1,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": 18000.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.66999816894531
+       ],
+       [
+        "sell_opt",
+        "P",
+        45.0,
+        "2025-05-16",
+        4,
+        2.6,
+        0.0
+       ]
+      ],
+      "final": 46870.03494319915
+     },
+     "D": {
+      "ret60": -0.017238988501212305,
+      "maxdd": -0.32188429924140693,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        47.66999816894531
+       ],
+       [
+        "buy_stock",
+        150.0,
+        34.61000061035156
+       ],
+       [
+        "sell_stock",
+        150.0,
+        38.63999938964844
+       ],
+       [
+        "buy_stock",
+        150.0,
+        41.59000015258789
+       ]
+      ],
+      "final": 46848.215618658054
+     },
+     "Hold": {
+      "ret60": -0.0486679207874523,
+      "maxdd": -0.37864480853852034,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 45349.99847412109
+     }
+    }
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025-07-01",
+    "exec": "2025-07-02",
+    "spot": 46.209999084472656,
+    "iv": 0.5224494017504011,
+    "iv_pct": null,
+    "rv20": 0.4404344223549666,
+    "cut_eq": 165.16290838311247,
+    "vix": 16.829999923706055,
+    "crash": false,
+    "choice_D": "A",
+    "call": {
+     "strike": 50.0,
+     "bid": 1.7,
+     "ask": 1.95,
+     "volume": 19.0,
+     "delta": 0.36612112148297665,
+     "exp": "2025-08-15"
+    },
+    "put": {
+     "strike": 40.0,
+     "bid": 0.95,
+     "ask": 1.15,
+     "volume": 29.0,
+     "delta": -0.1930445156108329,
+     "exp": "2025-08-15"
+    },
+    "arms": {
+     "A": {
+      "ret60": 0.936340734584322,
+      "maxdd": -0.11361456045607854,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        46.209999084472656
+       ]
+      ],
+      "final": 89478.30357236863
+     },
+     "B": {
+      "ret60": 1.1200336439630125,
+      "maxdd": -0.11666146969360713,
+      "premium": 850.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -17.897652358375836,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        50.0,
+        "2025-08-15",
+        5,
+        1.7,
+        19.0
+       ]
+      ],
+      "final": 97966.75274658205
+     },
+     "C": {
+      "ret60": 0.9445077981523198,
+      "maxdd": -0.12190188160234017,
+      "premium": 380.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 31,
+      "no_trade": 0,
+      "collateral": 16000.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        46.209999084472656
+       ],
+       [
+        "sell_opt",
+        "P",
+        40.0,
+        "2025-08-15",
+        4,
+        0.95,
+        29.0
+       ]
+      ],
+      "final": 89855.70357236864
+     },
+     "D": {
+      "ret60": 1.0978358626179392,
+      "maxdd": -0.12631760195138986,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        46.209999084472656
+       ],
+       [
+        "buy_stock",
+        150.0,
+        46.09000015258789
+       ],
+       [
+        "sell_stock",
+        150.0,
+        42.18999862670898
+       ],
+       [
+        "buy_stock",
+        150.0,
+        43.369998931884766
+       ]
+      ],
+      "final": 96940.99329094889
+     },
+     "Hold": {
+      "ret60": 1.1017096877462613,
+      "maxdd": -0.13333337666677703,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 97120.00274658205
+     }
+    }
+   },
+   {
+    "sym": "SNDK",
+    "trigger": "2025-10-01",
+    "exec": "2025-10-02",
+    "spot": 124.13999938964844,
+    "iv": 0.9174093351544015,
+    "iv_pct": 88.0,
+    "rv20": 0.8986460605495289,
+    "cut_eq": 270.0,
+    "vix": 16.290000915527344,
+    "crash": false,
+    "choice_D": "B",
+    "call": {
+     "strike": 150.0,
+     "bid": 5.9,
+     "ask": 6.7,
+     "volume": 7.0,
+     "delta": 0.3125443685062591,
+     "exp": "2025-11-07"
+    },
+    "put": {
+     "strike": 112.0,
+     "bid": 7.3,
+     "ask": 8.5,
+     "volume": 0.0,
+     "delta": -0.3018682463396224,
+     "exp": "2025-11-07"
+    },
+    "arms": {
+     "A": {
+      "ret60": 0.8222936625644892,
+      "maxdd": -0.2908941822387132,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        124.13999938964844
+       ]
+      ],
+      "final": 226219.53415851592
+     },
+     "B": {
+      "ret60": 0.32696270992358434,
+      "maxdd": -0.07698103016893143,
+      "premium": 5310.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 1,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": -11.289931655633211,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        150.0,
+        "2025-11-07",
+        9,
+        5.9,
+        7.0
+       ]
+      ],
+      "final": 164729.15
+     },
+     "C": {
+      "ret60": 0.8457945487763776,
+      "maxdd": -0.2876570121815194,
+      "premium": 2920.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 26,
+      "no_trade": 0,
+      "collateral": 44800.0,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_stock",
+        150.0,
+        124.13999938964844
+       ],
+       [
+        "sell_opt",
+        "P",
+        112.0,
+        "2025-11-07",
+        4,
+        7.3,
+        0.0
+       ]
+      ],
+      "final": 229136.93415851594
+     },
+     "D": {
+      "ret60": 0.9287584766559207,
+      "maxdd": -0.3146607144560365,
+      "premium": 5310.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 3,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 6,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [
+       [
+        "sell_opt",
+        "C",
+        150.0,
+        "2025-11-07",
+        9,
+        5.9,
+        7.0
+       ],
+       [
+        "buy_opt",
+        "C",
+        150.0,
+        "2025-11-07",
+        9,
+        10.2
+       ],
+       [
+        "sell_stock",
+        150.0,
+        200.2700042724609
+       ],
+       [
+        "buy_stock",
+        150.0,
+        206.17999267578125
+       ]
+      ],
+      "final": 239436.07611484526
+     },
+     "Hold": {
+      "ret60": 0.9675366618405759,
+      "maxdd": -0.3133874931400129,
+      "premium": 0.0,
+      "premium_ledger_diff": 0.0,
+      "switches": 0,
+      "assigned": 0,
+      "called": 0,
+      "bs_marks": 0,
+      "chain_marks": 0,
+      "no_trade": 0,
+      "collateral": null,
+      "delta_shortfall": null,
+      "ledger": [],
+      "final": 244250.0
+     }
+    }
+   }
+  ]
+ },
+ "a6": {
+  "crossed_quotes_exec_chains": 0,
+  "max_premium_ledger_diff": 0.0,
+  "fill_hand_check": {
+   "sym": "IREN",
+   "exec": "2024-07-02",
+   "contract": [
+    "C",
+    10.0,
+    "2024-08-02",
+    3,
+    4.1
+   ],
+   "chain_bid": 4.1,
+   "chain_volume": 1.0,
+   "match": true
+  },
+  "c_traded_events": 5,
+  "d_choices": {
+   "A": 9,
+   "B": 2,
+   "C": 0
+  }
+ }
+}

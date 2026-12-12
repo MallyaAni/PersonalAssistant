@@ -43,7 +43,7 @@ per spec rather than run underpowered.
 5. Re-run gate on eligible events; then implement arms A-D per frozen spec. No live rule changes.
 
 ## Update 2026-12-12 (account created, auth blocked)
-Free account REDACTED@example.com created and verified; API key in Secure Vault as
+Free account ani96bob@gmail.com created and verified; API key in Secure Vault as
 custom.thetadata, but connector registered with website hosts, so auth 401s.
 Reconnect with nexus-api.thetadata.us + mdds-01.thetadata.us requested; Ani
 re-enters key, then run smoke.py, then pilot.py. Helper:
@@ -56,3 +56,32 @@ Payload verified byte-equivalent to official thetadata lib (apiKey JSON, TD-TERM
 Surrogate entry placement=bearer_header. Two indistinguishable causes: (1) Sentinel swaps
 surrogate only in Authorization header, leaving hsurr: literal in JSON apiKey body which
 ThetaData rejects; (2) stored key value wrong/rotated. Smoke/pilot not run; no data pulled.
+
+## Update 2026-12-12 (transient key, smoke+pilot RUN)
+Ani approved transient raw-key use (env only, deleted after pull). grpcio could not
+reach local forwarder in VM; manual_grpc.py speaks gRPC over HTTP/2 via CONNECT
+tunnel (h2 lib). Auth OK free tier (0/0/0). Smoke: IREN+SNDK expirations listed;
+EOD chains with real bid/ask at 2023-06-15 (18 rows), 2023-12-15, 2024-06-14,
+2025-06-16 SNDK, 2025-12-10 both. SNDK 2024-06-14 no data (pre-spin).
+Pilot: 11 events run, 5 excluded (SNDK pre-spin). Mean ret60/maxDD: A +40.8/-31.3,
+B +13.9/-13.3, C +40.8/-31.3 (=A: cash-secured put infeasible on 15-share proceeds,
+never traded - spec flaw to fix before full run), D +44.7/-35.3, Hold +48.0/-35.8.
+Mechanics only, NOT verdict. Cache: 279 files, 266k chain rows, 0 crossed quotes.
+
+## Update 2026-12-12 (A12 + pilot v2, cache only, no key)
+A12 registered pre-full-run: 1,000-share normalisation all arms, Arm C puts
+cash-secured vs total position value (margin), volume>0 fill policy
+(no OI field on free EOD) + zero-volume sensitivity.
+Pilot v2 (11 events, mechanics only): PRIMARY vol>0 — A +40.8/-31.3,
+B +40.5/-25.4 (prem $13,282, no-trade 4/11), C +41.6/-32.9 (prem $5,431,
+traded 5/11, no-trade 6), D +46.4/-33.7 (choices A9/B2/C0, 34 switches),
+Hold +48.0/-35.8. SENSITIVITY zero-vol ok — B +36.8/-24.1, C +44.0/-33.3
+(assigned 3), D +45.9/-34.2. A/Hold identical to v1 (scale invariance check).
+A6: greeks pass, 0 crossed quotes exec chains, premium-ledger diff 0,
+fill hand-check IREN 2024-07-02 C10 bid 4.10 vol 1 match, 0 BS marks
+(all marks cached chain/hist quotes).
+Full pull ready: full_pull.py (estimate default; --pull with
+THETADATA_API_KEY env). Daily-252 seed union = 13,098 chain sessions +
+<=258 contract hists = 13,356 req, ~8.9h at 25/min, resumable.
+15/27 names have <252 seed sessions before first event (free data starts
+2023-06-01) — early events get short IV history, counted in gate re-run.

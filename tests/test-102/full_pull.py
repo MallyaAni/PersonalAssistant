@@ -1,0 +1,111 @@
+"""Test #102 full-run data pull (129 events / 27 names). Ready to execute
+when Ani pastes ThetaData key:  THETADATA_API_KEY=... python3 full_pull.py --pull
+Default = estimate only (no key, no network). Throttle 25/min, disk cache,
+resumable (skips cached). Key env-only, never logged/saved; delete after pull.
+
+Phase 1 chains: per name, daily EOD chain every session from
+max(2023-06-01, 252 sessions before first event) through last event exec
+date (daily ATM IV seed 252 + event exec chains in one sweep).
+Phase 2 hists: after picks are computed from phase-1 chains, one
+contract-history request per picked contract (call+put per event, <=258):
+  python3 full_pull.py --pull --phase hists --picks picks.json
+picks.json: [{"sym","exp","strike","right","start","end"}, ...]
+"""
+import argparse, datetime, json, pathlib, sys, time
+import pandas as pd
+
+BASE = pathlib.Path(__file__).parent
+CACHE = BASE / "cache"; DATA = BASE.parent / "data"
+FREE_START = pd.Timestamp("2023-06-01")
+_last = [0.0]
+def throttle():
+    w = 60 / 25 - (time.time() - _last[0])
+    if w > 0: time.sleep(w)
+    _last[0] = time.time()
+
+def price_index(sym):
+    df = pd.read_csv(DATA / "prices" / f"{sym}.csv", parse_dates=["Date"])
+    return df.set_index("Date")["Close"].sort_index().index
+
+def plan():
+    events = json.loads((BASE / "events.json").read_text())
+    by_name = {}
+    for e in events: by_name.setdefault(e["name"], []).append(pd.Timestamp(e["date"]))
+    rows, total, cached = [], 0, 0
+    for sym, dates in sorted(by_name.items()):
+        idx = price_index(sym)
+        first, last = min(dates), max(dates)
+        # union of [event-252, event+1exec] windows only (not full span)
+        need = set()
+        for d in dates:
+            p = idx.searchsorted(d)
+            for q in range(max(0, p - 252), min(len(idx), p + 2)):
+                if idx[q] >= FREE_START: need.add(idx[q])
+        sessions = sorted(need); start = sessions[0] if sessions else FREE_START
+        have = sum(1 for d in sessions if (CACHE / f"chain_{sym}_{d.date()}.csv").exists())
+        seed_sessions_before_first = sum(1 for d in sessions if d < first)
+        rows.append({"sym": sym, "events": len(dates), "first": str(first.date()),
+                     "last": str(last.date()), "pull_start": str(start.date()),
+                     "sessions": len(sessions), "cached": have,
+                     "seed_sessions_before_first_event": seed_sessions_before_first,
+                     "iv_seed_full_252": seed_sessions_before_first >= 252, "session_dates": sessions})
+        total += len(sessions); cached += have
+    return rows, total, cached
+
+def estimate():
+    rows, total, cached = plan()
+    for r in rows: print({k:v for k,v in r.items() if k!="session_dates"})
+    need = total - cached
+    hists = 129 * 2
+    print(f"\nPhase1 chains: {total} sessions, {cached} cached, {need} to pull")
+    print(f"Phase2 contract hists: <= {hists} (call+put x 129 events)")
+    print(f"Total requests <= {need + hists}; at 25/min = {(need+hists)/25:.0f} min "
+          f"({(need+hists)/25/60:.1f} h) throttle-bound, resumable via cache")
+    short = [r["sym"] for r in rows if not r["iv_seed_full_252"]]
+    print("Names with <252 seed sessions before first event (free-data start):", short)
+
+def client():
+    sys.path.insert(0, "/home/hatch/workspace/custom-connectors/custom.thetadata/bin")
+    sys.path.insert(0, str(BASE))
+    from manual_grpc import make_manual_client
+    c, _ = make_manual_client(); return c
+
+def pull_chains():
+    rows, total, cached = plan(); cl = client(); done = fail = 0
+    for r in rows:
+        sessions = r["session_dates"]
+        for d in sessions:
+            f = CACHE / f"chain_{r['sym']}_{d.date()}.csv"
+            if f.exists(): continue
+            throttle()
+            try:
+                df = cl.option_history_eod(d.date(), d.date(), r["sym"], "*",
+                                           strike="*", right="both", max_dte=65)
+                df.to_csv(f, index=False); done += 1
+            except Exception as e:
+                fail += 1; print("FAIL", r["sym"], d.date(), type(e).__name__)
+            if done % 100 == 0 and done: print("pulled", done, "fail", fail)
+    print(f"phase1 done: pulled {done} failed {fail} (re-run resumes)")
+
+def pull_hists(picks_file):
+    picks = json.loads(pathlib.Path(picks_file).read_text()); cl = client(); done = fail = 0
+    for p in picks:
+        f = CACHE / f"hist_{p['sym']}_{p['exp']}_{float(p['strike'])}_{p['right']}_{p['start']}_{p['end']}.csv"
+        if f.exists(): continue
+        throttle()
+        try:
+            df = cl.option_history_eod(datetime.date.fromisoformat(p["start"]),
+                datetime.date.fromisoformat(p["end"]), p["sym"], str(p["exp"]),
+                strike=f"{float(p['strike']):.3f}", right=p["right"])
+            df.to_csv(f, index=False); done += 1
+        except Exception as e:
+            fail += 1; print("FAIL", p, type(e).__name__)
+    print(f"phase2 done: pulled {done} failed {fail}")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--pull", action="store_true")
+    ap.add_argument("--phase", default="chains", choices=["chains", "hists"])
+    ap.add_argument("--picks", default="picks.json"); a = ap.parse_args()
+    if not a.pull: estimate()
+    elif a.phase == "chains": pull_chains()
+    else: pull_hists(a.picks)

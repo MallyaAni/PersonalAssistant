@@ -21,3 +21,5 @@ dist/
 
 site/
 .wrangler/
+
+tests/test-102/cache/
