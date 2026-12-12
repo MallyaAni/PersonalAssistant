@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Build static desk site: grades/zones/decisions/catalysts + holdings summary.
-Holdings included ONLY because desk.deep-matter.com is Cloudflare-Access gated
-(Ani-only policy, verified 302 to Access login Dec 12 2026). Values use latest
-close in zones file, labelled. Site dir gitignored — holdings never enter repo."""
+"""Build static DeepMatter desk from the SAME source files as the stock
+dashboard artifact. PARITY RULE (Ani, Dec 12 2026): everything in the stock
+system must 100% match DeepMatter desk incl dashboard — one source of truth.
+Sources: grades.json, zones_trendlines.json, current-holdings.json,
+earnings_verified.json. Holdings included ONLY because desk is Cloudflare
+Access Ani-only (verified 302). site/ gitignored — holdings never in repo.
+Verify with scripts/parity-check.py before deploy; mismatch blocks publish."""
 import json, os, html, datetime
 GOAL = os.path.expanduser("~/workspace/goals/daily-end-of-day-stock-analysis/files")
 HOLD = os.path.expanduser("~/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/current-holdings.json")
@@ -10,55 +13,73 @@ OUT = os.path.expanduser("~/workspace/stock-system/site")
 os.makedirs(OUT, exist_ok=True)
 g = json.load(open(f"{GOAL}/h3-paper-trading/grades.json"))
 z = json.load(open(f"{GOAL}/zones_trendlines.json"))
+h = json.load(open(HOLD))
 rows = []
 for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0)):
     t = z["tickers"].get(d["ticker"], {})
-    sup = (t.get("support_zones") or [{}])[0]; res = (t.get("resistance_zones") or [{}])[0]
-    rows.append({"ticker": d["ticker"], "grade": d["grade"], "conviction": d.get("conviction"),
-                 "action": d.get("action"), "close": t.get("last_close"),
-                 "support": [sup.get("lo"), sup.get("hi")], "resistance": [res.get("lo"), res.get("hi")]})
+    rows.append({
+        "ticker": d["ticker"], "grade": d["grade"], "prior_grade": d.get("prior_grade"),
+        "conviction": d.get("conviction"), "action": d.get("action"),
+        "stances": d.get("stances"), "veto_cap": d.get("veto_cap"),
+        "reasons": d.get("reasons"), "close": t.get("last_close"),
+        "close_as_of": t.get("as_of"), "atr14": t.get("atr14"),
+        "support_zones": t.get("support_zones") or [],
+        "resistance_zones": t.get("resistance_zones") or [],
+        "pivots_day": t.get("pivots_day"), "targets": t.get("targets")})
 today = datetime.date.today().isoformat(); cats = []
-try:
-    ev = json.load(open(f"{GOAL}/data/earnings_verified.json"))
-    for tick, lst in ev.items():
-        if tick.startswith("_"): continue
-        for e in lst:
-            if e.get("date", "") >= today:
-                cats.append({"ticker": tick, "date": e["date"], "timing": e.get("timing")})
-    cats.sort(key=lambda c: c["date"])
-except Exception as ex:
-    cats = [{"ticker": "error", "date": str(ex), "timing": ""}]
-holdings = []; h = json.load(open(HOLD))
+ev = json.load(open(f"{GOAL}/data/earnings_verified.json"))
+for tick, lst in ev.items():
+    if tick.startswith("_"): continue
+    for e in lst:
+        if e.get("date", "") >= today:
+            cats.append({"ticker": tick, "date": e["date"], "timing": e.get("timing")})
+cats.sort(key=lambda c: (c["date"], c["ticker"]))
+holdings = []
 for tick, p in (h.get("position_details") or {}).items():
     if tick.startswith("_") or p.get("kind") == "none": continue
     close = z["tickers"].get(tick, {}).get("last_close")
     if p.get("kind") == "shares":
-        holdings.append({"ticker": tick, "shares": p["shares"], "accounts": p.get("accounts"),
-                         "close": close, "value": round(p["shares"] * close, 2) if close else None})
+        holdings.append({"ticker": tick, "kind": "shares", "shares": p["shares"],
+                         "accounts": p.get("accounts"), "close": close,
+                         "value": round(p["shares"] * close, 2) if close else None})
     else:
         holdings.append({"ticker": tick, "kind": p.get("kind"), "contracts": p.get("contracts"),
                          "strike": p.get("strike"), "expiry": p.get("expiry"), "close": close})
+held = {x["ticker"] for x in holdings}
+decisions = [r for r in rows if r["ticker"] in held or (r["action"] not in (None, "Wait"))]
+changes = [r for r in rows if r["prior_grade"] and r["prior_grade"] != r["grade"]]
 snap = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "grades_as_of": g.get("latest_close"), "guard": g.get("guard_state", {}).get("note"),
-        "rows": rows, "catalysts": cats, "holdings": holdings, "holdings_updated_at": h.get("updated_at")}
+        "grades_as_of": g.get("latest_close"), "grades_generated_at": g.get("generated_at"),
+        "zones_generated_at": z.get("generated_at"), "holdings_updated_at": h.get("updated_at"),
+        "guard": g.get("guard_state"), "tone_stale": g.get("tone_stale"),
+        "rows": rows, "decisions": [r["ticker"] for r in decisions],
+        "grade_changes": [{"ticker": r["ticker"], "from": r["prior_grade"], "to": r["grade"]} for r in changes],
+        "catalysts": cats, "holdings": holdings,
+        "sources": ["h3-paper-trading/grades.json", "zones_trendlines.json",
+                    "current-holdings.json", "data/earnings_verified.json"]}
 json.dump(snap, open(f"{OUT}/snapshot.json", "w"), indent=1)
-def tr(cells): return "<tr>" + "".join(f"<td>{html.escape(str(c if c is not None else ''))}</td>" for c in cells) + "</tr>"
-trs = "".join(tr([r["ticker"], r["grade"], r["conviction"], r["action"], r["close"],
-                  f"{r['support'][0] or ''}-{r['support'][1] or ''}",
-                  f"{r['resistance'][0] or ''}-{r['resistance'][1] or ''}"]) for r in rows)
-hts = "".join(tr([x["ticker"], x.get("shares", f"{x.get('contracts','')}x {x.get('kind','')} {x.get('strike','')} {x.get('expiry','')}"),
-                  x.get("close"), x.get("value", "")]) for x in holdings)
-cts = "".join(tr([c.get("ticker"), c.get("date"), c.get("timing")]) for c in cats)
+E = lambda c: html.escape(str(c if c is not None else ""))
+def zone(zs): return "; ".join(f"{x['lo']}-{x['hi']} ({x.get('touches','')}t)" for x in zs[:3])
+def tr(cells): return "<tr>" + "".join(f"<td>{E(c)}</td>" for c in cells) + "</tr>"
+dts = "".join(tr([r["ticker"], r["grade"], r["action"], r["close"], zone(r["support_zones"]), zone(r["resistance_zones"])]) for r in decisions)
+hts = "".join(tr([x["ticker"], x.get("shares", f"{x.get('contracts','')}x {x.get('kind','')} {x.get('strike','')} {x.get('expiry','')}"), x.get("close"), x.get("value", "")]) for x in holdings)
+gts = "".join(tr([c["ticker"], c["from"], c["to"]]) for c in snap["grade_changes"]) or tr(["none today", "", ""])
+cts = "".join(tr([c["ticker"], c["date"], c["timing"]]) for c in cats)
+bts = "".join(tr([r["ticker"], r["grade"], r["conviction"], r["action"], r["close"], zone(r["support_zones"]), zone(r["resistance_zones"]),
+                  " · ".join(f"{k}: {v}" for k, v in (r["reasons"] or {}).items())]) for r in rows)
+guard = snap["guard"] or {}
 page = f"""<!doctype html><meta charset=utf-8><title>DeepMatter Desk</title>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<style>body{{font-family:system-ui;background:#0b0e14;color:#e6e6e6;margin:2rem}}table{{border-collapse:collapse;width:100%;margin-bottom:2rem}}td,th{{padding:.4rem .6rem;border-bottom:1px solid #333;text-align:left}}</style>
-<h1>DeepMatter Desk</h1><p>Grades as of {snap['grades_as_of']} - snapshot {snap['generated_at']}</p>
-<p>{html.escape(str(snap['guard'] or ''))}</p>
-<h2>Holdings (close {snap['grades_as_of']})</h2>
-<table><tr><th>Ticker<th>Shares/Contracts<th>Close<th>Value</tr>{hts}</table>
-<h2>Catalysts (company-verified earnings)</h2>
-<table><tr><th>Ticker<th>Date<th>Timing</tr>{cts}</table>
-<h2>Grades / Decisions / Zones</h2>
-<table><tr><th>Ticker<th>Grade<th>Conviction<th>Action<th>Close<th>Support<th>Resistance</tr>{trs}</table>"""
+<style>body{{font-family:system-ui;background:#0b0e14;color:#e6e6e6;margin:1.5rem}}table{{border-collapse:collapse;width:100%;margin-bottom:2rem;font-size:.9rem}}td,th{{padding:.35rem .55rem;border-bottom:1px solid #333;text-align:left;vertical-align:top}}.chip{{font-weight:700}}</style>
+<h1>DeepMatter Desk</h1>
+<p>Grades as of close {E(snap['grades_as_of'])} · grades generated {E(snap['grades_generated_at'])} · zones {E(snap['zones_generated_at'])} · holdings updated {E(snap['holdings_updated_at'])} · snapshot {E(snap['generated_at'])}</p>
+<p>Guard: {E(guard.get('note') or '; '.join(guard.get('reasons') or []))}</p>
+<h2>1 · Action today</h2><table><tr><th>Ticker<th>Grade<th>Decision<th>Close<th>Support<th>Resistance</tr>{dts}</table>
+<h2>2 · Holdings (close {E(snap['grades_as_of'])})</h2><table><tr><th>Ticker<th>Shares/Contracts<th>Close<th>Value</tr>{hts}</table>
+<h2>3 · Grade changes</h2><table><tr><th>Ticker<th>From<th>To</tr>{gts}</table>
+<h2>4 · Catalysts (company-verified earnings)</h2><table><tr><th>Ticker<th>Date<th>Timing</tr>{cts}</table>
+<h2>5 · Board — grades / decisions / zones / analyst reasons</h2>
+<table><tr><th>Ticker<th>Grade<th>Conviction<th>Action<th>Close<th>Support<th>Resistance<th>Reasons</tr>{bts}</table>
+<p>Static desk: same source files as dashboard; live prices/charts on dashboard only. Parity-checked before publish.</p>"""
 open(f"{OUT}/index.html", "w").write(page)
-print(f"built {OUT} rows={len(rows)} holdings={len(holdings)} catalysts={len(cats)}")
+print(f"built {OUT} rows={len(rows)} holdings={len(holdings)} catalysts={len(cats)} decisions={len(decisions)} changes={len(changes)}")

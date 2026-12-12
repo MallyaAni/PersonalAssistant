@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Parity checker (Ani rule Dec 12 2026): DeepMatter desk snapshot must 100%
+match stock-system source files — same grades/closes/zones/holdings/
+decisions/catalysts/timestamps as dashboard. Exit 1 on any mismatch;
+publish/pre-delivery/git-sync must block on failure. Independently recomputes
+expected values from sources; never edits rules to silence a finding."""
+import json, os, sys, datetime
+GOAL = os.path.expanduser("~/workspace/goals/daily-end-of-day-stock-analysis/files")
+HOLD = os.path.expanduser("~/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/current-holdings.json")
+SNAP = os.path.expanduser("~/workspace/stock-system/site/snapshot.json")
+fails = []
+def chk(cond, msg):
+    if not cond: fails.append(msg)
+try:
+    snap = json.load(open(SNAP))
+except Exception as e:
+    print(f"PARITY FAIL: snapshot unreadable {e}"); sys.exit(1)
+g = json.load(open(f"{GOAL}/h3-paper-trading/grades.json"))
+z = json.load(open(f"{GOAL}/zones_trendlines.json"))
+h = json.load(open(HOLD))
+chk(snap.get("grades_as_of") == g.get("latest_close"), f"grades_as_of {snap.get('grades_as_of')} != {g.get('latest_close')}")
+chk(snap.get("grades_generated_at") == g.get("generated_at"), "grades_generated_at mismatch")
+chk(snap.get("zones_generated_at") == z.get("generated_at"), "zones_generated_at mismatch")
+chk(snap.get("holdings_updated_at") == h.get("updated_at"), "holdings_updated_at mismatch")
+chk(snap.get("guard") == g.get("guard_state"), "guard mismatch")
+rows = {r["ticker"]: r for r in snap.get("rows", [])}
+chk(len(rows) == len(g["daily_grades"]), f"row count {len(rows)} != {len(g['daily_grades'])}")
+for d in g["daily_grades"]:
+    r = rows.get(d["ticker"]); t = z["tickers"].get(d["ticker"], {})
+    if not r: fails.append(f"{d['ticker']} missing from desk"); continue
+    for f in ("grade", "prior_grade", "conviction", "action", "stances", "veto_cap", "reasons"):
+        chk(r.get(f) == d.get(f), f"{d['ticker']}.{f} desk={r.get(f)!r} source={d.get(f)!r}")
+    chk(r.get("close") == t.get("last_close"), f"{d['ticker']}.close {r.get('close')} != {t.get('last_close')}")
+    chk(r.get("support_zones") == (t.get("support_zones") or []), f"{d['ticker']}.support_zones mismatch")
+    chk(r.get("resistance_zones") == (t.get("resistance_zones") or []), f"{d['ticker']}.resistance_zones mismatch")
+    chk(r.get("atr14") == t.get("atr14"), f"{d['ticker']}.atr14 mismatch")
+exp_hold = {}
+for tick, p in (h.get("position_details") or {}).items():
+    if tick.startswith("_") or p.get("kind") == "none": continue
+    exp_hold[tick] = p
+desk_hold = {x["ticker"]: x for x in snap.get("holdings", [])}
+chk(set(desk_hold) == set(exp_hold), f"holdings set {sorted(desk_hold)} != {sorted(exp_hold)}")
+for tick, p in exp_hold.items():
+    x = desk_hold.get(tick, {}); close = z["tickers"].get(tick, {}).get("last_close")
+    chk(x.get("close") == close, f"holding {tick}.close mismatch")
+    if p.get("kind") == "shares":
+        chk(x.get("shares") == p["shares"], f"holding {tick}.shares mismatch")
+        chk(x.get("value") == (round(p["shares"] * close, 2) if close else None), f"holding {tick}.value mismatch")
+    else:
+        for f in ("kind", "contracts", "strike", "expiry"):
+            chk(x.get(f) == p.get(f), f"holding {tick}.{f} mismatch")
+today = datetime.date.today().isoformat(); exp_cats = []
+ev = json.load(open(f"{GOAL}/data/earnings_verified.json"))
+for tick, lst in ev.items():
+    if tick.startswith("_"): continue
+    for e in lst:
+        if e.get("date", "") >= today:
+            exp_cats.append({"ticker": tick, "date": e["date"], "timing": e.get("timing")})
+exp_cats.sort(key=lambda c: (c["date"], c["ticker"]))
+chk(snap.get("catalysts") == exp_cats, "catalysts mismatch")
+exp_dec = [d["ticker"] for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0))
+           if d["ticker"] in exp_hold or d.get("action") not in (None, "Wait")]
+chk(snap.get("decisions") == exp_dec, f"decisions {snap.get('decisions')} != {exp_dec}")
+exp_chg = [{"ticker": d["ticker"], "from": d["prior_grade"], "to": d["grade"]}
+           for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0))
+           if d.get("prior_grade") and d["prior_grade"] != d["grade"]]
+chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
+if fails:
+    print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
+print(f"PARITY PASS rows={len(rows)} holdings={len(desk_hold)} catalysts={len(exp_cats)} "
+      f"decisions={len(exp_dec)} grades_as_of={snap['grades_as_of']} snapshot={snap['generated_at']}")
