@@ -19,7 +19,7 @@ CACHE = BASE / "cache"; DATA = BASE.parent / "data"
 FREE_START = pd.Timestamp("2023-06-01")
 _last = [0.0]
 def throttle():
-    w = 60 / 25 - (time.time() - _last[0])
+    w = 60 / 29 - (time.time() - _last[0])
     if w > 0: time.sleep(w)
     _last[0] = time.time()
 
@@ -35,12 +35,15 @@ def plan():
     for sym, dates in sorted(by_name.items()):
         idx = price_index(sym)
         first, last = min(dates), max(dates)
-        # union of [event-252, event+1exec] windows only (not full span)
+        # A13 hybrid seed: weekly (every 5th) over 252 sessions before exec
+        # + daily last 60 sessions + exec chain. Exec = session after trigger.
         need = set()
         for d in dates:
-            p = idx.searchsorted(d)
-            for q in range(max(0, p - 252), min(len(idx), p + 2)):
-                if idx[q] >= FREE_START: need.add(idx[q])
+            p = idx.searchsorted(d); ex = p + 1
+            for q in range(max(0, ex - 252), min(ex, len(idx))):
+                if (ex - q) % 5 == 0 or ex - q <= 60:
+                    if idx[q] >= FREE_START: need.add(idx[q])
+            if ex < len(idx) and idx[ex] >= FREE_START: need.add(idx[ex])
         sessions = sorted(need); start = sessions[0] if sessions else FREE_START
         have = sum(1 for d in sessions if (CACHE / f"chain_{sym}_{d.date()}.csv").exists())
         seed_sessions_before_first = sum(1 for d in sessions if d < first)
@@ -84,7 +87,12 @@ def pull_chains():
                 df.to_csv(f, index=False); done += 1
             except Exception as e:
                 fail += 1; print("FAIL", r["sym"], d.date(), type(e).__name__)
-            if done % 100 == 0 and done: print("pulled", done, "fail", fail)
+            if done % 50 == 0 and done:
+                print("pulled", done, "fail", fail, flush=True)
+                (BASE / "full_run_progress.md").write_text(
+                    f"# Test #102 full run progress\nPhase1 chains pulled {done} failed {fail} "
+                    f"of {total-cached} to-pull ({total} total sessions, A13 hybrid seed)\n"
+                    f"Updated {datetime.datetime.now().isoformat()}\n")
     print(f"phase1 done: pulled {done} failed {fail} (re-run resumes)")
 
 def pull_hists(picks_file):

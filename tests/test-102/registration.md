@@ -408,3 +408,22 @@ full-run results:
   nearest cached chain quote for that contract <=7 days old, else BS mark
   (counted). Full run pulls contract histories, so mark fallback is
   pilot-only.
+
+## Addendum A13 (2026-12-12, pre-full-run-results; Ani approved hybrid seed)
+Daily-252 IV seed = 13,098 chain sessions (~8.9h at 25/min free throttle).
+Hybrid seed replaces it, registered before any full-run results:
+- Per event, IV-percentile reference set = ATM IV sampled **weekly (every 5th
+  session) over the 252 sessions before execution (~52 points) PLUS daily ATM
+  IV for the last 60 sessions** before execution. Union across events per name
+  is pulled once (cached chains); exec-date chain always pulled.
+- IV percentile = rank of exec ATM IV vs that hybrid reference set (points
+  strictly before exec date). Minimum 20 reference points else iv_pct=null
+  and D falls back to Arm A choice (counted).
+- Rationale: percentile is a rank statistic; weekly sampling of the older
+  year + daily recent quarter preserves rank accuracy where regime matters,
+  at ~1/4 the requests. Stated approximation vs frozen daily-252; sensitivity:
+  report iv_pct correlation hybrid-vs-weekly-only on pilot names if computable.
+- Events whose reference window starts before 2023-06-01 (free-data start)
+  use available points only; count reported in gate re-run. Feasibility gate
+  (>=100 events, >=15 names) re-run on events with exec chain + >=20 seed pts
+  + 60-session forward window in price data.
