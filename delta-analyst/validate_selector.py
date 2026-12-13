@@ -62,7 +62,7 @@ def realized(ev, closes, expiry, strike, sleeve):
     price = np.empty((1, S.STEPS + 1))
     price[0, :len(norm)] = norm
     price[0, len(norm):] = norm[-1]     # pad flat past data end
-    sigma = max(ev["atm_iv"] / 1.15, 0.15)
+    sigma = max((ev["atm_iv"] or 0.575) / 1.15, 0.15)
     iv = S.iv_path(price, sigma, 1.15)
     floor = 100.0 / (1 + ev["dist"]) * 1.10
     res = S.simulate(price, iv, strike, expiry, sleeve,
@@ -88,7 +88,7 @@ def main(n_paths=1500):
                   ret5=ctx.get("ret5"))
         state = dict(spot=e["spot"], dist_to_support=ev["dist"],
                      room_to_resistance=ev["room"],
-                     rv60=max(e["atm_iv"] / 1.15, 0.15),
+                     rv60=max((e["atm_iv"] or 0.575) / 1.15, 0.15),
                      grade=None, catalyst_days=None)
         pick = S.select(state, n_paths=n_paths)["best"]
         closes = fetch_closes(e["sym"])

@@ -24,9 +24,9 @@ LEAPS/weekly chain quote source exists in this system (Yahoo
 options endpoint 401); IV is proxied from realized vol x VRP.
 
 Scoring (transparent, per candidate, vs holding all shares):
-  score = DDimp60_pp + 0.5 * DDimp_full_pp
+  score = 0.5 * DDimp60_pp + DDimp_full_pp
         + 0.4 * median_wealth_delta_pts   (per 100 start)
-        + 0.2 * mean_wealth_delta_pts
+        + 0.4 * mean_wealth_delta_pts
         + 0.2 * rally_wealth_delta_pts    (opportunity cost, <=0)
         - 1.0 * assignment_rate           (gamma/assignment churn)
 DDimp60 uses a common 60-session tactical window so a weekly is
@@ -38,6 +38,7 @@ Alert-only: this recommends, Ani decides and executes.
 """
 import argparse, json, math, sys
 import numpy as np
+from scipy.special import ndtr
 from scipy.stats import norm
 
 R = 0.04
@@ -52,13 +53,13 @@ def bs_put(S, K, T, sigma):
     T = np.maximum(T, 1e-6); sigma = np.maximum(sigma, 1e-4)
     d1 = (np.log(S / K) + (R + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
     d2 = d1 - sigma * np.sqrt(T)
-    return K * np.exp(-R * T) * norm.cdf(-d2) - S * norm.cdf(-d1)
+    return K * np.exp(-R * T) * ndtr(-d2) - S * ndtr(-d1)
 
 
 def bs_put_delta(S, K, T, sigma):
     T = np.maximum(T, 1e-6)
     d1 = (np.log(S / K) + (R + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
-    return norm.cdf(d1) - 1.0
+    return ndtr(d1) - 1.0
 
 
 def bs_put_gamma(S, K, T, sigma):
@@ -151,6 +152,7 @@ def simulate(price, iv, strike_dist, expiry_days, sleeve_frac,
     next_exp = np.full(n, exp_step)
     entry_step = np.zeros(n, int)
     wealth = np.empty((n, STEPS + 1))
+    val = np.zeros(n)
     for t in range(STEPS + 1):
         s = price[:, t]
         if t > 0 and alive.any():
@@ -191,14 +193,11 @@ def simulate(price, iv, strike_dist, expiry_days, sleeve_frac,
                     cash[early] -= contracts * 100 * K[early]
                     assigned[early] = True; alive[early] = False
         v = cash + shares * s
-        if alive.any():
-            tau = np.maximum((expiry_days - (t - entry_step) * 365 / 252)
-                             / 365.0, 0.0)
-            mark = alive & (tau > 0)
-            if mark.any():
-                iv_t = iv[:, t] + skew_add * np.sqrt(np.maximum(tau, 0.01) / T0)
-                v = v - mark * contracts * 100 * bs_put(
-                    s, K, np.maximum(tau, 1e-6), iv_t)
+        if alive.any() and t > 0:
+            # reuse this step's put value for marking (computed above
+            # for live paths; newly rolled paths marked at premium)
+            v = v - alive * contracts * 100 * np.where(
+                t < next_exp, val, 0.0)
         wealth[:, t] = v
     return dict(wealth=wealth, mid=mid, iv_entry=iv_entry,
                 delta=float(abs(bs_put_delta(100.0, 100*(1+strike_dist),
@@ -239,8 +238,8 @@ def select(state, n_paths=6000, seed=109):
                 mean_d = float(w[:, -1].mean() - hold_w[:, -1].mean())
                 rally_d = float((w[rally, -1] - hold_w[rally, -1]).mean()) \
                     if rally.any() else 0.0
-                score = (dd60_imp + 0.5 * dd_imp + 0.4 * med_d
-                         + 0.2 * mean_d + 0.2 * rally_d
+                score = (0.5 * dd60_imp + dd_imp + 0.4 * med_d
+                         + 0.4 * mean_d + 0.2 * rally_d
                          - 1.0 * res["assigned_rate"])
                 rows.append(dict(
                     expiry_days=expiry, strike_dist=strike,
