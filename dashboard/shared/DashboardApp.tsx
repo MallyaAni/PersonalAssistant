@@ -27,6 +27,7 @@ import {
 import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
 import { buildRotationDonut } from "./compose/rotation";
 import { rankBuyCandidates } from "./compose/buy-candidates";
+import { chartDomain, niceTicks } from "./compose/chart";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -718,9 +719,21 @@ function decisionEdges(zt: ZT): {
   };
 }
 
+// Nudge a label's y at least 16px from every price-label y (close /
+// live tag), staying inside the plot — trendline/zone labels must
+// never print over the price label.
+function avoidPriceLabels(labelY: number, priceYs: number[], top: number, bottom: number): number {
+  let y = labelY;
+  for (const py of priceYs) {
+    if (Math.abs(y - py) < 16) y = py - 16 >= top + 10 ? py - 16 : py + 16;
+  }
+  return Math.max(top + 10, Math.min(bottom - 3, y));
+}
+
 function ZonesBandsLayer(rawProps: unknown) {
   const props = rawProps as LayerScaleProps & {
     bands?: ZoneBandDraw[];
+    avoidPrices?: (number | null | undefined)[];
     firstDate?: string;
     lastDate?: string;
   };
@@ -768,6 +781,8 @@ function ZonesBandsLayer(rawProps: unknown) {
     items[i]!.labelY = Math.min(items[i]!.labelY, items[i + 1]!.labelY - 11);
     items[i]!.labelY = Math.max(rect.top + 10, items[i]!.labelY);
   }
+  const priceYs = (props.avoidPrices ?? []).filter((v): v is number => v != null && v >= dLo && v <= dHi).map((v) => yScale(v));
+  for (const it of items) it.labelY = avoidPriceLabels(it.labelY, priceYs, rect.top, rect.bottom);
   return (
     <g>
       {items.map((it, i) => (
@@ -789,6 +804,7 @@ function ZonesBandsLayer(rawProps: unknown) {
 function TrendlinesLayer(rawProps: unknown) {
   const props = rawProps as LayerScaleProps & {
     lines?: TrendlineDraw[];
+    avoidPrices?: (number | null | undefined)[];
     // The visible window's category keys, in order — the projection
     // table xForDateKey interpolates anchor dates against.
     categories?: string[];
@@ -896,6 +912,8 @@ function TrendlinesLayer(rawProps: unknown) {
       n++;
     }
   }
+  const priceYs = (props.avoidPrices ?? []).filter((v): v is number => v != null && v >= dLo && v <= dHi).map((v) => yScale(v));
+  for (const it of items) it.labelY = avoidPriceLabels(it.labelY, priceYs, rect.top, rect.bottom);
   if (items.length === 0) return null;
   return (
     <g>
@@ -1302,7 +1320,6 @@ function PriceChart({
   gradeMarkers,
   zonesTrendlines,
   live,
-  startAtZero,
   tf,
   ticker,
   onGradeTap,
@@ -1311,10 +1328,6 @@ function PriceChart({
   gradeMarkers: PlacedMarker[];
   zonesTrendlines: ZT | null;
   live?: LiveLine | null;
-  // Open at the full stored range instead of the default preset window
-  // (used when an anchored pre-series entry sits on the first bar, so
-  // the entry and the whole marker trail are on screen at first open).
-  startAtZero?: boolean;
   tf: TF;
   ticker: string;
   onGradeTap: (m: PlacedMarker) => void;
@@ -1325,7 +1338,10 @@ function PriceChart({
   // is null otherwise, so no line and no legend entry appear).
   const hasEma200 = tf === "1w" && bars.some((b) => b.ema200 != null);
   const defCount = DEFAULT_COUNT[tf];
-  const defStart = startAtZero ? 0 : defCount == null ? 0 : Math.max(0, len - defCount);
+  // Default window ALWAYS the preset (Daily 3M) — an anchored
+  // pre-series sleeve entry must not force full-history open
+  // (2026-12-13: SNDK opened on years, recent candles crushed).
+  const defStart = defCount == null ? 0 : Math.max(0, len - defCount);
   const [win, setWin] = useState<{ start: number; end: number }>({ start: defStart, end: Math.max(0, len - 1) });
   const [scrub, setScrub] = useState<ScrubState | null>(null);
   // Manual price scale (TradingView-style): set by a vertical drag on
@@ -1387,68 +1403,22 @@ function PriceChart({
         range: [0, 0] as [number, number],
       });
     }
-    if (bands.length > 0) {
-      // Decision-cropped domain (the nightly chart standard): the
-      // drawn zones set the frame, expanded only enough to keep the
-      // last 20 bars of candles in view, 5% pad. The full-window fit
-      // this replaces crushed the decision into the bottom of the
-      // axis whenever an old spike sat inside the window (IREN's axis
-      // ran $10–$50 over a $14 decision). The domain no longer moves
-      // with pan/zoom — the zones are the frame; a manual axis scale
-      // still overrides it.
-      let lo = Infinity;
-      let hi = -Infinity;
-      // Fit the VISIBLE window first (2026-12-13: zone-cropped domain
-      // stretched 3M axis / sparse candles); bands expand frame only
-      // within 35% beyond visible range.
-      let vlo = Infinity, vhi = -Infinity;
-      for (let i = start; i <= endReal && i < bars.length; i++) {
-        const b = bars[i]!;
-        if (b.low != null) vlo = Math.min(vlo, b.low);
-        if (b.high != null) vhi = Math.max(vhi, b.high);
-      }
-      if (Number.isFinite(vlo) && Number.isFinite(vhi) && vhi > vlo) {
-        const span = vhi - vlo;
-        lo = vlo; hi = vhi;
-        // Bands may expand the frame at most 35% of visible span per
-        // side — clamped, so a wide/far band (SNDK y→307) cannot
-        // drag the axis; the band still draws clipped at the edge.
-        for (const b of bands) {
-          if (b.hi >= vlo - span * 0.35 && b.lo <= vhi + span * 0.35) {
-            lo = Math.min(lo, Math.max(b.lo, vlo - span * 0.35));
-            hi = Math.max(hi, Math.min(b.hi, vhi + span * 0.35));
-          }
-        }
-      } else {
-        for (const b of bands) { lo = Math.min(lo, b.lo); hi = Math.max(hi, b.hi); }
-      }
-      // Live price joins only within the same 35% cap.
-      if (live && Number.isFinite(lo) && Number.isFinite(hi)) {
-        const span = hi - lo;
-        lo = Math.min(lo, Math.max(live.price, lo - span * 0.35));
-        hi = Math.max(hi, Math.min(live.price, hi + span * 0.35));
-      }
-      if (Number.isFinite(lo) && Number.isFinite(hi) && hi > lo) {
-        const pad = (hi - lo) * 0.05;
-        return { domain: [Math.max(0, lo - pad), hi + pad] as [number, number], data: enriched };
-      }
-    }
-    // No zones for this name: fit the visible window as before.
-    let lo = Infinity;
-    let hi = -Infinity;
-    for (let i = start; i <= endReal && i < bars.length; i++) {
-      const b = enriched[i]!;
-      if (b.low != null) lo = Math.min(lo, b.low);
-      if (b.high != null) hi = Math.max(hi, b.high);
-    }
-    if (live) {
-      lo = Math.min(lo, live.price);
-      hi = Math.max(hi, live.price);
-    }
-    if (!Number.isFinite(lo) || !Number.isFinite(hi) || hi <= lo) return { domain: [0, 1] as [number, number], data: enriched };
-    const pad = (hi - lo) * 0.1;
-    return { domain: [Math.max(0, lo - pad), hi + pad] as [number, number], data: enriched };
-  }, [bars, start, endReal, bands, futureDates, live]);
+    // Y-domain: visible-window decision frame (compose/chart.ts) —
+    // Daily anchors on the last 20 visible candles + near zones, so
+    // an old spike inside the 3M window cannot crush recent candles;
+    // weekly/monthly fit their whole visible window. Far zones and
+    // full-history extremes never move the axis.
+    const visibleBars = bars.slice(start, endReal + 1);
+    return {
+      domain: chartDomain({
+        bars: visibleBars,
+        bands,
+        livePrice: live?.price ?? null,
+        anchorLast: tf === "1d" ? 20 : null,
+      }),
+      data: enriched,
+    };
+  }, [bars, start, endReal, bands, futureDates, live, tf]);
 
   // Effective price domain: the manual axis scale while one is in
   // effect, else the auto-fit. The YAxis and every Customized layer
@@ -2004,14 +1974,14 @@ function PriceChart({
                 axis scale is narrower than the visible bars, or the
                 window pans into the future slots (whose [0,0] bar
                 range dragged the union's bottom to $0). */}
-            <YAxis domain={domain} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => v.toFixed(decimals)} tickLine={false} axisLine={false} />
-            <Customized component={ZonesBandsLayer} bands={bands} domain={domain} firstDate={firstDate} lastDate={lastKey} />
+            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(decimals))} tickLine={false} axisLine={false} />
+            <Customized component={ZonesBandsLayer} bands={bands} domain={domain} avoidPrices={[closeInfo?.close, live?.price]} firstDate={firstDate} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="ema21" stroke={EMA21C} strokeWidth={1.3} dot={false} connectNulls isAnimationActive={false} name="21 EMA" />
             {hasEma200 && (
               <Line type="monotone" dataKey="ema200" stroke={EMA200C} strokeWidth={1.1} strokeOpacity={0.85} dot={false} connectNulls isAnimationActive={false} name="200W" />
             )}
-            <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} categories={data.slice(start, end + 1).map((d) => d.date)} />
+            <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} avoidPrices={[closeInfo?.close, live?.price]} categories={data.slice(start, end + 1).map((d) => d.date)} />
             <Customized component={GradeMarkersLayer} markers={visibleGradeMarkers} barsByDate={byDate} domain={domain} onTap={onGradeTap} />
             <Customized component={PivotLabelsLayer} pivots={visiblePivots} domain={domain} />
             <Customized component={CloseMarkerLayer} closeInfo={closeInfo} domain={domain} />
@@ -2616,11 +2586,11 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
             {/* allowDataOverflow: the scale's domain is EXACTLY this
                 domain (see PriceChart) — axis and overlays agree
                 under every transform. */}
-            <YAxis domain={domain} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => v.toFixed(decimals)} tickLine={false} axisLine={false} />
-            <Customized component={ZonesBandsLayer} bands={ztDraw.bands} domain={domain} firstDate={firstTs} lastDate={lastKey} />
+            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(decimals))} tickLine={false} axisLine={false} />
+            <Customized component={ZonesBandsLayer} bands={ztDraw.bands} domain={domain} avoidPrices={[live?.price]} firstDate={firstTs} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="vwap" stroke={VWAPC} strokeWidth={1.1} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} name="Session VWAP" />
-            <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} categories={data.slice(start, end + 1).map((d) => d.date)} />
+            <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} avoidPrices={[live?.price]} categories={data.slice(start, end + 1).map((d) => d.date)} />
             <Customized component={GradeMarkersLayer} markers={intraMarkers.filter((m) => m.barDate >= firstTs && m.barDate <= lastTs)} barsByDate={intraByKey} domain={domain} onTap={onGradeTap} />
             <Customized component={LivePriceLayer} live={live ?? null} domain={domain} firstKey={firstTs} lastKey={lastKey} />
             <Brush
@@ -3144,7 +3114,6 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                 gradeMarkers={chartMarkers}
                 zonesTrendlines={detail.zonesTrendlines}
                 live={liveLine}
-                startAtZero={anchoredEntry != null}
                 tf={tf}
                 ticker={ticker}
                 onGradeTap={(m) => setTappedMarker(m)}
@@ -3837,7 +3806,7 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
     label === "QQQ" ? "#93a1b0" : (ROTATION_COLORS[i % ROTATION_COLORS.length] ?? "var(--accent)");
   const summary = donut.slices.map((x) => `${x.label} ${rotationPctLabel(x.pct)}`).join(", ");
   return (
-    <section className="w-fit max-w-full rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
+    <section data-board-section="rotation" className="h-full w-fit max-w-full shrink-0 rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
       <div className="flex items-baseline gap-2">
         <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Rotation · #72</div>
         {donut.asOf && <span className="mono text-xs font-semibold text-[var(--dim)]">{monDay(donut.asOf)}</span>}
@@ -3864,11 +3833,11 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
               })}
             </g>
           </svg>
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="mono text-[11px] font-bold leading-tight" style={{ color: donut.regime === "RISK-ON" ? UP : DOWN }}>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center" style={{ lineHeight: 1.15 }}>
+            <span className="mono block text-[11px] font-bold" style={{ color: donut.regime === "RISK-ON" ? UP : DOWN, lineHeight: 1.15 }}>
               {donut.regime}
             </span>
-            <span className="mono text-sm font-bold leading-tight">{donut.basket}</span>
+            <span className="mono block text-sm font-bold" style={{ lineHeight: 1.15 }}>{donut.basket}</span>
           </div>
         </div>
         <div className="min-w-0 space-y-1">
@@ -3928,14 +3897,16 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
         || (a.strip?.distAtr ?? Infinity) - (b.strip?.distAtr ?? Infinity)
         || a.ticker.localeCompare(b.ticker);
     });
-  if (rows.length === 0) return null;
+  // Heading ALWAYS renders (2026-12-13 desktop regression: empty
+  // positions hid the panel, Best buys looked first, no heading).
   return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Positions">
+    <section data-board-section="positions" className="order-1 rounded-2xl bg-[var(--surface)] p-4" aria-label="Positions">
       <div className="flex items-baseline justify-between gap-2">
-        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Positions</div>
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Positions</h2>
         <StatusPill pill={dash.statusPill} />
       </div>
       <div className="mt-2 divide-y divide-[var(--border)]">
+        {rows.length === 0 && <p className="py-2 text-sm text-[var(--dim)]">No positions</p>}
         {rows.map(({ ticker, pos, strip }) => {
           const snap = byTicker.get(ticker);
           const lp = snap ? livePriceOf(snap) : null;
@@ -4002,9 +3973,9 @@ function BestBuysPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
   if (ranked.length === 0) return null;
   const shown = showAll ? ranked : ranked.slice(0, 5);
   return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Best buys — rotation candidates">
+    <section data-board-section="best-buys" className="order-2 rounded-2xl bg-[var(--surface)] p-4" aria-label="Best buys — rotation candidates">
       <div className="flex items-baseline gap-2">
-        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Best buys · rotation candidates</div>
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Best buys · rotation candidates</h2>
         {dash.desk?.deskAsOf && <span className="mono text-xs font-semibold text-[var(--dim)]">Desk {monDay(dash.desk.deskAsOf)}</span>}
       </div>
       <div className="mt-2 divide-y divide-[var(--border)]">
@@ -4107,7 +4078,8 @@ function TodayPanel({ today }: { today: Today }) {
   if (chips.length === 0) return null;
   return (
     <section
-      className="rounded-2xl bg-[var(--surface)] p-4"
+      data-board-section="today"
+      className="order-3 rounded-2xl bg-[var(--surface)] p-4"
       style={{ border: "1.5px solid var(--accent)", boxShadow: "0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent)" }}
       aria-label="Today — grade changes"
     >
@@ -4172,7 +4144,7 @@ function queueVerbColor(kind: QueueRow["kind"]): string {
 function ActionQueue({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void }) {
   if (dash.actionQueue.length === 0) return null;
   return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Now — action queue">
+    <section data-board-section="now" className="order-4 rounded-2xl bg-[var(--surface)] p-4" aria-label="Now — action queue">
       <div className="text-lg font-bold">Now</div>
       <div className="mt-3 space-y-2">
         {dash.actionQueue.map((r) => (
@@ -4222,7 +4194,7 @@ function DeskGradesSection({ desk, onOpen }: { desk: Desk; onOpen: (t: string) =
     .filter((n) => n.grade !== "A" && n.grade !== "A+")
     .sort((a, b) => a.ticker.localeCompare(b.ticker));
   return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Grades — Desk">
+    <section data-board-section="grades" className="order-6 rounded-2xl bg-[var(--surface)] p-4" aria-label="Grades — Desk">
       <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">
         Desk grades · {monDay(desk.deskAsOf)}
       </div>
@@ -4590,7 +4562,7 @@ function DashboardBoard() {
             previously appeared four times). */}
       </header>
 
-      <main className="space-y-3 px-4 py-3 pb-10">
+      <main className="flex flex-col gap-3 px-4 py-3 pb-10">
         {dashQ.isPending && !dash && (
           <div className="rounded-2xl bg-[var(--surface)] p-6 text-center text-[var(--dim)]">Loading…</div>
         )}
@@ -4614,7 +4586,11 @@ function DashboardBoard() {
         {dash && <BestBuysPanel dash={dash} onOpen={openTicker} />}
         {dash && <TodayPanel today={dash.today} />}
         {dash && <ActionQueue dash={dash} onOpen={openTicker} />}
-        {dash && <RotationPanel dash={dash} onOpen={openTicker} />}
+        {/* Rotation donut paired with Catalysts (2026-12-13: donut
+            card alone left the right 5/6 of its row blank on
+            desktop). Mobile stacks in the same DOM order. */}
+        <div data-board-section="rotation-catalysts" className="order-5 flex flex-col gap-3 lg:flex-row lg:items-stretch">
+          {dash && <RotationPanel dash={dash} onOpen={openTicker} />}
 
         {/* Catalysts — the verified timeline only (2026-12-09
             audit): company-verified earnings (earnings_verified.json)
@@ -4624,8 +4600,8 @@ function DashboardBoard() {
             every unverified or past entry is dropped server-side.
             News headlines (search-sourced) stay below the dates. */}
         {dash && (
-          <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Catalysts timeline">
-            <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Catalysts</div>
+          <section data-board-section="catalysts" className="min-w-0 flex-1 rounded-2xl bg-[var(--surface)] p-4" aria-label="Catalysts timeline">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Catalysts</h2>
             <div className="mt-2 space-y-2">
               {dash.catalystTimeline.map((c, i) => (
                 <div
@@ -4668,6 +4644,7 @@ function DashboardBoard() {
             )}
           </section>
         )}
+        </div>
 
         {/* Live strategy — #72 subsector rotation paper track (system
             of record). Live-strategy-only: no #33 / H3 / C5-V3
@@ -4680,7 +4657,7 @@ function DashboardBoard() {
 
         {/* Watchlist */}
         {dash && (
-          <section aria-label="Watchlist">
+          <section data-board-section="watchlist" className="order-7" aria-label="Watchlist">
             <div className="flex items-center gap-2">
               <input
                 aria-label="Search tickers"

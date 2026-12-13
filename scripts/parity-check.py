@@ -303,9 +303,43 @@ for _needle in ("Desk grade changed to", "gradeMarkers"):
 # bottom-left back button. Logic recomputed independently + via shared
 # compose functions on the snapshot's own data. ---
 _app_src = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
-_order = [_app_src.find(x) for x in ("<PositionsPanel", "<BestBuysPanel", "<RotationPanel", "Catalysts timeline")]
+# DOM section order asserted on the <main> board JSX itself (panel
+# definitions live earlier in the file; usage order is what renders),
+# at every viewport: main is flex-col and sections carry order-*.
+_main = _app_src[_app_src.find("<main "):]
+_board = ["<PositionsPanel", "<BestBuysPanel", "<TodayPanel", "<ActionQueue",
+          'data-board-section="rotation-catalysts"', "<DeskGradesSection",
+          'data-board-section="watchlist"']
+_order = [_main.find(x) for x in _board]
 chk(all(x >= 0 for x in _order) and _order == sorted(_order),
-    f"board order positions<bestbuys<donut<catalysts broken: {_order}")
+    f"board DOM order broken: {list(zip(_board, _order))}")
+for _sec, _ord in (("positions", "order-1"), ("best-buys", "order-2"),
+                   ("today", "order-3"), ("now", "order-4"),
+                   ("rotation-catalysts", "order-5"), ("grades", "order-6"),
+                   ("watchlist", "order-7")):
+    chk(f'data-board-section="{_sec}"' in _app_src and _ord in _app_src,
+        f"board section {_sec} missing data attr / {_ord}")
+chk('className="flex flex-col gap-3 px-4 py-3 pb-10"' in _app_src,
+    "board main is not flex-col (order-* would not apply)")
+# Positions heading unconditional: panel must not early-return null.
+_pos_fn = _app_src[_app_src.find("function PositionsPanel"):_app_src.find("function BestBuysPanel")]
+chk("return null" not in _pos_fn and ">Positions</h2>" in _pos_fn
+    and "No positions" in _pos_fn,
+    "Positions panel can hide its heading (desktop regression)")
+chk('data-board-section":"positions"' in bundle_js
+    and 'data-board-section":"best-buys"' in bundle_js,
+    "bundle missing board section markers")
+# Chart defaults: Daily 3M always (no startAtZero full-history open),
+# decision-frame domain + nice ticks + price-label de-collision.
+chk("startAtZero" not in _app_src, "startAtZero full-history chart open is back")
+chk('"1d": 60' in _app_src, "Daily default window is not 3M (60 bars)")
+for _needle in ("chartDomain(", "niceTicks(domain)", "avoidPriceLabels",
+                "avoidPrices={[closeInfo?.close, live?.price]}"):
+    chk(_needle in _app_src, f"chart fix missing: {_needle}")
+# Donut center stacks (line-height) + rotation paired with catalysts.
+chk("lineHeight: 1.15" in _app_src, "donut center labels can overlap")
+chk("lg:flex-row" in _app_src and 'data-board-section="catalysts"' in _app_src,
+    "rotation row not paired with catalysts (desktop void)")
 for _bad in ("TrackerChart", "RotationPerfChart", "Rotation vs QQQ", "Paper tracker",
              "Individual account", "Back to dashboard"):
     chk(_bad not in _app_src, f"removed UI still in DashboardApp: {_bad}")
@@ -364,7 +398,7 @@ _got_pos = sorted(x["ticker"] for x in dash.get("positions", []))
 chk(_got_pos == _exp_pos, f"positions {_got_pos} != holdings {_exp_pos}")
 chk(not ({"CRWV", "TSLL", "RKLB", "NXT"} & set(_got_pos)), "stale names in positions")
 chk("IRE {" in _app_src and "sh</span>" in _app_src, "IRE tag label missing")
-chk("vlo - span * 0.35" in _app_src and "futureCount" in _app_src, "chart domain/future caps missing")
+chk("futureCount" in _app_src, "chart future cap missing")
 print(f"phase2 donut={_got.get('regime')} {_got.get('slices')} bestbuys={_got.get('ranked')}")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)

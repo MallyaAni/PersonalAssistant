@@ -21,6 +21,8 @@ import {
   intradayMarkerBarKey,
   resolveMarkerBars,
   seededSettings,
+  chartDomain,
+  niceTicks,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -284,5 +286,32 @@ describe("best-buys ranking (grade, conviction, distance, catalyst)", () => {
     const a = { ...c("AAA", "A+", 1), distPct: 40 };
     const b = { ...c("BBB", "A+", 5), distPct: -2 };
     expect(rankBuyCandidates([b, a], new Map(), new Map()).map((x) => x.ticker)).toEqual(["AAA", "BBB"]);
+  });
+});
+
+describe("chart domain + nice ticks (2026-12-13 SNDK crush fix)", () => {
+  test("daily anchors last 20 visible candles; old spike cannot crush", () => {
+    // 60 visible bars: old spike to 238, recent 20 in 67–126, close ~86.
+    const bars = [
+      ...Array.from({ length: 40 }, () => ({ low: 150, high: 238 })),
+      ...Array.from({ length: 20 }, () => ({ low: 67, high: 126 })),
+    ];
+    const bands = [{ lo: 64.62, hi: 69.82 }, { lo: 86.44, hi: 90.62 }, { lo: 22.88, hi: 24.94 }];
+    const d = chartDomain({ bars, bands, anchorLast: 20 });
+    expect(d[0]).toBeLessThanOrEqual(64.62);
+    expect(d[1]).toBeLessThan(150);
+    expect(d[1]).toBeGreaterThanOrEqual(126);
+    const ticks = niceTicks(d);
+    expect(ticks.length).toBeGreaterThanOrEqual(5);
+    expect(ticks.length).toBeLessThanOrEqual(6);
+    expect(ticks.every((t) => Number.isInteger(t))).toBe(true);
+  });
+  test("far zone/target does not drag axis; near zone joins frame", () => {
+    const bars = Array.from({ length: 20 }, () => ({ low: 11.34, high: 21.75 }));
+    const d = chartDomain({ bars, bands: [{ lo: 9.52, hi: 9.97 }, { lo: 21, hi: 21 }, { lo: 60, hi: 63 }], anchorLast: 20 });
+    expect(d[0]).toBeLessThanOrEqual(9.52);
+    expect(d[1]).toBeGreaterThanOrEqual(21.75);
+    expect(d[1]).toBeLessThan(30);
+    expect(niceTicks(d).length).toBeGreaterThanOrEqual(5);
   });
 });
