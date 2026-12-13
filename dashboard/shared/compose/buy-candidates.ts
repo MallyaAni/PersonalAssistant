@@ -38,6 +38,10 @@ export const buyCandidateSchema = z.object({
   triggerLabel: z.string(),
   triggerPrice: z.number(),
   distPct: z.number(),
+  // Ranking distance from the last CLOSE (2026-12-13): live-price
+  // distPct reranked BEST BUYS intraday; rank keys must be stable
+  // between closes. Display distPct stays live.
+  rankDistPct: z.number(),
   confirmed: z.boolean(),
   // Confirmed on a past close but the LIVE price has since fallen
   // back under the trigger (SNDK: Thu close confirmed over its pivot,
@@ -104,6 +108,7 @@ export function buildBuyCandidates(args: {
       ticker: c.ticker, grade: c.grade, price: snap.price, changePercent: snap.changePercent,
       triggerLabel, triggerPrice,
       distPct: Math.round(((triggerPrice - snap.price) / snap.price) * 1000) / 10,
+      rankDistPct: Math.round(((triggerPrice - lastClose) / lastClose) * 1000) / 10,
       confirmed, belowTrigger: confirmed && snap.price < triggerPrice,
       state: blockers.length === 0 ? "buy" : "waiting", blockers,
     });
@@ -112,7 +117,7 @@ export function buildBuyCandidates(args: {
     (a, b) =>
       (a.state === "buy" ? 0 : 1) - (b.state === "buy" ? 0 : 1) ||
       (a.confirmed ? 0 : 1) - (b.confirmed ? 0 : 1) ||
-      a.distPct - b.distPct,
+      a.rankDistPct - b.rankDistPct || a.ticker.localeCompare(b.ticker),
   );
 }
 
@@ -135,7 +140,7 @@ export function rankBuyCandidates(
     (a, b) =>
       gradeRank(a.grade) - gradeRank(b.grade) ||
       (convictionByTicker.get(b.ticker) ?? -Infinity) - (convictionByTicker.get(a.ticker) ?? -Infinity) ||
-      Math.abs(a.distPct) - Math.abs(b.distPct) ||
+      Math.abs(a.rankDistPct) - Math.abs(b.rankDistPct) ||
       (catalystDaysByTicker.get(a.ticker) ?? Infinity) - (catalystDaysByTicker.get(b.ticker) ?? Infinity) ||
       a.ticker.localeCompare(b.ticker),
   );

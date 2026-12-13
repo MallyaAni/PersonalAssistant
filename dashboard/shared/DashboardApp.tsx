@@ -322,7 +322,7 @@ function GradeMarkersLayer(rawProps: unknown) {
         if (!bar) return null;
         const x = xScale(m.barDate);
         if (x == null) return null;
-        const cx = x + bw / 2;
+        const cx = clampCx(x + bw / 2, 16);
         // Grade-transition chip: a small neutral letter chip in the
         // strip along the plot bottom (y of the domain floor), aligned
         // to its session's bar — never an arrow, never on the candle,
@@ -761,8 +761,12 @@ function ZonesBandsLayer(rawProps: unknown) {
   items.sort((a, b) => a.yTop - b.yTop);
   let lastLabelY = -Infinity;
   for (const it of items) {
-    it.labelY = Math.max(it.isLine ? it.yTop - 4 : it.yTop + 12, lastLabelY + 11);
+    it.labelY = Math.min(rect.bottom - 3, Math.max(rect.top + 10, it.isLine ? it.yTop - 4 : it.yTop + 12, lastLabelY + 11));
     lastLabelY = it.labelY;
+  }
+  for (let i = items.length - 2; i >= 0; i--) {
+    items[i]!.labelY = Math.min(items[i]!.labelY, items[i + 1]!.labelY - 11);
+    items[i]!.labelY = Math.max(rect.top + 10, items[i]!.labelY);
   }
   return (
     <g>
@@ -878,7 +882,8 @@ function TrendlinesLayer(rawProps: unknown) {
     const rm: { x: number; y: number } = rightMost;
     const d = runs.map((run) => run.map((p, j) => `${j === 0 ? "M" : "L"}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ")).join(" ");
     const labelY = Math.max(rect.top + 10, Math.min(rect.bottom - 2, ln.kind === "desc" ? rm.y - 7 : rm.y + 15));
-    items.push({ ln, d, labelX: rm.x - 6, labelY, edgeSide, tagOnly: false, text });
+    const labelW = text.length * 6.2;
+    items.push({ ln, d, labelX: Math.max(rect.left + labelW, Math.min(rect.right - 6, rm.x - 6)), labelY, edgeSide, tagOnly: false, text });
   }
   // Stack the frame-edge tags that share a side so two clipped lines
   // never print over each other: the first tag sits at the frame
@@ -1342,7 +1347,9 @@ function PriceChart({
   // future, so this tail always covers the reachable overshoot).
   // Their dates step forward on the timeframe's own cadence so the
   // time axis and the trendline slope read correctly across the gap.
-  const futureCount = Math.ceil(len / 2);
+  // Future whitespace capped ~10% of the default window (2026-12-13:
+  // half-series tail projected x-axis to 2026-06, 35% empty).
+  const futureCount = Math.max(4, Math.ceil((defCount ?? 60) * 0.12));
   const futureDates = useMemo(() => {
     const last = bars[bars.length - 1];
     return last && futureCount > 0 ? futureBarDates(last.date, tf, futureCount) : [];
@@ -1403,22 +1410,23 @@ function PriceChart({
       if (Number.isFinite(vlo) && Number.isFinite(vhi) && vhi > vlo) {
         const span = vhi - vlo;
         lo = vlo; hi = vhi;
+        // Bands may expand the frame at most 35% of visible span per
+        // side — clamped, so a wide/far band (SNDK y→307) cannot
+        // drag the axis; the band still draws clipped at the edge.
         for (const b of bands) {
-          if (b.lo >= vlo - span * 0.35) lo = Math.min(lo, b.lo);
-          if (b.hi <= vhi + span * 0.35) hi = Math.max(hi, b.hi);
+          if (b.hi >= vlo - span * 0.35 && b.lo <= vhi + span * 0.35) {
+            lo = Math.min(lo, Math.max(b.lo, vlo - span * 0.35));
+            hi = Math.max(hi, Math.min(b.hi, vhi + span * 0.35));
+          }
         }
       } else {
         for (const b of bands) { lo = Math.min(lo, b.lo); hi = Math.max(hi, b.hi); }
       }
-      for (let i = Math.max(0, bars.length - 20); i < bars.length; i++) {
-        const b = bars[i]!;
-        if (b.low != null) lo = Math.min(lo, b.low);
-        if (b.high != null) hi = Math.max(hi, b.high);
-      }
-      // The live price joins the frame so its line always draws.
-      if (live) {
-        lo = Math.min(lo, live.price);
-        hi = Math.max(hi, live.price);
+      // Live price joins only within the same 35% cap.
+      if (live && Number.isFinite(lo) && Number.isFinite(hi)) {
+        const span = hi - lo;
+        lo = Math.min(lo, Math.max(live.price, lo - span * 0.35));
+        hi = Math.max(hi, Math.min(live.price, hi + span * 0.35));
       }
       if (Number.isFinite(lo) && Number.isFinite(hi) && hi > lo) {
         const pad = (hi - lo) * 0.05;
@@ -3041,7 +3049,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
         {!(detail as { positionHeader?: unknown }).positionHeader && settings?.shares != null && settings.shares > 0 && lp != null && (
           <p className="mono mt-2 text-sm font-semibold">
             You hold {settings.shares.toLocaleString()} sh
-            {detail.ireShares != null && (
+            {detail.ireShares != null && ticker === "IREN" && (
               <span className="ml-2 rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--dim)]">
                 IRE {detail.ireShares.toLocaleString("en-US")} sh
               </span>
@@ -3829,7 +3837,7 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
     label === "QQQ" ? "#93a1b0" : (ROTATION_COLORS[i % ROTATION_COLORS.length] ?? "var(--accent)");
   const summary = donut.slices.map((x) => `${x.label} ${rotationPctLabel(x.pct)}`).join(", ");
   return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
+    <section className="w-fit max-w-full rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
       <div className="flex items-baseline gap-2">
         <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Rotation · #72</div>
         {donut.asOf && <span className="mono text-xs font-semibold text-[var(--dim)]">{monDay(donut.asOf)}</span>}
@@ -3863,13 +3871,13 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
             <span className="mono text-sm font-bold leading-tight">{donut.basket}</span>
           </div>
         </div>
-        <div className="min-w-0 flex-1 space-y-1">
+        <div className="min-w-0 space-y-1">
           {donut.slices.map((seg, i) => {
             const row = (
               <>
                 <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colorOf(seg.label, i) }} aria-hidden="true" />
                 <span className="mono text-sm font-bold">{seg.label}</span>
-                <span className="mono ml-auto text-sm font-semibold">{rotationPctLabel(seg.pct)}</span>
+                <span className="mono text-sm font-semibold">{rotationPctLabel(seg.pct)}</span>
               </>
             );
             return seg.ticker ? (
@@ -3906,16 +3914,18 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
 // ticker. Aged overnight reads mute exactly as elsewhere.
 // ---------------------------------------------------------------------------
 function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<string, Snap>; onOpen: (t: string) => void }) {
-  const rows = Object.entries(dash.decisionStrips)
-    .filter(([t]) => t !== "QQQ")
-    .map(([ticker, strip]) => ({ ticker, strip }))
+  // Actual holdings only (dash.positions from position_details);
+  // decision strips only decorate rows — stale strip/settings names
+  // (CRWV/TSLL/RKLB/NXT) can never become positions.
+  const rows = (dash.positions ?? [])
+    .map((pos) => ({ ticker: pos.ticker, pos, strip: dash.decisionStrips[pos.ticker] ?? null }))
     .sort((a, b) => {
       const rank = (x: typeof a) =>
-        x.strip.classification === "TRIM_ON_CONFIRMED_CLOSE" ? 0
-        : x.strip.classification === "TRIM_INTO_STRENGTH" ? 1
-        : x.strip.transfer ? 2 : 3;
+        x.strip?.classification === "TRIM_ON_CONFIRMED_CLOSE" ? 0
+        : x.strip?.classification === "TRIM_INTO_STRENGTH" ? 1
+        : x.strip?.transfer ? 2 : 3;
       return rank(a) - rank(b)
-        || (a.strip.distAtr ?? Infinity) - (b.strip.distAtr ?? Infinity)
+        || (a.strip?.distAtr ?? Infinity) - (b.strip?.distAtr ?? Infinity)
         || a.ticker.localeCompare(b.ticker);
     });
   if (rows.length === 0) return null;
@@ -3926,16 +3936,16 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
         <StatusPill pill={dash.statusPill} />
       </div>
       <div className="mt-2 divide-y divide-[var(--border)]">
-        {rows.map(({ ticker, strip }) => {
+        {rows.map(({ ticker, pos, strip }) => {
           const snap = byTicker.get(ticker);
           const lp = snap ? livePriceOf(snap) : null;
           const grade = dash.desk?.grades[ticker];
-          const sup = strip.support;
+          const sup = strip?.support ?? null;
           const dist = !sup
             ? null
             : sup.state === "inside"
               ? `in support $${fmt(sup.lo)}–${fmt(sup.hi)}`
-              : `sup $${fmt(sup.lo)}–${fmt(sup.hi)} · ${strip.distAtr != null ? `${strip.distAtr.toFixed(1)} ATR` : "—"}${strip.distPct != null ? ` · ${pct(strip.distPct)}` : ""}`;
+              : `sup $${fmt(sup.lo)}–${fmt(sup.hi)} · ${strip?.distAtr != null ? `${strip.distAtr.toFixed(1)} ATR` : "—"}${strip?.distPct != null ? ` · ${pct(strip.distPct)}` : ""}`;
           return (
             <button
               key={ticker}
@@ -3952,11 +3962,13 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
                     <span className="ml-1.5 text-[12px] font-semibold text-[var(--dim)]">IRE {dash.ireShares.toLocaleString("en-US")} sh</span>
                   )}
                 </span>
-                <DecisionChip strip={strip} />
+                {pos.contracts != null
+                  ? <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">short {pos.contracts}× ${pos.strike} puts{pos.expiry ? ` · ${pos.expiry}` : ""}</span>
+                  : strip && <DecisionChip strip={strip} />}
                 {dist && <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">{dist}</span>}
               </span>
               <span className={`mono shrink-0 text-right ${lp?.aged ? "opacity-55" : ""}`}>
-                <span className="block text-base font-bold">${fmt(lp?.price ?? strip.price)}</span>
+                <span className="block text-base font-bold">${fmt(lp?.price ?? strip?.price ?? pos.close)}</span>
                 <span className="block text-[13px] font-bold" style={{ color: dirColor(lp?.pctVsPrev ?? snap?.changePercent) }}>
                   {pct(lp?.pctVsPrev ?? snap?.changePercent)}
                 </span>

@@ -60,3 +60,20 @@ export function buildPositionHeaders(
   }
   return Object.fromEntries(rows.map((r) => [r.ticker, r]));
 }
+
+// Board POSITIONS list (2026-12-13): actual holdings only, from
+// position_details. IRE folds as a tag on IREN (never a row); one-share
+// positions (AVAV) excluded; kind "none" (QQQ cash) excluded. Stale
+// settings/notes names can never enter — this is the only source.
+export interface PositionRow {
+  ticker: string; kind: string; shares: number | null;
+  contracts: number | null; strike: number | null; expiry: string | null;
+  close: number | null;
+}
+export function buildPositionsList(holdingsContent: string, closes: Map<string, number | null>): PositionRow[] {
+  const headers = buildPositionHeaders(holdingsContent, closes);
+  return Object.values(headers)
+    .filter((h) => h.ticker !== "IRE" && !(h.shares != null && h.shares <= 1))
+    .map((h) => ({ ticker: h.ticker, kind: h.kind, shares: h.shares, contracts: h.contracts, strike: h.strike, expiry: h.expiry, close: h.close }))
+    .sort((a, b) => a.ticker.localeCompare(b.ticker));
+}

@@ -74,9 +74,12 @@ export type DecisionStrip = z.infer<typeof decisionStripSchema>;
 // never a guessed position.
 export function parseHeldTickers(content: string): Set<string> {
   try {
-    const raw = JSON.parse(content) as { tickers?: Record<string, unknown> };
+    // position_details ONLY (2026-12-13): the notes `tickers` keys
+    // carried stale names (CRWV/TSLL/RKLB/NXT) into POSITIONS.
+    const raw = JSON.parse(content) as { position_details?: Record<string, { kind?: string }> };
     const out = new Set<string>();
-    for (const k of Object.keys(raw.tickers ?? {})) out.add(k.toUpperCase());
+    for (const [k, v] of Object.entries(raw.position_details ?? {}))
+      if (!k.startsWith("_") && v?.kind && v.kind !== "none") out.add(k.toUpperCase());
     return out;
   } catch {
     return new Set<string>();

@@ -332,7 +332,7 @@ _conv = {g["ticker"]: g["conviction"] for g in (dash.get("grades") or {}).get("d
 _cat = {e["ticker"]: e["daysAway"] for e in earn}
 _exp_rank = [c["ticker"] for c in sorted(buy, key=lambda c: (
     0 if c["grade"] == "A+" else 1, -_conv.get(c["ticker"], float("-inf")),
-    abs(c["distPct"]), _cat.get(c["ticker"], float("inf")), c["ticker"]))]
+    abs(c["rankDistPct"]), _cat.get(c["ticker"], float("inf")), c["ticker"]))]
 _js = f"""
 import {{ buildRotationDonut }} from "{ROOT}/dashboard/shared/compose/rotation.ts";
 import {{ rankBuyCandidates }} from "{ROOT}/dashboard/shared/compose/buy-candidates.ts";
@@ -343,7 +343,8 @@ const conv = new Map((d.grades?.dailyGrades ?? []).map(g => [g.ticker, g.convict
 const cat = new Map(d.earnings.map(e => [e.ticker, e.daysAway]));
 console.log(JSON.stringify({{ slices: donut?.slices.map(x => [x.label, x.pct]) ?? [],
   regime: donut?.regime ?? null,
-  ranked: rankBuyCandidates(d.buyCandidates, conv, cat).map(c => c.ticker) }}));
+  ranked: rankBuyCandidates(d.buyCandidates, conv, cat).map(c => c.ticker),
+  rankedPerturbed: rankBuyCandidates(d.buyCandidates.map(c => ({{...c, distPct: c.distPct + 25, price: c.price * 1.2}})), conv, cat).map(c => c.ticker) }}));
 """
 _run = _sp.run(["bun", "-e", _js], capture_output=True, text=True, timeout=60)
 try:
@@ -354,6 +355,16 @@ chk([tuple(x) for x in _got.get("slices", [])] == _exp_slices,
     f"donut slices {_got.get('slices')} != expected {_exp_slices}")
 chk(_got.get("ranked") == _exp_rank,
     f"best-buys order {_got.get('ranked')} != expected {_exp_rank}")
+chk(_got.get("rankedPerturbed") == _exp_rank,
+    "best-buys reranked under live-price perturbation (must be close-stable)")
+# POSITIONS = actual holdings only (IRE tag, AVAV 1sh excluded).
+_exp_pos = sorted(t for t, pp in exp_hold.items()
+                  if t != "IRE" and not (pp.get("shares") is not None and pp["shares"] <= 1))
+_got_pos = sorted(x["ticker"] for x in dash.get("positions", []))
+chk(_got_pos == _exp_pos, f"positions {_got_pos} != holdings {_exp_pos}")
+chk(not ({"CRWV", "TSLL", "RKLB", "NXT"} & set(_got_pos)), "stale names in positions")
+chk("IRE {" in _app_src and "sh</span>" in _app_src, "IRE tag label missing")
+chk("vlo - span * 0.35" in _app_src and "futureCount" in _app_src, "chart domain/future caps missing")
 print(f"phase2 donut={_got.get('regime')} {_got.get('slices')} bestbuys={_got.get('ranked')}")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)

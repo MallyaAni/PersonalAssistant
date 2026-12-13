@@ -267,7 +267,7 @@ describe("rotation donut (2026-12-13: #72 only, never holdings)", () => {
 describe("best-buys ranking (grade, conviction, distance, catalyst)", () => {
   const c = (ticker: string, grade: string, distPct: number) => ({
     ticker, grade, price: 100, changePercent: 0, triggerLabel: "Pivot",
-    triggerPrice: 100 + distPct, distPct, confirmed: distPct < 0,
+    triggerPrice: 100 + distPct, distPct, rankDistPct: distPct, confirmed: distPct < 0,
     belowTrigger: false, state: "waiting" as const, blockers: [],
   });
   test("A+ before A, then conviction, |distance|, catalyst, ticker", () => {
@@ -279,5 +279,10 @@ describe("best-buys ranking (grade, conviction, distance, catalyst)", () => {
     // BBB: only A+ at conviction 1 -> after conviction-2 A+ names;
     // DDD before CCC on catalyst; EEE (no catalyst) last of the three.
     expect(ranked).toEqual(["DDD", "CCC", "EEE", "BBB", "AAA"]);
+  });
+  test("live distPct moves do not rerank (rankDistPct is close-based)", () => {
+    const a = { ...c("AAA", "A+", 1), distPct: 40 };
+    const b = { ...c("BBB", "A+", 5), distPct: -2 };
+    expect(rankBuyCandidates([b, a], new Map(), new Map()).map((x) => x.ticker)).toEqual(["AAA", "BBB"]);
   });
 });

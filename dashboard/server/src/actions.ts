@@ -151,6 +151,7 @@ import {
   buildMajorEvents,
   buildNextCatalyst,
   buildPeerGroups,
+  buildPositionsList,
   buildScenarioSim,
   buildTechnicals,
   buyCandidateSchema,
@@ -1213,6 +1214,13 @@ const dashboardResponse = z.object({
   // current-holdings.json). A held name the zones file does not
   // carry has no entry — never a computed substitute.
   decisionStrips: z.record(z.string(), decisionStripSchema),
+  // POSITIONS list: actual holdings only from position_details
+  // (IRE folded as tag, 1-share excluded) — never settings/notes.
+  positions: z.array(z.object({
+    ticker: z.string(), kind: z.string(), shares: z.number().nullable(),
+    contracts: z.number().nullable(), strike: z.number().nullable(),
+    expiry: z.string().nullable(), close: z.number().nullable(),
+  })),
   // The Rotation donut payload (Ani, 2026-12-06): held-equity
   // allocation segments (shares positions from current-holdings.json's
   // position_details, priced off the board's own snapshots / the
@@ -1355,6 +1363,7 @@ export const Actions = {
       // set inside the holdings-read block below, null when the
       // holdings file carries no IRE shares position.
       let ireShares: number | null = null;
+      let positions: ReturnType<typeof buildPositionsList> = [];
       // Status pill default — replaced inside the block below once the
       // alert state files are read; stays the calm "Wait" when neither
       // file yields a state.
@@ -1382,6 +1391,7 @@ export const Actions = {
             holdingsPositions = parseHoldingsPositions(hres.content);
             positionDetails = parsePositionDetails(hres.content);
             ireShares = holdingsPositions.shares.get("IRE") ?? null;
+            positions = buildPositionsList(hres.content, new Map());
           }
         } catch {
           /* holdings file unreadable → no chips, never guessed ones */
@@ -1584,6 +1594,7 @@ export const Actions = {
         today,
         buyCandidates,
         decisionStrips,
+        positions,
         rotation,
         statusPill,
         actionQueue,
