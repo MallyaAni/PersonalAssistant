@@ -1,0 +1,268 @@
+{
+ "IREN": {
+  "episode": {
+   "fire": "2026-11-30",
+   "fire_time": "2026-11-30 09:30 ET (5m)",
+   "entry": 14.65,
+   "room": 0.0205,
+   "rv60": 1.188,
+   "shares": 8514,
+   "put_contract": "May 21 2027 $10.00 put x42",
+   "put_prem_listed": 2.73
+  },
+  "horizon_sessions": 9,
+  "daily": [
+   {
+    "date": "2026-11-30",
+    "close": 14.89,
+    "vs_entry_pct": 0.0,
+    "ext9_pct": 1.3,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-01",
+    "close": 15.78,
+    "vs_entry_pct": 7.7,
+    "ext9_pct": 5.8,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-02",
+    "close": 16.26,
+    "vs_entry_pct": 11.0,
+    "ext9_pct": 7.1,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-03",
+    "close": 16.3,
+    "vs_entry_pct": 11.3,
+    "ext9_pct": 5.8,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-04",
+    "close": 14.48,
+    "vs_entry_pct": -1.2,
+    "ext9_pct": -4.9,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-07",
+    "close": 13.27,
+    "vs_entry_pct": -9.4,
+    "ext9_pct": -10.5,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-08",
+    "close": 13.35,
+    "vs_entry_pct": -8.9,
+    "ext9_pct": -8.1,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-09",
+    "close": 14.29,
+    "vs_entry_pct": -2.5,
+    "ext9_pct": -1.3,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-10",
+    "close": 13.74,
+    "vs_entry_pct": -6.2,
+    "ext9_pct": -4.2,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-11",
+    "close": 12.06,
+    "vs_entry_pct": -17.7,
+    "ext9_pct": -13.1,
+    "stack": 0,
+    "deep_armed": true
+   }
+  ],
+  "call_gate_pass": true,
+  "call_strike_raw": 17.58,
+  "call_premium_modeled": 4.78,
+  "variants": {
+   "hold": {
+    "ret_pct": -17.67917802309421,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put_only": {
+    "ret_pct": -11.697162511971015,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put+EMA9_112": {
+    "ret_pct": -11.697162511971015,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put+DEEP_EMA9_114": {
+    "ret_pct": -11.697162511971015,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put+DEEP_ENTRY_114": {
+    "ret_pct": -11.697162511971015,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "call_gated_only": {
+    "ret_pct": -13.684161135426407,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "both_gated": {
+    "ret_pct": -7.702145624303213,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "both+uncover_ENTRY10": {
+    "ret_pct": -15.065695849802239,
+    "trigger_day": "2026-12-02",
+    "trigger_price": 16.260000228881836
+   },
+   "full_deep+uncover": {
+    "ret_pct": -15.065695849802239,
+    "trigger_day": "2026-12-02",
+    "trigger_price": 16.260000228881836
+   }
+  }
+ },
+ "SNDK": {
+  "episode": {
+   "fire": "2026-12-03",
+   "fire_time": "2026-12-03 09:30 ET (1m)",
+   "entry": 95.83,
+   "room": 0.0833,
+   "rv60": 1.088,
+   "shares": 600,
+   "put_contract": "May 21 2027 $67.50 put x3",
+   "put_prem_listed": 16.74
+  },
+  "horizon_sessions": 6,
+  "daily": [
+   {
+    "date": "2026-12-03",
+    "close": 101.12,
+    "vs_entry_pct": 0.0,
+    "ext9_pct": 9.4,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-04",
+    "close": 102.46,
+    "vs_entry_pct": 6.9,
+    "ext9_pct": 8.5,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-07",
+    "close": 90.83,
+    "vs_entry_pct": -5.2,
+    "ext9_pct": -3.1,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-08",
+    "close": 89.6,
+    "vs_entry_pct": -6.5,
+    "ext9_pct": -3.5,
+    "stack": 0,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-09",
+    "close": 93.42,
+    "vs_entry_pct": -2.5,
+    "ext9_pct": 0.5,
+    "stack": 1,
+    "deep_armed": false
+   },
+   {
+    "date": "2026-12-10",
+    "close": 85.43,
+    "vs_entry_pct": -10.9,
+    "ext9_pct": -6.6,
+    "stack": 0,
+    "deep_armed": true
+   },
+   {
+    "date": "2026-12-11",
+    "close": 85.59,
+    "vs_entry_pct": -10.7,
+    "ext9_pct": -5.2,
+    "stack": 0,
+    "deep_armed": true
+   }
+  ],
+  "call_gate_pass": true,
+  "call_strike_raw": 115.0,
+  "call_premium_modeled": 28.3,
+  "variants": {
+   "hold": {
+    "ret_pct": -10.685592885431888,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put_only": {
+    "ret_pct": -6.945370535856384,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put+EMA9_112": {
+    "ret_pct": -9.690739441965746,
+    "trigger_day": "2026-12-09",
+    "trigger_price": 93.41999816894531
+   },
+   "put+DEEP_EMA9_114": {
+    "ret_pct": -6.945370535856384,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "put+DEEP_ENTRY_114": {
+    "ret_pct": -6.945370535856384,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "call_gated_only": {
+    "ret_pct": -8.20824679224495,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "both_gated": {
+    "ret_pct": -4.46802444266946,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "both+uncover_ENTRY10": {
+    "ret_pct": -4.46802444266946,
+    "trigger_day": null,
+    "trigger_price": null
+   },
+   "full_deep+uncover": {
+    "ret_pct": -4.46802444266946,
+    "trigger_day": null,
+    "trigger_price": null
+   }
+  }
+ }
+}

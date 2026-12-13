@@ -65,3 +65,21 @@ fills, margin stacking, delta drift, IV crush/term structure,
 correlation, sizing vs break-even, roll/profit-take, gap
 calibration). Hook fire payload carries `guards` warnings;
 trigger/sizing/selector unchanged.
+
+## Snapback re-entry + covered-call side (Tests #112-#114, 2026-12-13)
+Ani asked whether strong snapback is accounted for and directed
+the sell-call side to handle the same situations as sell-puts.
+Tested, none passed frozen bars, nothing added live:
+- #112 RECONVERT triggers (EMA9/VWAP/trend/alignment/delta/entry)
+  fired median day 8-16 and undid the conversion; MC DD cost
+  -5 to -10pp. FAIL.
+- #114 deep-dip-armed (-10% first) capture on snapback subset
+  +4.5 to +6.6pp historical, but MC DD cost -3 to -7pp and
+  overall ret ~+1pp. FAIL. Restoring delta restores both ways.
+- #113 covered calls: upside gate (room<=10%, rich IV; live
+  would also block grade A/A+, catalyst<=10d) protected rally
+  (-0.19pp give-up) but DD gain only +0.45pp; both/collar
+  +0.11pp vs put; uncover +0.25pp rally; call selector would
+  cap recovery (3yr/+10% best even upside-expected). FAIL.
+Snapback accounting remains the selector rally opportunity-cost
+term. Replay with all layers: replay-2026-12-07/ full-system.

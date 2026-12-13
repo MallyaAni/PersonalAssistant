@@ -102,3 +102,14 @@ structure, armed flag), state file + dashboard/desk analyst
 line, README. Else report honestly, no live change; the
 opportunity-cost term in the selector remains the only
 snapback accounting, stated plainly to Ani.
+
+## Outcome (2026-12-13)
+n=39 episodes. Historical triggers fired median session 8-16 in
+90-100% of episodes: a close below EMA9 is noise, so RECONVERT
+undid the conversion (ret diff +25 to +35pp in a rally-dominated
+sample, hold +251%, but DD protection surrendered on the
+365/-20 structure, -11pp). MC: ret diff ~0 to -1pp, DD diff
+-5 to -10pp, snapback median wealth diff -3.4/-3.8pts.
+Bar 1 PASS on letter (ENTRY), bar 2 FAIL, bar 3 PASS.
+Overall FAIL. Formulation failed; deep-dip-armed version is
+#114. No live change. Detail: test-112/summary.json.

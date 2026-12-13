@@ -99,3 +99,29 @@ Caveats: support tops held at Dec 10 PIT values for the whole
 window; grades fed to selector are Dec 11 (drift input only);
 premium/mark modeled, not chain quotes; IREN fire minute is
 5-minute granularity.
+
+## Full-system replay extension (2026-12-13, Tests #112-#114)
+Hypothetical layers evaluated on the same episodes (none passed
+bars, none live; put conversion is the live rule). Daily-close
+triggers; marks use IV leverage path, so put-only reads
+-11.7% IREN / -7.0% SNDK vs -10.4/-6.2 entry-IV-held above.
+Call gate passed both fires (room IREN 2.1%, SNDK 8.3%, vol
+rich): sell May 21 2027 $17.50 call x42 IREN (raw $17.58,
+modeled prem $4.78) / $115 call x3 SNDK (prem $28.30) on the
+unconverted half.
+Decisions: IREN Dec 2 close $16.26 (+11%) would fire uncover
+ENTRY10, buying the call back before the crash. SNDK Dec 9
+close $93.42 reclaiming EMA9 would fire #112 RECONVERT before
+Dec 10-11 drop. Deep-dip (#114) armed only Dec 11 IREN /
+Dec 10 SNDK, no reclaim by Dec 11, no action — avoided both
+whipsaws.
+P&L to Dec 11 close vs hold / put-only:
+IREN hold -17.7%, put-only -11.7%, put+deep -11.7% (no fire),
+call-only gated -13.7%, both gated -7.7%, both+uncover -15.1%.
+SNDK hold -10.7%, put-only -7.0%, put+EMA9(#112) -9.7%
+(Dec 9 whipsaw), put+deep -7.0% (no fire), call-only -8.2%,
+both gated -4.5%, both+uncover -4.5% (no fire).
+Both-gated cushioned most in this drawdown, but #113 showed
+it adds only +0.11pp DD across 39 episodes and caps rally
+when ungated; one episode does not overturn the test.
+Detail: run_full_system.py, full-system-results.json.

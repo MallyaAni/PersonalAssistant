@@ -44,3 +44,18 @@ Control HOLD_EXP and FIXED20 as #112. Structures primary
 Integration only if all pass for one named arm. If #114 also
 fails, snapback accounting stays selector opportunity-cost
 term only, reported plainly; no RECONVERT alert ships.
+
+## Outcome (2026-12-13)
+Deep arms triggered 15-28% historical, median session 23-52.
+Snapback subset capture real: DEEP_EMA9 +6.63pp, DEEP_ENTRY
++4.54pp vs hold-to-expiry; overall ret +0.6 to +1.1pp,
+DD -0.25 to -1.54pp, median diff 0, whipsaw 30-45%.
+Bar 1 FAIL (ret < +2pp, does not beat FIXED20 in rally sample).
+MC: snapback ret +1.6 to +5.3pp but overall ret negative
+(primary) and DD diff -2.9 to -7.3pp — bar 2 FAIL.
+Fundamental tradeoff: restoring share delta restores both
+directions; no tested trigger separates V-recovery from
+relief rally well enough. No RECONVERT alert ships.
+Snapback remains accounted for in selector rally
+opportunity-cost term + structure choice. Detail:
+test-114/summary.json.

@@ -74,3 +74,18 @@ recommendation in hook alert + state + dashboard/desk (parity),
 uncover tracking mirroring RECONVERT, call selector module.
 Anything failing is reported plainly and does not go live;
 Ani's never-cap-upside doctrine is the default.
+
+## Outcome (2026-12-13)
+n=39, gate passed 18% of episodes. CALL_GATED vs HOLD: ret
++0.06pp, DD +0.45pp, rally give-up -0.19pp (gate protects
+recovery) — bar 1 FAIL (DD < 1pp). BOTH_GATED vs PUT: DD
++0.11pp — bar 2 FAIL. Best uncover ENTRY10 rally gain vs
+gated +0.25pp — bar 3 FAIL. Selector diagnostic ranked
+3yr/+10% call best even upside-expected (rally diff -33pts)
+— bar 4 FAIL; a call selector on this score would cap
+recovery and does not ship. Ungated calls capped rally
+episodes -35 to -41pp historical. MC (gate on by
+construction): call DD +4.6/+7.6pp, rally give-up -4.1/-5.6pp;
+uncover restored rally but surrendered most DD gain.
+No call-side piece integrated live. Ani doctrine stands:
+never cover when upside expected. Detail: test-113/summary.json.
