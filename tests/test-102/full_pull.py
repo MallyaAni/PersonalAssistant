@@ -74,41 +74,61 @@ def client():
     c, _ = make_manual_client(); return c
 
 def pull_chains():
-    rows, total, cached = plan(); cl = client(); done = fail = 0
+    """Range requests: one call per name-quarter, split by created date,
+    save only needed session files. ~324 requests vs 8,137 single-day."""
+    rows, total, cached = plan(); cl = client(); done = fail = req = 0
     for r in rows:
-        sessions = r["session_dates"]
-        for d in sessions:
-            f = CACHE / f"chain_{r['sym']}_{d.date()}.csv"
-            if f.exists(): continue
-            throttle()
+        need = [d for d in r["session_dates"]
+                if not (CACHE / f"chain_{r['sym']}_{d.date()}.csv").exists()]
+        if not need: continue
+        quarters = {}
+        for d in need: quarters.setdefault((d.year, (d.month - 1) // 3), []).append(d)
+        for q, ds in sorted(quarters.items()):
+            throttle(); req += 1
             try:
-                df = cl.option_history_eod(d.date(), d.date(), r["sym"], "*",
+                df = cl.option_history_eod(min(ds).date(), max(ds).date(), r["sym"], "*",
                                            strike="*", right="both", max_dte=65)
-                df.to_csv(f, index=False); done += 1
             except Exception as e:
-                fail += 1; print("FAIL", r["sym"], d.date(), type(e).__name__)
-            if done % 50 == 0 and done:
-                print("pulled", done, "fail", fail, flush=True)
-                (BASE / "full_run_progress.md").write_text(
-                    f"# Test #102 full run progress\nPhase1 chains pulled {done} failed {fail} "
-                    f"of {total-cached} to-pull ({total} total sessions, A13 hybrid seed)\n"
-                    f"Updated {datetime.datetime.now().isoformat()}\n")
-    print(f"phase1 done: pulled {done} failed {fail} (re-run resumes)")
+                fail += 1; print("FAIL", r["sym"], q, type(e).__name__, flush=True); continue
+            if df is None or len(df) == 0:
+                print("EMPTY", r["sym"], q, flush=True); continue
+            df["_d"] = pd.to_datetime(df["created"], utc=True).dt.tz_convert("America/New_York").dt.date
+            want = {d.date() for d in ds}
+            for d, g in df.groupby("_d"):
+                if d in want:
+                    g.drop(columns=["_d"]).to_csv(CACHE / f"chain_{r['sym']}_{d}.csv", index=False)
+                    done += 1
+            print(f"{r['sym']} {q} req {req} saved_total {done} fail {fail}", flush=True)
+            (BASE / "full_run_progress.md").write_text(
+                f"# Test #102 full run progress\nPhase1 range pull: {done} session chains saved, "
+                f"{req} requests, {fail} failed (A13 hybrid seed, {total} sessions planned)\n"
+                f"Updated {datetime.datetime.now().isoformat()}\n")
+    print(f"phase1 done: saved {done} requests {req} failed {fail} (re-run resumes)")
 
 def pull_hists(picks_file):
-    picks = json.loads(pathlib.Path(picks_file).read_text()); cl = client(); done = fail = 0
+    """Grouped: one range request per (sym, exp) strike=* both rights,
+    split into per-contract hist files."""
+    picks = json.loads(pathlib.Path(picks_file).read_text()); cl = client(); done = fail = req = 0
+    groups = {}
     for p in picks:
         f = CACHE / f"hist_{p['sym']}_{p['exp']}_{float(p['strike'])}_{p['right']}_{p['start']}_{p['end']}.csv"
-        if f.exists(): continue
-        throttle()
+        if not f.exists(): groups.setdefault((p["sym"], p["exp"], float(p["strike"])), []).append(p)
+    for (sym, exp, strike), ps in sorted(groups.items()):
+        throttle(); req += 1
         try:
-            df = cl.option_history_eod(datetime.date.fromisoformat(p["start"]),
-                datetime.date.fromisoformat(p["end"]), p["sym"], str(p["exp"]),
-                strike=f"{float(p['strike']):.3f}", right=p["right"])
-            df.to_csv(f, index=False); done += 1
+            df = cl.option_history_eod(datetime.date.fromisoformat(min(p["start"] for p in ps)), datetime.date.fromisoformat(max(p["end"] for p in ps)),
+                                       sym, str(exp), strike=f"{strike:.3f}", right="both")
         except Exception as e:
-            fail += 1; print("FAIL", p, type(e).__name__)
-    print(f"phase2 done: pulled {done} failed {fail}")
+            fail += 1; print("FAIL", sym, exp, type(e).__name__, flush=True); continue
+        if df is None or len(df) == 0:
+            print("EMPTY", sym, exp, flush=True); continue
+        df["_r"] = df["right"].astype(str).str.upper().str[0]
+        for p in ps:
+            g = df[(df["strike"].astype(float) == float(p["strike"])) & (df["_r"] == p["right"])]
+            f = CACHE / f"hist_{p['sym']}_{p['exp']}_{float(p['strike'])}_{p['right']}_{p['start']}_{p['end']}.csv"
+            g.drop(columns=["_r"]).to_csv(f, index=False); done += 1
+        print(sym, exp, "req", req, "saved", done, "fail", fail, flush=True)
+    print(f"phase2 done: saved {done} requests {req} failed {fail}")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--pull", action="store_true")

@@ -1,3 +1,3 @@
 # Test #102 full run progress
-Phase1 chains pulled 200 failed 0 of 8124 to-pull (8137 total sessions, A13 hybrid seed)
-Updated 2026-12-12T23:17:04.729982
+Phase1 range pull: 7506 session chains saved, 229 requests, 0 failed (A13 hybrid seed, 8137 sessions planned)
+Updated 2026-12-13T00:46:07.246991

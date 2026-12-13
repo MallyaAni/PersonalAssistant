@@ -83,6 +83,22 @@ def zones(px, i, spot):
     res = min([x for x in cents if x > spot], default=None)
     return sup, res
 
+def atm_iv2(ch, spot, date):
+    ch = ch.copy(); ch["dte"] = [(e - date).days for e in ch["exp"]]
+    ch = ch[(ch.dte >= 21) & (ch.dte <= 45) & (ch.bid > 0) & (ch.ask > ch.bid)]
+    if ch.empty: return None
+    exp = min(ch.exp.unique(), key=lambda e: abs((e - date).days - 35))
+    sub = ch[ch.exp == exp]
+    otm = sub[((sub.right == "C") & (sub.strike >= spot)) | ((sub.right == "P") & (sub.strike <= spot))]
+    if otm.empty: otm = sub
+    for _, row in otm.iloc[(otm.strike - spot).abs().argsort()].head(10).iterrows():
+        q = iv_from_quote(row.bid, row.ask, spot, row.strike,
+                          max((exp - date).days, 1) / 365, P.R, row.right)
+        if q and 0.03 < q["iv"] < 3: return q["iv"]
+    return None
+P.atm_iv = atm_iv2
+
+_seed_cache = {}
 def seed_iv(sym, px, exec_i):
     """A13 hybrid reference IVs from cached seed chains."""
     vals = []
@@ -90,10 +106,12 @@ def seed_iv(sym, px, exec_i):
         if (exec_i - q) % 5 == 0 or exec_i - q <= 60:
             d = px.index[q]
             if d < FREE_START: continue
-            ch = P.chain(sym, d.date())
-            if ch is None: continue
-            iv = P.atm_iv(ch, float(px.iloc[q]), d.date())
-            if iv: vals.append(iv)
+            key = (sym, str(d.date()))
+            if key not in _seed_cache:
+                ch = P.chain(sym, d.date())
+                _seed_cache[key] = P.atm_iv(ch, float(px.iloc[q]), d.date()) if ch is not None else None
+                P._chain_cache.pop(f"chain_{sym}_{d.date()}.csv", None)
+            if _seed_cache[key]: vals.append(_seed_cache[key])
     return vals
 
 def event_ctx(e):
