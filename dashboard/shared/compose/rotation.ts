@@ -262,3 +262,66 @@ export function buildRotation(args: {
 // same Dec 9 close. Frozen history is never rewritten — this is an
 // added annotation on the serve, nothing in the tracker files or
 // grades.json changes.
+
+// ---------------------------------------------------------------------------
+// Rotation donut (Ani, 2026-12-13, overriding the 2026-12-07 holdings
+// donut): the donut is #72 ROTATION ONLY — basket/regime allocation,
+// never Ani's holdings and never buy candidates. Slices come from the
+// strategy track's own recorded stance (lastRegime + lastW + the last
+// ledger row's basket), with the risk-transfer doc's regime block as
+// fallback only. Risk-off (INDEX / RISK-OFF, or gate off) = one 100%
+// QQQ slice. Risk-on = leader basket at w, QQQ at 1-w (a slice under
+// 0.05% is dropped, so w=1 renders one basket slice). Unknown stance
+// = null: the panel hides rather than invent an allocation. This is
+// display derivation from recorded state only — no trading rule,
+// grade, or level is computed or changed here.
+// ---------------------------------------------------------------------------
+export type RotationDonutSlice = { label: string; pct: number; ticker: string | null };
+export type RotationDonut = {
+  regime: "RISK-ON" | "RISK-OFF";
+  basket: string;
+  slices: RotationDonutSlice[];
+  asOf: string | null;
+};
+
+export function buildRotationDonut(args: {
+  track: StrategyTrack | null;
+  riskDoc?: RiskTransferDoc | null;
+  basketLabel?: string | null;
+}): RotationDonut | null {
+  const { track } = args;
+  const lastRow = track?.series[track.series.length - 1] ?? null;
+  const regimeRaw = track?.lastRegime ?? null;
+  // The track's recorded regime is the stance; the last ledger row
+  // only fills in when the status file names no regime.
+  const riskOff =
+    regimeRaw === "INDEX" || regimeRaw === "RISK-OFF"
+      ? true
+      : regimeRaw === "RISK-ON"
+        ? false
+        : lastRow
+          ? !lastRow.riskOn
+          : args.riskDoc?.gateOn === false
+            ? true
+            : args.riskDoc?.gateOn === true
+              ? false
+              : null;
+  if (riskOff == null) return null;
+  const asOf = track?.lastProcessedDate ?? lastRow?.date ?? null;
+  if (riskOff) {
+    return { regime: "RISK-OFF", basket: "QQQ", slices: [{ label: "QQQ", pct: 100, ticker: "QQQ" }], asOf };
+  }
+  const basket =
+    (lastRow?.basket && lastRow.basket !== "QQQ" ? lastRow.basket : null) ??
+    args.riskDoc?.leader ??
+    (args.basketLabel?.match(/^(Builders|Chips|Memory)\b/)?.[1] ?? null) ??
+    "Leader";
+  const wRaw = track?.lastW ?? lastRow?.w ?? null;
+  const w = wRaw == null || !Number.isFinite(wRaw) ? 1 : Math.min(1, Math.max(0, wRaw));
+  const slices: RotationDonutSlice[] = [
+    { label: basket, pct: Math.round(w * 10000) / 100, ticker: null },
+    { label: "QQQ", pct: Math.round((1 - w) * 10000) / 100, ticker: "QQQ" },
+  ].filter((s) => s.pct >= 0.05);
+  if (slices.length === 0) return null;
+  return { regime: "RISK-ON", basket, slices, asOf };
+}

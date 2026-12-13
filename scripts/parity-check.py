@@ -277,6 +277,64 @@ for _needle in ("gradeMarkers={detail.gradeMarkers}", "intraMarkers", "intradayM
     chk(_needle in _app, f"DashboardApp missing marker wiring {_needle}")
 for _needle in ("Desk grade changed to", "gradeMarkers"):
     chk(_needle in bundle_js, f"bundle missing marker code {_needle}")
+
+# --- Phase 2 trader UX (Ani Dec 13): positions first, best buys ranked,
+# donut = #72 rotation only, tracker/rotation-vs-QQQ graphs off main UI,
+# bottom-left back button. Logic recomputed independently + via shared
+# compose functions on the snapshot's own data. ---
+_app_src = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
+_order = [_app_src.find(x) for x in ("<PositionsPanel", "<BestBuysPanel", "<RotationPanel", "Catalysts timeline")]
+chk(all(x >= 0 for x in _order) and _order == sorted(_order),
+    f"board order positions<bestbuys<donut<catalysts broken: {_order}")
+for _bad in ("TrackerChart", "RotationPerfChart", "Rotation vs QQQ", "Paper tracker",
+             "Individual account", "Back to dashboard"):
+    chk(_bad not in _app_src, f"removed UI still in DashboardApp: {_bad}")
+    chk(_bad not in bundle_js, f"removed UI still in bundle: {_bad}")
+for _needle in ("Best buys", "Positions", "Back to board"):
+    chk(_needle in bundle_js, f"bundle missing phase2 UI: {_needle}")
+chk("fixed bottom-4 left-4" in _app_src, "back-to-board not fixed bottom-left")
+chk(bool(track.get("series")), "strategyTrack data must keep flowing (background)")
+# Donut expected from track stance; candidates/holdings never slices.
+_regime = track.get("lastRegime"); _w = track.get("lastW")
+if _regime in ("INDEX", "RISK-OFF"):
+    _exp_slices = [("QQQ", 100)]
+elif _regime == "RISK-ON":
+    _basket = (track["series"][-1].get("basket") if track.get("series") else None) or "Leader"
+    _exp_slices = [x for x in ((_basket, round((_w or 1) * 100, 2)),
+                               ("QQQ", round((1 - (_w or 1)) * 100, 2))) if x[1] >= 0.05]
+else:
+    _exp_slices = []
+chk(not ({x[0] for x in _exp_slices} & {c["ticker"] for c in buy}),
+    "buy candidate leaked into donut slices")
+# Shared compose logic on snapshot data must match independent recompute:
+# donut slices + best-buys order (grade, conviction, |dist|, catalyst).
+_conv = {g["ticker"]: g["conviction"] for g in (dash.get("grades") or {}).get("dailyGrades", [])}
+_cat = {e["ticker"]: e["daysAway"] for e in earn}
+_exp_rank = [c["ticker"] for c in sorted(buy, key=lambda c: (
+    0 if c["grade"] == "A+" else 1, -_conv.get(c["ticker"], float("-inf")),
+    abs(c["distPct"]), _cat.get(c["ticker"], float("inf")), c["ticker"]))]
+_js = f"""
+import {{ buildRotationDonut }} from "{ROOT}/dashboard/shared/compose/rotation.ts";
+import {{ rankBuyCandidates }} from "{ROOT}/dashboard/shared/compose/buy-candidates.ts";
+const snap = JSON.parse(await Bun.file("{ROOT}/site/snapshot.json").text());
+const d = snap.dashboard;
+const donut = buildRotationDonut({{ track: d.strategyTrack, basketLabel: d.rotation?.basketLabel ?? null }});
+const conv = new Map((d.grades?.dailyGrades ?? []).map(g => [g.ticker, g.conviction]));
+const cat = new Map(d.earnings.map(e => [e.ticker, e.daysAway]));
+console.log(JSON.stringify({{ slices: donut?.slices.map(x => [x.label, x.pct]) ?? [],
+  regime: donut?.regime ?? null,
+  ranked: rankBuyCandidates(d.buyCandidates, conv, cat).map(c => c.ticker) }}));
+"""
+_run = _sp.run(["bun", "-e", _js], capture_output=True, text=True, timeout=60)
+try:
+    _got = json.loads(_run.stdout.strip().splitlines()[-1])
+except Exception:
+    _got = {}; fails.append(f"phase2 compose run failed: {_run.stdout[:200]} {_run.stderr[:200]}")
+chk([tuple(x) for x in _got.get("slices", [])] == _exp_slices,
+    f"donut slices {_got.get('slices')} != expected {_exp_slices}")
+chk(_got.get("ranked") == _exp_rank,
+    f"best-buys order {_got.get('ranked')} != expected {_exp_rank}")
+print(f"phase2 donut={_got.get('regime')} {_got.get('slices')} bestbuys={_got.get('ranked')}")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
 print(f"PARITY PASS rows={len(rows)} holdings={len(desk_hold)} catalysts={len(exp_cats)} "

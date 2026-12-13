@@ -11,9 +11,6 @@ CartesianGrid,
 ComposedChart,
 Customized,
 Line,
-LineChart,
-ReferenceArea,
-ReferenceDot,
 ResponsiveContainer,
 XAxis,
 YAxis,
@@ -28,6 +25,8 @@ import {
   type TickerDetail,
 } from "./api";
 import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
+import { buildRotationDonut } from "./compose/rotation";
+import { rankBuyCandidates } from "./compose/buy-candidates";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -2641,6 +2640,24 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
 // chip, the position, the valuation line, the levels as data, and
 // the editor. No data or level was removed — only restatement.
 // ---------------------------------------------------------------------------
+// Back-to-board (Ani, 2026-12-13): fixed bottom-LEFT, thumb-reachable
+// one-handed on mobile, above the safe-area inset; present in every
+// detail state (loading / not-found / loaded) so the way back never
+// moves or disappears while scrolling a long detail.
+function BackToBoard({ onBack }: { onBack: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onBack}
+      className="fixed bottom-4 left-4 z-30 min-h-12 rounded-full px-5 text-base font-bold shadow-lg"
+      style={{ background: AMBER, color: "#000", marginBottom: "env(safe-area-inset-bottom)" }}
+      aria-label="Back to board"
+    >
+      ← Board
+    </button>
+  );
+}
+
 function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onBack: () => void; liveAt?: string | null; liveStale?: boolean }) {
   const { api, capabilities } = useDashboardRuntime();
   const queryClient = useQueryClient();
@@ -2703,9 +2720,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   if (detailQ.isPending) {
     return (
       <div className="px-4 py-10 text-center">
-        <button type="button" onClick={onBack} className="mb-6 min-h-11 rounded-full bg-[var(--surface)] px-4 text-sm font-semibold" aria-label="Back to dashboard">
-          ← Board
-        </button>
+        <BackToBoard onBack={onBack} />
         <p className="text-[var(--dim)]">Loading {ticker} chart…</p>
       </div>
     );
@@ -2713,9 +2728,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   if (!detail || !detail.found || !snap) {
     return (
       <div className="px-4 py-10 text-center">
-        <button type="button" onClick={onBack} className="mb-6 min-h-11 rounded-full bg-[var(--surface)] px-4 text-sm font-semibold" aria-label="Back to dashboard">
-          ← Board
-        </button>
+        <BackToBoard onBack={onBack} />
         <p className="text-[var(--dim)]">No data for {ticker} yet — tap Refresh on the board.</p>
       </div>
     );
@@ -2950,11 +2963,9 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     return { mins: 960 - minutes };
   })();
   return (
-    <div className="pb-8">
+    <div className="pb-24">
+      <BackToBoard onBack={onBack} />
       <div className="px-4 pt-2">
-        <button type="button" onClick={onBack} className="min-h-11 rounded-full bg-[var(--surface)] px-4 text-sm font-semibold" aria-label="Back to dashboard">
-          ← Board
-        </button>
         <div className="mt-3 flex items-start justify-between gap-3">
           <div>
             <div className="text-2xl font-bold tracking-tight">{snap.ticker}</div>
@@ -3764,109 +3775,254 @@ function StatusPill({ pill }: { pill: StatusPillData }) {
   );
 }
 
-// ---------------------------------------------------------------------------
-// Rotation donut (Ani, 2026-12-06: "make the rotation like a pie
-// chart or some sort of easy visual on the main screen") — where the
-// equity actually sits, one slice per held shares position, sized by
-// share of total held equity, computed server-side per serve
-// (getDashboard's rotation payload) so it re-renders on the board's
-// own 90-second price poll. Scoped to the Individual account only
-// (Ani, 2026-12-07 — no leveraged products in it): the header carries
-// the "Individual account" scope tag so the weights are never read
-// as all-account. Glanceable by design (2026-12-06 wording purge):
-// the donut and a legend of ticker + % — nothing else. The
-// armed-transfer / brake state lives on the status pill above; the
-// #72 basket label lives on the strategy row / panel below. The
-// payload is null whenever a position is unpriceable, and the panel
-// then renders nothing — never wrong weights.
-// ---------------------------------------------------------------------------
-type Rotation = NonNullable<Dash["rotation"]>;
-type RotationSegment = Rotation["segments"][number];
-
-// Slice colours: the board's own chart palette (accent amber, sky,
-// green, violet, live pink) — hues already proven against both the
-// dark and light themes. Cash and Other are muted greys by design.
+// Slice colours: the board's own chart palette; QQQ slice muted grey.
 const ROTATION_COLORS = ["var(--accent)", "#4cc3ff", "#2fbf71", "#9b8ec4", "#ff4d9d"];
-function rotationColor(seg: RotationSegment, index: number): string {
-  if (seg.ticker === "CASH") return "#93a1b0";
-  if (seg.ticker === "OTHER") return "#5d6a63";
-  return ROTATION_COLORS[index % ROTATION_COLORS.length] ?? "var(--accent)";
-}
 function rotationPctLabel(p: number): string {
   return p < 0.1 ? "<0.1%" : `${p.toFixed(1)}%`;
 }
 
-function RotationPanel({ rotation, onOpen }: { rotation: Rotation; onOpen: (t: string) => void }) {
+// ---------------------------------------------------------------------------
+// Rotation donut (Ani, 2026-12-13 — OVERRIDES the 2026-12-07 holdings
+// donut): #72 ROTATION ONLY. Slices are the rotation's basket/regime
+// allocation from the strategy track's recorded stance
+// (buildRotationDonut: risk-off = 100% QQQ; risk-on = leader basket
+// at w vs QQQ at 1-w). Holdings and buy candidates are NEVER slices.
+// Center label = regime + basket; legend = slice + %; the as-of date
+// of the track stance rides in the header so staleness is visible.
+// ---------------------------------------------------------------------------
+function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void }) {
+  const donut = buildRotationDonut({ track: dash.strategyTrack, basketLabel: dash.rotation?.basketLabel ?? null });
+  if (!donut) return null;
   const R = 54;
   const C = 2 * Math.PI * R;
   let acc = 0;
-  const arcs = rotation.segments.map((seg, i) => {
+  const arcs = donut.slices.map((seg, i) => {
     const start = acc;
     acc += seg.pct / 100;
     return { seg, i, start, frac: seg.pct / 100 };
   });
-  const labelOf = (seg: RotationSegment) => (seg.ticker === "CASH" ? "Cash" : seg.ticker === "OTHER" ? "Other" : seg.ticker);
-  const summary = rotation.segments.map((s) => `${labelOf(s)} ${rotationPctLabel(s.pct)}`).join(", ");
+  const colorOf = (label: string, i: number) =>
+    label === "QQQ" ? "#93a1b0" : (ROTATION_COLORS[i % ROTATION_COLORS.length] ?? "var(--accent)");
+  const summary = donut.slices.map((x) => `${x.label} ${rotationPctLabel(x.pct)}`).join(", ");
   return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Rotation — where your Individual account equity sits">
+    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
       <div className="flex items-baseline gap-2">
-        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Rotation</div>
-        <span className="text-xs font-semibold text-[var(--dim)]">Individual account</span>
+        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Rotation · #72</div>
+        {donut.asOf && <span className="mono text-xs font-semibold text-[var(--dim)]">{monDay(donut.asOf)}</span>}
       </div>
       <div className="mt-3 flex items-center gap-4">
-        <svg width="124" height="124" viewBox="0 0 132 132" role="img" aria-label={`Individual account equity allocation: ${summary}`} className="shrink-0">
-          <g transform="rotate(-90 66 66)">
-            {arcs.map(({ seg, i, start, frac }) => {
-              const len = Math.max(0, frac * C - (rotation.segments.length > 1 ? 2 : 0));
-              return (
-                <circle
-                  key={seg.ticker}
-                  cx="66"
-                  cy="66"
-                  r={R}
-                  fill="none"
-                  stroke={rotationColor(seg, i)}
-                  strokeWidth="24"
-                  strokeDasharray={`${len} ${C - len}`}
-                  strokeDashoffset={-start * C}
-                />
-              );
-            })}
-          </g>
-        </svg>
+        <div className="relative shrink-0">
+          <svg width="124" height="124" viewBox="0 0 132 132" role="img" aria-label={`Number 72 allocation: ${summary}`} className="shrink-0">
+            <g transform="rotate(-90 66 66)">
+              {arcs.map(({ seg, i, start, frac }) => {
+                const len = Math.max(0, frac * C - (donut.slices.length > 1 ? 2 : 0));
+                return (
+                  <circle
+                    key={seg.label}
+                    cx="66"
+                    cy="66"
+                    r={R}
+                    fill="none"
+                    stroke={colorOf(seg.label, i)}
+                    strokeWidth="24"
+                    strokeDasharray={`${len} ${C - len}`}
+                    strokeDashoffset={-start * C}
+                  />
+                );
+              })}
+            </g>
+          </svg>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span className="mono text-[11px] font-bold leading-tight" style={{ color: donut.regime === "RISK-ON" ? UP : DOWN }}>
+              {donut.regime}
+            </span>
+            <span className="mono text-sm font-bold leading-tight">{donut.basket}</span>
+          </div>
+        </div>
         <div className="min-w-0 flex-1 space-y-1">
-          {rotation.segments.map((seg, i) => {
+          {donut.slices.map((seg, i) => {
             const row = (
               <>
-                <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: rotationColor(seg, i) }} aria-hidden="true" />
-                <span className="mono text-sm font-bold">{labelOf(seg)}</span>
+                <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colorOf(seg.label, i) }} aria-hidden="true" />
+                <span className="mono text-sm font-bold">{seg.label}</span>
                 <span className="mono ml-auto text-sm font-semibold">{rotationPctLabel(seg.pct)}</span>
               </>
             );
-            return seg.ticker === "CASH" || seg.ticker === "OTHER" ? (
-              <div key={seg.ticker} className="flex items-center gap-2 px-1 py-1">
-                {row}
-              </div>
-            ) : (
+            return seg.ticker ? (
               <button
-                key={seg.ticker}
+                key={seg.label}
                 type="button"
-                onClick={() => onOpen(seg.ticker)}
-                className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left"
-                aria-label={`${seg.ticker} — ${rotationPctLabel(seg.pct)} of Individual account equity. Open chart`}
+                onClick={() => onOpen(seg.ticker!)}
+                className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 py-1 text-left"
+                aria-label={`${seg.label} — ${rotationPctLabel(seg.pct)} of number 72 rotation. Open chart`}
               >
                 {row}
               </button>
+            ) : (
+              <div key={seg.label} className="flex min-h-11 items-center gap-2 px-1 py-1">
+                {row}
+              </div>
             );
           })}
         </div>
       </div>
-      {/* No flow row here anymore (2026-12-06 wording purge): the
-          armed transfers / brake state the donut used to repeat is
-          carried once, by the status pill at the very top of the
-          board — the donut keeps ticker + % labels only. The #72
-          basket label likewise lives once, on the strategy row /
-          panel below. */}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Positions FIRST (Ani, 2026-12-13): current positions are the most
+// important thing on the board — one row per held name (decision-strip
+// set, QQQ benchmark excluded, IRE folded as a tag on IREN), decision
+// readable in <5s: ticker + Desk grade, live price + day %, the
+// decision chip (classification + armed transfer), and distance to
+// the operative support zone in ATR and % (or "in support" with the
+// zone). Order: actionable first (confirmed-close trim, strength
+// trim, armed transfer), then closest to support (distAtr asc), then
+// ticker. Aged overnight reads mute exactly as elsewhere.
+// ---------------------------------------------------------------------------
+function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<string, Snap>; onOpen: (t: string) => void }) {
+  const rows = Object.entries(dash.decisionStrips)
+    .filter(([t]) => t !== "QQQ")
+    .map(([ticker, strip]) => ({ ticker, strip }))
+    .sort((a, b) => {
+      const rank = (x: typeof a) =>
+        x.strip.classification === "TRIM_ON_CONFIRMED_CLOSE" ? 0
+        : x.strip.classification === "TRIM_INTO_STRENGTH" ? 1
+        : x.strip.transfer ? 2 : 3;
+      return rank(a) - rank(b)
+        || (a.strip.distAtr ?? Infinity) - (b.strip.distAtr ?? Infinity)
+        || a.ticker.localeCompare(b.ticker);
+    });
+  if (rows.length === 0) return null;
+  return (
+    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Positions">
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Positions</div>
+        <StatusPill pill={dash.statusPill} />
+      </div>
+      <div className="mt-2 divide-y divide-[var(--border)]">
+        {rows.map(({ ticker, strip }) => {
+          const snap = byTicker.get(ticker);
+          const lp = snap ? livePriceOf(snap) : null;
+          const grade = dash.desk?.grades[ticker];
+          const sup = strip.support;
+          const dist = !sup
+            ? null
+            : sup.state === "inside"
+              ? `in support $${fmt(sup.lo)}–${fmt(sup.hi)}`
+              : `sup $${fmt(sup.lo)}–${fmt(sup.hi)} · ${strip.distAtr != null ? `${strip.distAtr.toFixed(1)} ATR` : "—"}${strip.distPct != null ? ` · ${pct(strip.distPct)}` : ""}`;
+          return (
+            <button
+              key={ticker}
+              type="button"
+              onClick={() => onOpen(ticker)}
+              className="flex min-h-[56px] w-full items-center gap-3 py-2.5 text-left"
+              aria-label={`${ticker}${grade ? `, Desk ${grade}` : ""} — open chart`}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="mono text-base font-bold">
+                  {ticker}
+                  {grade && <span className="ml-1.5 text-[13px]" style={{ color: grade === "A" || grade === "A+" ? UP : "var(--dim)" }}>{grade}</span>}
+                  {ticker === "IREN" && dash.ireShares != null && (
+                    <span className="ml-1.5 text-[12px] font-semibold text-[var(--dim)]">IRE {dash.ireShares.toLocaleString("en-US")} sh</span>
+                  )}
+                </span>
+                <DecisionChip strip={strip} />
+                {dist && <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">{dist}</span>}
+              </span>
+              <span className={`mono shrink-0 text-right ${lp?.aged ? "opacity-55" : ""}`}>
+                <span className="block text-base font-bold">${fmt(lp?.price ?? strip.price)}</span>
+                <span className="block text-[13px] font-bold" style={{ color: dirColor(lp?.pctVsPrev ?? snap?.changePercent) }}>
+                  {pct(lp?.pctVsPrev ?? snap?.changePercent)}
+                </span>
+              </span>
+              <span className="shrink-0 text-lg text-[var(--dim)]" aria-hidden="true">›</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Best buys (Ani, 2026-12-13): rotation candidates directly after
+// positions — Desk A/A+ buy candidates (eligibility/state/blockers
+// composed server-side, unchanged), ranked by rankBuyCandidates
+// (grade, conviction, |distance to trigger|, catalyst proximity).
+// Top 5 by default so mobile needs no deep scroll; "All N" expands.
+// Row = rank, ticker + grade, price + day %, trigger + signed
+// distance (✓ = confirmed on a close), BUY or the first blocker, and
+// a near earnings catalyst (≤14d) when dated. Candidates are never
+// donut slices — the donut above is #72 allocation only.
+// ---------------------------------------------------------------------------
+function BestBuysPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void }) {
+  const [showAll, setShowAll] = useState(false);
+  const conviction = new Map((dash.grades?.dailyGrades ?? []).map((g) => [g.ticker, g.conviction]));
+  const catalystDays = new Map(dash.earnings.map((e) => [e.ticker, e.daysAway]));
+  const earningsDate = new Map(dash.earnings.map((e) => [e.ticker, e.eventDate]));
+  const ranked = rankBuyCandidates(dash.buyCandidates, conviction, catalystDays);
+  if (ranked.length === 0) return null;
+  const shown = showAll ? ranked : ranked.slice(0, 5);
+  return (
+    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Best buys — rotation candidates">
+      <div className="flex items-baseline gap-2">
+        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Best buys · rotation candidates</div>
+        {dash.desk?.deskAsOf && <span className="mono text-xs font-semibold text-[var(--dim)]">Desk {monDay(dash.desk.deskAsOf)}</span>}
+      </div>
+      <div className="mt-2 divide-y divide-[var(--border)]">
+        {shown.map((c, i) => {
+          const days = catalystDays.get(c.ticker);
+          const erDate = earningsDate.get(c.ticker);
+          return (
+            <button
+              key={c.ticker}
+              type="button"
+              onClick={() => onOpen(c.ticker)}
+              className="flex min-h-[56px] w-full items-center gap-3 py-2.5 text-left"
+              aria-label={`${c.ticker}, Desk ${c.grade}, ${c.state === "buy" ? "buy" : `waiting: ${c.blockers.join(", ")}`} — open chart`}
+            >
+              <span className="mono w-5 shrink-0 text-[13px] font-bold text-[var(--dim)]">{i + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="mono text-base font-bold">
+                  {c.ticker}
+                  <span className="ml-1.5 text-[13px]" style={{ color: UP }}>{c.grade}</span>
+                </span>
+                <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">
+                  {c.triggerLabel} ${fmt(c.triggerPrice)} · {pct(c.distPct)}{c.confirmed ? " ✓ close" : ""}
+                  {c.belowTrigger ? " · under trigger" : ""}
+                  {days != null && days <= 14 && erDate ? ` · ER ${monDay(erDate)} (${days}d)` : ""}
+                </span>
+              </span>
+              <span className="mono shrink-0 text-right">
+                <span className="block text-base font-bold">${fmt(c.price)}</span>
+                <span className="block text-[13px] font-bold" style={{ color: dirColor(c.changePercent) }}>{pct(c.changePercent)}</span>
+              </span>
+              <span
+                className="mono w-[86px] shrink-0 rounded-lg px-2 py-1.5 text-center text-[12px] font-bold leading-tight"
+                style={
+                  c.state === "buy"
+                    ? { background: UP, color: "#04150a" }
+                    : { background: "var(--surface2)", color: "var(--dim)" }
+                }
+              >
+                {c.state === "buy" ? "BUY" : (c.blockers[0] ?? "WAIT")}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {ranked.length > 5 && (
+        <button
+          type="button"
+          onClick={() => setShowAll((v) => !v)}
+          className="mono mt-2 min-h-11 w-full rounded-xl bg-[var(--surface2)] px-3 text-sm font-bold"
+          aria-expanded={showAll}
+        >
+          {showAll ? "Top 5" : `All ${ranked.length}`}
+        </button>
+      )}
     </section>
   );
 }
@@ -3906,12 +4062,11 @@ function money(n: number | null | undefined): string {
 // Grade crossings a grading-RULE change caused (today.ruleChanges)
 // are merged into the change chips and labelled "rule change", so
 // they never read as market upgrades.
-function TodayPanel({ today, ireShares }: { today: Today; ireShares?: number | null }) {
-  // Grade-change chips, with the rule-change crossings merged in
-  // (2026-12-09 audit fix): a crossing the annotation names renders
-  // with a "rule change" label — never as a bare market upgrade —
-  // and a crossing the re-baselined tracker no longer surfaces as a
-  // change at all still gets its chip from the annotation alone.
+function TodayPanel({ today }: { today: Today }) {
+  // Grade-change chips, with rule-change crossings merged in and
+  // labelled (never as bare market upgrades). Regime/position lines
+  // are gone from here (2026-12-13 dedup): regime lives on the #72
+  // donut, positions lead the board. No chips = no panel.
   const chips: { ticker: string; from: string; to: string; rule: boolean; note: string | null }[] = [
     ...today.deskChanges.map((c) => {
       const rc = today.ruleChanges.find((r) => r.ticker === c.ticker && r.from === c.from && r.to === c.to) ?? null;
@@ -3921,42 +4076,26 @@ function TodayPanel({ today, ireShares }: { today: Today; ireShares?: number | n
       .filter((c) => !today.deskChanges.some((d) => d.ticker === c.ticker && d.from === c.from && d.to === c.to))
       .map((c) => ({ ticker: c.ticker, from: c.from, to: c.to, rule: true, note: c.note })),
   ];
-  const has = chips.length > 0 || today.regimeLine != null || today.positionShares != null;
-  if (!has) return null;
+  if (chips.length === 0) return null;
   return (
     <section
       className="rounded-2xl bg-[var(--surface)] p-4"
       style={{ border: "1.5px solid var(--accent)", boxShadow: "0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent)" }}
-      aria-label="Today"
+      aria-label="Today — grade changes"
     >
       <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Today</div>
-      {chips.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {chips.map((c) => (
-            <span
-              key={c.ticker}
-              className="mono rounded-full bg-[var(--surface2)] px-2.5 py-1 text-[13px] font-semibold"
-              aria-label={c.rule ? `${c.ticker} ${c.from} to ${c.to} — rule change (${c.note ?? "grading rule change"}), not a market upgrade` : undefined}
-            >
-              {c.ticker} {c.from} → {c.to}
-              {c.rule && <span className="text-[var(--accent)]"> · rule change</span>}
-            </span>
-          ))}
-        </div>
-      )}
-      {today.regimeLine && <p className="mono mt-2.5 text-sm font-bold">{today.regimeLine}</p>}
-      {/* Glance form (2026-12-06 wording purge): only the shares tag
-          renders here — the full position line (shares + the settings
-          note's zone / trim text) stays in the payload as the record
-          but is not board wording anymore. IRE fold (2026-12-06):
-          IRE's shares ride on this same line as the folded tag next
-          to IREN's count — IRE never appears as its own tag here. */}
-      {today.positionShares && (
-        <p className="mono mt-1 text-sm font-semibold leading-snug">
-          {today.positionShares}
-          {ireShares != null && <span className="text-[var(--dim)]"> · IRE {ireShares.toLocaleString("en-US")} sh</span>}
-        </p>
-      )}
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {chips.map((c) => (
+          <span
+            key={c.ticker}
+            className="mono rounded-full bg-[var(--surface2)] px-2.5 py-1 text-[13px] font-semibold"
+            aria-label={c.rule ? `${c.ticker} ${c.from} to ${c.to} — rule change (${c.note ?? "grading rule change"}), not a market upgrade` : undefined}
+          >
+            {c.ticker} {c.from} → {c.to}
+            {c.rule && <span className="text-[var(--accent)]"> · rule change</span>}
+          </span>
+        ))}
+      </div>
     </section>
   );
 }
@@ -4135,210 +4274,6 @@ function StrategyPanel({ track, onOpen }: { track: StrategyTrack; onOpen: (t: st
           </button>
         </div>
       </div>
-    </section>
-  );
-}
-
-// Tracker chart: the live track's cumulative return against SPY and
-// QQQ over the same span (all three from the track's own ledger).
-// Before the first session the ledger carries just the inception
-// row — the chart shows that flat $10,000 state, no history. The
-// line is the challenger track itself: #35 vol-scaled (Nov 10–11),
-// #33 plain hybrid (Nov 12), #72 rotation from Nov 13, 2026 — one
-// continuous ledger. Live-strategy-only (2026-11-25): the H3
-// benchmark line that used to be drawn here is removed; the server
-// still serves h3Series in the track payload, it is simply not
-// rendered. The C5-V3 forward track is likewise not drawn anywhere.
-function TrackerChart({ track }: { track: StrategyTrack }) {
-  const data = useMemo(
-    () =>
-      track.series.map((r) => ({
-        date: r.date,
-        strategy: r.cumReturnPct,
-        spy: r.spyCumReturnPct,
-        qqq: r.qqqCumReturnPct,
-      })),
-    [track],
-  );
-  const last = [...data].reverse().find((r) => r.strategy != null) ?? data[data.length - 1] ?? null;
-  // Era annotation anchor: the Nov 13, 2026 series point — the first
-  // session under #72. Null until the track's ledger carries that row;
-  // the caption below carries the annotation text either way.
-  const switchRow = data.find((r) => r.date === "2026-11-13" && r.strategy != null) ?? null;
-  const started = track.sessionsSinceStart > 0;
-  return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Paper tracker — cumulative return versus SPY and QQQ">
-      <div className="flex items-baseline justify-between gap-2">
-        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Tracker</div>
-        <div className="text-xs text-[var(--dim)]">Paper only</div>
-      </div>
-      {!started || data.length === 0 ? (
-        <>
-          <p className="mt-2 text-[15px] font-semibold">
-            {money(track.totalValue)} · starts {track.firstSession ? fullDate(track.firstSession) : "Tue Nov 10"}
-          </p>
-        </>
-      ) : (
-        <>
-          <div className="mono mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] font-semibold">
-            <span style={{ color: AMBER }}>#72 {last ? pct(last.strategy) : "—"}</span>
-            <span style={{ color: EMA9C }}>QQQ {last ? pct(last.qqq) : "—"}</span>
-            <span className="text-[var(--dim)]">SPY {last ? pct(last.spy) : "—"}</span>
-          </div>
-          <div className="mt-2 h-44" aria-hidden="true">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data} margin={{ top: 4, bottom: 0, left: 0, right: 4 }}>
-                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "var(--dim)" }} tickFormatter={(d: string) => d.slice(5)} minTickGap={40} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: "var(--dim)" }} tickFormatter={(v: number) => `${v}%`} width={38} axisLine={false} tickLine={false} />
-                <Line type="monotone" dataKey="strategy" name="#72" stroke={AMBER} strokeWidth={2.2} dot={false} isAnimationActive={false} />
-                {switchRow && (
-                  <ReferenceDot x="2026-11-13" y={switchRow.strategy ?? 0} r={4} fill={AMBER} stroke="var(--bg)" strokeWidth={1.5} isFront />
-                )}
-                <Line type="monotone" dataKey="qqq" name="QQQ" stroke={EMA9C} strokeWidth={1.4} dot={false} isAnimationActive={false} />
-                <Line type="monotone" dataKey="spy" name="SPY" stroke="var(--dim)" strokeWidth={1.4} dot={false} isAnimationActive={false} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="mt-1.5 text-[12px] leading-snug text-[var(--dim)]">
-            Since {track.inceptionDate ? fullDate(track.inceptionDate) : "inception"}
-          </p>
-        </>
-      )}
-    </section>
-  );
-}
-
-// Rotation performance (Ani, 2026-12-10): is #72 actually working?
-// The live track's value across its own era — from the Nov 13, 2026
-// session, when #72 became the system of record — against QQQ over
-// the same span, both rebased to the same $10,000 base at that
-// session so the comparison reads directly. The QQQ line is the
-// track ledger's own recorded QQQ cumulative return, rescaled onto
-// the base; the dashboard computes no prices. Background spans shade
-// risk-on vs risk-off off each session's own recorded risk state,
-// and every basket switch carries a marker labelled with the basket
-// moved into (QQQ when it went risk-off), from the ledger's record
-// of what the track held. The header stats are the track's current
-// recorded state, read fresh each serve: value, drawdown, sessions.
-// Sits directly below the holdings pie (which is unchanged — it
-// stays the holdings view and the entry to ticker detail).
-const ROTATION_ERA_START = "2026-11-13";
-function RotationPerfChart({ track }: { track: StrategyTrack }) {
-  const era = useMemo(() => track.series.filter((r) => r.date >= ROTATION_ERA_START), [track]);
-  const data = useMemo(() => {
-    const first = era[0];
-    if (!first || first.totalValue <= 0) return [];
-    const qqqBase = 1 + first.qqqCumReturnPct / 100;
-    return era.map((r) => ({
-      date: r.date,
-      value: (r.totalValue / first.totalValue) * 10000,
-      qqq: qqqBase > 0 ? ((1 + r.qqqCumReturnPct / 100) / qqqBase) * 10000 : null,
-      riskOn: r.riskOn,
-      basket: r.basket,
-    }));
-  }, [era]);
-  // Contiguous same-regime spans for the background shading; a span
-  // runs to the session where the regime flips (the last runs to the
-  // final session).
-  const spans = useMemo(() => {
-    const out: Array<{ from: string; to: string; riskOn: boolean }> = [];
-    for (const d of data) {
-      const cur = out[out.length - 1];
-      if (!cur) {
-        out.push({ from: d.date, to: d.date, riskOn: d.riskOn });
-      } else if (cur.riskOn !== d.riskOn) {
-        cur.to = d.date;
-        out.push({ from: d.date, to: d.date, riskOn: d.riskOn });
-      }
-    }
-    const lastRow = data[data.length - 1];
-    const lastSpan = out[out.length - 1];
-    if (lastRow && lastSpan) lastSpan.to = lastRow.date;
-    return out;
-  }, [data]);
-  const switches = useMemo(() => {
-    const out: Array<{ date: string; value: number; basket: string }> = [];
-    data.forEach((d, i) => {
-      if (i === 0 || !d.basket) return;
-      if (d.basket !== data[i - 1]?.basket) out.push({ date: d.date, value: d.value, basket: d.basket });
-    });
-    return out;
-  }, [data]);
-  if (data.length === 0) return null;
-  const lastRow = data[data.length - 1] ?? null;
-  return (
-    <section
-      className="rounded-2xl bg-[var(--surface)] p-4"
-      aria-label="Number 72 rotation performance — track value versus QQQ since November 13, 2026, both from a 10,000 dollar base"
-    >
-      <div className="flex items-baseline justify-between gap-2">
-        <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Rotation vs QQQ</div>
-        <div className="text-xs text-[var(--dim)]">since {fullDate(ROTATION_ERA_START)}</div>
-      </div>
-      <div className="mono mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] font-semibold">
-        <span style={{ color: AMBER }}>#72 {money(track.totalValue)}</span>
-        <span style={{ color: track.drawdownPct < 0 ? DOWN : "var(--dim)" }}>DD {pct(track.drawdownPct)}</span>
-        <span className="text-[var(--dim)]">{track.sessionsSinceStart} sessions</span>
-        <span style={{ color: EMA9C }}>QQQ {lastRow?.qqq != null ? money(lastRow.qqq) : "—"}</span>
-      </div>
-      <div className="mt-1.5 flex gap-3 text-[11px] text-[var(--dim)]">
-        <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: UP, opacity: 0.35 }} />
-          Risk-on
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: "var(--dim)", opacity: 0.35 }} />
-          Risk-off
-        </span>
-      </div>
-      <div className="mt-2 h-48" aria-hidden="true">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 12, bottom: 0, left: 0, right: 4 }}>
-            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
-            {spans.map((s) => (
-              <ReferenceArea
-                key={s.from}
-                x1={s.from}
-                x2={s.to}
-                fill={s.riskOn ? UP : "var(--dim)"}
-                fillOpacity={s.riskOn ? 0.07 : 0.09}
-                strokeOpacity={0}
-                ifOverflow="extendDomain"
-              />
-            ))}
-            <XAxis dataKey="date" tick={{ fontSize: 10, fill: "var(--dim)" }} tickFormatter={(d: string) => d.slice(5)} minTickGap={40} axisLine={false} tickLine={false} />
-            <YAxis
-              domain={["dataMin - 150", "dataMax + 150"]}
-              tick={{ fontSize: 10, fill: "var(--dim)" }}
-              tickFormatter={(v: number) => `$${(v / 1000).toFixed(1)}k`}
-              width={42}
-              axisLine={false}
-              tickLine={false}
-            />
-            <Line type="monotone" dataKey="qqq" name="QQQ" stroke={EMA9C} strokeWidth={1.4} dot={false} isAnimationActive={false} />
-            <Line type="monotone" dataKey="value" name="#72" stroke={AMBER} strokeWidth={2.2} dot={false} isAnimationActive={false} />
-            {switches.map((s) => (
-              <ReferenceDot
-                key={s.date}
-                x={s.date}
-                y={s.value}
-                r={4}
-                fill={AMBER}
-                stroke="var(--bg)"
-                strokeWidth={1.5}
-                isFront
-                label={{ value: s.basket, position: "top", fontSize: 10, fill: "var(--text)" }}
-              />
-            ))}
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-      {switches.length > 0 && (
-        <p className="sr-only">
-          Basket switches: {switches.map((s) => `${fullDate(s.date)} into ${s.basket}`).join("; ")}
-        </p>
-      )}
     </section>
   );
 }
@@ -4749,47 +4684,20 @@ function DashboardBoard() {
           </div>
         )}
 
-        {/* Trader order (2026-12-09): (1) Today — the actionable
-            card, contents intact; (2) brake status + action queue +
-            per-holding decision strips; (3) the rotation pie
-            (click a slice/row → that ticker's detail — there are NO
-            holding cards anymore, the pie is the entry), with the
-            #72 rotation-performance chart directly below it
-            (2026-12-10, Ani-approved; the pie itself is unchanged); (4)
-            catalysts, verified + soonest-first; (5) #72 panel +
-            tracker chart; (6) reference last — Desk grades, then
-            the watchlist (tier-1 rows dropped: they duplicated the
-            removed cards). Removed for good: the VIX timing block,
-            the main-board scenarios, the mood line. */}
-        {dash && <TodayPanel today={dash.today} ireShares={dash.ireShares} />}
-        {dash && <StatusPill pill={dash.statusPill} />}
+        {/* Trader order (Ani, 2026-12-13): (1) POSITIONS first —
+            most important, status pill in its header; (2) BEST BUYS
+            (rotation candidates, ranked, top 5) — no deep scroll;
+            (3) Today grade-change chips + action queue, only when
+            they exist; (4) #72 rotation donut (basket/regime only,
+            never holdings/candidates); (5) catalysts; (6) #72 panel;
+            (7) reference last — Desk grades, watchlist. Removed from
+            the main UI (data/jobs keep running): paper tracker chart,
+            rotation-vs-QQQ graph. */}
+        {dash && <PositionsPanel dash={dash} byTicker={byTicker} onOpen={openTicker} />}
+        {dash && <BestBuysPanel dash={dash} onOpen={openTicker} />}
+        {dash && <TodayPanel today={dash.today} />}
         {dash && <ActionQueue dash={dash} onOpen={openTicker} />}
-        {dash && Object.entries(dash.decisionStrips).filter(([t]) => t !== "QQQ").length > 0 && (
-          <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Decision strips by holding">
-            <div className="space-y-2.5">
-              {Object.entries(dash.decisionStrips)
-                .filter(([t]) => t !== "QQQ")
-                .map(([t, strip]) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => openTicker(t)}
-                  className="flex w-full items-center gap-3 text-left"
-                  aria-label={`${t} — open chart`}
-                >
-                  <span className="mono w-14 shrink-0 text-base font-bold">{t}</span>
-                  <DecisionChip strip={strip} />
-                  <span className="ml-auto text-lg text-[var(--dim)]" aria-hidden="true">›</span>
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
-        {dash?.rotation && <RotationPanel rotation={dash.rotation} onOpen={openTicker} />}
-
-        {/* #72 rotation performance vs QQQ (Ani, 2026-12-10):
-            directly below the holdings pie, which is unchanged. */}
-        {dash?.strategyTrack && <RotationPerfChart track={dash.strategyTrack} />}
+        {dash && <RotationPanel dash={dash} onOpen={openTicker} />}
 
         {/* Catalysts — the verified timeline only (2026-12-09
             audit): company-verified earnings (earnings_verified.json)
@@ -4849,9 +4757,6 @@ function DashboardBoard() {
             content on the board (2026-11-25). QQQ appears here only
             as the labelled risk-off benchmark leg. */}
         {dash?.strategyTrack && <StrategyPanel track={dash.strategyTrack} onOpen={openTicker} />}
-
-        {/* Tracker chart vs SPY/QQQ */}
-        {dash?.strategyTrack && <TrackerChart track={dash.strategyTrack} />}
 
         {/* Grades — the DeepMatter Desk's grades only (reference) */}
         {dash?.desk && <DeskGradesSection desk={dash.desk} onOpen={openTicker} />}

@@ -8,6 +8,8 @@ import {
   buildDecisionStrip,
   buildDeskDoc,
   buildRotation,
+  buildRotationDonut,
+  rankBuyCandidates,
   buildStatusPill,
   buildToday,
   buildZonesTrendlinesPayload,
@@ -219,5 +221,63 @@ describe("grade markers every timeframe", () => {
     expect(settings.map((x) => x.ticker)).toEqual(["IREN", "QQQ", "VIX", "SNDK"]);
     expect(settings[0]!.entryPrice).toBe(22.46);
     expect(settings[3]!.entryPrice).toBe(94.3867);
+  });
+});
+
+describe("rotation donut (2026-12-13: #72 only, never holdings)", () => {
+  const track = (over: Record<string, unknown>) =>
+    ({
+      totalValue: 10000, cash: 0, peakValue: 10000, drawdownPct: 0,
+      lastRegime: "INDEX", lastW: 0, sessionsSinceStart: 23,
+      firstSession: null, inceptionDate: null, judgementDate: null,
+      dataStatus: null, lastProcessedDate: "2026-12-11",
+      holdings: [{ ticker: "QQQ", shares: 14.86 }], nextLeader: null,
+      series: [{ date: "2026-12-11", session: 23, regime: "INDEX", w: 0,
+        totalValue: 9517, cumReturnPct: -4.8, drawdownPct: -7.2,
+        spyCumReturnPct: -6.3, qqqCumReturnPct: -5.5, riskOn: false, basket: "QQQ" }],
+      h3Series: [], ...over,
+    }) as never;
+  test("risk-off is one 100% QQQ slice", () => {
+    expect(buildRotationDonut({ track: track({}) })).toEqual({
+      regime: "RISK-OFF", basket: "QQQ",
+      slices: [{ label: "QQQ", pct: 100, ticker: "QQQ" }], asOf: "2026-12-11",
+    });
+  });
+  test("risk-on splits leader basket at w vs QQQ; w=1 is one slice", () => {
+    const on = track({ lastRegime: "RISK-ON", lastW: 0.72,
+      series: [{ date: "2026-12-11", session: 23, regime: "RISK-ON", w: 0.72,
+        totalValue: 10000, cumReturnPct: 0, drawdownPct: 0, spyCumReturnPct: 0,
+        qqqCumReturnPct: 0, riskOn: true, basket: "Chips" }] });
+    expect(buildRotationDonut({ track: on })?.slices).toEqual([
+      { label: "Chips", pct: 72, ticker: null }, { label: "QQQ", pct: 28, ticker: "QQQ" }]);
+    const full = track({ lastRegime: "RISK-ON", lastW: 1,
+      series: [{ date: "2026-12-11", session: 23, regime: "RISK-ON", w: 1,
+        totalValue: 10000, cumReturnPct: 0, drawdownPct: 0, spyCumReturnPct: 0,
+        qqqCumReturnPct: 0, riskOn: true, basket: "Builders" }] });
+    expect(buildRotationDonut({ track: full })?.slices).toEqual([
+      { label: "Builders", pct: 100, ticker: null }]);
+  });
+  test("unknown stance hides; holdings never become slices", () => {
+    expect(buildRotationDonut({ track: null })).toBeNull();
+    const labels = buildRotationDonut({ track: track({}) })!.slices.map((x) => x.label);
+    expect(labels).not.toContain("IREN");
+  });
+});
+
+describe("best-buys ranking (grade, conviction, distance, catalyst)", () => {
+  const c = (ticker: string, grade: string, distPct: number) => ({
+    ticker, grade, price: 100, changePercent: 0, triggerLabel: "Pivot",
+    triggerPrice: 100 + distPct, distPct, confirmed: distPct < 0,
+    belowTrigger: false, state: "waiting" as const, blockers: [],
+  });
+  test("A+ before A, then conviction, |distance|, catalyst, ticker", () => {
+    const ranked = rankBuyCandidates(
+      [c("AAA", "A", 1), c("BBB", "A+", 30), c("CCC", "A+", 5), c("DDD", "A+", 5), c("EEE", "A+", 5)],
+      new Map([["AAA", 9], ["BBB", 1], ["CCC", 2], ["DDD", 2], ["EEE", 2]]),
+      new Map([["CCC", 20], ["DDD", 3]]),
+    ).map((x) => x.ticker);
+    // BBB: only A+ at conviction 1 -> after conviction-2 A+ names;
+    // DDD before CCC on catalyst; EEE (no catalyst) last of the three.
+    expect(ranked).toEqual(["DDD", "CCC", "EEE", "BBB", "AAA"]);
   });
 });

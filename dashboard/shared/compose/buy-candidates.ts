@@ -115,3 +115,28 @@ export function buildBuyCandidates(args: {
       a.distPct - b.distPct,
   );
 }
+
+// Best-buys ranking (Ani, 2026-12-13): rotation candidates ordered by
+// importance — (1) grade, A+ before A; (2) conviction, highest first
+// (a name with no conviction on record ranks after every scored name
+// at the same grade — never invented); (3) distance to trigger,
+// closest first by |distPct| (a confirmed name far above its trigger
+// is not "close"); (4) catalyst proximity, soonest earnings first
+// (no dated catalyst ranks last); ticker A-Z breaks exact ties so
+// the order is stable across serves. Display order only: candidate
+// eligibility, state, blockers, grades and triggers are untouched.
+export function rankBuyCandidates(
+  candidates: BuyCandidate[],
+  convictionByTicker: Map<string, number>,
+  catalystDaysByTicker: Map<string, number>,
+): BuyCandidate[] {
+  const gradeRank = (g: string) => (g === "A+" ? 0 : g === "A" ? 1 : 2);
+  return [...candidates].sort(
+    (a, b) =>
+      gradeRank(a.grade) - gradeRank(b.grade) ||
+      (convictionByTicker.get(b.ticker) ?? -Infinity) - (convictionByTicker.get(a.ticker) ?? -Infinity) ||
+      Math.abs(a.distPct) - Math.abs(b.distPct) ||
+      (catalystDaysByTicker.get(a.ticker) ?? Infinity) - (catalystDaysByTicker.get(b.ticker) ?? Infinity) ||
+      a.ticker.localeCompare(b.ticker),
+  );
+}
