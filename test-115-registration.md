@@ -68,3 +68,46 @@ Primary CONVEX_STAGE must pass ALL:
 Integration only if all pass: RECONVERT (convex stage) alert in
 delta hook with converted-episode state, dashboard/desk analyst
 line, README. Else report mechanism with numbers, no live change.
+
+## Outcome (2026-12-13)
+Bars: 1 PASS, 2 PASS, 3 FAIL, 4 PASS. Overall FAIL; nothing
+integrated live. Detail test-115/summary.json.
+
+Historical primary (n=39, snapback n=9): CONVEX_STAGE trigger
+18%, median session 39, stage-2 in 57% of triggers. Snapback
+capture +4.64pp vs hold-to-expiry, overall ret +0.94pp
+(CI -0.38..+3.02), DD diff -0.34pp, whipsaw-episode ret diff
+-0.25pp — vs REV_FULL same trigger: snap +4.53pp but whipsaw
+-7.99pp, DD -0.83pp. Convexity did bound whipsaw historically,
+as designed. Robustness 365/-20: snap +3.42pp, DD -1.09pp.
+CALL_ATM diagnostic was slightly better historically (snap
++5.08pp) at higher whipsaw cost (-2.40pp).
+
+MC (6000 paths/sigma): trigger rate 54%/76% (sigma .6/1.0) vs
+18% historical — generator paths dip <=90 far more often and
+the vol-collapse component is partly mechanical in modeled IV,
+so MC fires much more; labeled, bars still applied as frozen.
+Snapback mean capture +1.81/+3.54pp but median wealth diff
+-0.16/-0.70pts (bar +2 FAIL), DD diff -2.97/-5.15pp (bar -2
+FAIL), log wealth -0.0225/+0.0133. Decomposition: SPREAD_ONLY
+(no stage 2) DD diff only -1.40/-1.41pp — bounded as designed —
+but snapback capture only +0.61/+1.15pp mean, median 0/+0.98:
+180d ATM/+30 spread debit at elevated IV eats most of the
+snapback segment, and the >=4/6 reversal trigger fires late
+(median session 36/26 MC, 39 hist), after much recovery.
+Stage 2 (full share restoration at entry) is what re-imports
+drawdown in MC: bear-regime paths reclaim entry, reconvert,
+then roll over with full linear delta. DELTA_BAND75: MC ret
++0.25..+0.29pp but snapback capture ~0 and DD -2.75/-3.53pp;
+historical ret inflated by margin leverage in a rally sample.
+Staged ladders scale capture/cost roughly linearly, as memo
+predicted; no diagnostic arm passes bar 3 either.
+
+Mechanism verdict: payoff-shape change works for whipsaw
+bounding (hist whipsaw -0.25pp vs -7.99pp full; MC spread-only
+DD -1.4pp) but this formulation buys convexity too late and
+too expensively (180d spread, late trigger), and stage-2 full
+restoration gives the drawdown back in MC. Next formulation
+would need earlier/cheaper convexity (shorter-dated spread,
+thrust-only trigger) and partial stage-2 — a new registration,
+not a tweak of this one. No RECONVERT alert ships on #115.

@@ -64,7 +64,7 @@ def pad(a, n=H+1):
 
 def historical():
     events = json.loads((BASE/"test-107/results_raw.json").read_text())["events"]
-    rows, P,E9,E21,VW,AT,STACK,SLOPE,RES,CVOL,SIG,GATE = [],[],[],[],[],[],[],[],[],[],[],[]
+    rows, P,E9,E21,VW,AT,STACK,SLOPE,RES,CVOL,SIG,GATE,VOL,OP = [],[],[],[],[],[],[],[],[],[],[],[],[],[]
     for e in events:
         ohlc = fetch(e["sym"]); dates = [r[0] for r in ohlc]
         if e["date"] not in dates: continue
@@ -76,7 +76,7 @@ def historical():
         e9,e21,e50,at,vw,stack,slope = indicators(c,h,l,v)
         k = 100.0/c[i]
         P.append(pad(c[i:]*k)); E9.append(pad(e9[i:]*k)); E21.append(pad(e21[i:]*k)); VW.append(pad(vw[i:]*k))
-        AT.append(pad(at[i:]*k)); STACK.append(pad(stack[i:])); SLOPE.append(pad(slope[i:]))
+        AT.append(pad(at[i:]*k)); STACK.append(pad(stack[i:])); SLOPE.append(pad(slope[i:])); VOL.append(pad(v[i:])); OP.append(pad(o[i:]*k))
         RES.append(100.0*(1+(e.get("room") if e.get("room") is not None else 0.10)))
         CVOL.append(np.clip(((e.get("iv_pct") or 50)-50)/50,-1,1))
         SIG.append(max((e["atm"] or 0.575)/1.15,0.15))
@@ -87,7 +87,7 @@ def historical():
     RES,CVOL,SIG,GATE = np.array(RES),np.array(CVOL),np.array(SIG),np.array(GATE)
     IV = np.array([S.iv_path(P[j:j+1], SIG[j], 1.15)[0,:H+1] for j in range(len(P))])
     SCORE = score_series(P,E9,VW,AT,STACK,SLOPE,RES,CVOL)
-    return dict(rows=rows,P=P,E9=E9,E21=E21,VW=VW,AT=AT,STACK=STACK,SCORE=SCORE,
+    return dict(rows=rows,P=P,E9=E9,E21=E21,VW=VW,AT=AT,STACK=STACK,SLOPE=SLOPE,VOL=np.array(VOL),OP=np.array(OP),SCORE=SCORE,
                 RES=RES,IV=IV,GATE=GATE,n=len(P))
 
 def mc(sigma, state=None, n=6000, seed=112):
@@ -106,7 +106,7 @@ def mc(sigma, state=None, n=6000, seed=112):
     CVOL = np.full(n, 0.5)
     IV = S.iv_path(P, sigma, 1.15)
     SCORE = score_series(P,E9,VW,AT,STACK,SLOPE,RES,CVOL)
-    return dict(rows=None,P=P,E9=E9,E21=E21,VW=VW,AT=AT,STACK=STACK,SCORE=SCORE,
+    return dict(rows=None,P=P,E9=E9,E21=E21,VW=VW,AT=AT,STACK=STACK,SLOPE=np.array(SLOPE),VOL=np.ones_like(P),OP=P.copy(),SCORE=SCORE,
                 RES=RES,IV=IV,GATE=np.ones(n,bool),n=n)
 
 def run_arm(d, put=None, call=None, reconvert=None, uncover=None,

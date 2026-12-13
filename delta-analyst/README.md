@@ -85,3 +85,17 @@ Tested, none passed frozen bars, nothing added live:
   cap recovery (3yr/+10% best even upside-expected). FAIL.
 Snapback accounting remains the selector rally opportunity-cost
 term. Replay with all layers: replay-2026-12-07/ full-system.
+
+## Test #115 convex staged snapback (2026-12-13)
+Ani rejected #112/#114 as unconvincing. #115 (memo +
+registration pushed before results, 8cb4fef9): deep dip +
+combined reversal score >=4/6, stage 1 long 180d ATM/+30 call
+spread (bounded whipsaw), stage 2 shares restored at entry
+reclaim. Historical bars PASS (snap +4.64pp, DD -0.34pp,
+whipsaw -0.25pp vs -7.99pp full reconvert); MC bar FAIL
+(snap median wealth -0.16/-0.70pts, DD -2.97/-5.15pp).
+Spread-only DD -1.4pp both sigmas: convexity bounds whipsaw,
+but debit at elevated IV + late trigger (median session
+26-39) eats capture, and stage-2 full restoration re-imports
+drawdown in MC. Nothing integrated; next formulation needs
+earlier/cheaper convexity + partial stage-2, new registration.
