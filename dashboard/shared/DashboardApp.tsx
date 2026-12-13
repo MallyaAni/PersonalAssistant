@@ -113,11 +113,6 @@ function dateLabel(yyyyMmDd: string): string {
   const d = new Date(`${yyyyMmDd}T12:00:00`);
   return new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" }).format(d);
 }
-function fullDate(yyyyMmDd: string | null): string {
-  if (!yyyyMmDd) return "—";
-  const d = new Date(`${yyyyMmDd}T12:00:00`);
-  return new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }).format(d);
-}
 function shortDate(yyyyMmDd: string | null): string {
   if (!yyyyMmDd) return "—";
   const d = new Date(`${yyyyMmDd}T12:00:00`);
@@ -276,6 +271,9 @@ function GradeMarkersLayer(rawProps: unknown) {
   const yScale = props.yAxisMap ? Object.values(props.yAxisMap)[0]?.scale : undefined;
   if (!xScale || !yScale || !props.markers || !props.barsByDate || !props.onTap) return null;
   const bw = xScale.bandwidth ? xScale.bandwidth() : 7;
+  const xRange = (xScale as { range?: () => number[] }).range?.() ?? null;
+  const clampCx = (cx: number, half: number) =>
+    xRange && xRange.length >= 2 ? Math.min(Math.max(cx, Math.min(...xRange) + half + 2), Math.max(...xRange) - half - 2) : cx;
   // Grade-chip declutter (2026-12-06, every ticker): grade changes
   // that land within a few sessions of each other (ORCL: B → A+ → B
   // → A inside two weeks) drew their chips centred on bars only a
@@ -334,8 +332,8 @@ function GradeMarkersLayer(rawProps: unknown) {
           const label = m.gradeLabel ?? m.grade ?? "";
           if (!label) return null;
           const isA = label === "A" || label === "A+";
-          const w = Math.max(15, label.length * 6.4 + 7);
-          const h = 13;
+          const w = Math.max(20, label.length * 7.5 + 9);
+          const h = 16;
           const yBot = props.domain ? yScale(props.domain[0]) : yScale(bar.low ?? bar.close ?? 0) + 24;
           const yTop = yBot - h - 3 - (chipLane.get(i) ?? 0) * (h + 4);
           return (
@@ -347,7 +345,7 @@ function GradeMarkersLayer(rawProps: unknown) {
               aria-label={`Desk grade changed to ${label} on ${m.date}`}
             >
               <rect
-                x={cx - w / 2}
+                x={clampCx(cx, w / 2) - w / 2}
                 y={yTop}
                 width={w}
                 height={h}
@@ -357,7 +355,7 @@ function GradeMarkersLayer(rawProps: unknown) {
                 stroke={isA ? UP : "var(--border)"}
                 strokeWidth={0.75}
               />
-              <text x={cx} y={yTop + h / 2 + 3} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={isA ? UP : "var(--dim)"}>
+              <text x={clampCx(cx, w / 2)} y={yTop + h / 2 + 3.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={isA ? UP : "var(--dim)"}>
                 {label}
               </text>
             </g>
@@ -379,9 +377,9 @@ function GradeMarkersLayer(rawProps: unknown) {
         // Anchored (pre-series) entries draw bigger, with a labelled
         // chip, so the position's entry reads as a first-class signal
         // instead of a speck at the corner.
-        const hw = m.anchored ? 8 : 6;
-        const th = m.anchored ? 8 : 7;
-        const tb = m.anchored ? 6 : 5;
+        const hw = m.anchored ? 9 : 7.5;
+        const th = m.anchored ? 9 : 8.5;
+        const tb = m.anchored ? 7 : 6.5;
         const pts = upTri
           ? `${cx},${cy - th} ${cx - hw},${cy + tb} ${cx + hw},${cy + tb}`
           : `${cx},${cy + th} ${cx - hw},${cy - tb} ${cx + hw},${cy - tb}`;
@@ -1279,7 +1277,7 @@ const RANGE_PRESETS: Record<TF, { label: string; count: number | null }[]> = {
     { label: "1M", count: 22 },
     { label: "3M", count: 60 },
     { label: "6M", count: 132 },
-    { label: "1Y", count: null },
+    { label: "1Y", count: 252 },
   ],
   "1w": [
     { label: "6M", count: 26 },
@@ -1393,9 +1391,24 @@ function PriceChart({
       // still overrides it.
       let lo = Infinity;
       let hi = -Infinity;
-      for (const b of bands) {
-        lo = Math.min(lo, b.lo);
-        hi = Math.max(hi, b.hi);
+      // Fit the VISIBLE window first (2026-12-13: zone-cropped domain
+      // stretched 3M axis / sparse candles); bands expand frame only
+      // within 35% beyond visible range.
+      let vlo = Infinity, vhi = -Infinity;
+      for (let i = start; i <= endReal && i < bars.length; i++) {
+        const b = bars[i]!;
+        if (b.low != null) vlo = Math.min(vlo, b.low);
+        if (b.high != null) vhi = Math.max(vhi, b.high);
+      }
+      if (Number.isFinite(vlo) && Number.isFinite(vhi) && vhi > vlo) {
+        const span = vhi - vlo;
+        lo = vlo; hi = vhi;
+        for (const b of bands) {
+          if (b.lo >= vlo - span * 0.35) lo = Math.min(lo, b.lo);
+          if (b.hi <= vhi + span * 0.35) hi = Math.max(hi, b.hi);
+        }
+      } else {
+        for (const b of bands) { lo = Math.min(lo, b.lo); hi = Math.max(hi, b.hi); }
       }
       for (let i = Math.max(0, bars.length - 20); i < bars.length; i++) {
         const b = bars[i]!;
@@ -2963,7 +2976,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     return { mins: 960 - minutes };
   })();
   return (
-    <div className="pb-24">
+    <div className="pb-40" style={{ paddingBottom: "calc(10rem + env(safe-area-inset-bottom))" }}>
       <BackToBoard onBack={onBack} />
       <div className="px-4 pt-2">
         <div className="mt-3 flex items-start justify-between gap-3">
@@ -3008,7 +3021,24 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             "IRE 45,600 sh" sits right after IREN's own share count —
             IRE is folded under its non-leveraged reference name and
             has no detail view of its own. */}
-        {settings?.shares != null && settings.shares > 0 && lp != null && (
+        {(() => {
+          const ph = (detail as { positionHeader?: { shares: number | null; contracts: number | null; strike: number | null; expiry: string | null; avgCost: number | null; bookValue: number } | null }).positionHeader;
+          if (ph && lp != null && (ph.shares != null || ph.contracts != null)) {
+            const val = ph.shares != null ? ph.shares * lp.price : null;
+            return (
+              <p className="mono mt-2 text-sm font-semibold">
+                You hold {ph.shares != null ? `${ph.shares.toLocaleString()} sh` : `${ph.contracts} short $${ph.strike} puts${ph.expiry ? ` ${ph.expiry}` : ""}`}
+                {detail.ireShares != null && ticker === "IREN" && (
+                  <span className="ml-2 rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--dim)]">IRE {detail.ireShares.toLocaleString("en-US")} sh</span>
+                )}
+                {ph.avgCost != null && <span className="font-normal text-[var(--dim)]"> · {ph.contracts != null ? `credit $${fmt(ph.avgCost)}/sh` : `avg $${fmt(ph.avgCost)} · ${pct((lp.price / ph.avgCost - 1) * 100)}`}</span>}
+                {val != null && <> · ${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}{ph.bookValue > 0 && <span className="font-normal text-[var(--dim)]"> · {fmt((val / ph.bookValue) * 100, 1)}% of book</span>}</>}
+              </p>
+            );
+          }
+          return null;
+        })()}
+        {!(detail as { positionHeader?: unknown }).positionHeader && settings?.shares != null && settings.shares > 0 && lp != null && (
           <p className="mono mt-2 text-sm font-semibold">
             You hold {settings.shares.toLocaleString()} sh
             {detail.ireShares != null && (
@@ -3177,7 +3207,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                   : detail.analyst.reasons.sent,
               ],
             ] as [string, string][]
-          ).map(([label, text]) => (
+          ).filter(([, text]) => text && text.trim() !== "").map(([label, text]) => (
             <p key={label} className="mono text-[13px] leading-snug">
               <span className="font-bold">{label}</span> <span className="text-[var(--dim)]">—</span> {text}
             </p>
@@ -3259,11 +3289,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
       {hasVal && (
         <>
           <p className="mono mx-4 mt-3 text-sm font-semibold leading-snug">
-            {snap.evSalesForward != null ? (
-              <>EV/Fwd Sales {multFmt(snap.evSalesForward)} (NTM)</>
-            ) : (
-              <>EV/Fwd Sales n/a</>
-            )}
+            {snap.evSalesForward != null && <>EV/Fwd Sales {multFmt(snap.evSalesForward)} (NTM)</>}
             {snap.evHistAvg != null ? (
               <>
                 {" "}· hist {multFmt(snap.evHistAvg)} ({histLabel})
@@ -3273,9 +3299,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                   </span>
                 )}
               </>
-            ) : (
-              <> · hist n/a</>
-            )}
+            ) : null}
             {fv.low != null && fv.high != null && (
               <> · Fair ${fmt(fv.low)}–${fmt(fv.high)}</>
             )}
@@ -4042,17 +4066,9 @@ function BestBuysPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
 // board. The only grades on the board are the Desk's
 // (DeskGradesSection below) — no local grades are displayed anywhere.
 // ---------------------------------------------------------------------------
-type StrategyTrack = NonNullable<Dash["strategyTrack"]>;
 // The #72 rotation groups (test #72's baskets, verified against the
 // test's own results file): Builders is the old #33 basket.
-const BUILDERS_TICKERS = ["IREN", "CRWV", "NBIS", "APLD", "CIFR", "WULF", "CORZ", "COHR"];
-const CHIPS_TICKERS = ["NVDA", "AMD", "AVGO", "ARM", "TSM", "ASML", "AMAT", "KLAC", "LRCX", "ANET", "CRDO"];
-const MEMORY_TICKERS = ["MU", "SNDK", "WDC", "STX"];
 
-function money(n: number | null | undefined): string {
-  if (n == null || !Number.isFinite(n)) return "—";
-  return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
 
 // Today — what changed today and nothing else, in a few short lines.
 // Every line is omitted when its data does not exist; the whole panel
@@ -4166,117 +4182,6 @@ function ActionQueue({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
   );
 }
 
-function StrategyPanel({ track, onOpen }: { track: StrategyTrack; onOpen: (t: string) => void }) {
-  const started = track.sessionsSinceStart > 0 && track.lastRegime != null;
-  const lastRow = track.series[track.series.length - 1] ?? null;
-  const cum = lastRow?.cumReturnPct ?? 0;
-  const riskOn = track.lastRegime === "RISK-ON";
-  const wPct = track.lastW != null ? Math.round(track.lastW * 100) : null;
-  const groups: { label: string; tickers: string[] }[] = [
-    { label: "Builders", tickers: BUILDERS_TICKERS },
-    { label: "Chips", tickers: CHIPS_TICKERS },
-    { label: "Memory", tickers: MEMORY_TICKERS },
-  ];
-  return (
-    <section className="rounded-2xl bg-[var(--surface)] p-4" aria-label="Live strategy — number 72 subsector rotation paper track, system of record">
-      <div className="flex items-baseline justify-between gap-2">
-        <div className="text-base font-bold leading-snug">#72 rotation</div>
-        <div className="shrink-0 text-xs text-[var(--dim)]">Paper only</div>
-      </div>
-      {started && (
-        <p className="mt-2 text-lg font-bold leading-snug">
-          {riskOn
-            ? `Now: IN — ${track.holdings.length > 0 && track.holdings.length <= 2 ? track.holdings.map((h) => h.ticker).join(" · ") : `leading group (${track.holdings.length} names)`}`
-            : `Now: OUT — in ${track.holdings.length > 0 ? track.holdings.map((h) => h.ticker).join(" · ") : "QQQ"} (risk-off)`}
-        </p>
-      )}
-      {started && !riskOn && track.nextLeader && (
-        <p className="mono mt-1 text-[12px] leading-snug text-[var(--dim)]">
-          If on: {track.nextLeader.group} · {monDay(track.nextLeader.asOf)}
-        </p>
-      )}
-      {!started ? (
-        <>
-          <div className="mt-2.5 text-2xl font-bold">
-            Starts {track.firstSession ? fullDate(track.firstSession) : "Tue Nov 10"} · {money(track.totalValue)} cash
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="mt-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span
-              className="rounded-full px-2.5 py-1 text-sm font-bold"
-              style={{
-                color: riskOn ? UP : DOWN,
-                background: `color-mix(in srgb, ${riskOn ? "var(--up)" : "var(--down)"} 14%, transparent)`,
-              }}
-            >
-              {track.lastRegime}
-            </span>
-            {wPct != null && (
-              <span className="mono text-[15px] font-bold">
-                {riskOn && track.lastW != null && track.lastW >= 0.999
-                  ? "Leader 100%"
-                  : `Group ${wPct}% · QQQ ${100 - wPct}%`}
-              </span>
-            )}
-          </div>
-          <div className="mono mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
-            <span>
-              <span className="font-bold">{money(track.totalValue)}</span> <span className="text-[var(--dim)]">value</span>
-            </span>
-            <span style={{ color: dirColor(cum) }} className="font-bold">
-              {pct(cum)} <span className="text-[13px] font-normal text-[var(--dim)]">since start</span>
-            </span>
-            <span>
-              <span className="font-bold">{pct(track.drawdownPct)}</span> <span className="text-[var(--dim)]">drawdown</span>
-            </span>
-          </div>
-          <p className="mono mt-1.5 text-[12px] text-[var(--dim)]">
-            {track.sessionsSinceStart} session{track.sessionsSinceStart === 1 ? "" : "s"}
-            {track.judgementDate ? ` · judged ${fullDate(track.judgementDate)}` : ""}
-          </p>
-        </>
-      )}
-      {/* Live-strategy-only (Ani's rule, reaffirmed 2026-11-25): the
-          hardcoded backtest lines (#72's +1,291.4% / Sharpe 1.67 and
-          the #33 comparator's figures — undated constants that rot
-          silently) and the #33 parallel-track line are removed. The
-          panel states the live track's own ledger numbers only. */}
-      <div className="mt-3">
-        <div className="text-xs font-bold uppercase tracking-wide text-[var(--dim)]">Groups</div>
-        {groups.map((g) => (
-          <div key={g.label} className="mt-2 flex flex-wrap items-center gap-1.5">
-            <span className="mono w-16 shrink-0 text-[12px] font-bold text-[var(--dim)]">{g.label}</span>
-            {g.tickers.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => onOpen(t)}
-                className="mono min-h-11 rounded-full bg-[var(--surface2)] px-3 py-1.5 text-[13px] font-semibold"
-                aria-label={`${t} — ${g.label} group member, open chart`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-        ))}
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="mono w-16 shrink-0 text-[12px] font-bold text-[var(--dim)]">Risk-off</span>
-          <button
-            type="button"
-            onClick={() => onOpen("QQQ")}
-            className="mono min-h-11 rounded-full px-3 py-1.5 text-[13px] font-semibold"
-            style={{ background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: AMBER }}
-            aria-label="QQQ — risk-off leg, open chart"
-          >
-            QQQ
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function gradeChipStyle(grade: string): { color: string; background: string } {
   if (grade === "A" || grade === "A+")
@@ -4756,7 +4661,7 @@ function DashboardBoard() {
             of record). Live-strategy-only: no #33 / H3 / C5-V3
             content on the board (2026-11-25). QQQ appears here only
             as the labelled risk-off benchmark leg. */}
-        {dash?.strategyTrack && <StrategyPanel track={dash.strategyTrack} onOpen={openTicker} />}
+        {/* Strategy summary card removed (Ani 2026-12-13: tracker not needed on board; data/jobs keep running, donut conveys rotation). */}
 
         {/* Grades — the DeepMatter Desk's grades only (reference) */}
         {dash?.desk && <DeskGradesSection desk={dash.desk} onOpen={openTicker} />}

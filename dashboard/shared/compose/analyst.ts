@@ -76,6 +76,11 @@ export function valueReason(snap: Snapshot, group: PeerGroup | null): string {
       r <= 0.55 ? "far cheaper than its peers" : r <= 0.85 ? "cheaper than its peers" : r <= 1.15 ? "about in line with its peers" : r <= 1.6 ? "pricier than its peers" : "far pricier than its peers";
     return capSentence(`${multS(snap.evSales)} trailing sales vs a ${multS(group.medianEvSales)} peer median — ${verdict}`);
   }
+  if (snap.evSalesForward != null && snap.evHistAvg != null && snap.evHistAvg > 0) {
+    const r = snap.evSalesForward / snap.evHistAvg;
+    return capSentence(`${multS(snap.evSalesForward)} forward sales vs its own ${multS(snap.evHistAvg)} history average — ${r < 0.85 ? "cheaper than its own history" : r > 1.15 ? "pricier than its own history" : "in line with its own history"}`);
+  }
+  if (snap.evSalesForward != null) return capSentence(`${multS(snap.evSalesForward)} forward sales; no peer or history anchor on file`);
   return "No reliable sales multiple to compare with peers.";
 }
 

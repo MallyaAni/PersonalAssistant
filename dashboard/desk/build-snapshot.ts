@@ -70,6 +70,7 @@ import {
   parseVerifiedEarnings,
   parseVerifiedEarningsFull,
   parseVwapHookState,
+  buildPositionHeaders,
   parseZonesFile,
   pickToneRecord,
   resolveExtQuote,
@@ -485,6 +486,8 @@ const irenShares = holdings.find((h) => h["ticker"] === "IREN")?.["shares"] as n
 const sndkShares = holdings.find((h) => h["ticker"] === "SNDK")?.["shares"] as number | undefined;
 const ireShares = (holdings.find((h) => h["ticker"] === "IRE")?.["shares"] as number | undefined) ?? null;
 const settings = seededSettings({ irenShares: irenShares ?? null, sndkShares: sndkShares ?? null });
+// Position headers from holdings file ONLY (2026-12-13 conflation fix).
+const positionHeaders = buildPositionHeaders(holdingsContent, new Map(holdings.map((h) => [String(h["ticker"]), (h["close"] as number | null) ?? null])));
 const irenSettings = settings.find((s) => s.ticker === "IREN") ?? null;
 
 const guard = buildGuard({
@@ -606,7 +609,7 @@ const snapshot = {
   holdings_updated_at: holdingsRaw.updated_at ?? null,
   guard: gradesRaw["guard_state"] ?? null,
   tone_stale: gradesRaw["tone_stale"] ?? null,
-  rows, decisions, grade_changes: gradeChanges, catalysts, holdings,
+  rows, decisions, grade_changes: gradeChanges, catalysts, holdings, positionHeaders,
   sources: [
     "h3-paper-trading/grades.json", "zones_trendlines.json", "current-holdings.json",
     "data/earnings_verified.json", "data/earnings_dates.json",

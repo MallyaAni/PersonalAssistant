@@ -49,6 +49,26 @@ for tick, p in exp_hold.items():
     else:
         for f in ("kind", "contracts", "strike", "expiry"):
             chk(x.get(f) == p.get(f), f"holding {tick}.{f} mismatch")
+# Position headers (2026-12-13 conflation fix): recompute shares/avg/%/
+# value/%book per held ticker from holdings + zones close; costs mirror
+# compose/position.ts POSITION_COSTS.
+COSTS = {"IREN": (8405*22.46+109*19.97)/8514, "SNDK": 94.3867, "IRE": 69800/45600, "AVAV": 145.98, "ASTS": 27880/3000}
+ph = snap.get("positionHeaders") or {}
+chk(set(ph) == set(exp_hold), f"positionHeaders set {sorted(ph)} != {sorted(exp_hold)}")
+_book = sum(p["shares"] * z["tickers"][t]["last_close"] for t, p in exp_hold.items()
+            if p.get("kind") == "shares" and z["tickers"].get(t, {}).get("last_close"))
+for tick, p in exp_hold.items():
+    x = ph.get(tick, {}); close = z["tickers"].get(tick, {}).get("last_close")
+    chk(x.get("shares") == p.get("shares"), f"header {tick}.shares {x.get('shares')} != {p.get('shares')}")
+    chk(x.get("contracts") == p.get("contracts"), f"header {tick}.contracts mismatch")
+    chk(abs((x.get("avgCost") or -1) - COSTS[tick]) < 1e-9, f"header {tick}.avgCost {x.get('avgCost')} != {COSTS[tick]}")
+    chk(x.get("close") == close, f"header {tick}.close mismatch")
+    if close and COSTS.get(tick):
+        chk(abs(x.get("pctVsCost", 1e9) - (close/COSTS[tick]-1)*100) < 1e-6, f"header {tick}.pctVsCost mismatch")
+    if p.get("kind") == "shares" and close:
+        chk(abs(x.get("value", -1) - p["shares"]*close) < 0.01, f"header {tick}.value mismatch")
+        chk(abs(x.get("pctBook", -1) - p["shares"]*close/_book*100) < 1e-6, f"header {tick}.pctBook mismatch")
+    chk(abs(x.get("bookValue", -1) - _book) < 0.01, f"header {tick}.bookValue mismatch")
 today = datetime.date.today().isoformat(); exp_cats = []
 ev = json.load(open(f"{GOAL}/data/earnings_verified.json"))
 for tick, lst in ev.items():

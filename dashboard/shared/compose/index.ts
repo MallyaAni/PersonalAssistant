@@ -25,3 +25,4 @@ export * from "./buy-candidates";
 export * from "./guard";
 export * from "./settings-seed";
 export * from "./markers";
+export * from "./position";

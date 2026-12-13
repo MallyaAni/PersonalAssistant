@@ -93,6 +93,7 @@ interface DeskSnapshot {
   generated_at: string;
   dashboard: DashboardData;
   detailInputs: Record<string, DetailInput>;
+  positionHeaders?: Record<string, unknown>;
   composeInputs: ComposeInputs;
 }
 
@@ -269,7 +270,7 @@ type DetailBar = TickerDetail["bars"][number];
 
 function toDetailBars(bars: WorkerBar[], interval: "1d" | "1wk" | "1mo"): DetailBar[] {
   const dated = bars
-    .filter((b) => b.close != null)
+    .filter((b) => b.close != null && b.open != null && b.high != null && b.low != null)
     .map((b) => {
       let date = ET_DATE.format(new Date(b.ts));
       if (interval === "1wk") date = mondayOf(date);
@@ -458,7 +459,8 @@ export const deskApi: DashboardApi = {
       desk: deskInfo,
       analyst,
       scenarioSim,
-    } satisfies TickerDetail;
+      positionHeader: snap.positionHeaders?.[ticker] ?? null,
+    } as TickerDetail;
   },
 
   async getIntraday({ ticker }): Promise<IntradayData> {
