@@ -1073,3 +1073,10 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Prior (pre-registered):** NEUTRAL-to-sceptical — selling premium after a downgrade is selling vol into rising realised vol; the IV gate is the whole bet.
 - **Pre-registration:** files/test-102-delta-risk-analyst-registration.md.
 - **BLOCKED (2026-12-12): default/default login rejected.** Terminal v1.8.7 + proxy forwarder built (VM egress proxy-only); MDDS/FPSS disconnect, official Python lib AuthenticationError for default/default and api_key=default. No account created, nothing bought, no results seen. Addenda A1–A11 pre-registered (expiry rule, dynamic delta, VIX layer, Greeks roles, validation protocol, skew/liquidity/capital, SNDK+IREN pilot, beta demoted to context with total/idiosyncratic vol scaler, PIT zones). Awaiting Ani free-account signup via Secure Vault. Detail: registration Outcome section.
+
+
+### ADOPTION — DELTA RISK ANALYST LIVE (2026-12-13, Ani direction, voice call: "go live with it")
+
+- Standing live rule alongside trim/rotation. Trigger: held name >=10% above operative support top AND ret5 >= +5%. Selector: full term structure weekly-3yr, strikes -10..-40%, sleeve 30/50% sized by Test #111 alignment score (>=0.20 -> 50%, else 30%), premium at modeled mid (Ani fills at mid). 2-line CONVERT alert, once per episode.
+- Basis: #109 long-dated conversion + simulation, #110 EMA extension = risk context, #111 combined alignment beats single factors (bar1 PASS; gating/differentiation FAIL, so score sizes/urgency, never filters). Selector did not beat fixed template historically; Ani adopted live regardless — stated plainly.
+- Surfaces: hook alert, dashboard + DeepMatter desk analyst line + floating CONVERT card (one state file, parity), EOD/pre-market notes. Execution Ani's; Buddy never trades. Live monitor: all evaluations/tables logged for outcome scoring.

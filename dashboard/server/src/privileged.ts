@@ -154,6 +154,9 @@ const CURRENT_HOLDINGS_PATH =
 // were armed.
 const RISK_TRANSFER_STATE_PATH =
   "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/risk-transfer-state.json";
+// Delta risk analyst live state (adopted 2026-12-13), written by its hook.
+const DELTA_ANALYST_STATE_PATH =
+  "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/delta-analyst-state.json";
 
 // The IREN VWAP-extension alert hook's own state (Ani, 2026-12-06: the
 // board's status pill must match the alerts). The hook
@@ -295,6 +298,10 @@ export const privileged = definePrivilegedContracts({
     response: z.object({ found: z.boolean(), content: z.string().nullable() }),
   },
   readRiskTransferState: {
+    request: z.object({}),
+    response: z.object({ found: z.boolean(), content: z.string().nullable() }),
+  },
+  readDeltaAnalystState: {
     request: z.object({}),
     response: z.object({ found: z.boolean(), content: z.string().nullable() }),
   },
@@ -489,6 +496,14 @@ export const privilegedHandlers = definePrivilegedHandlers(privileged, {
     } catch {
       // Missing file → no armed transfers → chips render exactly as
       // they did before the mechanism existed, never an error state.
+      return { found: false, content: null };
+    }
+  },
+  async readDeltaAnalystState() {
+    try {
+      const content = await readFile(DELTA_ANALYST_STATE_PATH, "utf8");
+      return { found: true, content };
+    } catch {
       return { found: false, content: null };
     }
   },

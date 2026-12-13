@@ -1,8 +1,10 @@
-# Delta risk analyst — alert-only integration
+# Delta risk analyst — LIVE standing rule (adopted 2026-12-13)
 
-Ani's design: at a strength trigger, choose structure by risk vs
-opportunity cost **at that moment**. No fixed template, no standing
-rule, no auto anything. Execution is Ani's.
+Ani directed on Dec 13 voice call: go live. CONVERT recommendation is
+part of the live decision system alongside trim/rotation. Execution
+remains Ani's; Buddy never trades. At a strength trigger, choose
+structure by risk vs opportunity cost **at that moment**. Sleeve sized
+by Test #111 alignment score: >=0.20 -> 50%, else 30%.
 
 ## Trigger (tested #107/#109 strength state)
 Held names only (holdings-driven from `current-holdings.json`;
@@ -49,3 +51,10 @@ Hook `delta-risk-analyst-alerts` (60s poll, Mon-Fri 04:00-20:00
 ET, fetch throttles mirror risk-transfer hook). Script:
 `~/hooks/scripts/delta-risk-analyst-alerts.sh`, mirrored at
 `ops/hooks/scripts/` + definition `ops/hooks/`.
+State published every evaluation to
+`hidden_files/delta-analyst-state.json`; Stock Dashboard and
+DeepMatter desk read that one file through shared compose
+(`dashboard/shared/compose/delta.ts`): per held ticker analyst line
+(trigger distance / alignment / structure), floating CONVERT card
+when triggered. EOD + pre-market notes carry analyst state.
+All evaluations + ranked tables logged for live outcome monitor.

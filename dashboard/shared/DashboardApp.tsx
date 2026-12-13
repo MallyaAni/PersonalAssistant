@@ -3662,6 +3662,44 @@ function DecisionStrip({ strip }: { strip: DecisionStripData }) {
       <span className="text-[var(--dim)]">
         1d ${fmt(strip.rangeLow)}–${fmt(strip.rangeHigh)}
       </span>
+      <AnalystLine strip={strip} />
+    </div>
+  );
+}
+
+
+// Delta risk analyst (live rule, adopted 2026-12-13): minimal state line
+// on held names + floating CONVERT card. One shared render, both surfaces.
+function analystLabel(a: NonNullable<DecisionStripData["analyst"]>): string {
+  const score = a.combinedScore != null ? ` · align ${a.combinedScore.toFixed(2)}` : "";
+  if (a.state === "CONVERT" && a.best)
+    return `CONVERT ${a.best.expiryDays}d ${a.best.strikeDistPct}% puts · ${a.best.sleevePct}% sleeve${score}`;
+  const dist = a.distToTriggerPp != null && a.distToTriggerPp > 0 ? `${a.distToTriggerPp.toFixed(1)}pp to trigger` : "dist ok";
+  const ret = a.ret5Pct != null ? ` · ret5 ${a.ret5Pct >= 0 ? "+" : ""}${a.ret5Pct.toFixed(1)}%` : "";
+  return `Δ watch · ${dist}${ret}${score}`;
+}
+function AnalystLine({ strip }: { strip: DecisionStripData }) {
+  const a = strip.analyst;
+  if (!a) return null;
+  const hot = a.state === "CONVERT";
+  return (
+    <span className="mono mt-0.5 block text-[12px] font-bold" style={{ color: hot ? "var(--accent)" : "var(--dim)" }}>
+      {analystLabel(a)}
+    </span>
+  );
+}
+function ConvertCard({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void }) {
+  const rows = Object.entries(dash.decisionStrips).filter(([, s]) => s.analyst?.state === "CONVERT");
+  if (rows.length === 0) return null;
+  return (
+    <div className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-2xl p-3 shadow-2xl" style={{ background: "var(--accent)", color: "var(--on-accent)" }} role="alert">
+      {rows.map(([t, s]) => (
+        <button key={t} type="button" onClick={() => onOpen(t)} className="mono block w-full text-left text-sm font-bold">
+          CONVERT {t} ${fmt(s.analyst?.price ?? s.price)} — {s.analyst ? analystLabel(s.analyst).replace(/^CONVERT /, "") : ""}
+          {s.analyst?.best?.premiumMidPctSpot != null && s.analyst.price != null
+            ? ` · prem ~$${fmt((s.analyst.best.premiumMidPctSpot / 100) * s.analyst.price)}` : ""}
+        </button>
+      ))}
     </div>
   );
 }
@@ -3905,7 +3943,7 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
                 </span>
                 {pos.contracts != null
                   ? <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">short {pos.contracts}× ${pos.strike} puts{pos.expiry ? ` · ${pos.expiry}` : ""}</span>
-                  : strip && <DecisionChip strip={strip} />}
+                  : strip && <><DecisionChip strip={strip} /><AnalystLine strip={strip} /></>}
                 {dist && <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">{dist}</span>}
               </span>
               <span className={`mono shrink-0 text-right ${lp?.aged ? "opacity-55" : ""}`}>
@@ -4553,6 +4591,7 @@ function DashboardBoard() {
             the main UI (data/jobs keep running): paper tracker chart,
             rotation-vs-QQQ graph. */}
         {dash && <PositionsPanel dash={dash} byTicker={byTicker} onOpen={openTicker} />}
+        {dash && <ConvertCard dash={dash} onOpen={openTicker} />}
         {dash && <BestBuysPanel dash={dash} onOpen={openTicker} />}
         {dash && <TodayPanel today={dash.today} />}
         {dash && <ActionQueue dash={dash} onOpen={openTicker} />}

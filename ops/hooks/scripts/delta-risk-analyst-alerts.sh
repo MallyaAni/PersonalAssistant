@@ -2,8 +2,10 @@
 set -euo pipefail
 source "$HATCH_HOOK_RUNTIME"
 
-# Delta risk analyst — ALERT ONLY (integrated 2026-12-13, Ani approved
-# alert-only; no standing rule, no auto anything, execution is Ani's).
+# Delta risk analyst — LIVE standing rule (adopted 2026-12-13, Ani
+# direction on voice call: "go live with it"). CONVERT recommendation
+# is part of the live decision system alongside trim/rotation.
+# Execution remains Ani's; Buddy never trades.
 #
 # Basis: Test #109 (conversion on strength) + Ani's selector
 # design: NO fixed template. At a trigger, the selector
@@ -16,8 +18,8 @@ source "$HATCH_HOOK_RUNTIME"
 # assignment/gamma risk. Alert carries best + runner-up; full
 # ranked table is logged. Short-dated wins when it should
 # (extreme IV, catalyst days away, spike into resistance).
-# This hook only detects and alerts; it changes no live trading
-# rule, grade, or level.
+# Sleeve sized by Test #111 alignment score: >=0.20 -> 50%, else 30%.
+# State published to delta-analyst-state.json for dashboard + desk.
 #
 # Trigger (the tested #107/#109 strength state), per held name:
 #   price >= 10% above operative support zone top
@@ -314,10 +316,12 @@ for t in sorted(tickers):
                          combined_score=combined_score)
         recommendation = None
         try:
+            sleeve = 0.50 if (combined_score or 0) >= 0.20 else 0.30
             proc = subprocess.run(
                 [sys.executable,
                  os.path.expanduser("~/workspace/stock-system/delta-analyst/selector.py"),
                  "--state", json.dumps(sel_state),
+                 "--sleeve", str(sleeve),
                  "--paths", os.environ.get("DRA_SELECTOR_PATHS", "2000")],
                 capture_output=True, text=True, timeout=100)
             sel = json.loads(proc.stdout)
@@ -359,6 +363,38 @@ try:
 except Exception:
     pass
 
+# Publish live analyst state for dashboard + DeepMatter desk (parity:
+# both read this one file). Recommendation persists while in episode.
+try:
+    state_path = os.path.join(os.path.dirname(os.environ["DRA_LOG_PATH"]),
+                              "delta-analyst-state.json")
+    prev_tickers = {}
+    try:
+        with open(state_path) as f:
+            prev_tickers = json.load(f).get("tickers") or {}
+    except Exception:
+        pass
+    fires_by = {f["ticker"]: f for f in fires}
+    tickers_out = {}
+    for ev in evals:
+        if "price" not in ev:
+            continue
+        t = ev["ticker"]
+        entry = dict(ev)
+        if t in fires_by:
+            entry["recommendation"] = fires_by[t].get("recommendation")
+        elif ev.get("trigger") and (prev_tickers.get(t) or {}).get("recommendation"):
+            entry["recommendation"] = prev_tickers[t]["recommendation"]
+        else:
+            entry["recommendation"] = None
+        tickers_out[t] = entry
+    with open(state_path, "w") as f:
+        json.dump({"updated_at": now_et.isoformat(timespec="seconds"),
+                   "live_rule": "delta-risk-analyst adopted 2026-12-13",
+                   "tickers": tickers_out}, f)
+except Exception:
+    pass
+
 new_state = dict(state)
 new_state["tracked"] = tracked
 out.update({"new_state": new_state, "fires": fires, "evals": evals})
@@ -375,6 +411,6 @@ if [[ "$NFIRES" = "0" ]]; then
 fi
 
 FIRST="$(echo "$RESULT" | jq -c '.fires[0]')"
-REASON="CONVERT candidate — $(echo "$FIRST" | jq -r '.ticker') \$$(echo "$FIRST" | jq -r '.price'), +$(echo "$FIRST" | jq -r '.dist_pct')% above support, +$(echo "$FIRST" | jq -r '.ext9_pct')% vs 9EMA, combined score $(echo "$FIRST" | jq -r '.combined_score')"
+REASON="CONVERT — $(echo "$FIRST" | jq -r '.ticker') \$$(echo "$FIRST" | jq -r '.price'), +$(echo "$FIRST" | jq -r '.dist_pct')% above support, +$(echo "$FIRST" | jq -r '.ext9_pct')% vs 9EMA, combined score $(echo "$FIRST" | jq -r '.combined_score')"
 PAYLOAD="$(echo "$RESULT" | jq -c '{fires: .fires, evals: .evals}')"
 wake "$REASON" "$PAYLOAD"

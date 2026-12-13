@@ -65,6 +65,7 @@ import {
   parsePositionDetails,
   parseRiskTransferDoc,
   parseRiskTransfers,
+  parseAnalystStates,
   parseScenarioLog,
   parseStrategyTrack,
   parseVerifiedEarnings,
@@ -509,6 +510,8 @@ const buyCandidates = buildBuyCandidates({
 });
 
 // Decision strips: held names the board carries (universe + zones).
+const analystContent = await readOptional(join(HIDDEN, "delta-analyst-state.json"));
+const analystStates = analystContent ? parseAnalystStates(analystContent) : new Map();
 const decisionStrips: DashboardData["decisionStrips"] = {};
 for (const ticker of held) {
   const snap = byTicker.get(ticker);
@@ -516,7 +519,7 @@ for (const ticker of held) {
   const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, [], zonesFile, { now }), snap, now);
   if (strip) {
     const transfer = transfers.get(ticker);
-    decisionStrips[ticker] = transfer ? { ...strip, transfer } : strip;
+    decisionStrips[ticker] = { ...strip, ...(transfer ? { transfer } : {}), analyst: analystStates.get(ticker) ?? null };
   }
 }
 

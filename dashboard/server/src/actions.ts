@@ -109,6 +109,7 @@ import {
   parsePositionDetails,
   parseRiskTransferDoc,
   parseRiskTransfers,
+  parseAnalystStates,
   parseScenarioLog,
   parseStrategyTrack,
   parseVerifiedEarnings,
@@ -1417,6 +1418,11 @@ export const Actions = {
         } catch {
           /* state file unreadable → no suffixes */
         }
+        let analystStates = new Map();
+        try {
+          const ares = await ctx.executePrivileged(privileged.readDeltaAnalystState, {});
+          if (ares.found && ares.content) analystStates = parseAnalystStates(ares.content);
+        } catch { /* no analyst state yet */ }
         if (held.size > 0 && zonesFile) {
           for (const ticker of held) {
             const snap = byTicker.get(ticker);
@@ -1426,6 +1432,7 @@ export const Actions = {
             const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, raw.points, zonesFile, { computedFallback: (pts) => computeZonesTrendlines(pts as Bar[]) }), snap);
             if (strip) {
               strip.transfer = riskTransfers.get(ticker) ?? null;
+              strip.analyst = analystStates.get(ticker) ?? null;
               decisionStrips[ticker] = strip;
             }
           }
@@ -2294,6 +2301,13 @@ export const Actions = {
           if (ticker === "IREN") ireShares = parseHoldingsPositions(hres.content).shares.get("IRE") ?? null;
           if (parseHeldTickers(hres.content).has(ticker)) {
             decisionStrip = buildDecisionStrip(zonesTrendlines, snap);
+            if (decisionStrip) {
+              try {
+                const ares = await ctx.executePrivileged(privileged.readDeltaAnalystState, {});
+                if (ares.found && ares.content)
+                  decisionStrip.analyst = parseAnalystStates(ares.content).get(ticker) ?? null;
+              } catch { /* analyst state optional */ }
+            }
           }
           const positions = parseHoldingsPositions(hres.content);
           const details = parsePositionDetails(hres.content);

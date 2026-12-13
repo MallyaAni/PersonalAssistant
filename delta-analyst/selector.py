@@ -213,7 +213,7 @@ def maxdd(wealth):
     return (wealth / peak - 1).min(axis=1)
 
 
-def select(state, n_paths=6000, seed=109):
+def select(state, n_paths=6000, seed=109, sleeve=None):
     """state: spot, dist_to_support, room_to_resistance, rv60,
     grade, catalyst_days, vrp (optional). Returns ranked table."""
     sigma = float(state.get("rv60") or 0.60)
@@ -227,7 +227,7 @@ def select(state, n_paths=6000, seed=109):
     rows = []
     for expiry in EXPIRIES:
         for strike in STRIKES:
-            for sleeve in SLEEVES:
+            for sleeve in ([sleeve] if sleeve else SLEEVES):
                 floor = 100.0 / (1 + (state.get("dist_to_support") or 0.10)) * 1.10
                 res = simulate(price, iv, strike, expiry, sleeve, trigger_floor=floor)
                 w = res["wealth"] / 100.0  # per 100 start
@@ -265,8 +265,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", required=True, help="JSON state object")
     ap.add_argument("--paths", type=int, default=6000)
+    ap.add_argument("--sleeve", type=float, default=None, help="force sleeve frac (score-sized live rule)")
     args = ap.parse_args()
-    out = select(json.loads(args.state), n_paths=args.paths)
+    out = select(json.loads(args.state), n_paths=args.paths, sleeve=args.sleeve)
     print(json.dumps(out))
 
 

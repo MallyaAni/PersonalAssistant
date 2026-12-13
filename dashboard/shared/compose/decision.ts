@@ -3,6 +3,7 @@ import { z } from "zod";
 import { extSessionOf } from "./time";
 import type { PriceSnapshot } from "./types";
 import type { ZonesTrendlinesPayload } from "./zones";
+import { analystStateSchema } from "./delta";
 
 export const DECISION_PROXIMITY_ATR = 0.5;
 
@@ -66,6 +67,9 @@ export const decisionStripSchema = z.object({
   // state file is missing/unreadable, and on the detail view's strip
   // (the suffix is a board-chip surface only).
   transfer: z.object({ dest: z.string(), pct: z.number() }).nullable(),
+  // Delta risk analyst live state (adopted 2026-12-13): attached from
+  // delta-analyst-state.json like transfer; null when no state yet.
+  analyst: analystStateSchema.nullable(),
 });
 export type DecisionStrip = z.infer<typeof decisionStripSchema>;
 
@@ -224,6 +228,7 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
     // Attached by getDashboard from the risk-transfer state file;
     // the strip computation itself never knows about transfers.
     transfer: null,
+    analyst: null,
   };
 }
 
