@@ -338,7 +338,7 @@ for t in sorted(tickers):
         except Exception as e:
             recommendation = dict(error=f"selector failed: {e}")
         # --- Guards (audit 2026-12-13, delta-analyst/audit-2026-12-13.md):
-        # warnings only, no rule change. Assignment/margin/tax/session/
+        # warnings only, no rule change. Assignment/margin/session/
         # liquidity checks the selector does not model.
         guards = []
         try:
@@ -364,9 +364,7 @@ for t in sorted(tickers):
                 if best["expiry_days"] >= 180:
                     guards.append(
                         "LEAPS/far-dated: verify listed expiry+strike exist "
-                        "and spread/OI before trading; modeled mid is not a "
-                        "quote. Early assignment if deep ITM and extrinsic "
-                        "< interest on strike.")
+                        "and spread/OI before trading; modeled mid is not a quote.")
                 if catalyst_days is not None and catalyst_days <= min(45, best["expiry_days"]):
                     guards.append(
                         f"earnings/catalyst in ~{catalyst_days}d inside the "
@@ -378,12 +376,10 @@ for t in sorted(tickers):
                     f"outside 09:30-16:00 ET; re-verify price/structure "
                     f"at the open before acting.")
             guards.append(
-                "tax/account: conversion sells shares in taxable; if at a "
-                "loss, selling the put / rebuying shares / assignment "
-                "within 30 days may wash the loss (deferred into basis). "
-                "Sleeve % is of total shares incl. HSA/IRA lots that may "
-                "not permit short puts; size contracts off the taxable "
-                "lot actually sold.")
+                "account sizing: sleeve % is of total shares incl. "
+                "HSA/IRA lots that may not permit short puts; size "
+                "contracts off the lot actually sold or the put leg "
+                "over-hedges.")
         except Exception as e:
             guards.append(f"guard computation failed: {e}")
         fires.append({

@@ -60,8 +60,8 @@ when triggered. EOD + pre-market notes carry analyst state.
 All evaluations + ranked tables logged for live outcome monitor.
 
 ## Audit guards (2026-12-13)
-`audit-2026-12-13.md`: ranked missed considerations (obligation
-stacking/margin, wash-sale tax, account location, premarket fire,
-listed-chain liquidity, IV crush, correlation, break-even
-objective). Hook fire payload carries `guards` warnings; trigger/
-sizing/selector unchanged.
+`audit-2026-12-13.md`: common money-moving gaps ranked (liquidity/
+fills, margin stacking, delta drift, IV crush/term structure,
+correlation, sizing vs break-even, roll/profit-take, gap
+calibration). Hook fire payload carries `guards` warnings;
+trigger/sizing/selector unchanged.
