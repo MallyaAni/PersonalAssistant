@@ -1,0 +1,192 @@
+typical50 K-10_45d_s30       d0 0.27 prem%   3.9 W   127.8 med    89.6 DD  -59.4% DDimp +0.69pp vsCash   +8.4 P>cash 0.45 P>hold 0.61 asgn 0.31
+typical50 K-10_45d_s50       d0 0.27 prem%   3.9 W   127.8 med    89.8 DD  -59.1% DDimp +1.05pp vsCash  +13.9 P>cash 0.45 P>hold 0.61 asgn 0.31
+typical50 K-10_180d_s30      d0 0.31 prem%  10.6 W   127.1 med    89.9 DD  -57.9% DDimp +2.19pp vsCash   +7.6 P>cash 0.45 P>hold 0.65 asgn 0.45
+typical50 K-10_180d_s50      d0 0.31 prem%  10.6 W   126.6 med    90.3 DD  -56.7% DDimp +3.42pp vsCash  +12.7 P>cash 0.45 P>hold 0.65 asgn 0.45
+typical50 K-10_365d_s30      d0 0.29 prem%  15.3 W   125.1 med    90.5 DD  -56.2% DDimp +3.92pp vsCash   +5.7 P>cash 0.45 P>hold 0.65 asgn 0.49
+typical50 K-10_365d_s50      d0 0.29 prem%  15.3 W   123.3 med    91.2 DD  -53.9% DDimp +6.24pp vsCash   +9.4 P>cash 0.45 P>hold 0.65 asgn 0.49
+typical50 K-10_730d_s30      d0 0.26 prem%  20.9 W   120.0 med    98.6 DD  -51.9% DDimp +8.20pp vsCash   +0.6 P>cash 0.62 P>hold 0.65 asgn 0.53
+typical50 K-10_730d_s50      d0 0.26 prem%  20.9 W   114.9 med   104.7 DD  -45.7% DDimp +14.43pp vsCash   +1.0 P>cash 0.62 P>hold 0.65 asgn 0.53
+typical50 K-20_45d_s30       d0 0.14 prem%   1.8 W   127.8 med    89.7 DD  -59.3% DDimp +0.82pp vsCash   +8.4 P>cash 0.45 P>hold 0.56 asgn 0.14
+typical50 K-20_45d_s50       d0 0.14 prem%   1.8 W   127.8 med    89.6 DD  -58.9% DDimp +1.24pp vsCash  +13.9 P>cash 0.45 P>hold 0.56 asgn 0.14
+typical50 K-20_180d_s30      d0 0.23 prem%   7.5 W   127.3 med    90.2 DD  -57.5% DDimp +2.64pp vsCash   +7.8 P>cash 0.46 P>hold 0.62 asgn 0.33
+typical50 K-20_180d_s50      d0 0.23 prem%   7.5 W   126.9 med    90.6 DD  -56.0% DDimp +4.11pp vsCash  +13.1 P>cash 0.46 P>hold 0.62 asgn 0.33
+typical50 K-20_365d_s30      d0 0.23 prem%  11.7 W   125.3 med    90.7 DD  -55.6% DDimp +4.53pp vsCash   +5.8 P>cash 0.46 P>hold 0.62 asgn 0.40
+typical50 K-20_365d_s50      d0 0.23 prem%  11.7 W   123.6 med    91.8 DD  -52.9% DDimp +7.21pp vsCash   +9.7 P>cash 0.46 P>hold 0.62 asgn 0.40
+typical50 K-20_730d_s30      d0 0.22 prem%  16.9 W   120.1 med    97.7 DD  -51.0% DDimp +9.07pp vsCash   +0.7 P>cash 0.66 P>hold 0.63 asgn 0.45
+typical50 K-20_730d_s50      d0 0.22 prem%  16.9 W   115.0 med   103.2 DD  -44.1% DDimp +15.97pp vsCash   +1.2 P>cash 0.66 P>hold 0.63 asgn 0.45
+typical50 K-30_45d_s30       d0 0.06 prem%   0.6 W   127.7 med    89.6 DD  -59.3% DDimp +0.85pp vsCash   +8.3 P>cash 0.45 P>hold 0.54 asgn 0.04
+typical50 K-30_45d_s50       d0 0.06 prem%   0.6 W   127.6 med    89.6 DD  -58.9% DDimp +1.26pp vsCash  +13.8 P>cash 0.45 P>hold 0.54 asgn 0.04
+typical50 K-30_180d_s30      d0 0.16 prem%   5.0 W   127.4 med    90.2 DD  -57.1% DDimp +2.98pp vsCash   +7.9 P>cash 0.47 P>hold 0.60 asgn 0.22
+typical50 K-30_180d_s50      d0 0.16 prem%   5.0 W   127.1 med    90.7 DD  -55.5% DDimp +4.61pp vsCash  +13.2 P>cash 0.47 P>hold 0.60 asgn 0.22
+typical50 K-30_365d_s30      d0 0.18 prem%   8.6 W   125.4 med    90.8 DD  -55.0% DDimp +5.07pp vsCash   +6.0 P>cash 0.47 P>hold 0.61 asgn 0.32
+typical50 K-30_365d_s50      d0 0.18 prem%   8.6 W   123.8 med    92.1 DD  -52.1% DDimp +8.04pp vsCash   +9.9 P>cash 0.47 P>hold 0.61 asgn 0.32
+typical50 K-30_730d_s30      d0 0.17 prem%  13.2 W   120.2 med    96.5 DD  -50.2% DDimp +9.95pp vsCash   +0.8 P>cash 0.71 P>hold 0.61 asgn 0.39
+typical50 K-30_730d_s50      d0 0.17 prem%  13.2 W   115.2 med   101.2 DD  -42.6% DDimp +17.50pp vsCash   +1.3 P>cash 0.71 P>hold 0.61 asgn 0.39
+typical50 K-20_365d_s15      d0 0.23 prem%  11.7 W   126.5 med    90.1 DD  -57.8% DDimp +2.33pp vsCash   +2.9 P>cash 0.46 P>hold 0.62 asgn 0.40
+typical50 K-10_365d_s30_mgmt d0 0.29 prem%  15.3 W   126.9 med    88.8 DD  -58.5% DDimp +1.59pp vsCash   +7.5 P>cash 0.44 P>hold 0.45 asgn 0.29
+typical50 K-10_365d_s50_mgmt d0 0.29 prem%  15.3 W   126.3 med    88.6 DD  -57.6% DDimp +2.51pp vsCash  +12.5 P>cash 0.44 P>hold 0.45 asgn 0.29
+typical50 K-20_365d_s30_mgmt d0 0.23 prem%  11.7 W   127.2 med    89.1 DD  -58.3% DDimp +1.83pp vsCash   +7.8 P>cash 0.45 P>hold 0.44 asgn 0.22
+typical50 K-20_365d_s50_mgmt d0 0.23 prem%  11.7 W   126.8 med    89.1 DD  -57.2% DDimp +2.90pp vsCash  +13.0 P>cash 0.45 P>hold 0.44 asgn 0.22
+typical50 K-30_365d_s30_mgmt d0 0.18 prem%   8.6 W   127.4 med    89.4 DD  -58.1% DDimp +1.98pp vsCash   +8.0 P>cash 0.45 P>hold 0.43 asgn 0.17
+typical50 K-30_365d_s50_mgmt d0 0.18 prem%   8.6 W   127.2 med    89.4 DD  -57.0% DDimp +3.13pp vsCash  +13.3 P>cash 0.45 P>hold 0.43 asgn 0.17
+typical50 Hold W {'mean_wealth': 127.7759440124395, 'median_wealth': 89.31020344686294, 'mean_dd': -0.6011369318184981} scen {'rally': 0.32795, 'flat_chop': 0.1171, 'grind_down': 0.09155, 'crash': 0.3847, 'crash_recovery': 0.0787}
+anilike110 K-10_45d_s30       d0 0.32 prem%  11.8 W   125.7 med    29.7 DD  -87.3% DDimp +1.43pp vsCash   +7.8 P>cash 0.24 P>hold 0.68 asgn 0.48
+anilike110 K-10_45d_s50       d0 0.32 prem%  11.8 W   125.7 med    31.5 DD  -86.5% DDimp +2.21pp vsCash  +13.0 P>cash 0.24 P>hold 0.68 asgn 0.48
+anilike110 K-10_180d_s30      d0 0.27 prem%  26.2 W   124.8 med    32.7 DD  -84.6% DDimp +4.12pp vsCash   +6.9 P>cash 0.24 P>hold 0.75 asgn 0.60
+anilike110 K-10_180d_s50      d0 0.27 prem%  26.2 W   124.2 med    37.0 DD  -82.1% DDimp +6.64pp vsCash  +11.5 P>cash 0.24 P>hold 0.75 asgn 0.60
+anilike110 K-10_365d_s30      d0 0.22 prem%  36.1 W   122.4 med    36.7 DD  -82.0% DDimp +6.71pp vsCash   +4.5 P>cash 0.25 P>hold 0.78 asgn 0.67
+anilike110 K-10_365d_s50      d0 0.22 prem%  36.1 W   120.3 med    43.1 DD  -77.6% DDimp +11.16pp vsCash   +7.6 P>cash 0.25 P>hold 0.78 asgn 0.67
+anilike110 K-10_730d_s30      d0 0.15 prem%  46.8 W   117.3 med    45.2 DD  -77.5% DDimp +11.27pp vsCash   -0.6 P>cash 0.40 P>hold 0.83 asgn 0.76
+anilike110 K-10_730d_s50      d0 0.15 prem%  46.8 W   111.7 med    56.5 DD  -68.6% DDimp +20.11pp vsCash   -1.1 P>cash 0.40 P>hold 0.83 asgn 0.76
+anilike110 K-20_45d_s30       d0 0.24 prem%   8.0 W   125.8 med    30.1 DD  -87.1% DDimp +1.67pp vsCash   +7.9 P>cash 0.24 P>hold 0.65 asgn 0.36
+anilike110 K-20_45d_s50       d0 0.24 prem%   8.0 W   125.9 med    32.4 DD  -86.2% DDimp +2.57pp vsCash  +13.2 P>cash 0.24 P>hold 0.65 asgn 0.36
+anilike110 K-20_180d_s30      d0 0.23 prem%  21.4 W   125.1 med    33.4 DD  -84.2% DDimp +4.59pp vsCash   +7.2 P>cash 0.25 P>hold 0.73 asgn 0.54
+anilike110 K-20_180d_s50      d0 0.23 prem%  21.4 W   124.7 med    38.5 DD  -81.4% DDimp +7.38pp vsCash  +11.9 P>cash 0.25 P>hold 0.73 asgn 0.54
+anilike110 K-20_365d_s30      d0 0.19 prem%  30.7 W   122.7 med    37.3 DD  -81.5% DDimp +7.25pp vsCash   +4.9 P>cash 0.26 P>hold 0.77 asgn 0.64
+anilike110 K-20_365d_s50      d0 0.19 prem%  30.7 W   120.8 med    44.4 DD  -76.7% DDimp +12.05pp vsCash   +8.1 P>cash 0.26 P>hold 0.77 asgn 0.64
+anilike110 K-20_730d_s30      d0 0.14 prem%  40.7 W   117.6 med    46.3 DD  -76.8% DDimp +11.92pp vsCash   -0.3 P>cash 0.42 P>hold 0.82 asgn 0.73
+anilike110 K-20_730d_s50      d0 0.14 prem%  40.7 W   112.3 med    58.4 DD  -67.5% DDimp +21.27pp vsCash   -0.5 P>cash 0.42 P>hold 0.82 asgn 0.73
+anilike110 K-30_45d_s30       d0 0.16 prem%   5.1 W   125.8 med    30.2 DD  -86.9% DDimp +1.84pp vsCash   +7.9 P>cash 0.24 P>hold 0.62 asgn 0.25
+anilike110 K-30_45d_s50       d0 0.16 prem%   5.1 W   126.0 med    33.0 DD  -85.9% DDimp +2.80pp vsCash  +13.2 P>cash 0.24 P>hold 0.62 asgn 0.25
+anilike110 K-30_180d_s30      d0 0.19 prem%  17.0 W   125.3 med    33.7 DD  -83.7% DDimp +5.01pp vsCash   +7.4 P>cash 0.25 P>hold 0.72 asgn 0.48
+anilike110 K-30_180d_s50      d0 0.19 prem%  17.0 W   125.1 med    39.6 DD  -80.7% DDimp +8.05pp vsCash  +12.3 P>cash 0.25 P>hold 0.72 asgn 0.48
+anilike110 K-30_365d_s30      d0 0.17 prem%  25.4 W   123.0 med    38.0 DD  -81.0% DDimp +7.76pp vsCash   +5.1 P>cash 0.27 P>hold 0.76 asgn 0.59
+anilike110 K-30_365d_s50      d0 0.17 prem%  25.4 W   121.3 med    45.9 DD  -75.9% DDimp +12.89pp vsCash   +8.5 P>cash 0.27 P>hold 0.76 asgn 0.59
+anilike110 K-30_730d_s30      d0 0.12 prem%  34.6 W   117.9 med    47.5 DD  -76.2% DDimp +12.57pp vsCash   +0.0 P>cash 0.45 P>hold 0.82 asgn 0.71
+anilike110 K-30_730d_s50      d0 0.12 prem%  34.6 W   112.8 med    60.4 DD  -66.3% DDimp +22.45pp vsCash   +0.1 P>cash 0.45 P>hold 0.82 asgn 0.71
+anilike110 K-20_365d_s15      d0 0.19 prem%  30.7 W   124.2 med    32.4 DD  -85.1% DDimp +3.61pp vsCash   +2.4 P>cash 0.26 P>hold 0.77 asgn 0.64
+anilike110 K-10_365d_s30_mgmt d0 0.22 prem%  36.1 W   124.0 med    31.3 DD  -85.1% DDimp +3.61pp vsCash   +6.1 P>cash 0.23 P>hold 0.58 asgn 0.44
+anilike110 K-10_365d_s50_mgmt d0 0.22 prem%  36.1 W   122.9 med    36.5 DD  -82.9% DDimp +5.83pp vsCash  +10.1 P>cash 0.23 P>hold 0.58 asgn 0.44
+anilike110 K-20_365d_s30_mgmt d0 0.19 prem%  30.7 W   124.3 med    31.8 DD  -84.9% DDimp +3.88pp vsCash   +6.4 P>cash 0.23 P>hold 0.57 asgn 0.41
+anilike110 K-20_365d_s50_mgmt d0 0.19 prem%  30.7 W   123.5 med    37.8 DD  -82.5% DDimp +6.27pp vsCash  +10.7 P>cash 0.23 P>hold 0.57 asgn 0.41
+anilike110 K-30_365d_s30_mgmt d0 0.17 prem%  25.4 W   124.6 med    32.4 DD  -84.6% DDimp +4.10pp vsCash   +6.7 P>cash 0.24 P>hold 0.56 asgn 0.38
+anilike110 K-30_365d_s50_mgmt d0 0.17 prem%  25.4 W   123.9 med    38.9 DD  -82.1% DDimp +6.61pp vsCash  +11.2 P>cash 0.24 P>hold 0.56 asgn 0.38
+anilike110 Hold W {'mean_wealth': 125.59078937291416, 'median_wealth': 28.137938155413146, 'mean_dd': -0.8874672637553611} scen {'rally': 0.1888, 'flat_chop': 0.01475, 'grind_down': 0.0371, 'crash': 0.7021, 'crash_recovery': 0.05725}
+typical50_vrp100 K-10_45d_s30       d0 0.25 prem%   3.1 W   127.6 med    89.3 DD  -59.5% DDimp +0.58pp vsCash   +8.1 P>cash 0.45 P>hold 0.59 asgn 0.32
+typical50_vrp100 K-10_45d_s50       d0 0.25 prem%   3.1 W   127.4 med    89.4 DD  -59.2% DDimp +0.87pp vsCash  +13.6 P>cash 0.45 P>hold 0.59 asgn 0.32
+typical50_vrp100 K-10_180d_s30      d0 0.30 prem%   8.9 W   126.6 med    89.4 DD  -58.2% DDimp +1.94pp vsCash   +7.2 P>cash 0.45 P>hold 0.63 asgn 0.46
+typical50_vrp100 K-10_180d_s50      d0 0.30 prem%   8.9 W   125.8 med    89.5 DD  -57.1% DDimp +3.01pp vsCash  +11.9 P>cash 0.45 P>hold 0.63 asgn 0.46
+typical50_vrp100 K-10_365d_s30      d0 0.29 prem%  12.9 W   124.5 med    89.9 DD  -56.6% DDimp +3.56pp vsCash   +5.0 P>cash 0.44 P>hold 0.64 asgn 0.51
+typical50_vrp100 K-10_365d_s50      d0 0.29 prem%  12.9 W   122.3 med    90.2 DD  -54.5% DDimp +5.64pp vsCash   +8.4 P>cash 0.44 P>hold 0.64 asgn 0.51
+typical50_vrp100 K-10_730d_s30      d0 0.27 prem%  17.7 W   119.5 med    97.6 DD  -52.3% DDimp +7.82pp vsCash   +0.1 P>cash 0.60 P>hold 0.65 asgn 0.56
+typical50_vrp100 K-10_730d_s50      d0 0.27 prem%  17.7 W   114.0 med   103.1 DD  -46.3% DDimp +13.77pp vsCash   +0.2 P>cash 0.60 P>hold 0.65 asgn 0.56
+typical50_vrp100 K-20_45d_s30       d0 0.12 prem%   1.2 W   127.6 med    89.5 DD  -59.4% DDimp +0.75pp vsCash   +8.2 P>cash 0.45 P>hold 0.55 asgn 0.14
+typical50_vrp100 K-20_45d_s50       d0 0.12 prem%   1.2 W   127.5 med    89.3 DD  -59.0% DDimp +1.13pp vsCash  +13.7 P>cash 0.45 P>hold 0.55 asgn 0.14
+typical50_vrp100 K-20_180d_s30      d0 0.22 prem%   6.0 W   126.8 med    89.8 DD  -57.7% DDimp +2.43pp vsCash   +7.4 P>cash 0.45 P>hold 0.60 asgn 0.34
+typical50_vrp100 K-20_180d_s50      d0 0.22 prem%   6.0 W   126.2 med    89.9 DD  -56.3% DDimp +3.77pp vsCash  +12.4 P>cash 0.45 P>hold 0.60 asgn 0.34
+typical50_vrp100 K-20_365d_s30      d0 0.23 prem%   9.6 W   124.7 med    90.2 DD  -55.9% DDimp +4.23pp vsCash   +5.3 P>cash 0.45 P>hold 0.61 asgn 0.41
+typical50_vrp100 K-20_365d_s50      d0 0.23 prem%   9.6 W   122.6 med    90.8 DD  -53.4% DDimp +6.71pp vsCash   +8.8 P>cash 0.45 P>hold 0.61 asgn 0.41
+typical50_vrp100 K-20_730d_s30      d0 0.22 prem%  14.0 W   119.4 med    97.1 DD  -51.3% DDimp +8.81pp vsCash   +0.0 P>cash 0.64 P>hold 0.62 asgn 0.48
+typical50_vrp100 K-20_730d_s50      d0 0.22 prem%  14.0 W   113.9 med   102.1 DD  -44.6% DDimp +15.54pp vsCash   +0.0 P>cash 0.64 P>hold 0.62 asgn 0.48
+typical50_vrp100 K-30_45d_s30       d0 0.04 prem%   0.4 W   127.6 med    89.5 DD  -59.3% DDimp +0.81pp vsCash   +8.2 P>cash 0.45 P>hold 0.53 asgn 0.04
+typical50_vrp100 K-30_45d_s50       d0 0.04 prem%   0.4 W   127.5 med    89.4 DD  -58.9% DDimp +1.21pp vsCash  +13.7 P>cash 0.45 P>hold 0.53 asgn 0.04
+typical50_vrp100 K-30_180d_s30      d0 0.14 prem%   3.8 W   127.0 med    89.9 DD  -57.3% DDimp +2.81pp vsCash   +7.6 P>cash 0.46 P>hold 0.59 asgn 0.23
+typical50_vrp100 K-30_180d_s50      d0 0.14 prem%   3.8 W   126.5 med    90.1 DD  -55.8% DDimp +4.35pp vsCash  +12.6 P>cash 0.46 P>hold 0.59 asgn 0.23
+typical50_vrp100 K-30_365d_s30      d0 0.17 prem%   6.8 W   124.9 med    90.2 DD  -55.3% DDimp +4.83pp vsCash   +5.4 P>cash 0.46 P>hold 0.60 asgn 0.32
+typical50_vrp100 K-30_365d_s50      d0 0.17 prem%   6.8 W   122.9 med    91.2 DD  -52.5% DDimp +7.64pp vsCash   +9.1 P>cash 0.46 P>hold 0.60 asgn 0.32
+typical50_vrp100 K-30_730d_s30      d0 0.17 prem%  10.7 W   119.5 med    95.8 DD  -50.4% DDimp +9.75pp vsCash   +0.1 P>cash 0.69 P>hold 0.60 asgn 0.40
+typical50_vrp100 K-30_730d_s50      d0 0.17 prem%  10.7 W   114.0 med   100.1 DD  -42.9% DDimp +17.19pp vsCash   +0.1 P>cash 0.69 P>hold 0.60 asgn 0.40
+typical50_vrp100 K-20_365d_s15      d0 0.23 prem%   9.6 W   126.2 med    89.8 DD  -57.9% DDimp +2.18pp vsCash   +2.6 P>cash 0.45 P>hold 0.61 asgn 0.41
+typical50_vrp100 K-10_365d_s30_mgmt d0 0.29 prem%  12.9 W   126.8 med    88.7 DD  -58.9% DDimp +1.26pp vsCash   +7.3 P>cash 0.43 P>hold 0.42 asgn 0.30
+typical50_vrp100 K-10_365d_s50_mgmt d0 0.29 prem%  12.9 W   126.1 med    88.3 DD  -58.1% DDimp +1.98pp vsCash  +12.2 P>cash 0.43 P>hold 0.42 asgn 0.30
+typical50_vrp100 K-20_365d_s30_mgmt d0 0.23 prem%   9.6 W   127.0 med    88.7 DD  -58.6% DDimp +1.51pp vsCash   +7.6 P>cash 0.44 P>hold 0.41 asgn 0.23
+typical50_vrp100 K-20_365d_s50_mgmt d0 0.23 prem%   9.6 W   126.5 med    88.7 DD  -57.7% DDimp +2.38pp vsCash  +12.6 P>cash 0.44 P>hold 0.41 asgn 0.23
+typical50_vrp100 K-30_365d_s30_mgmt d0 0.17 prem%   6.8 W   127.2 med    89.0 DD  -58.4% DDimp +1.69pp vsCash   +7.8 P>cash 0.44 P>hold 0.40 asgn 0.16
+typical50_vrp100 K-30_365d_s50_mgmt d0 0.17 prem%   6.8 W   126.9 med    89.1 DD  -57.5% DDimp +2.66pp vsCash  +13.0 P>cash 0.44 P>hold 0.40 asgn 0.16
+typical50_vrp100 Hold W {'mean_wealth': 127.7759440124395, 'median_wealth': 89.31020344686294, 'mean_dd': -0.6011369318184981} scen {'rally': 0.32795, 'flat_chop': 0.1171, 'grind_down': 0.09155, 'crash': 0.3847, 'crash_recovery': 0.0787}
+typical50_bearheavy K-10_45d_s30       d0 0.27 prem%   3.9 W   116.3 med    81.7 DD  -60.6% DDimp +0.81pp vsCash   +5.1 P>cash 0.41 P>hold 0.62 asgn 0.33
+typical50_bearheavy K-10_45d_s50       d0 0.27 prem%   3.9 W   116.5 med    82.2 DD  -60.2% DDimp +1.24pp vsCash   +8.4 P>cash 0.41 P>hold 0.62 asgn 0.33
+typical50_bearheavy K-10_180d_s30      d0 0.31 prem%  10.6 W   116.1 med    82.7 DD  -58.9% DDimp +2.47pp vsCash   +4.9 P>cash 0.42 P>hold 0.68 asgn 0.49
+typical50_bearheavy K-10_180d_s50      d0 0.31 prem%  10.6 W   116.1 med    83.6 DD  -57.5% DDimp +3.90pp vsCash   +8.1 P>cash 0.42 P>hold 0.68 asgn 0.49
+typical50_bearheavy K-10_365d_s30      d0 0.29 prem%  15.3 W   114.7 med    83.7 DD  -57.2% DDimp +4.22pp vsCash   +3.5 P>cash 0.42 P>hold 0.68 asgn 0.53
+typical50_bearheavy K-10_365d_s50      d0 0.29 prem%  15.3 W   113.8 med    84.7 DD  -54.6% DDimp +6.78pp vsCash   +5.8 P>cash 0.42 P>hold 0.68 asgn 0.53
+typical50_bearheavy K-10_730d_s30      d0 0.26 prem%  20.9 W   111.2 med    90.7 DD  -53.1% DDimp +8.31pp vsCash   -0.1 P>cash 0.58 P>hold 0.69 asgn 0.57
+typical50_bearheavy K-10_730d_s50      d0 0.26 prem%  20.9 W   107.9 med    96.9 DD  -46.8% DDimp +14.56pp vsCash   -0.2 P>cash 0.58 P>hold 0.69 asgn 0.57
+typical50_bearheavy K-20_45d_s30       d0 0.14 prem%   1.8 W   116.4 med    81.9 DD  -60.4% DDimp +0.97pp vsCash   +5.1 P>cash 0.41 P>hold 0.58 asgn 0.15
+typical50_bearheavy K-20_45d_s50       d0 0.14 prem%   1.8 W   116.5 med    82.3 DD  -59.9% DDimp +1.48pp vsCash   +8.5 P>cash 0.41 P>hold 0.58 asgn 0.15
+typical50_bearheavy K-20_180d_s30      d0 0.23 prem%   7.5 W   116.4 med    83.1 DD  -58.4% DDimp +2.99pp vsCash   +5.2 P>cash 0.43 P>hold 0.65 asgn 0.37
+typical50_bearheavy K-20_180d_s50      d0 0.23 prem%   7.5 W   116.7 med    84.2 DD  -56.7% DDimp +4.71pp vsCash   +8.6 P>cash 0.43 P>hold 0.65 asgn 0.37
+typical50_bearheavy K-20_365d_s30      d0 0.23 prem%  11.7 W   115.0 med    84.0 DD  -56.5% DDimp +4.90pp vsCash   +3.8 P>cash 0.43 P>hold 0.66 asgn 0.44
+typical50_bearheavy K-20_365d_s50      d0 0.23 prem%  11.7 W   114.3 med    85.6 DD  -53.5% DDimp +7.87pp vsCash   +6.3 P>cash 0.43 P>hold 0.66 asgn 0.44
+typical50_bearheavy K-20_730d_s30      d0 0.22 prem%  16.9 W   111.4 med    92.1 DD  -52.2% DDimp +9.24pp vsCash   +0.1 P>cash 0.62 P>hold 0.67 asgn 0.50
+typical50_bearheavy K-20_730d_s50      d0 0.22 prem%  16.9 W   108.2 med    99.1 DD  -45.2% DDimp +16.19pp vsCash   +0.2 P>cash 0.62 P>hold 0.67 asgn 0.50
+typical50_bearheavy K-30_45d_s30       d0 0.06 prem%   0.6 W   116.3 med    81.8 DD  -60.4% DDimp +1.00pp vsCash   +5.0 P>cash 0.41 P>hold 0.56 asgn 0.04
+typical50_bearheavy K-30_45d_s50       d0 0.06 prem%   0.6 W   116.4 med    82.1 DD  -59.9% DDimp +1.52pp vsCash   +8.4 P>cash 0.41 P>hold 0.56 asgn 0.04
+typical50_bearheavy K-30_180d_s30      d0 0.16 prem%   5.0 W   116.6 med    83.3 DD  -58.0% DDimp +3.39pp vsCash   +5.4 P>cash 0.43 P>hold 0.63 asgn 0.25
+typical50_bearheavy K-30_180d_s50      d0 0.16 prem%   5.0 W   117.0 med    84.6 DD  -56.1% DDimp +5.32pp vsCash   +8.9 P>cash 0.43 P>hold 0.63 asgn 0.25
+typical50_bearheavy K-30_365d_s30      d0 0.18 prem%   8.6 W   115.3 med    84.3 DD  -55.9% DDimp +5.51pp vsCash   +4.0 P>cash 0.44 P>hold 0.64 asgn 0.35
+typical50_bearheavy K-30_365d_s50      d0 0.18 prem%   8.6 W   114.7 med    86.3 DD  -52.6% DDimp +8.82pp vsCash   +6.7 P>cash 0.44 P>hold 0.64 asgn 0.35
+typical50_bearheavy K-30_730d_s30      d0 0.17 prem%  13.2 W   111.6 med    91.0 DD  -51.2% DDimp +10.18pp vsCash   +0.4 P>cash 0.67 P>hold 0.66 asgn 0.43
+typical50_bearheavy K-30_730d_s50      d0 0.17 prem%  13.2 W   108.6 med    97.3 DD  -43.6% DDimp +17.83pp vsCash   +0.6 P>cash 0.67 P>hold 0.66 asgn 0.43
+typical50_bearheavy K-20_365d_s15      d0 0.23 prem%  11.7 W   115.6 med    82.8 DD  -58.9% DDimp +2.50pp vsCash   +1.9 P>cash 0.43 P>hold 0.66 asgn 0.44
+typical50_bearheavy K-10_365d_s30_mgmt d0 0.29 prem%  15.3 W   115.8 med    81.6 DD  -59.5% DDimp +1.89pp vsCash   +4.5 P>cash 0.40 P>hold 0.48 asgn 0.33
+typical50_bearheavy K-10_365d_s50_mgmt d0 0.29 prem%  15.3 W   115.6 med    81.8 DD  -58.4% DDimp +3.02pp vsCash   +7.6 P>cash 0.40 P>hold 0.48 asgn 0.33
+typical50_bearheavy K-20_365d_s30_mgmt d0 0.23 prem%  11.7 W   116.1 med    81.9 DD  -59.2% DDimp +2.18pp vsCash   +4.9 P>cash 0.41 P>hold 0.47 asgn 0.26
+typical50_bearheavy K-20_365d_s50_mgmt d0 0.23 prem%  11.7 W   116.1 med    82.4 DD  -57.9% DDimp +3.48pp vsCash   +8.1 P>cash 0.41 P>hold 0.47 asgn 0.26
+typical50_bearheavy K-30_365d_s30_mgmt d0 0.18 prem%   8.6 W   116.4 med    82.0 DD  -59.0% DDimp +2.37pp vsCash   +5.1 P>cash 0.41 P>hold 0.46 asgn 0.20
+typical50_bearheavy K-30_365d_s50_mgmt d0 0.18 prem%   8.6 W   116.5 med    82.6 DD  -57.6% DDimp +3.78pp vsCash   +8.5 P>cash 0.41 P>hold 0.46 asgn 0.20
+typical50_bearheavy Hold W {'mean_wealth': 116.11926022122888, 'median_wealth': 81.46050914711712, 'mean_dd': -0.6140191289840553} scen {'rally': 0.28745, 'flat_chop': 0.1111, 'grind_down': 0.09445, 'crash': 0.42715, 'crash_recovery': 0.07985}
+anilike110_vrp100 K-10_45d_s30       d0 0.32 prem%   9.9 W   125.1 med    29.2 DD  -87.6% DDimp +1.11pp vsCash   +7.2 P>cash 0.23 P>hold 0.67 asgn 0.48
+anilike110_vrp100 K-10_45d_s50       d0 0.32 prem%   9.9 W   124.8 med    30.6 DD  -87.1% DDimp +1.68pp vsCash  +12.0 P>cash 0.23 P>hold 0.67 asgn 0.48
+anilike110_vrp100 K-10_180d_s30      d0 0.29 prem%  22.5 W   123.7 med    31.6 DD  -85.2% DDimp +3.51pp vsCash   +5.8 P>cash 0.23 P>hold 0.73 asgn 0.60
+anilike110_vrp100 K-10_180d_s50      d0 0.29 prem%  22.5 W   122.4 med    35.2 DD  -83.1% DDimp +5.60pp vsCash   +9.6 P>cash 0.23 P>hold 0.73 asgn 0.60
+anilike110_vrp100 K-10_365d_s30      d0 0.24 prem%  31.4 W   121.0 med    35.3 DD  -82.8% DDimp +5.91pp vsCash   +3.1 P>cash 0.24 P>hold 0.77 asgn 0.67
+anilike110_vrp100 K-10_365d_s50      d0 0.24 prem%  31.4 W   118.0 med    40.7 DD  -79.0% DDimp +9.78pp vsCash   +5.2 P>cash 0.24 P>hold 0.77 asgn 0.67
+anilike110_vrp100 K-10_730d_s30      d0 0.18 prem%  41.4 W   115.7 med    43.5 DD  -78.4% DDimp +10.39pp vsCash   -2.2 P>cash 0.38 P>hold 0.83 asgn 0.76
+anilike110_vrp100 K-10_730d_s50      d0 0.18 prem%  41.4 W   109.1 med    53.8 DD  -70.2% DDimp +18.56pp vsCash   -3.6 P>cash 0.38 P>hold 0.83 asgn 0.76
+anilike110_vrp100 K-20_45d_s30       d0 0.23 prem%   6.4 W   125.3 med    29.6 DD  -87.3% DDimp +1.41pp vsCash   +7.4 P>cash 0.23 P>hold 0.64 asgn 0.36
+anilike110_vrp100 K-20_45d_s50       d0 0.23 prem%   6.4 W   125.1 med    31.6 DD  -86.6% DDimp +2.13pp vsCash  +12.4 P>cash 0.23 P>hold 0.64 asgn 0.36
+anilike110_vrp100 K-20_180d_s30      d0 0.24 prem%  18.1 W   124.1 med    32.4 DD  -84.7% DDimp +4.03pp vsCash   +6.2 P>cash 0.24 P>hold 0.72 asgn 0.54
+anilike110_vrp100 K-20_180d_s50      d0 0.24 prem%  18.1 W   123.0 med    36.8 DD  -82.3% DDimp +6.44pp vsCash  +10.3 P>cash 0.24 P>hold 0.72 asgn 0.54
+anilike110_vrp100 K-20_365d_s30      d0 0.21 prem%  26.4 W   121.5 med    36.0 DD  -82.2% DDimp +6.51pp vsCash   +3.6 P>cash 0.25 P>hold 0.76 asgn 0.64
+anilike110_vrp100 K-20_365d_s50      d0 0.21 prem%  26.4 W   118.7 med    42.3 DD  -78.0% DDimp +10.79pp vsCash   +5.9 P>cash 0.25 P>hold 0.76 asgn 0.64
+anilike110_vrp100 K-20_730d_s30      d0 0.16 prem%  35.7 W   116.2 med    44.8 DD  -77.6% DDimp +11.12pp vsCash   -1.7 P>cash 0.40 P>hold 0.82 asgn 0.74
+anilike110_vrp100 K-20_730d_s50      d0 0.16 prem%  35.7 W   109.9 med    55.9 DD  -68.9% DDimp +19.87pp vsCash   -2.9 P>cash 0.40 P>hold 0.82 asgn 0.74
+anilike110_vrp100 K-30_45d_s30       d0 0.15 prem%   3.8 W   125.4 med    29.8 DD  -87.1% DDimp +1.63pp vsCash   +7.5 P>cash 0.24 P>hold 0.61 asgn 0.25
+anilike110_vrp100 K-30_45d_s50       d0 0.15 prem%   3.8 W   125.3 med    32.4 DD  -86.3% DDimp +2.45pp vsCash  +12.6 P>cash 0.24 P>hold 0.61 asgn 0.25
+anilike110_vrp100 K-30_180d_s30      d0 0.19 prem%  14.1 W   124.4 med    32.8 DD  -84.2% DDimp +4.52pp vsCash   +6.5 P>cash 0.24 P>hold 0.71 asgn 0.48
+anilike110_vrp100 K-30_180d_s50      d0 0.19 prem%  14.1 W   123.6 med    38.1 DD  -81.5% DDimp +7.22pp vsCash  +10.8 P>cash 0.24 P>hold 0.71 asgn 0.48
+anilike110_vrp100 K-30_365d_s30      d0 0.18 prem%  21.5 W   121.8 med    36.8 DD  -81.6% DDimp +7.10pp vsCash   +3.9 P>cash 0.26 P>hold 0.76 asgn 0.59
+anilike110_vrp100 K-30_365d_s50      d0 0.18 prem%  21.5 W   119.3 med    43.9 DD  -77.0% DDimp +11.77pp vsCash   +6.6 P>cash 0.26 P>hold 0.76 asgn 0.59
+anilike110_vrp100 K-30_730d_s30      d0 0.14 prem%  30.1 W   116.6 med    46.1 DD  -76.9% DDimp +11.86pp vsCash   -1.3 P>cash 0.42 P>hold 0.81 asgn 0.71
+anilike110_vrp100 K-30_730d_s50      d0 0.14 prem%  30.1 W   110.6 med    58.1 DD  -67.5% DDimp +21.20pp vsCash   -2.2 P>cash 0.42 P>hold 0.81 asgn 0.71
+anilike110_vrp100 K-20_365d_s15      d0 0.21 prem%  26.4 W   123.5 med    31.8 DD  -85.5% DDimp +3.26pp vsCash   +1.8 P>cash 0.25 P>hold 0.76 asgn 0.64
+anilike110_vrp100 K-10_365d_s30_mgmt d0 0.24 prem%  31.4 W   123.4 med    30.1 DD  -86.0% DDimp +2.75pp vsCash   +5.5 P>cash 0.22 P>hold 0.55 asgn 0.43
+anilike110_vrp100 K-10_365d_s50_mgmt d0 0.24 prem%  31.4 W   121.9 med    34.1 DD  -84.3% DDimp +4.40pp vsCash   +9.2 P>cash 0.22 P>hold 0.55 asgn 0.43
+anilike110_vrp100 K-20_365d_s30_mgmt d0 0.21 prem%  26.4 W   123.8 med    30.6 DD  -85.7% DDimp +3.07pp vsCash   +5.9 P>cash 0.23 P>hold 0.54 asgn 0.40
+anilike110_vrp100 K-20_365d_s50_mgmt d0 0.21 prem%  26.4 W   122.6 med    35.5 DD  -83.8% DDimp +4.91pp vsCash   +9.8 P>cash 0.23 P>hold 0.54 asgn 0.40
+anilike110_vrp100 K-30_365d_s30_mgmt d0 0.18 prem%  21.5 W   124.2 med    31.1 DD  -85.4% DDimp +3.34pp vsCash   +6.3 P>cash 0.23 P>hold 0.53 asgn 0.36
+anilike110_vrp100 K-30_365d_s50_mgmt d0 0.18 prem%  21.5 W   123.2 med    36.9 DD  -83.4% DDimp +5.35pp vsCash  +10.4 P>cash 0.23 P>hold 0.53 asgn 0.36
+anilike110_vrp100 Hold W {'mean_wealth': 125.59078937291416, 'median_wealth': 28.137938155413146, 'mean_dd': -0.8874672637553611} scen {'rally': 0.1888, 'flat_chop': 0.01475, 'grind_down': 0.0371, 'crash': 0.7021, 'crash_recovery': 0.05725}
+K-10_45d_s30 fail {'typical50': {'b1_dd': False, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_45d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_180d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_180d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_365d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_365d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_730d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': True, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': False}, 'anilike110_vrp100': {'b4_signs': False}}
+K-10_730d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': True, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': False}, 'anilike110_vrp100': {'b4_signs': False}}
+K-20_45d_s30 fail {'typical50': {'b1_dd': False, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_45d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_180d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_180d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_365d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_365d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_730d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': True, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': False}}
+K-20_730d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': True, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': False}}
+K-30_45d_s30 fail {'typical50': {'b1_dd': False, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_45d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_180d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_180d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_365d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_365d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_730d_s30 fail {'typical50': {'b1_dd': True, 'b2_cash': True, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': False}}
+K-30_730d_s50 fail {'typical50': {'b1_dd': True, 'b2_cash': True, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': False}}
+K-20_365d_s15 fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': True}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_365d_s30_mgmt fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-10_365d_s50_mgmt fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_365d_s30_mgmt fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-20_365d_s50_mgmt fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_365d_s30_mgmt fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+K-30_365d_s50_mgmt fail {'typical50': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'anilike110': {'b1_dd': True, 'b2_cash': False, 'b3_median': False}, 'typical50_vrp100': {'b4_signs': True}, 'typical50_bearheavy': {'b4_signs': True}, 'anilike110_vrp100': {'b4_signs': True}}
+MC VERDICT FAIL all
