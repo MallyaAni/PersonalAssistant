@@ -231,7 +231,36 @@ export function aggregateWeekly(points: Bar[]): Bar[] {
 // Older bars are never touched; the repair recomputes on every serve,
 // so it cannot itself go stale.
 export function repairPeriodTail(bars: Bar[], points: Bar[], keyOf: (date: string) => string): Bar[] {
-  if (bars.length === 0 || points.length === 0) return bars;
+  if (points.length === 0) return bars;
+  // Fill any period the daily series covers but the period series
+  // lacks (2026-12-13: monthly grade markers sat in months with no
+  // monthly candle) by aggregating that period's real daily bars.
+  {
+    const have = new Set(bars.map((b) => keyOf(b.date)));
+    const byPeriod = new Map<string, Bar[]>();
+    for (const pt of points) {
+      if (pt.close == null) continue;
+      const k = keyOf(pt.date);
+      if (!have.has(k)) byPeriod.set(k, [...(byPeriod.get(k) ?? []), pt]);
+    }
+    if (byPeriod.size > 0) {
+      const filled = [...bars];
+      for (const [k, pts] of byPeriod) {
+        const highs = pts.map((b) => b.high).filter((v): v is number => v != null);
+        const lows = pts.map((b) => b.low).filter((v): v is number => v != null);
+        const vols = pts.map((b) => b.volume).filter((v): v is number => v != null);
+        filled.push({
+          date: k, open: pts[0]!.open,
+          high: highs.length ? Math.max(...highs) : null,
+          low: lows.length ? Math.min(...lows) : null,
+          close: pts[pts.length - 1]!.close,
+          volume: vols.length ? vols.reduce((a, b) => a + b, 0) : null,
+        });
+      }
+      bars = filled.sort((a, b) => (a.date < b.date ? -1 : 1));
+    }
+  }
+  if (bars.length === 0) return bars;
   const lastDaily = points[points.length - 1]!;
   if (lastDaily.close == null) return bars;
   const currentKey = keyOf(lastDaily.date);

@@ -772,17 +772,21 @@ function ZonesBandsLayer(rawProps: unknown) {
   // Labels: a band's sits at its top edge, a line's just above it;
   // nudged apart (min 11px) so two close zones stay readable.
   items.sort((a, b) => a.yTop - b.yTop);
-  let lastLabelY = -Infinity;
-  for (const it of items) {
-    it.labelY = Math.min(rect.bottom - 3, Math.max(rect.top + 10, it.isLine ? it.yTop - 4 : it.yTop + 12, lastLabelY + 11));
-    lastLabelY = it.labelY;
-  }
-  for (let i = items.length - 2; i >= 0; i--) {
-    items[i]!.labelY = Math.min(items[i]!.labelY, items[i + 1]!.labelY - 11);
-    items[i]!.labelY = Math.max(rect.top + 10, items[i]!.labelY);
-  }
+  const separate = () => {
+    let lastLabelY = -Infinity;
+    for (const it of items) {
+      it.labelY = Math.min(rect.bottom - 3, Math.max(rect.top + 10, it.labelY, lastLabelY + 14));
+      lastLabelY = it.labelY;
+    }
+    for (let i = items.length - 2; i >= 0; i--) {
+      items[i]!.labelY = Math.max(rect.top + 10, Math.min(items[i]!.labelY, items[i + 1]!.labelY - 14));
+    }
+  };
+  for (const it of items) it.labelY = it.isLine ? it.yTop - 4 : it.yTop + 12;
+  separate();
   const priceYs = (props.avoidPrices ?? []).filter((v): v is number => v != null && v >= dLo && v <= dHi).map((v) => yScale(v));
   for (const it of items) it.labelY = avoidPriceLabels(it.labelY, priceYs, rect.top, rect.bottom);
+  separate(); // price avoidance must not re-collide zone labels
   return (
     <g>
       {items.map((it, i) => (
@@ -2120,53 +2124,15 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
         enriched.push({ ts, date: ts, open: null, high: null, low: null, close: null, volume: null, ema9: null, ema21: null, vwap: null, range: [0, 0] as [number, number] });
       }
     }
-    let lo = Infinity;
-    let hi = -Infinity;
-    for (let i = start; i <= endReal && i < bars.length; i++) {
-      const b = enriched[i]!;
-      if (b.low != null) lo = Math.min(lo, b.low);
-      if (b.high != null) hi = Math.max(hi, b.high);
-    }
-    if (!Number.isFinite(lo) || !Number.isFinite(hi) || hi <= lo) return { domain: [0, 1] as [number, number], data: enriched };
-    if (zonesTrendlines) {
-      // Only the NEAREST daily zone on each side (plus a zone the
-      // close sits inside) joins the intraday domain: this chart's
-      // job is today's path against the nearest decision level, and
-      // framing all four drawn zones would crush the session's bars.
-      // All four bands still draw; the ones outside the domain are
-      // clipped by the layer.
-      const edges = decisionEdges(zonesTrendlines);
-      for (const z of [edges.below, edges.above, edges.inside]) {
-        if (z) {
-          lo = Math.min(lo, z.lo);
-          hi = Math.max(hi, z.hi);
-        }
-      }
-      // The daily trendline's values at the window's edge dates join
-      // the domain too, so the line stays in frame and scales with
-      // the window exactly as on the daily chart. Active lines only —
-      // broken lines no longer draw (2026-12-06 declutter).
-      const firstBar = bars[start];
-      const lastBar2 = bars[endReal];
-      if (firstBar && lastBar2) {
-        const firstD = etDateKey(firstBar.ts);
-        const lastD = etDateKey(lastBar2.ts);
-        for (const tl of [zonesTrendlines.trendlines.descending, zonesTrendlines.trendlines.ascending]) {
-          if (!tl || tl.broken) continue;
-          const v1 = trendlineValueAt(tl, firstD);
-          const v2 = trendlineValueAt(tl, lastD);
-          lo = Math.min(lo, v1, v2);
-          hi = Math.max(hi, v1, v2);
-        }
-      }
-    }
-    // The live price joins the frame so its line always draws.
-    if (live) {
-      lo = Math.min(lo, live.price);
-      hi = Math.max(hi, live.price);
-    }
-    const pad = (hi - lo) * 0.1;
-    return { domain: [Math.max(0, lo - pad), hi + pad] as [number, number], data: enriched };
+    // Domain from visible 15m candles + NEAR zones only (same rule
+    // as daily chartDomain): a distant support/resistance or the
+    // daily trendline's far value must not compress the session.
+    const visible = bars.slice(start, endReal + 1);
+    const bands = zonesTrendlines ? drawnZoneBands(zonesTrendlines, "1d") : [];
+    return {
+      domain: chartDomain({ bars: visible, bands, livePrice: live?.price ?? null }),
+      data: enriched,
+    };
   }, [bars, start, endReal, zonesTrendlines, futureCount, intervalMs, live]);
 
   // Effective price domain (manual axis scale over auto-fit) and the
@@ -2954,7 +2920,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     return { mins: 960 - minutes };
   })();
   return (
-    <div className="pb-40" style={{ paddingBottom: "calc(10rem + env(safe-area-inset-bottom))" }}>
+    <div style={{ paddingBottom: "calc(14rem + env(safe-area-inset-bottom))" }}>
       <BackToBoard onBack={onBack} />
       <div className="px-4 pt-2">
         <div className="mt-3 flex items-start justify-between gap-3">
@@ -3806,7 +3772,7 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
     label === "QQQ" ? "#93a1b0" : (ROTATION_COLORS[i % ROTATION_COLORS.length] ?? "var(--accent)");
   const summary = donut.slices.map((x) => `${x.label} ${rotationPctLabel(x.pct)}`).join(", ");
   return (
-    <section data-board-section="rotation" className="h-full w-fit max-w-full shrink-0 rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
+    <section data-board-section="rotation" className="flex h-full w-fit max-w-full shrink-0 flex-col rounded-2xl bg-[var(--surface)] p-4" aria-label={`Rotation — number 72 ${donut.regime}, ${summary}`}>
       <div className="flex items-baseline gap-2">
         <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Rotation · #72</div>
         {donut.asOf && <span className="mono text-xs font-semibold text-[var(--dim)]">{monDay(donut.asOf)}</span>}
@@ -3866,6 +3832,10 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
             );
           })}
         </div>
+      </div>
+      <div className="mono mt-auto pt-3 text-xs font-semibold text-[var(--dim)]">
+        {donut.regime} · {donut.basket}
+        {donut.asOf ? ` · as of ${monDay(donut.asOf)}` : ""}
       </div>
     </section>
   );
@@ -4602,11 +4572,11 @@ function DashboardBoard() {
         {dash && (
           <section data-board-section="catalysts" className="min-w-0 flex-1 rounded-2xl bg-[var(--surface)] p-4" aria-label="Catalysts timeline">
             <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Catalysts</h2>
-            <div className="mt-2 space-y-2">
-              {dash.catalystTimeline.map((c, i) => (
+            <div className="mt-2 grid gap-1.5 lg:grid-cols-2">
+              {dash.catalystTimeline.slice(0, 6).map((c, i) => (
                 <div
                   key={`${c.date}-${c.label}-${i}`}
-                  className="flex gap-3 rounded-xl px-3 py-2"
+                  className="flex gap-2 rounded-lg px-2.5 py-1.5"
                   style={{ background: c.kind === "earnings" ? "color-mix(in srgb, var(--accent) 13%, transparent)" : "var(--surface2)" }}
                 >
                   <div className="mono w-20 shrink-0 text-sm font-bold" style={{ color: c.kind === "earnings" ? AMBER : "var(--dim)" }}>
@@ -4624,7 +4594,7 @@ function DashboardBoard() {
               <>
                 <div className="mt-4 text-sm font-bold uppercase tracking-wide text-[var(--dim)]">News</div>
                 <div className="mt-2 space-y-2.5">
-                  {dash.catalysts.map((c, i) => (
+                  {dash.catalysts.slice(0, 3).map((c, i) => (
                     <div key={i} className="text-sm leading-snug">
                       <span className="mono text-[11px] font-semibold uppercase" style={{ color: AMBER }}>{c.topic}</span>
                       <br />

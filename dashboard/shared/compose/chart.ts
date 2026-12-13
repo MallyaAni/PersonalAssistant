@@ -1,12 +1,10 @@
 // Chart price-domain + axis ticks, shared by dashboard and desk.
 //
-// Daily default window is 3M (60 bars), but the y-domain is the
-// DECISION frame, not the full visible spike range: the most recent
-// 20 visible candles plus drawn zones that sit near that range.
-// A 3M window containing an old spike (SNDK $238 high, close $86)
-// otherwise crushes recent candles into the bottom of the axis.
-// Zones far from the recent range never drag the axis — they draw
-// clipped / edge-tagged. Weekly/monthly fit their whole window.
+// Y-domain fits ALL visible candles (2026-12-13 polish: anchoring on
+// the last 20 daily candles clipped Sep–Nov SNDK bars at $190–225
+// entirely off-chart — the left of the 3M window read as a data gap).
+// Zones join only when near the visible range (≤25% span expansion
+// per side); far zones never drag the axis — they draw clipped.
 export type ChartBand = { lo: number; hi: number };
 
 export function niceTickStep(span: number, intervals = 5): number {
@@ -47,10 +45,7 @@ export function chartDomain(args: {
   anchorLast?: number | null;
 }): [number, number] {
   const visible = args.bars.filter((b) => b.low != null || b.high != null);
-  const anchor =
-    args.anchorLast != null && visible.length > args.anchorLast
-      ? visible.slice(-args.anchorLast)
-      : visible;
+  const anchor = visible; // anchorLast retired: visible candles all fit
   let lo = Infinity;
   let hi = -Infinity;
   for (const b of anchor) {

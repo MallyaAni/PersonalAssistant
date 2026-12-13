@@ -602,8 +602,22 @@ if (desk?.grades) {
   }
 }
 
+// Daily-bar coverage (2026-12-13 polish): last-60-bar (3M) window per
+// ticker must be continuous — count + max calendar gap, parity-asserted.
+const barCoverage: Record<string, { bars60: number; maxGapDays: number; first: string | null; last: string | null }> = {};
+for (const t of ALL_TICKERS) {
+  const pts = (charts.get(t)?.points ?? []).slice(-60);
+  let maxGap = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const gap = Math.round((Date.parse(pts[i]!.date) - Date.parse(pts[i - 1]!.date)) / 86400000);
+    if (gap > maxGap) maxGap = gap;
+  }
+  barCoverage[t] = { bars60: pts.length, maxGapDays: maxGap, first: pts[0]?.date ?? null, last: pts[pts.length - 1]?.date ?? null };
+}
+
 const snapshot = {
   schemaVersion: 3,
+  barCoverage,
   generated_at: now.toISOString(),
   grades_as_of: gradesRaw["latest_close"] ?? null,
   grades_generated_at: gradesRaw["generated_at"] ?? null,

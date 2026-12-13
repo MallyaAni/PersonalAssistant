@@ -32,6 +32,7 @@ import {
   emaSeries,
   levelsForTicker,
   peerGroupFor,
+  repairPeriodTail,
   resolveMarkerBars,
   todayET,
   type Bar,
@@ -372,8 +373,18 @@ export const deskApi: DashboardApi = {
       fetchHistory(ticker, "1mo"),
     ]);
     const bars = toDetailBars(daily.bars, "1d").slice(-260);
-    const weeklyBars = toDetailBars(weekly.bars, "1wk");
-    const monthlyBars = toDetailBars(monthly.bars, "1mo");
+    // Fill period gaps from daily bars so every marker month has a
+    // candle (repairPeriodTail aggregates real daily OHLCV).
+    const dailyPoints: Bar[] = bars.map((b) => ({ date: b.date, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume }));
+    const mondayKey = (d: string) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+    const weeklyBars = toDetailBars(
+      repairPeriodTail(toDetailBars(weekly.bars, "1wk"), dailyPoints, mondayKey).map((b) => ({ ts: `${b.date}T12:00:00Z`, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume })),
+      "1wk",
+    );
+    const monthlyBars = toDetailBars(
+      repairPeriodTail(toDetailBars(monthly.bars, "1mo"), dailyPoints, (d) => `${d.slice(0, 7)}-01`).map((b) => ({ ts: `${b.date}T12:00:00Z`, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume })),
+      "1mo",
+    );
     const allSnaps = dash.snapshots.map((s) => applyLiveValuation(s as Snapshot)) as DashboardData["snapshots"];
     const snapshotRow = { ...(allSnaps.find((s) => s.ticker === ticker) ?? row), name: daily.name ?? row.name };
     const points: Bar[] = bars.map((b) => ({ date: b.date, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume }));

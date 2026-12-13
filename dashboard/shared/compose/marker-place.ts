@@ -39,6 +39,10 @@ export function resolveMarkerBars<M extends { date: string }>(
         monthBarDate = mb.date;
         break;
       }
+      // Marker month with no candle (series starts later / gap):
+      // align x to the nearest period bar at-or-before the marker
+      // month so the chip sits on a real candle, never floating.
+      if (mb.date.slice(0, 7) < m.date.slice(0, 7)) monthBarDate = mb.date;
     }
     return { ...m, barDate: dailyDates.has(m.date) ? m.date : null, weekBarDate, monthBarDate };
   });

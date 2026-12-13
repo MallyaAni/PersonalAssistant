@@ -399,6 +399,21 @@ chk(_got_pos == _exp_pos, f"positions {_got_pos} != holdings {_exp_pos}")
 chk(not ({"CRWV", "TSLL", "RKLB", "NXT"} & set(_got_pos)), "stale names in positions")
 chk("IRE {" in _app_src and "sh</span>" in _app_src, "IRE tag label missing")
 chk("futureCount" in _app_src, "chart future cap missing")
+# Bar coverage: 3M daily window continuous for all 56 (no data gap).
+_cov = snap.get("barCoverage") or {}
+chk(len(_cov) == 56, f"barCoverage tickers {len(_cov)} != 56")
+for _t, _c in _cov.items():
+    chk(_c.get("bars60", 0) >= 55, f"{_t} 3M bars {_c.get('bars60')} < 55")
+    chk(_c.get("maxGapDays", 99) <= 5, f"{_t} 3M max gap {_c.get('maxGapDays')}d > 5")
+print(f"barCoverage min60={min((c['bars60'] for c in _cov.values()), default=0)} "
+      f"maxGap={max((c['maxGapDays'] for c in _cov.values()), default=0)}d "
+      f"SNDK={_cov.get('SNDK')}")
+# Polish fixes present in shared UI.
+for _needle in ("catalystTimeline.slice(0, 6)", "lg:grid-cols-2",
+                "chartDomain({ bars: visible, bands",
+                "calc(14rem + env(safe-area-inset-bottom))",
+                "lastLabelY + 14"):
+    chk(_needle in _app_src, f"polish fix missing: {_needle}")
 print(f"phase2 donut={_got.get('regime')} {_got.get('slices')} bestbuys={_got.get('ranked')}")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
