@@ -337,7 +337,57 @@ for t in sorted(tickers):
                                         ranked=sel["ranked"])) + "\n")
         except Exception as e:
             recommendation = dict(error=f"selector failed: {e}")
+        # --- Guards (audit 2026-12-13, delta-analyst/audit-2026-12-13.md):
+        # warnings only, no rule change. Assignment/margin/tax/session/
+        # liquidity checks the selector does not model.
+        guards = []
+        try:
+            best = (recommendation or {}).get("best") or {}
+            m_sh = re.search(r"([\d,]+)\s*sh\b", (holdings.get("tickers") or {}).get(t) or "")
+            shares = int(m_sh.group(1).replace(",", "")) if m_sh else None
+            if best and shares:
+                contracts = max(1, round(best["sleeve"] * shares / 100))
+                strike = price * (1 + best["strike_dist"])
+                prem_sh = price * best["premium_mid_pct_spot"] / 100
+                obligation = strike * 100 * contracts
+                regt = max(0.20 * price - max(price - strike, 0) + prem_sh,
+                           0.10 * strike + prem_sh, 1.0) * 100 * contracts
+                guards.append(
+                    f"assignment obligation ~${obligation:,.0f} "
+                    f"({contracts} contracts x ${strike:,.2f} strike); "
+                    f"cash-secured need ~${obligation - prem_sh*100*contracts:,.0f} "
+                    f"after premium; Reg T margin est ~${regt:,.0f} at entry, "
+                    f"grows in a selloff (house req may exceed Reg T). "
+                    f"Stack check: add existing short-put obligations "
+                    f"(e.g. ASTS) before sizing; keep sale proceeds as "
+                    f"collateral or margin call risk returns.")
+                if best["expiry_days"] >= 180:
+                    guards.append(
+                        "LEAPS/far-dated: verify listed expiry+strike exist "
+                        "and spread/OI before trading; modeled mid is not a "
+                        "quote. Early assignment if deep ITM and extrinsic "
+                        "< interest on strike.")
+                if catalyst_days is not None and catalyst_days <= min(45, best["expiry_days"]):
+                    guards.append(
+                        f"earnings/catalyst in ~{catalyst_days}d inside the "
+                        f"option life: IV crush after the print is not in "
+                        f"the selector IV path; premium may be event-inflated.")
+            if session != "regular":
+                guards.append(
+                    f"fired in {session} session: options do not trade "
+                    f"outside 09:30-16:00 ET; re-verify price/structure "
+                    f"at the open before acting.")
+            guards.append(
+                "tax/account: conversion sells shares in taxable; if at a "
+                "loss, selling the put / rebuying shares / assignment "
+                "within 30 days may wash the loss (deferred into basis). "
+                "Sleeve % is of total shares incl. HSA/IRA lots that may "
+                "not permit short puts; size contracts off the taxable "
+                "lot actually sold.")
+        except Exception as e:
+            guards.append(f"guard computation failed: {e}")
         fires.append({
+            "guards": guards,
             "ticker": t, "price": price, "support_top": sup_top,
             "dist_pct": round(dist * 100, 1),
             "ret5_pct": round(ret5 * 100, 1),
