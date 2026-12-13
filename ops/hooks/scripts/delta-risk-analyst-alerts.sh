@@ -229,6 +229,41 @@ for t in sorted(tickers):
         return price / e_live - 1
     ext9 = ema_ext(closes, price, 9)
     ext21 = ema_ext(closes, price, 21)
+    # Combined-state score (Test #111 bar1 PASS: monotone terciles,
+    # spread +3.52pp vs best single +1.21pp, rho -0.47 hold DD;
+    # gating/differentiation FAIL, so visibility/urgency only,
+    # trigger unchanged). Live components are proxies where the
+    # historical test had richer data, labeled in the log:
+    # VWAP = price vs 5-session close mean (daily proxy; real
+    # intraday VWAP stretch is tracked by the VWAP alert system),
+    # vol = RV60 level (iv_pct unavailable live), ATR = mean
+    # absolute daily move 14d.
+    def ema_val(closes, price, n):
+        if not closes or len(closes) < n: return None
+        k = 2 / (n + 1); e = closes[0]
+        for c in closes[1:]: e = c * k + e * (1 - k)
+        return price * k + e * (1 - k)
+    def clip1(x): return max(-1.0, min(1.0, x))
+    combined_score, combined_comp = None, None
+    try:
+        e9v, e21v, e50v = (ema_val(closes, price, n) for n in (9, 21, 50))
+        stack = int(price > e9v) + int(e9v > e21v) + int(e21v > e50v)
+        atr_frac = (sum(abs(closes[i]/closes[i-1]-1) for i in range(len(closes)-14, len(closes))) / 14) if len(closes) > 20 else None
+        res_lo = [float(z["lo"]) for z in entry.get("resistance_zones", []) if float(z["lo"]) > price]
+        room_ev = (min(res_lo)/price - 1) if res_lo else None
+        rv = realized_vol(closes) if closes else None
+        if atr_frac and room_ev is not None and rv:
+            combined_comp = {
+                "c_vwap_proxy": round(clip1(((price/(sum(closes[-5:])/5)-1)/atr_frac)/1.5),3),
+                "c_ext": round(clip1((ext9/atr_frac)/2.0),3) if ext9 is not None else 0,
+                "c_trend": round(clip1((stack-1.5)/1.5),3),
+                "c_res": round(clip1((0.10-room_ev)/0.10),3),
+                "c_vol_proxy": round(clip1((rv-0.50)/0.50),3),
+                "stack": stack, "room_pct": round(room_ev*100,2)}
+            combined_score = round(sum(v for k,v in combined_comp.items()
+                                       if k.startswith("c_"))/5, 3)
+    except Exception:
+        combined_score, combined_comp = None, None
     trigger = dist >= 0.10 and ret5 is not None and ret5 >= 0.05
     prev = tracked.get(t) or {}
     in_episode = bool(prev.get("in_episode"))
@@ -239,6 +274,7 @@ for t in sorted(tickers):
           "ret5_pct": round(ret5 * 100, 2) if ret5 is not None else None,
           "ext9_pct": round(ext9 * 100, 2) if ext9 is not None else None,
           "ext21_pct": round(ext21 * 100, 2) if ext21 is not None else None,
+          "combined_score": combined_score, "combined_comp": combined_comp,
           "trigger": trigger, "fire": fire, "session": session,
           "zones_as_of": entry.get("as_of")}
     evals.append(ev)
@@ -274,7 +310,8 @@ for t in sorted(tickers):
                          rv60=round(vol, 4) if vol else None,
                          grade=grade, catalyst_days=catalyst_days,
                          ext9=round(ext9, 4) if ext9 is not None else None,
-                         ext21=round(ext21, 4) if ext21 is not None else None)
+                         ext21=round(ext21, 4) if ext21 is not None else None,
+                         combined_score=combined_score)
         recommendation = None
         try:
             proc = subprocess.run(
@@ -302,6 +339,7 @@ for t in sorted(tickers):
             "ret5_pct": round(ret5 * 100, 1),
             "ext9_pct": round(ext9 * 100, 1) if ext9 is not None else None,
             "ext21_pct": round(ext21 * 100, 1) if ext21 is not None else None,
+            "combined_score": combined_score,
             "state": sel_state, "grade_as_of": grade_as_of,
             "recommendation": recommendation,
             "premium_basis": "modeled mid (BS, IV=RV60xVRP+skew); "
@@ -337,6 +375,6 @@ if [[ "$NFIRES" = "0" ]]; then
 fi
 
 FIRST="$(echo "$RESULT" | jq -c '.fires[0]')"
-REASON="CONVERT candidate — $(echo "$FIRST" | jq -r '.ticker') \$$(echo "$FIRST" | jq -r '.price'), +$(echo "$FIRST" | jq -r '.dist_pct')% above support, +$(echo "$FIRST" | jq -r '.ext9_pct')% vs 9EMA"
+REASON="CONVERT candidate — $(echo "$FIRST" | jq -r '.ticker') \$$(echo "$FIRST" | jq -r '.price'), +$(echo "$FIRST" | jq -r '.dist_pct')% above support, +$(echo "$FIRST" | jq -r '.ext9_pct')% vs 9EMA, combined score $(echo "$FIRST" | jq -r '.combined_score')"
 PAYLOAD="$(echo "$RESULT" | jq -c '{fires: .fires, evals: .evals}')"
 wake "$REASON" "$PAYLOAD"
