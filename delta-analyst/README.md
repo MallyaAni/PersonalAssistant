@@ -1,0 +1,51 @@
+# Delta risk analyst — alert-only integration
+
+Ani's design: at a strength trigger, choose structure by risk vs
+opportunity cost **at that moment**. No fixed template, no standing
+rule, no auto anything. Execution is Ani's.
+
+## Trigger (tested #107/#109 strength state)
+Held names only (holdings-driven from `current-holdings.json`;
+IRE/ASTS/AVAV/QQQ excluded with reasons in the hook script):
+price >= 10% above operative support zone top (fresh from
+`zones_trendlines.json`, `support_zones + inside_zone` judged at
+last close) AND ret5 >= +5%. Fires once per episode.
+
+## Selector (`selector.py`)
+Candidate grid, full term structure — weekly is a real candidate,
+not excluded by assumption:
+- Expiries: 7d, 14d, 30d, 45d, 90d, 180d, 1yr, 2yr, 3yr
+- Strikes: -10%, -20%, -30%, -40% (delta is an output)
+- Sleeves: 30%, 50%
+
+Engine: Test #109 Monte Carlo conditioned on current state —
+distance to support, room to resistance, vol regime (path vol =
+RV60, entry IV = VRP x vol + maturity-flattened skew, so weekly
+premium is genuinely rich at extreme IV), grade (drift mix),
+catalyst proximity (jump risk concentrated at the event, where a
+weekly pays). Structures roll/re-decide at expiry while the
+trigger persists, so term structures compare as strategies.
+
+Score per candidate vs holding all shares:
+`DDimp60_pp + 0.5*DDimp_full_pp + 0.4*medianΔ + 0.2*meanΔ
+ + 0.2*rallyΔ (opportunity cost) - assignment_rate`
+Gamma/delta/assignment reported per candidate. Alert carries
+best + runner-up in 2 lines; full ranked table logged to
+`hidden_files/delta-risk-analyst-tables.jsonl`, every evaluation
+to `hidden_files/delta-risk-analyst-log.jsonl`.
+
+Premium at modeled mid, no haircut (Ani fills at mid). Modeled
+because no real chain quote source exists here (Yahoo options
+401, cached chains cap 65 DTE) — labeled modeled in the alert.
+
+## Validation (`validate_selector.py`)
+Selector pick vs fixed template (-20%, 365d, 50% sleeve) vs Hold
+on the 59 historical #107/#109 trigger episodes, realized on
+actual forward paths, 252 sessions. Results:
+`validation-results.json`.
+
+## Live wiring
+Hook `delta-risk-analyst-alerts` (60s poll, Mon-Fri 04:00-20:00
+ET, fetch throttles mirror risk-transfer hook). Script:
+`~/hooks/scripts/delta-risk-analyst-alerts.sh`, mirrored at
+`ops/hooks/scripts/` + definition `ops/hooks/`.
