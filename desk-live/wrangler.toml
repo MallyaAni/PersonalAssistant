@@ -17,4 +17,4 @@ routes = [
 # id filled by scripts/deploy-desk-live.py on first deploy.
 [[kv_namespaces]]
 binding = "SNAPSHOT_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "5c9eacff62f74b73ba70eaf1a074b8d5"
