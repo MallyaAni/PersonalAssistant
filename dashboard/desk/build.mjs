@@ -2,7 +2,7 @@
 // into ../../site with hashed assets, preserving snapshot.json.
 // Run from dashboard/: bun desk/build.mjs
 import { createHash } from "node:crypto";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import tailwindPlugin from "bun-plugin-tailwind";
 
@@ -66,3 +66,18 @@ const manifest = {
 };
 await writeFile(join("../site", "bundle-manifest.json"), JSON.stringify(manifest, null, 1));
 console.log(`desk bundle outputs=${manifest.outputs.join(",")} shared=${manifest.sharedSourceHash.slice(0, 12)}`);
+
+// Embed the bundle into the desk-live worker: canonical entry
+// deep-matter.com/#desk mounts this exact bundle in place, served gated
+// from /desk/assets/* (Ani, Dec 12 2026). Generated, gitignored.
+const assetNames = await readdir("../site/assets");
+const jsName = assetNames.find((n) => n.endsWith(".js"));
+const cssName = assetNames.find((n) => n.endsWith(".css"));
+const appJs = await readFile(join("../site/assets", jsName), "utf8");
+const appCss = await readFile(join("../site/assets", cssName), "utf8");
+await writeFile(
+  "../desk-live/bundle.generated.js",
+  `export const APP_JS = ${JSON.stringify(appJs)};\n` +
+    `export const APP_CSS = ${JSON.stringify(appCss)};\n`,
+);
+console.log(`worker bundle embedded js=${appJs.length} css=${appCss.length}`);

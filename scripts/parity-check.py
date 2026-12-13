@@ -148,6 +148,11 @@ for bad in ("shares", "contracts", "current-holdings", "position"):
         f"worker must be tickers-only, found {bad!r}")
 chk("workers_dev = false" in wrangler, "workers.dev bypass not disabled")
 chk("desk.deep-matter.com/api/*" in wrangler, "worker route missing")
+chk("deep-matter.com/desk*" in wrangler, "apex /desk route missing")
+chk('"deep-matter.com/"' in wrangler, "apex root route missing (#desk bootstrap)")
+chk("/desk/auth-check" in worker, "worker missing #desk bootstrap")
+chk("deep-matter.com/#desk" in worker, "worker missing canonical #desk redirect")
+chk("SNAPSHOT_KV" in wrangler, "snapshot KV binding missing")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
 print(f"PARITY PASS rows={len(rows)} holdings={len(desk_hold)} catalysts={len(exp_cats)} "

@@ -79,12 +79,19 @@ interface WorkerBar {
   volume: number | null;
 }
 
+// Canonical entry is deep-matter.com/#desk: data lives gated under
+// /desk/* on the same origin. On the internal desk subdomain, relative
+// snapshot + /api/* (legacy internal route) still work.
+const BASE =
+  location.hash.startsWith("#desk") || location.pathname.startsWith("/desk")
+    ? "/desk"
+    : "";
 let snapshotCache: DeskSnapshot | null = null;
 let dashboardCache: DashboardData | null = null;
 
 async function loadSnapshot(force = false): Promise<DeskSnapshot> {
   if (snapshotCache && !force) return snapshotCache;
-  const res = await fetch("./snapshot.json", { cache: "no-store" });
+  const res = await fetch(BASE ? `${BASE}/snapshot.json` : "./snapshot.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`snapshot ${res.status}`);
   const snap = (await res.json()) as DeskSnapshot;
   if (snap.schemaVersion !== 2 || !snap.dashboard) throw new Error("snapshot schema mismatch");
@@ -161,7 +168,7 @@ async function refreshLivePrices(): Promise<{ updated: number; failed: string[];
   const snap = await loadSnapshot();
   const dash = dashboardCache ?? structuredClone(snap.dashboard);
   const tickers = [...new Set([...dash.snapshots.map((s) => s.ticker), ...snap.composeInputs.heldTickers])];
-  const res = await fetch(`/api/live?tickers=${tickers.join(",")}`, { cache: "no-store" });
+  const res = await fetch(`${BASE}/api/live?tickers=${tickers.join(",")}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`live ${res.status}`);
   const body = (await res.json()) as { generated_at: string; quotes: Record<string, LiveQuote | null> };
   const failed: string[] = [];
@@ -236,7 +243,7 @@ function toDetailBars(bars: WorkerBar[], interval: "1d" | "1wk" | "1mo"): Detail
 }
 
 async function fetchHistory(ticker: string, interval: "1d" | "1wk" | "1mo") {
-  const res = await fetch(`/api/history?ticker=${ticker}&interval=${interval}`, { cache: "no-store" });
+  const res = await fetch(`${BASE}/api/history?ticker=${ticker}&interval=${interval}`, { cache: "no-store" });
   if (!res.ok) return { name: null as string | null, bars: [] as WorkerBar[] };
   return (await res.json()) as { name: string | null; bars: WorkerBar[] };
 }
@@ -401,7 +408,7 @@ export const deskApi: DashboardApi = {
   },
 
   async getIntraday({ ticker }): Promise<IntradayData> {
-    const res = await fetch(`/api/intraday?ticker=${ticker}`, { cache: "no-store" });
+    const res = await fetch(`${BASE}/api/intraday?ticker=${ticker}`, { cache: "no-store" });
     if (!res.ok) return { available: false, interval: null, note: null, bars: [] };
     const body = (await res.json()) as { bars15: WorkerBar[]; bars1: WorkerBar[] };
     const bars15 = body.bars15.filter((b) => b.close != null);
@@ -458,7 +465,7 @@ export const deskApi: DashboardApi = {
   },
 
   async getLiveSession({ ticker }): Promise<LiveSessionData> {
-    const res = await fetch(`/api/live-session?ticker=${ticker}`, { cache: "no-store" });
+    const res = await fetch(`${BASE}/api/live-session?ticker=${ticker}`, { cache: "no-store" });
     if (!res.ok) return { available: false, price: null, vwap: null, bar: null, asOf: null };
     const body = (await res.json()) as { bars: WorkerBar[] };
     const today = todayET();

@@ -8,6 +8,7 @@
 // Source: Yahoo chart API server-side (same source the stock system uses),
 // 15s edge cache. Grades/zones/decisions are NOT computed here — they come
 // from the close snapshot (parity rule); this layer is labelled LIVE prices.
+import { APP_CSS, APP_JS } from "./bundle.generated.js";
 const CACHE_TTL_S = 15;
 const HISTORY_TTL_S = 300;
 const MAX_TICKERS = 80;
@@ -125,13 +126,97 @@ async function cachedJson(request, cache, ttl, produce, ctx) {
   return res;
 }
 
+// Canonical entry (Ani, Dec 12 2026): ONLY https://deep-matter.com/#desk.
+// Root site is the older SPA whose own #desk hash view is NOT the stock
+// dashboard. Hashes never reach the server, so the worker injects this
+// bootstrap first in <head> of the root HTML: at #desk it mounts the exact
+// shared-UI dashboard in place (URL stays deep-matter.com/#desk), loading
+// gated assets/snapshot/live API from /desk/* (Cloudflare Access Ani-only).
+// Unauthenticated: bounce through Access login at /desk, which returns to
+// /#desk. Other root views untouched. /desk and the desk subdomain are
+// internal only and silently resolve back to /#desk.
+export const DESK_HASH_SCRIPT = `<script>(function(){
+function isDesk(){var h=location.hash;return h==='#desk'||h.indexOf('#desk/')===0||h.indexOf('#desk?')===0;}
+function mount(){
+  document.documentElement.innerHTML='<head><meta charset="utf-8">'+
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">'+
+  '<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">'+
+  '<title>Stock Dashboard</title><link rel="stylesheet" href="/desk/assets/app.css"></head>'+
+  '<body><div data-desk-root=""></div>'+
+  '<script type="module" src="/desk/assets/app.js"><\/script></body>';
+}
+function go(){
+  if(!isDesk()||document.querySelector('[data-desk-root]'))return;
+  var st=document.createElement('style');st.textContent='body{visibility:hidden}';
+  (document.head||document.documentElement).appendChild(st);
+  fetch('/desk/auth-check',{redirect:'manual',cache:'no-store'}).then(function(r){
+    if(r.status===200)mount();else location.replace('/desk');
+  }).catch(function(){location.replace('/desk');});
+}
+go();addEventListener('hashchange',function(){if(isDesk())location.reload();});
+})();</script>`;
+
+export function injectDeskRedirect(html) {
+  if (html.includes("/desk/auth-check")) return html;
+  if (html.includes("<head>")) return html.replace("<head>", "<head>" + DESK_HASH_SCRIPT);
+  return DESK_HASH_SCRIPT + html;
+}
+
+async function handleRoot(request, deps) {
+  const originFetch = deps.originFetch || fetch;
+  const res = await originFetch(request);
+  const type = res.headers.get("content-type") || "";
+  if (!type.includes("text/html")) return res;
+  const headers = new Headers(res.headers);
+  headers.delete("content-length");
+  headers.delete("etag");
+  headers.set("cache-control", "no-store");
+  return new Response(injectDeskRedirect(await res.text()),
+    { status: res.status, headers });
+}
+
+// Gated /desk/* on apex (Access app covers deep-matter.com/desk*):
+// auth-check, embedded dashboard bundle, KV snapshot, live API.
+async function handleDeskPath(request, url, deps) {
+  if (url.pathname === "/desk" || url.pathname === "/desk/")
+    return Response.redirect("https://deep-matter.com/#desk", 302);
+  if (url.pathname === "/desk/auth-check")
+    return json({ ok: true }, 200, { "cache-control": "no-store" });
+  if (url.pathname === "/desk/assets/app.js")
+    return new Response(APP_JS, { headers: {
+      "content-type": "text/javascript; charset=utf-8",
+      "cache-control": "private, no-store" } });
+  if (url.pathname === "/desk/assets/app.css")
+    return new Response(APP_CSS, { headers: {
+      "content-type": "text/css; charset=utf-8",
+      "cache-control": "private, no-store" } });
+  if (url.pathname === "/desk/snapshot.json") {
+    const kv = deps.env?.SNAPSHOT_KV;
+    const snap = kv ? await kv.get("snapshot.json") : null;
+    if (!snap) return json({ error: "snapshot not published" }, 503);
+    return new Response(snap, { headers: {
+      "content-type": "application/json", "cache-control": "private, no-store" } });
+  }
+  if (url.pathname.startsWith("/desk/api/")) {
+    const inner = new URL(request.url);
+    inner.pathname = url.pathname.slice("/desk".length);
+    return handleLive(new Request(inner, request), deps);
+  }
+  return json({ error: "not found" }, 404);
+}
+
 export async function handleLive(request, deps = {}) {
   const fetchFn = deps.fetchFn || fetch;
   const cache = deps.cache !== undefined ? deps.cache
     : (typeof caches !== "undefined" ? caches.default : null);
   const url = new URL(request.url);
-  if (url.pathname === "/desk" || url.pathname.startsWith("/desk/"))
-    return Response.redirect("https://desk.deep-matter.com/", 302);
+  if (url.hostname === "deep-matter.com" && url.pathname === "/")
+    return handleRoot(request, deps);
+  if (url.hostname === "deep-matter.com" &&
+      (url.pathname === "/desk" || url.pathname.startsWith("/desk/")))
+    return handleDeskPath(request, url, deps);
+  if (url.hostname === "desk.deep-matter.com" && url.pathname === "/")
+    return Response.redirect("https://deep-matter.com/#desk", 302);
   if (request.method !== "GET") return json({ error: "GET only" }, 405);
   if (url.pathname === "/api/history" || url.pathname === "/api/intraday" || url.pathname === "/api/live-session") {
     const ticker = parseTicker(url.searchParams.get("ticker"));
@@ -200,5 +285,5 @@ function json(obj, status = 200, extra = {}) {
 }
 
 export default {
-  fetch(request, env, ctx) { return handleLive(request, { ctx }); },
+  fetch(request, env, ctx) { return handleLive(request, { ctx, env }); },
 };

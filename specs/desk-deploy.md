@@ -72,3 +72,19 @@ level editing (read-only) — sections render only when data exists,
 never fabricated. Parity checker verifies dashboard payload fields,
 bundle freshness hash vs shared source, shared-source wiring, and
 worker endpoints; mismatch blocks publish.
+
+## Canonical entry: deep-matter.com/#desk ONLY (Ani, Dec 12 2026 23:33 ET)
+Ani uses only https://deep-matter.com/#desk. The root site is the older SPA
+whose #desk hash view was a different desk — that was the bug. Now the
+desk-live worker also routes deep-matter.com/ and injects a bootstrap into
+the root HTML: at #desk it mounts the exact shared dashboard in place (URL
+stays deep-matter.com/#desk), loading gated bundle/snapshot/live API from
+deep-matter.com/desk/* (Access Ani-only app on /desk*). Unauthenticated
+bounces through Access login at /desk and returns to /#desk. Snapshot is
+served from Workers KV (binding SNAPSHOT_KV, namespace desk-snapshot,
+published by deploy-desk-live.py / publish cron), never public. /desk and
+desk.deep-matter.com/ are internal only, silently redirecting to /#desk.
+Deploy: build + parity, then deploy-desk-live.py (creates/binds KV, deploys
+worker routes apex /, /desk*, desk /api/*, puts snapshot, verifies root
+bootstrap + gated 302s). Browser-verify deep-matter.com/#desk -> login ->
+identical dashboard sections vs Stock Dashboard space.

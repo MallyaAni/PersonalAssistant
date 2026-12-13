@@ -8,5 +8,13 @@ workers_dev = false
 
 routes = [
   { pattern = "desk.deep-matter.com/api/*", zone_name = "deep-matter.com" },
+  { pattern = "desk.deep-matter.com/", zone_name = "deep-matter.com" },
   { pattern = "deep-matter.com/desk*", zone_name = "deep-matter.com" },
+  { pattern = "deep-matter.com/", zone_name = "deep-matter.com" },
 ]
+
+# Snapshot (holdings) served only gated at /desk/snapshot.json.
+# id filled by scripts/deploy-desk-live.py on first deploy.
+[[kv_namespaces]]
+binding = "SNAPSHOT_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

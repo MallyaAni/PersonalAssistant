@@ -88,3 +88,28 @@ assert.equal((await handleLive(new Request("https://desk.deep-matter.com/api/his
 console.log("history/intraday ok");
 
 console.log("ALL desk-live worker tests PASS");
+
+// Canonical #desk entry (Ani Dec 12 2026): root bootstrap, gated bundle/
+// snapshot, internal paths resolve back to /#desk.
+import { injectDeskRedirect } from "./worker.js";
+const rootHtml = injectDeskRedirect("<html><head><title>x</title></head><body>old</body></html>");
+assert.ok(rootHtml.includes("/desk/auth-check") && rootHtml.includes("data-desk-root"));
+assert.equal(injectDeskRedirect(rootHtml), rootHtml, "inject idempotent");
+const originFetch = async () => new Response("<html><head></head><body>old spa</body></html>",
+  { headers: { "content-type": "text/html" } });
+res = await handleLive(new Request("https://deep-matter.com/"), { originFetch, cache: null });
+assert.ok((await res.text()).includes("/desk/assets/app.js"));
+res = await handleLive(new Request("https://deep-matter.com/desk"), { cache: null });
+assert.equal(res.headers.get("location"), "https://deep-matter.com/#desk");
+res = await handleLive(new Request("https://desk.deep-matter.com/"), { cache: null });
+assert.equal(res.headers.get("location"), "https://deep-matter.com/#desk");
+res = await handleLive(new Request("https://deep-matter.com/desk/auth-check"), { cache: null });
+assert.equal(res.status, 200);
+res = await handleLive(new Request("https://deep-matter.com/desk/assets/app.js"), { cache: null });
+assert.equal(res.status, 200); assert.ok((await res.text()).length > 100000);
+const env = { SNAPSHOT_KV: { get: async (k) => k === "snapshot.json" ? '{"ok":1}' : null } };
+res = await handleLive(new Request("https://deep-matter.com/desk/snapshot.json"), { cache: null, env });
+assert.equal(await res.text(), '{"ok":1}');
+res = await handleLive(new Request("https://deep-matter.com/desk/snapshot.json"), { cache: null, env: {} });
+assert.equal(res.status, 503);
+console.log("canonical #desk entry ok");
