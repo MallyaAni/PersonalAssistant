@@ -113,3 +113,6 @@ assert.equal(await res.text(), '{"ok":1}');
 res = await handleLive(new Request("https://deep-matter.com/desk/snapshot.json"), { cache: null, env: {} });
 assert.equal(res.status, 503);
 console.log("canonical #desk entry ok");
+
+// premature </script> inside bootstrap string breaks injection (Dec 12 bug)
+{ const { DESK_HASH_SCRIPT } = await import('./worker.js'); const n=(DESK_HASH_SCRIPT.match(/<[/]script>/g)||[]).length; if(n!==1) throw new Error('premature script close: '+n); console.log('bootstrap escape ok'); }

@@ -142,8 +142,8 @@ function mount(){
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">'+
   '<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">'+
   '<title>Stock Dashboard</title><link rel="stylesheet" href="/desk/assets/app.css"></head>'+
-  '<body><div data-desk-root=""></div>'+
-  '<script type="module" src="/desk/assets/app.js"><\/script></body>';
+  '<body><div data-desk-root=""></div></body>';
+  var s=document.createElement('script');s.type='module';s.src='/desk/assets/app.js';document.body.appendChild(s);
 }
 function go(){
   if(!isDesk()||document.querySelector('[data-desk-root]'))return;
