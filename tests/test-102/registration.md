@@ -427,3 +427,41 @@ Hybrid seed replaces it, registered before any full-run results:
   use available points only; count reported in gate re-run. Feasibility gate
   (>=100 events, >=15 names) re-run on events with exec chain + >=20 seed pts
   + 60-session forward window in price data.
+
+## Outcome 2026-12-12 (full run, A1-A13)
+Pull: range requests (one per name-quarter) — 8,137 planned seed/exec chain
+sessions, 229 requests phase 1 (0 failures) + 956 picked contracts phase 2.
+Split adjustment: price files split-adjusted vs unadjusted strikes
+(ANET/KLAC/LRCX/NVDA/AVGO pre-split); parity-implied spot + scaled contracts.
+Gate PASS: 117 events / 26 names (12 excluded: 60-session forward window
+beyond price data). Mean 60-session return / maxDD / Calmar:
+A cash +14.12% / -15.60% / 0.90; Hold +16.62% / -17.96% / 0.93;
+B covered calls +10.83% / -14.42% / 0.75 (called 48/117);
+C sell+puts +14.84% / -16.59% / 0.89 (assigned 24);
+D analyst +15.30% / -16.97% / 0.90 (choices A89/B13/C15, 385 switches).
+D-A +1.18pp, NW t 2.24, bootstrap CI [+0.42,+2.10]pp; sub-periods
++1.77/+1.05/+0.73pp; without-top +0.98pp; robustness sign holds
+(IV40/60, delta25/35, DTE bands, zero-vol all positive).
+Bars: 1 FAIL (Calmar 0.90 not > A 0.90), 2 PASS, 3 FAIL (maxDD 1.37pp
+worse than A, limit 1pp), 4 PASS, 5 PASS, 6 PASS.
+**VERDICT: FAIL** as registered. D beats cash on return with significance
+but gives back drawdown protection — the exact failure the bar guards.
+Ablations ~identical to D (VIX/Greeks/zone/volscale/skew non-binding:
+crash regime 1 event, D mostly chose A then dynamic restore/recut churn
+385 switches drove the spread, not instrument selection). C alone
++0.73pp NWt 3.15. No live rule change; trim stays sell-to-cash/risk-transfer.
+A6: greeks pass; 0 crossed quotes exec chains; 5/5 fill hand-checks exact;
+Arm A reconciliation 0/117 mismatches; premium ledger diff 0; BS marks
+B28/C24/D0; iv_pct null 4 (seed min 0 ETN 2023-06-02, median 98);
+earnings-in-life 47; key env-only, grep 0 hits in files.
+
+## Follow-up outcome 2026-12-12 evening (Ani directed; EXPLORATORY, post-hoc)
+Decomposition in test-102/followup_report.md. D's DD breach ~83% churn
+(D-no-restore DD diff -0.22pp vs D -1.37pp) but churn also carried the
+edge (+0.17pp t0.73 without it). Static C genuinely trades DD for premium
+in deep/late falls (-0.99pp DD, worst-10 = 67%). C zone-gated exploratory:
++0.26pp t3.13, DD -0.13pp, Calmar 0.914 — candidate for fresh
+pre-registration only. B-gated exploratory improves B (+2.97pp hold /
++1.66pp cash variant) but beats neither A nor Hold; B losses concentrated
+in called-away/upside events (-10.26pp) yet PIT upside cap not reliably
+observable. VERDICT unchanged: FAIL, no live adoption.

@@ -1,3 +1,4 @@
-# Test #102 full run progress
-Phase1 range pull: 7506 session chains saved, 229 requests, 0 failed (A13 hybrid seed, 8137 sessions planned)
-Updated 2026-12-13T00:46:07.246991
+# Test #102 full run — COMPLETE 2026-12-12
+Gate PASS 117 events/26 names. VERDICT FAIL (bars 1 Calmar, 3 maxDD).
+D +15.30%/-16.97% vs A +14.12%/-15.60%; D-A +1.18pp NWt 2.24.
+Results: full_summary.json, full_results_raw.json. No live rule change.

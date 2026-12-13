@@ -38,6 +38,7 @@ def quote_on(sym, exp, strike, right, date, max_age=7):
 P.quote_on = quote_on  # marks + buybacks from contract hists
 
 def pick(ch, spot, date, right, zero_vol=False, td=0.30, band=(21, 45), greeks_on=True, zone=None):
+    _raw = ch
     ch = ch.copy(); ch["dte"] = [(e - date).days for e in ch["exp"]]
     ch = ch[(ch.right == right) & (ch.dte >= band[0]) & (ch.dte <= band[1]) & (ch.bid > 0)]
     if not zero_vol: ch = ch[ch.volume > 0]
@@ -46,12 +47,16 @@ def pick(ch, spot, date, right, zero_vol=False, td=0.30, band=(21, 45), greeks_o
     if ch.empty: return None
     target_dte = { (21,45):35, (7,14):10, (45,60):52 }[band]
     exp = min(ch.exp.unique(), key=lambda e: (abs((e - date).days - target_dte), -(e - date).days))
+    isp = implied_spot(_raw, date, exp)
+    f = round(isp / spot) if isp and isp / spot > 1.4 else 1  # split factor
+    spot_u = isp if f > 1 else spot
+    if zone is not None: zone = zone * f
     best = None
     for row in ch[ch.exp == exp].itertuples():
         T = max((exp - date).days, 1) / 365
-        q = iv_from_quote(row.bid, row.ask, spot, row.strike, T, P.R, right)
+        q = iv_from_quote(row.bid, row.ask, spot_u, row.strike, T, P.R, right)
         if not q: continue
-        g = greeks(spot, row.strike, T, P.R, q["iv"], right)
+        g = greeks(spot_u, row.strike, T, P.R, q["iv"], right)
         if greeks_on and abs(g["gamma"]) > 0.05: continue
         if zone is not None:  # A11 strike placement within delta bounds
             ok_zone = (row.strike >= zone and right == "C") or (row.strike <= zone and right == "P")
@@ -59,8 +64,9 @@ def pick(ch, spot, date, right, zero_vol=False, td=0.30, band=(21, 45), greeks_o
                      abs(abs(g["delta"]) - td))
         else:
             score = (0, abs(abs(g["delta"]) - td))
-        cand = dict(exp=exp, strike=float(row.strike), right=right, bid=float(row.bid),
-                    ask=float(row.ask), volume=float(row.volume), iv=q["iv"], **g)
+        cand = dict(exp=exp, strike=float(row.strike) / f, right=right, bid=float(row.bid) / f,
+                    ask=float(row.ask) / f, volume=float(row.volume), iv=q["iv"],
+                    strike_raw=float(row.strike), split_f=f, **g)
         if best is None or score < best[0]: best = (score, cand)
     return best[1] if best else None
 
@@ -83,11 +89,23 @@ def zones(px, i, spot):
     res = min([x for x in cents if x > spot], default=None)
     return sup, res
 
+def implied_spot(ch, date, exp):
+    """Put-call parity spot (unadjusted) — price files are split-adjusted,
+    option strikes are not (ANET/KLAC/LRCX/NVDA/AVGO pre-split events)."""
+    sub = ch[(ch.exp == exp) & (ch.bid > 0) & (ch.ask > ch.bid)].copy()
+    sub["mid"] = (sub.bid + sub.ask) / 2
+    piv = sub.pivot_table(index="strike", columns="right", values="mid", aggfunc="first").dropna()
+    if piv.empty or "C" not in piv or "P" not in piv: return None
+    T = max((exp - date).days, 1) / 365
+    s = piv["C"] - piv["P"] + piv.index * math.exp(-P.R * T)
+    return float(s.median())
+
 def atm_iv2(ch, spot, date):
     ch = ch.copy(); ch["dte"] = [(e - date).days for e in ch["exp"]]
     ch = ch[(ch.dte >= 21) & (ch.dte <= 45) & (ch.bid > 0) & (ch.ask > ch.bid)]
     if ch.empty: return None
     exp = min(ch.exp.unique(), key=lambda e: abs((e - date).days - 35))
+    spot = implied_spot(ch, date, exp) or spot
     sub = ch[ch.exp == exp]
     otm = sub[((sub.right == "C") & (sub.strike >= spot)) | ((sub.right == "P") & (sub.strike <= spot))]
     if otm.empty: otm = sub
@@ -137,10 +155,10 @@ def make_picks():
                 for zv in [False, True]:
                     c = pick(ctx["ch"], ctx["spot"], ctx["exec_date"], right, zv, td, band)
                     if not c: continue
-                    key = (ctx["sym"], str(c["exp"]), c["strike"], right)
+                    key = (ctx["sym"], str(c["exp"]), c.get("strike_raw", c["strike"]), right)
                     if key in seen: continue
                     seen.add(key)
-                    picks.append({"sym": ctx["sym"], "exp": str(c["exp"]), "strike": c["strike"],
+                    picks.append({"sym": ctx["sym"], "exp": str(c["exp"]), "strike": c.get("strike_raw", c["strike"]),
                                   "right": right, "start": str(ctx["exec_date"]), "end": str(end)})
     (BASE / "picks.json").write_text(json.dumps(picks))
     print(f"picks {len(picks)} contracts, excluded events {len(excl)}: {excl[:10]}")
@@ -205,8 +223,8 @@ def run_d(ctx, vix, seed, iv_pct, earn_in_life, **kw):
                 ns = float(px.iloc[i + 1])
                 if restore:
                     for o in list(d.opts):
-                        q = quote_on(sym, o["exp"], o["strike"], o["right"], date)
-                        d.buy_opt(o, q[2] if q and q[2] > 0 else o["ask"])
+                        q = quote_on(sym, o["exp"], o.get("strike_raw", o["strike"]), o["right"], date)
+                        d.buy_opt(o, q[2] / o.get("split_f", 1) if q and q[2] > 0 else o["ask"])
                     if d.shares < P.NORM: d.buy_stock(P.NORM - d.shares, ns)
                     d.state = "restored"
                 else:

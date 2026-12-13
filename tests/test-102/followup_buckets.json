@@ -1,0 +1,382 @@
+{
+ "C_dd_diff": {
+  "mean_pp": -0.99,
+  "median_pp": 0.02,
+  "n_worse": 37,
+  "n_same": 53,
+  "n_better": 27,
+  "worst10_share_of_total": 0.67,
+  "ret_spread_pp": 0.73,
+  "ret_nw_t": 3.15
+ },
+ "D_dd_diff": {
+  "mean_pp": -1.37,
+  "median_pp": -1.12,
+  "n_worse": 107,
+  "n_same": 8,
+  "n_better": 2,
+  "worst10_share_of_total": 0.263,
+  "ret_spread_pp": 1.18,
+  "ret_nw_t": 2.24
+ },
+ "trough_day": [
+  {
+   "bucket": "trough day0 (at low)",
+   "n": 17,
+   "traded": 14,
+   "C_A_pp": 0.6,
+   "nw_t": 4.54,
+   "DDdiff_pp": 0.07,
+   "win_rate": 0.824
+  },
+  {
+   "bucket": "trough d1-5",
+   "n": 21,
+   "traded": 17,
+   "C_A_pp": 0.65,
+   "nw_t": 3.34,
+   "DDdiff_pp": -0.02,
+   "win_rate": 0.81
+  },
+  {
+   "bucket": "trough d6-15",
+   "n": 19,
+   "traded": 19,
+   "C_A_pp": 1.36,
+   "nw_t": 3.75,
+   "DDdiff_pp": -0.77,
+   "win_rate": 1.0
+  },
+  {
+   "bucket": "trough d16-30",
+   "n": 19,
+   "traded": 17,
+   "C_A_pp": 2.52,
+   "nw_t": 4.87,
+   "DDdiff_pp": -1.67,
+   "win_rate": 0.842
+  },
+  {
+   "bucket": "trough d31-60",
+   "n": 41,
+   "traded": 39,
+   "C_A_pp": -0.31,
+   "nw_t": -0.72,
+   "DDdiff_pp": -1.71,
+   "win_rate": 0.659
+  }
+ ],
+ "trough_depth": [
+  {
+   "bucket": "drop >20%",
+   "n": 18,
+   "traded": 17,
+   "C_A_pp": -0.65,
+   "nw_t": -0.57,
+   "DDdiff_pp": -4.37,
+   "win_rate": 0.444
+  },
+  {
+   "bucket": "drop 10-20%",
+   "n": 35,
+   "traded": 33,
+   "C_A_pp": 1.47,
+   "nw_t": 5.09,
+   "DDdiff_pp": -1.03,
+   "win_rate": 0.829
+  },
+  {
+   "bucket": "drop 5-10%",
+   "n": 13,
+   "traded": 12,
+   "C_A_pp": 0.64,
+   "nw_t": 15.69,
+   "DDdiff_pp": -0.11,
+   "win_rate": 0.923
+  },
+  {
+   "bucket": "drop <5%",
+   "n": 34,
+   "traded": 30,
+   "C_A_pp": 0.78,
+   "nw_t": 5.77,
+   "DDdiff_pp": -0.02,
+   "win_rate": 0.882
+  },
+  {
+   "bucket": "never below exec",
+   "n": 17,
+   "traded": 14,
+   "C_A_pp": 0.6,
+   "nw_t": 4.54,
+   "DDdiff_pp": 0.07,
+   "win_rate": 0.824
+  }
+ ],
+ "rebound": [
+  {
+   "bucket": "rebound <5%",
+   "n": 11,
+   "traded": 10,
+   "C_A_pp": -0.28,
+   "nw_t": -0.86,
+   "DDdiff_pp": -0.98,
+   "win_rate": 0.636
+  },
+  {
+   "bucket": "rebound 5-15%",
+   "n": 36,
+   "traded": 34,
+   "C_A_pp": 0.19,
+   "nw_t": 0.44,
+   "DDdiff_pp": -1.17,
+   "win_rate": 0.778
+  },
+  {
+   "bucket": "rebound 15-30%",
+   "n": 34,
+   "traded": 30,
+   "C_A_pp": 0.7,
+   "nw_t": 4.82,
+   "DDdiff_pp": -0.96,
+   "win_rate": 0.794
+  },
+  {
+   "bucket": "rebound >30%",
+   "n": 36,
+   "traded": 32,
+   "C_A_pp": 1.59,
+   "nw_t": 3.73,
+   "DDdiff_pp": -0.83,
+   "win_rate": 0.861
+  }
+ ],
+ "end_ret": [
+  {
+   "bucket": "end <-10%",
+   "n": 19,
+   "traded": 18,
+   "C_A_pp": -1.47,
+   "nw_t": -2.0,
+   "DDdiff_pp": -3.53,
+   "win_rate": 0.368
+  },
+  {
+   "bucket": "end -10..0%",
+   "n": 20,
+   "traded": 18,
+   "C_A_pp": 0.84,
+   "nw_t": 4.31,
+   "DDdiff_pp": -0.73,
+   "win_rate": 0.8
+  },
+  {
+   "bucket": "end 0..15%",
+   "n": 28,
+   "traded": 26,
+   "C_A_pp": 1.08,
+   "nw_t": 4.98,
+   "DDdiff_pp": -0.54,
+   "win_rate": 0.929
+  },
+  {
+   "bucket": "end >15%",
+   "n": 50,
+   "traded": 44,
+   "C_A_pp": 1.31,
+   "nw_t": 4.26,
+   "DDdiff_pp": -0.37,
+   "win_rate": 0.88
+  }
+ ],
+ "iv_pct": [
+  {
+   "bucket": "iv_pct <40",
+   "n": 31,
+   "traded": 28,
+   "C_A_pp": 0.68,
+   "nw_t": 2.76,
+   "DDdiff_pp": -0.86,
+   "win_rate": 0.806
+  },
+  {
+   "bucket": "iv_pct 40-60",
+   "n": 28,
+   "traded": 26,
+   "C_A_pp": 0.84,
+   "nw_t": 2.86,
+   "DDdiff_pp": -0.79,
+   "win_rate": 0.857
+  },
+  {
+   "bucket": "iv_pct 60-80",
+   "n": 21,
+   "traded": 19,
+   "C_A_pp": 0.55,
+   "nw_t": 1.39,
+   "DDdiff_pp": -0.88,
+   "win_rate": 0.762
+  },
+  {
+   "bucket": "iv_pct 80+",
+   "n": 33,
+   "traded": 32,
+   "C_A_pp": 0.86,
+   "nw_t": 1.21,
+   "DDdiff_pp": -1.45,
+   "win_rate": 0.818
+  }
+ ],
+ "spot_over_sup": [
+  {
+   "bucket": "0-2% above sup",
+   "n": 33,
+   "traded": 30,
+   "C_A_pp": 0.93,
+   "nw_t": 3.75,
+   "DDdiff_pp": -0.45,
+   "win_rate": 0.879
+  },
+  {
+   "bucket": "2-5% above sup",
+   "n": 33,
+   "traded": 27,
+   "C_A_pp": -0.01,
+   "nw_t": -0.05,
+   "DDdiff_pp": -0.81,
+   "win_rate": 0.636
+  },
+  {
+   "bucket": "5-10% above sup",
+   "n": 22,
+   "traded": 21,
+   "C_A_pp": 0.69,
+   "nw_t": 0.85,
+   "DDdiff_pp": -2.05,
+   "win_rate": 0.773
+  },
+  {
+   "bucket": ">10% above sup",
+   "n": 27,
+   "traded": 27,
+   "C_A_pp": 1.45,
+   "nw_t": 4.5,
+   "DDdiff_pp": -1.07,
+   "win_rate": 0.926
+  }
+ ],
+ "spot_vs_mean20": [
+  {
+   "bucket": "<-5% vs m20",
+   "n": 18,
+   "traded": 17,
+   "C_A_pp": 2.11,
+   "nw_t": 2.28,
+   "DDdiff_pp": -1.34,
+   "win_rate": 0.833
+  },
+  {
+   "bucket": "-5..0 vs m20",
+   "n": 28,
+   "traded": 26,
+   "C_A_pp": 0.47,
+   "nw_t": 1.75,
+   "DDdiff_pp": -1.35,
+   "win_rate": 0.786
+  },
+  {
+   "bucket": "0..5 vs m20",
+   "n": 29,
+   "traded": 25,
+   "C_A_pp": 0.09,
+   "nw_t": 0.24,
+   "DDdiff_pp": -0.64,
+   "win_rate": 0.759
+  },
+  {
+   "bucket": ">5 vs m20",
+   "n": 42,
+   "traded": 38,
+   "C_A_pp": 0.75,
+   "nw_t": 2.43,
+   "DDdiff_pp": -0.84,
+   "win_rate": 0.81
+  }
+ ],
+ "prior20": [
+  {
+   "bucket": "prior20 <-10%",
+   "n": 12,
+   "traded": 12,
+   "C_A_pp": 0.24,
+   "nw_t": 0.21,
+   "DDdiff_pp": -3.4,
+   "win_rate": 0.667
+  },
+  {
+   "bucket": "prior20 -10..0",
+   "n": 30,
+   "traded": 25,
+   "C_A_pp": 0.89,
+   "nw_t": 3.5,
+   "DDdiff_pp": -0.41,
+   "win_rate": 0.8
+  },
+  {
+   "bucket": "prior20 0..10",
+   "n": 42,
+   "traded": 40,
+   "C_A_pp": 0.79,
+   "nw_t": 2.82,
+   "DDdiff_pp": -0.73,
+   "win_rate": 0.833
+  },
+  {
+   "bucket": "prior20 >10",
+   "n": 33,
+   "traded": 29,
+   "C_A_pp": 0.67,
+   "nw_t": 1.55,
+   "DDdiff_pp": -0.97,
+   "win_rate": 0.788
+  }
+ ],
+ "prior5": [
+  {
+   "bucket": "prior5 <-5%",
+   "n": 17,
+   "traded": 16,
+   "C_A_pp": 1.21,
+   "nw_t": 2.54,
+   "DDdiff_pp": -1.3,
+   "win_rate": 0.824
+  },
+  {
+   "bucket": "prior5 -5..0",
+   "n": 25,
+   "traded": 23,
+   "C_A_pp": 0.61,
+   "nw_t": 1.53,
+   "DDdiff_pp": -1.2,
+   "win_rate": 0.8
+  },
+  {
+   "bucket": "prior5 0..5",
+   "n": 38,
+   "traded": 34,
+   "C_A_pp": 0.6,
+   "nw_t": 2.15,
+   "DDdiff_pp": -0.68,
+   "win_rate": 0.816
+  },
+  {
+   "bucket": "prior5 >5",
+   "n": 37,
+   "traded": 33,
+   "C_A_pp": 0.71,
+   "nw_t": 1.84,
+   "DDdiff_pp": -1.02,
+   "win_rate": 0.757
+  }
+ ]
+}

@@ -135,9 +135,9 @@ def mark(arm, sym, date, spot):
             arm.opts.remove(o)
     val = arm.cash + arm.shares * spot
     for o in arm.opts:
-        q = quote_on(sym, o["exp"], o["strike"], o["right"], date)
+        q = quote_on(sym, o["exp"], o.get("strike_raw", o["strike"]), o["right"], date)
         if q and q[2] > 0:
-            mid = (q[1] + q[2]) / 2; arm.chain_marks += 1
+            mid = (q[1] + q[2]) / 2 / o.get("split_f", 1); arm.chain_marks += 1
         else:
             T = max((o["exp"] - date).days, 0) / 365
             mid = greeks(spot, o["strike"], T, R, o.get("iv", 0.5), o["right"])["price"]
@@ -208,7 +208,7 @@ def run_event(sym, trigger, px, vix, seed, allow_zero_vol):
                 ns = float(px.iloc[i + 1])
                 if restore:
                     for o in list(d.opts):
-                        q = quote_on(sym, o["exp"], o["strike"], o["right"], date)
+                        q = quote_on(sym, o["exp"], o.get("strike_raw", o["strike"]), o["right"], date)
                         d.buy_opt(o, q[2] if q and q[2] > 0 else o["ask"])
                     if d.shares < NORM: d.buy_stock(NORM - d.shares, ns)
                     d.state = "restored"

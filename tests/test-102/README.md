@@ -85,3 +85,23 @@ THETADATA_API_KEY env). Daily-252 seed union = 13,098 chain sessions +
 <=258 contract hists = 13,356 req, ~8.9h at 25/min, resumable.
 15/27 names have <252 seed sessions before first event (free data starts
 2023-06-01) — early events get short IV history, counted in gate re-run.
+
+## Full run outcome 2026-12-12
+A13 hybrid seed; range-request pull (229 req phase1, 0 fail; 956 contracts
+phase2). Split-adjusted prices vs raw strikes handled via parity-implied
+spot. Gate PASS 117/26. D +15.30%/-16.97%/Calmar0.90 vs A +14.12%/-15.60%/
+0.90; D-A +1.18pp NWt2.24 bootCI[+0.42,+2.10]. Bars 1,3 FAIL.
+VERDICT FAIL — no live adoption. Ablations non-binding; spread came from
+dynamic restore/recut churn (385 switches), not instrument selection.
+
+## Follow-up 2026-12-12 evening (Ani directed, exploratory post-hoc)
+Timing/churn decomposition + covered-call upside gate. Cache only, exact
+reproduction of A/B/C/D (max ret diff 0.0). Report: followup_report.md;
+code followup.py / followup_analysis.py / followup_b.py.
+D-no-restore: +14.29%/-15.83% (vs A +0.17pp t0.73, DD -0.22pp) — churn was
+both D's edge and its DD breach. C static DD -0.99pp vs A concentrated in
+deep/late troughs (delta 928->968 at trough, assigned 24). C zone-gated
+(<=2% above PIT support, 30 traded): +14.38%/-15.73%/Cal0.914, +0.26pp
+t3.13, DD -0.13pp — exploratory lead, needs fresh registration.
+B-gated (room<=5%): hold variant +13.80%/-16.32%, cash variant
++12.49%/-14.92% — improves B, beats neither A nor Hold. FAIL stands.

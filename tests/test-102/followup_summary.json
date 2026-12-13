@@ -1,0 +1,79 @@
+{
+ "A": {
+  "mean_ret": 0.14117705006997833,
+  "mean_maxdd": -0.15602978061914372,
+  "calmar": 0.9048083610050076,
+  "spread_vs_A_pp": 0.0,
+  "nw_t_vs_A": NaN,
+  "dd_diff_vs_A_pp": 0.0,
+  "switches": 0,
+  "no_trade": 0,
+  "assigned": 0
+ },
+ "Hold": {
+  "mean_ret": 0.16622300008232752,
+  "mean_maxdd": -0.17963073796173196,
+  "calmar": 0.9253594455406581,
+  "spread_vs_A_pp": 2.5045950012349123,
+  "nw_t_vs_A": 3.84175634003129,
+  "dd_diff_vs_A_pp": -2.360095734258827,
+  "switches": 0,
+  "no_trade": 0,
+  "assigned": 0
+ },
+ "C": {
+  "mean_ret": 0.14842965910647252,
+  "mean_maxdd": -0.1659072938960298,
+  "calmar": 0.8946542109202861,
+  "spread_vs_A_pp": 0.7252609036494132,
+  "nw_t_vs_A": 3.152985108835859,
+  "dd_diff_vs_A_pp": -0.9877513276886132,
+  "switches": 0,
+  "no_trade": 11,
+  "assigned": 24
+ },
+ "C_zone_gated": {
+  "mean_ret": 0.14380065524399271,
+  "mean_maxdd": -0.157294861427686,
+  "calmar": 0.9142107627597418,
+  "spread_vs_A_pp": 0.26236051740143407,
+  "nw_t_vs_A": 3.133594321940813,
+  "dd_diff_vs_A_pp": -0.1265080808542296,
+  "switches": 0,
+  "no_trade": 87,
+  "assigned": 4
+ },
+ "D": {
+  "mean_ret": 0.15302496650530367,
+  "mean_maxdd": -0.16969905552407788,
+  "calmar": 0.901743183146895,
+  "spread_vs_A_pp": 1.1847916435325312,
+  "nw_t_vs_A": 2.241763525922831,
+  "dd_diff_vs_A_pp": -1.3669274904934197,
+  "switches": 385,
+  "no_trade": 0,
+  "assigned": 2
+ },
+ "D_no_restore": {
+  "mean_ret": 0.14286351384188414,
+  "mean_maxdd": -0.15825256066202364,
+  "calmar": 0.9027564119293745,
+  "spread_vs_A_pp": 0.1686463771905822,
+  "nw_t_vs_A": 0.7346688533616912,
+  "dd_diff_vs_A_pp": -0.2222780042879911,
+  "switches": 0,
+  "no_trade": 0,
+  "assigned": 4
+ },
+ "D_restore_strong": {
+  "mean_ret": 0.15327179530663015,
+  "mean_maxdd": -0.16791164879451473,
+  "calmar": 0.9128121628666729,
+  "spread_vs_A_pp": 1.2094745236651818,
+  "nw_t_vs_A": 2.169138261168275,
+  "dd_diff_vs_A_pp": -1.1881868175371033,
+  "switches": 293,
+  "no_trade": 0,
+  "assigned": 4
+ }
+}
