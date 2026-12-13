@@ -217,6 +217,18 @@ for t in sorted(tickers):
         evals.append({"ticker": t, "skip": "price fetch failed"})
         continue
     dist = price / sup_top - 1
+    # EMA extension (Test #110: state visibility, NOT a trigger gate;
+    # session-level timing arms did not beat firing at trigger)
+    def ema_ext(closes, price, n):
+        if not closes or len(closes) < n:
+            return None
+        k = 2 / (n + 1); e = closes[0]
+        for c in closes[1:]:
+            e = c * k + e * (1 - k)
+        e_live = price * k + e * (1 - k)
+        return price / e_live - 1
+    ext9 = ema_ext(closes, price, 9)
+    ext21 = ema_ext(closes, price, 21)
     trigger = dist >= 0.10 and ret5 is not None and ret5 >= 0.05
     prev = tracked.get(t) or {}
     in_episode = bool(prev.get("in_episode"))
@@ -225,6 +237,8 @@ for t in sorted(tickers):
           "price": price, "support_top": sup_top,
           "dist_pct": round(dist * 100, 2),
           "ret5_pct": round(ret5 * 100, 2) if ret5 is not None else None,
+          "ext9_pct": round(ext9 * 100, 2) if ext9 is not None else None,
+          "ext21_pct": round(ext21 * 100, 2) if ext21 is not None else None,
           "trigger": trigger, "fire": fire, "session": session,
           "zones_as_of": entry.get("as_of")}
     evals.append(ev)
@@ -258,7 +272,9 @@ for t in sorted(tickers):
         sel_state = dict(spot=price, dist_to_support=round(dist, 4),
                          room_to_resistance=round(room, 4) if room is not None else None,
                          rv60=round(vol, 4) if vol else None,
-                         grade=grade, catalyst_days=catalyst_days)
+                         grade=grade, catalyst_days=catalyst_days,
+                         ext9=round(ext9, 4) if ext9 is not None else None,
+                         ext21=round(ext21, 4) if ext21 is not None else None)
         recommendation = None
         try:
             proc = subprocess.run(
@@ -284,6 +300,8 @@ for t in sorted(tickers):
             "ticker": t, "price": price, "support_top": sup_top,
             "dist_pct": round(dist * 100, 1),
             "ret5_pct": round(ret5 * 100, 1),
+            "ext9_pct": round(ext9 * 100, 1) if ext9 is not None else None,
+            "ext21_pct": round(ext21 * 100, 1) if ext21 is not None else None,
             "state": sel_state, "grade_as_of": grade_as_of,
             "recommendation": recommendation,
             "premium_basis": "modeled mid (BS, IV=RV60xVRP+skew); "
@@ -319,6 +337,6 @@ if [[ "$NFIRES" = "0" ]]; then
 fi
 
 FIRST="$(echo "$RESULT" | jq -c '.fires[0]')"
-REASON="CONVERT candidate — $(echo "$FIRST" | jq -r '.ticker') \$$(echo "$FIRST" | jq -r '.price'), +$(echo "$FIRST" | jq -r '.dist_pct')% above support"
+REASON="CONVERT candidate — $(echo "$FIRST" | jq -r '.ticker') \$$(echo "$FIRST" | jq -r '.price'), +$(echo "$FIRST" | jq -r '.dist_pct')% above support, +$(echo "$FIRST" | jq -r '.ext9_pct')% vs 9EMA"
 PAYLOAD="$(echo "$RESULT" | jq -c '{fires: .fires, evals: .evals}')"
 wake "$REASON" "$PAYLOAD"
