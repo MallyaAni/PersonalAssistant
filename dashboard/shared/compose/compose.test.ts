@@ -23,6 +23,7 @@ import {
   seededSettings,
   chartDomain,
   niceTicks,
+  repairPeriodTail,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -313,5 +314,32 @@ describe("chart domain + nice ticks (2026-12-13 SNDK crush fix)", () => {
     expect(d[1]).toBeGreaterThanOrEqual(21.75);
     expect(d[1]).toBeLessThan(30);
     expect(niceTicks(d).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe("repairPeriodTail current partial month (2026-12-13 Dec candle)", () => {
+  const monthKey = (d: string) => `${d.slice(0, 7)}-01`;
+  const daily = [
+    { date: "2026-12-01", open: 90, high: 95, low: 88, close: 92, volume: 10 },
+    { date: "2026-12-10", open: 91, high: 96, low: 84, close: 85, volume: 20 },
+    { date: "2026-12-11", open: 86, high: 88, low: 83, close: 85.59, volume: 30 },
+  ];
+  const nov = { date: "2026-11-28", open: 80, high: 99, low: 79, close: 89, volume: 100 };
+  test("missing Dec bar is aggregated from daily bars", () => {
+    const out = repairPeriodTail([nov], daily, monthKey);
+    expect(out.map((b) => b.date)).toEqual(["2026-11-01", "2026-12-01"]);
+    expect(out[1]).toMatchObject({ open: 90, high: 96, low: 83, close: 85.59, volume: 60 });
+  });
+  test("Dec bar stamped last session with null OHLC + matching close is rebuilt", () => {
+    const dec = { date: "2026-12-11", open: null, high: null, low: null, close: 85.59, volume: null };
+    const out = repairPeriodTail([nov, dec], daily, monthKey);
+    expect(out.map((b) => b.date)).toEqual(["2026-11-01", "2026-12-01"]);
+    expect(out[1]).toMatchObject({ open: 90, high: 96, low: 83, close: 85.59 });
+  });
+  test("Dec marker month equals Dec candle date", () => {
+    const out = repairPeriodTail([nov], daily, monthKey);
+    const resolved = resolveMarkerBars([{ date: "2026-12-10" }], daily, [], out);
+    expect(resolved[0]!.monthBarDate).toBe("2026-12-01");
+    expect(out[out.length - 1]!.date).toBe(resolved[0]!.monthBarDate);
   });
 });

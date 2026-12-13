@@ -230,13 +230,45 @@ export function aggregateWeekly(points: Bar[]): Bar[] {
 // or append the current period when the stored series ends before it.
 // Older bars are never touched; the repair recomputes on every serve,
 // so it cannot itself go stale.
+//
+// 2026-12-13 (SNDK/IREN Monthly: December showed only the price dot,
+// no candle): the provider's in-progress period bar can arrive
+// stamped with the last session's date (2026-12-11, not 2026-12-01)
+// and/or with null open/high/low while its close already matches the
+// daily close. The old repair kept that bar verbatim in both cases
+// (date > period key bailed out; equal close bailed out), and
+// CandleShape draws nothing for null OHLC — hence dot, no candle,
+// and the December grade marker (keyed 2026-12-01) had no candle
+// under it. Fix: normalize every period bar's date to its period
+// key (dedupe, last wins), fill missing periods, and ALWAYS rebuild
+// the current partial period by aggregating its daily bars.
 export function repairPeriodTail(bars: Bar[], points: Bar[], keyOf: (date: string) => string): Bar[] {
+  const aggOf = (key: string, pts: Bar[]): Bar => {
+    const highs = pts.map((b) => b.high ?? b.close).filter((v): v is number => v != null);
+    const lows = pts.map((b) => b.low ?? b.close).filter((v): v is number => v != null);
+    const vols = pts.map((b) => b.volume).filter((v): v is number => v != null);
+    return {
+      date: key,
+      open: pts.find((b) => b.open != null)?.open ?? pts[0]!.close,
+      high: highs.length ? Math.max(...highs) : null,
+      low: lows.length ? Math.min(...lows) : null,
+      close: pts[pts.length - 1]!.close,
+      volume: vols.length ? vols.reduce((a, b) => a + b, 0) : null,
+    };
+  };
+  // Normalize stamps to period keys; duplicate keys keep the last bar.
+  const byKey = new Map<string, Bar>();
+  for (const b of [...bars].sort((a, c) => (a.date < c.date ? -1 : 1))) {
+    const k = keyOf(b.date);
+    byKey.set(k, { ...b, date: k });
+  }
+  bars = [...byKey.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
   if (points.length === 0) return bars;
   // Fill any period the daily series covers but the period series
-  // lacks (2026-12-13: monthly grade markers sat in months with no
-  // monthly candle) by aggregating that period's real daily bars.
+  // lacks (monthly grade markers sat in months with no monthly
+  // candle) by aggregating that period's real daily bars.
   {
-    const have = new Set(bars.map((b) => keyOf(b.date)));
+    const have = new Set(bars.map((b) => b.date));
     const byPeriod = new Map<string, Bar[]>();
     for (const pt of points) {
       if (pt.close == null) continue;
@@ -244,45 +276,19 @@ export function repairPeriodTail(bars: Bar[], points: Bar[], keyOf: (date: strin
       if (!have.has(k)) byPeriod.set(k, [...(byPeriod.get(k) ?? []), pt]);
     }
     if (byPeriod.size > 0) {
-      const filled = [...bars];
-      for (const [k, pts] of byPeriod) {
-        const highs = pts.map((b) => b.high).filter((v): v is number => v != null);
-        const lows = pts.map((b) => b.low).filter((v): v is number => v != null);
-        const vols = pts.map((b) => b.volume).filter((v): v is number => v != null);
-        filled.push({
-          date: k, open: pts[0]!.open,
-          high: highs.length ? Math.max(...highs) : null,
-          low: lows.length ? Math.min(...lows) : null,
-          close: pts[pts.length - 1]!.close,
-          volume: vols.length ? vols.reduce((a, b) => a + b, 0) : null,
-        });
-      }
-      bars = filled.sort((a, b) => (a.date < b.date ? -1 : 1));
+      bars = [...bars, ...[...byPeriod].map(([k, pts]) => aggOf(k, pts))].sort((a, b) => (a.date < b.date ? -1 : 1));
     }
   }
-  if (bars.length === 0) return bars;
-  const lastDaily = points[points.length - 1]!;
-  if (lastDaily.close == null) return bars;
-  const currentKey = keyOf(lastDaily.date);
-  const lastBar = bars[bars.length - 1]!;
-  if (lastBar.date > currentKey) return bars;
-  const inPeriod = points.filter((p) => p.close != null && keyOf(p.date) === currentKey);
+  const daily = points.filter((p) => p.close != null);
+  if (daily.length === 0) return bars;
+  const currentKey = keyOf(daily[daily.length - 1]!.date);
+  // A period bar past the daily series' current period means the
+  // daily series lags the period series; nothing honest to rebuild.
+  if (bars.length > 0 && bars[bars.length - 1]!.date > currentKey) return bars;
+  const inPeriod = daily.filter((p) => keyOf(p.date) === currentKey);
   if (inPeriod.length === 0) return bars;
-  const first = inPeriod[0]!;
-  const last = inPeriod[inPeriod.length - 1]!;
-  const highs = inPeriod.map((b) => b.high).filter((v): v is number => v != null);
-  const lows = inPeriod.map((b) => b.low).filter((v): v is number => v != null);
-  const vols = inPeriod.map((b) => b.volume).filter((v): v is number => v != null);
-  const agg: Bar = {
-    date: currentKey,
-    open: first.open,
-    high: highs.length ? Math.max(...highs) : null,
-    low: lows.length ? Math.min(...lows) : null,
-    close: last.close,
-    volume: vols.length ? vols.reduce((a, b) => a + b, 0) : null,
-  };
-  if (lastBar.date === currentKey) {
-    if (lastBar.close === lastDaily.close) return bars;
+  const agg = aggOf(currentKey, inPeriod);
+  if (bars.length > 0 && bars[bars.length - 1]!.date === currentKey) {
     return [...bars.slice(0, -1), agg];
   }
   return [...bars, agg];

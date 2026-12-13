@@ -29,6 +29,7 @@ import {
   levelsForTicker,
   mondayOf,
   peerGroupFor,
+  repairPeriodTail,
   resolveMarkerBars,
   type Bar,
   type Snapshot,
@@ -88,6 +89,29 @@ for (const row of allSnaps) {
   const bars = points.slice(-260);
   const weekly = aggregate(points, mondayOf);
   const monthly = aggregate(points, (d) => `${d.slice(0, 7)}-01`);
+  // Current partial month candle (2026-12-13 SNDK/IREN Dec defect):
+  // monthly series must include the daily series' current month with
+  // full OHLC, even when the provider tail is missing that month or
+  // carries it stamped last-session with null open/high/low.
+  {
+    const monthKey = (d: string) => `${d.slice(0, 7)}-01`;
+    const curMonth = monthKey(points[points.length - 1]!.date);
+    const lastClose = points[points.length - 1]!.close;
+    chk(monthly[monthly.length - 1]?.date === curMonth, `${ticker} monthly last ${monthly[monthly.length - 1]?.date} != current month ${curMonth}`);
+    const truncated = monthly.filter((b) => b.date < curMonth);
+    const repaired = repairPeriodTail(truncated, points, monthKey);
+    chk(repaired.length === truncated.length + 1, `${ticker} monthly count ${repaired.length} != ${truncated.length}+1 (current month)`);
+    const tail = repaired[repaired.length - 1]!;
+    chk(tail.date === curMonth && tail.open != null && tail.high != null && tail.low != null && tail.close === lastClose,
+      `${ticker} current-month candle incomplete ${JSON.stringify(tail)}`);
+    const nullTail = repairPeriodTail(
+      [...truncated, { date: points[points.length - 1]!.date, open: null, high: null, low: null, close: lastClose, volume: null }],
+      points, monthKey,
+    );
+    const nt = nullTail[nullTail.length - 1]!;
+    chk(nullTail.length === repaired.length && nt.date === curMonth && nt.open != null && nt.high != null && nt.low != null,
+      `${ticker} null-OHLC current-month bar not rebuilt ${JSON.stringify(nt)}`);
+  }
   const zt = buildZonesTrendlinesPayload(ticker, bars.map((b) => ({ date: b.date, close: b.close })), zonesFile as never, {
     now,
     computedFallback: (pts) => computeZonesTrendlines(pts as Bar[]),
