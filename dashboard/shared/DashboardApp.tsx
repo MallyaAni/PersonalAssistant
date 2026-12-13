@@ -27,6 +27,7 @@ import {
   type DashboardData,
   type TickerDetail,
 } from "./api";
+import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -2026,8 +2027,10 @@ function PriceChart({
 // rendering), plus the per-session VWAP computed server-side from
 // these bars. The intraday 9/21 EMAs were removed 2026-12-07 (Ani's
 // call: they lag and whipsaw on the 15m chart and no decision uses
-// them); Daily/Weekly EMAs are untouched. Grade markers are daily
-// actions and are NOT drawn here. Zoom is the brush strip, the session presets, and the
+// them); Daily/Weekly EMAs are untouched. Grade markers draw here
+// too (Ani, 2026-12-13: every timeframe): a marker sits on the first
+// intraday bar of its ET date when that date is inside the loaded
+// intraday window, otherwise it is honestly absent. Zoom is the brush strip, the session presets, and the
 // same TradingView-style gestures as the daily chart: pinch zooms in
 // AND out around the pinch centre, one-finger drag pans, the mouse
 // wheel zooms at the cursor and a mouse drag pans — all driving the
@@ -2048,7 +2051,7 @@ function intraTick(ts: string): string {
   return ET_HM_FMT.format(d) === "09:30" ? `${ET_DAY_FMT.format(d)} 9:30` : ET_TIME_FMT.format(d).replace(" ", "");
 }
 
-function IntradayChart({ ticker, zonesTrendlines, live }: { ticker: string; zonesTrendlines: ZT | null; live?: LiveLine | null }) {
+function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap }: { ticker: string; zonesTrendlines: ZT | null; live?: LiveLine | null; gradeMarkers: GradeMarker[]; onGradeTap: (m: PlacedMarker) => void }) {
   const api = useDashboardApi();
   const q = useQuery({
     queryKey: ["intraday", ticker],
@@ -2067,6 +2070,22 @@ function IntradayChart({ ticker, zonesTrendlines, live }: { ticker: string; zone
     },
   });
   const bars = useMemo(() => q.data?.bars ?? [], [q.data]);
+  // Grade markers on 15m (Ani, 2026-12-13): first intraday bar of the
+  // marker's ET date; outside the intraday window = not shown. One
+  // GradeChange chip per bar (last transition that date), Hold never.
+  const intraMarkers: PlacedMarker[] = useMemo(() => {
+    const placed = gradeMarkers
+      .filter((m) => m.type !== "Hold")
+      .map((m) => ({ ...m, barDate: intradayMarkerBarKey(m.date, bars, etDateKey) }))
+      .filter((m): m is PlacedMarker => m.barDate != null);
+    const lastByBar = new Map<string, PlacedMarker>();
+    for (const m of placed) if (m.type === "GradeChange") lastByBar.set(m.barDate, m);
+    return placed.filter((m) => m.type !== "GradeChange" || lastByBar.get(m.barDate) === m);
+  }, [gradeMarkers, bars]);
+  const intraByKey = useMemo(
+    () => new Map(bars.map((b) => [b.ts, { high: b.high, low: b.low, close: b.close }])),
+    [bars],
+  );
   const len = bars.length;
   // Session starts: first bar index of each ET date, oldest first.
   const sessionStarts = useMemo(() => {
@@ -2582,6 +2601,7 @@ function IntradayChart({ ticker, zonesTrendlines, live }: { ticker: string; zone
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="vwap" stroke={VWAPC} strokeWidth={1.1} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} name="Session VWAP" />
             <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} categories={data.slice(start, end + 1).map((d) => d.date)} />
+            <Customized component={GradeMarkersLayer} markers={intraMarkers.filter((m) => m.barDate >= firstTs && m.barDate <= lastTs)} barsByDate={intraByKey} domain={domain} onTap={onGradeTap} />
             <Customized component={LivePriceLayer} live={live ?? null} domain={domain} firstKey={firstTs} lastKey={lastKey} />
             <Brush
               dataKey="date"
@@ -2845,7 +2865,11 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // most one per bar — the LAST transition falling in that bar (daily
   // bars hold at most one session, so daily is unaffected). Markers
   // with no bar on this timeframe are dropped here.
-  const placedMarkers = arrowMarkers
+  // Re-resolve against the bars actually served (period containment),
+  // so a stale payload week/month date can never strand a chip off
+  // its bar — the payload fields and this agree by construction.
+  const resolvedMarkers = resolveMarkerBars(arrowMarkers, detail.bars, detail.weeklyBars, detail.monthlyBars);
+  const placedMarkers = resolvedMarkers
     .map((m) => ({ ...m, barDate: (tf === "1w" ? m.weekBarDate : tf === "1mo" ? m.monthBarDate : m.barDate) as string | null }))
     .filter((m): m is GradeMarker & { barDate: string } => m.barDate != null);
   const lastTransitionByBar = new Map<string, GradeMarker & { barDate: string }>();
@@ -3060,7 +3084,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
         </div>
         {tf === "15m" ? (
           <div className="pt-2">
-            <IntradayChart key={`${ticker}-15m`} ticker={ticker} zonesTrendlines={detail.zonesTrendlines} live={liveLine} />
+            <IntradayChart key={`${ticker}-15m`} ticker={ticker} zonesTrendlines={detail.zonesTrendlines} live={liveLine} gradeMarkers={detail.gradeMarkers} onGradeTap={(m) => setTappedMarker(m)} />
           </div>
         ) : (
           chartBars.length > 0 && (

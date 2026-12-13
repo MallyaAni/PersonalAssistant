@@ -14,6 +14,11 @@ import {
   parseDailyGrades,
   parseStrategyTrack,
   parseZonesFile,
+  dedupePeriodBars,
+  deriveDeskTransitions,
+  intradayMarkerBarKey,
+  resolveMarkerBars,
+  seededSettings,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -171,5 +176,48 @@ describe("today + desk doc + strategy", () => {
     );
     expect(track?.series[0]?.basket).toBe("QQQ");
     expect(track?.holdings).toEqual([{ ticker: "QQQ", shares: 14.86 }]);
+  });
+});
+
+describe("grade markers every timeframe", () => {
+  const daily = [{ date: "2026-11-13" }, { date: "2026-11-24" }, { date: "2026-12-10" }, { date: "2026-12-11" }];
+  // Yahoo weekly: Mondays + in-progress bar stamped Fri 2026-12-11,
+  // converted to Monday 2026-12-07 (duplicate key). Monthly likewise.
+  const weeklyRaw = [
+    { date: "2026-11-09", close: 1 }, { date: "2026-11-16", close: 2 },
+    { date: "2026-11-23", close: 3 }, { date: "2026-11-30", close: 4 },
+    { date: "2026-12-07", close: 5 }, { date: "2026-12-07", close: 6 },
+  ];
+  const monthlyRaw = [
+    { date: "2026-11-01", close: 1 }, { date: "2026-12-01", close: 2 }, { date: "2026-12-01", close: 3 },
+  ];
+  test("dedupe keeps last period bar, unique keys", () => {
+    const w = dedupePeriodBars(weeklyRaw);
+    expect(w.map((b) => b.date)).toEqual(["2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"]);
+    expect(w[w.length - 1]!.close).toBe(6);
+    expect(dedupePeriodBars(monthlyRaw).length).toBe(2);
+  });
+  test("desk transitions resolve daily/weekly/monthly by containment", () => {
+    const markers = deriveDeskTransitions(
+      [{ from: "C", to: "B", date: "2026-11-13" }, { from: "B", to: "C", date: "2026-11-24" }, { from: "C", to: "B", date: "2026-12-10" }],
+      daily.map((d) => ({ ...d, close: 12 })),
+    );
+    const resolved = resolveMarkerBars(markers, daily, dedupePeriodBars(weeklyRaw), dedupePeriodBars(monthlyRaw));
+    expect(resolved.map((m) => m.barDate)).toEqual(["2026-11-13", "2026-11-24", "2026-12-10"]);
+    expect(resolved.map((m) => m.weekBarDate)).toEqual(["2026-11-09", "2026-11-23", "2026-12-07"]);
+    expect(resolved.map((m) => m.monthBarDate)).toEqual(["2026-11-01", "2026-11-01", "2026-12-01"]);
+    expect(markers[0]!.price).toBe(12);
+  });
+  test("15m placement: first bar of ET date, absent outside window", () => {
+    const bars = [{ ts: "2026-12-10T14:30:00.000Z" }, { ts: "2026-12-10T14:45:00.000Z" }, { ts: "2026-12-11T14:30:00.000Z" }];
+    const key = (ts: string) => ts.slice(0, 10);
+    expect(intradayMarkerBarKey("2026-12-10", bars, key)).toBe("2026-12-10T14:30:00.000Z");
+    expect(intradayMarkerBarKey("2026-11-13", bars, key)).toBeNull();
+  });
+  test("seeded settings never include AVAV/IRE, entry prices recorded", () => {
+    const settings = seededSettings({ irenShares: 8514, sndkShares: 600 });
+    expect(settings.map((x) => x.ticker)).toEqual(["IREN", "QQQ", "VIX", "SNDK"]);
+    expect(settings[0]!.entryPrice).toBe(22.46);
+    expect(settings[3]!.entryPrice).toBe(94.3867);
   });
 });

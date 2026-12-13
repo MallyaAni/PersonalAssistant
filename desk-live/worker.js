@@ -49,6 +49,10 @@ export function parseYahoo(ticker, payload) {
     pct: prevClose ? (price / prevClose - 1) * 100 : null,
     quote_time: ts ? new Date(ts * 1000).toISOString() : null,
     market_state: meta.marketState || null,
+    day_high: meta.regularMarketDayHigh ?? null,
+    day_low: meta.regularMarketDayLow ?? null,
+    week52_high: meta.fiftyTwoWeekHigh ?? null,
+    week52_low: meta.fiftyTwoWeekLow ?? null,
     currency: meta.currency || null,
     name: meta.longName || meta.shortName || null,
   };

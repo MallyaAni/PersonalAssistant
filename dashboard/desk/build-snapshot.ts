@@ -1,43 +1,87 @@
 // Desk snapshot builder: reads the SAME source files the artifact
-// server reads through its privileged layer, composes the dashboard
+// server reads through its privileged layer, fetches market data the
+// SAME way the artifact refresh does (Yahoo chart bars + v7 quote +
+// quoteSummary valuations via shared/compose), composes the dashboard
 // payload with the SAME shared composition functions, and writes
-// site/snapshot.json. Rendering is the shared DashboardApp; this file
-// is data only. Holdings are included only because the desk sits
-// behind Cloudflare Access (Ani-only); site/ is gitignored.
+// site/snapshot.json (schema v3). Rendering is the shared
+// DashboardApp; this file is data only. Holdings are included only
+// because the desk sits behind Cloudflare Access (Ani-only); site/ is
+// gitignored and never committed.
+//
+// Source honesty: every snapshot field is filled from a real source
+// or left null with a recorded reason in nullReasons (parity asserts
+// populated-or-honest-null for all 56 tickers, no sampling). The
+// data/prices CSVs are stale (last bar 2026-11-06 vs zones as_of
+// 2026-12-11) and are deliberately NOT used; Yahoo chart bars are
+// the builder's bar source, same fallback the artifact uses, with a
+// gitignored cache (site/.desk-cache.json) so a transient Yahoo miss
+// never blanks a field that was filled before.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import {
   ALL_TICKERS,
+  MAJOR_EVENT_SEEDS,
   TIER_OF,
+  applyLiveValuation,
+  betaVsBenchmark,
   buildActionQueue,
   buildBrakeOverride,
+  buildBuyCandidates,
   buildCatalystTimeline,
   buildDecisionStrip,
   buildDeskDoc,
+  buildGuard,
+  buildMajorEvents,
+  buildPeerGroups,
   buildRotation,
   buildStatusPill,
+  buildTechnicals,
   buildToday,
   buildZonesTrendlinesPayload,
-  daysUntil,
+  dailySeriesBases,
+  dedupePeriodBars,
+  enrichSleeveMarkers,
+  extSessionOf,
+  fetchCnbcExtended,
+  fetchYahoo,
+  fetchYahooExtended,
+  fetchYahooQuotes,
+  fetchYahooValuations,
+  fmtDateFull,
+  mergeEarnings,
   parseC5v3Track,
   parseCatalystCalendar,
   parseDailyGrades,
   parseDestinationFires,
+  parseGradeActionsHistoryFile,
+  parseGradeMarkersFile,
   parseGradesFile,
   parseHeldTickers,
   parseHoldingsPositions,
   parseHybrid33Track,
+  parseOvernightPrices,
   parsePositionDetails,
   parseRiskTransferDoc,
   parseRiskTransfers,
+  parseScenarioLog,
   parseStrategyTrack,
   parseVerifiedEarnings,
   parseVerifiedEarningsFull,
   parseVwapHookState,
   parseZonesFile,
+  pickToneRecord,
+  resolveExtQuote,
+  seededSettings,
+  shortCompanyName,
   todayET,
+  type Bar,
+  type EarningsRow,
+  type QuoteData,
+  type Snapshot,
+  type ValuationData,
+  type YahooQuoteRow,
 } from "../shared/compose";
 import type { DashboardData } from "../shared/api";
 
@@ -45,6 +89,8 @@ const GOAL = join(homedir(), "workspace/goals/daily-end-of-day-stock-analysis");
 const FILES = join(GOAL, "files");
 const HIDDEN = join(GOAL, "hidden_files");
 const OUT = join(homedir(), "workspace/stock-system/site");
+const CACHE_PATH = join(OUT, ".desk-cache.json");
+const VALUATION_TTL_MS = 4 * 60 * 60 * 1000;
 
 async function readOptional(path: string): Promise<string | null> {
   try {
@@ -53,101 +99,46 @@ async function readOptional(path: string): Promise<string | null> {
     return null;
   }
 }
-async function readRequired(path: string): Promise<string> {
-  return readFile(path, "utf8");
-}
+const readRequired = (path: string) => readFile(path, "utf8");
 
 type Snap = DashboardData["snapshots"][number];
 
 function emptySnapshot(ticker: string): Snap {
   return {
-    ticker,
-    name: ticker,
-    tier: TIER_OF.get(ticker) ?? 3,
-    price: null,
-    change: null,
-    changePercent: null,
-    prevClose: null,
-    dayHigh: null,
-    dayLow: null,
-    extPrice: null,
-    extChangePercent: null,
-    extSession: null,
-    extAsOf: null,
-    beta: null,
-    marketCap: null,
-    week52High: null,
-    week52Low: null,
-    ema9: null,
-    ema21: null,
-    ema50: null,
-    ema9w: null,
-    ema21w: null,
-    bbUpper: null,
-    bbMid: null,
-    bbLower: null,
-    atr14: null,
-    rsi14: null,
-    sma200: null,
-    ret12m: null,
-    ret3y: null,
-    adx14: null,
-    realisedVol: null,
-    peTrailing: null,
-    peForward: null,
-    peg: null,
-    priceSales: null,
-    evSales: null,
-    evEbitda: null,
-    profitMargin: null,
-    revenueGrowth: null,
-    valuationAsOf: null,
-    valuationBasePrice: null,
-    sharesOutstanding: null,
-    netDebt: null,
-    totalRevenue: null,
-    ebitda: null,
-    epsTtm: null,
-    epsForward: null,
-    valuationLiveAt: null,
-    evSalesForward: null,
-    priceSalesForward: null,
-    revenueForward: null,
-    evHistAvg: null,
-    evHistQuarters: null,
-    evHistSeries: [],
-    ret5d: null,
-    ret1m: null,
-    dist9: null,
-    dist21: null,
-    volRatio: null,
-    candle: null,
-    swingHigh20: null,
-    swingLow20: null,
-    score: 0,
-    bullSignals: 0,
-    closes: [],
-    asOf: null,
+    ticker, name: ticker, tier: TIER_OF.get(ticker) ?? 3,
+    price: null, change: null, changePercent: null, prevClose: null,
+    dayHigh: null, dayLow: null,
+    extPrice: null, extChangePercent: null, extSession: null, extAsOf: null,
+    beta: null, marketCap: null, week52High: null, week52Low: null,
+    ema9: null, ema21: null, ema50: null, ema9w: null, ema21w: null,
+    bbUpper: null, bbMid: null, bbLower: null, atr14: null, rsi14: null,
+    sma200: null, ret12m: null, ret3y: null, adx14: null, realisedVol: null,
+    peTrailing: null, peForward: null, peg: null, priceSales: null,
+    evSales: null, evEbitda: null, profitMargin: null, revenueGrowth: null,
+    valuationAsOf: null, valuationBasePrice: null, sharesOutstanding: null,
+    netDebt: null, totalRevenue: null, ebitda: null, epsTtm: null,
+    epsForward: null, valuationLiveAt: null,
+    evSalesForward: null, priceSalesForward: null, revenueForward: null,
+    evHistAvg: null, evHistQuarters: null, evHistSeries: [],
+    ret5d: null, ret1m: null, dist9: null, dist21: null, volRatio: null,
+    candle: null, swingHigh20: null, swingLow20: null,
+    score: 0, bullSignals: 0, closes: [], asOf: null,
   };
 }
 
 const now = new Date();
+const today = todayET(now);
 const gradesContent = await readRequired(join(FILES, "h3-paper-trading/grades.json"));
 const zonesContent = await readRequired(join(FILES, "zones_trendlines.json"));
 const holdingsContent = await readRequired(join(HIDDEN, "current-holdings.json"));
 const earningsVerifiedContent = await readRequired(join(FILES, "data/earnings_verified.json"));
 
 const gradesRaw = JSON.parse(gradesContent) as Record<string, unknown>;
-const zonesRaw = JSON.parse(zonesContent) as {
-  generated_at?: string;
-  tickers: Record<string, Record<string, unknown>>;
-};
-const holdingsRaw = JSON.parse(holdingsContent) as {
-  updated_at?: string;
-  position_details?: Record<string, Record<string, unknown>>;
-};
+const zonesRaw = JSON.parse(zonesContent) as { generated_at?: string; tickers: Record<string, Record<string, unknown>> };
+const holdingsRaw = JSON.parse(holdingsContent) as { updated_at?: string; position_details?: Record<string, Record<string, unknown>> };
 const dailyGrades = (gradesRaw["daily_grades"] as Array<Record<string, unknown>> | undefined) ?? [];
 const gradeByTicker = new Map(dailyGrades.map((d) => [String(d["ticker"]).toUpperCase(), d]));
+const latestClose = typeof gradesRaw["latest_close"] === "string" ? (gradesRaw["latest_close"] as string) : null;
 
 // --- Legacy parity fields (rows/decisions/holdings/catalysts) ---
 const rows = [...dailyGrades]
@@ -156,25 +147,16 @@ const rows = [...dailyGrades]
     const ticker = String(d["ticker"]);
     const t = zonesRaw.tickers[ticker] ?? {};
     return {
-      ticker,
-      grade: d["grade"] ?? null,
-      prior_grade: d["prior_grade"] ?? null,
-      conviction: d["conviction"] ?? null,
-      action: d["action"] ?? null,
-      stances: d["stances"] ?? null,
-      veto_cap: d["veto_cap"] ?? null,
-      reasons: d["reasons"] ?? null,
-      close: t["last_close"] ?? null,
-      close_as_of: t["as_of"] ?? null,
-      atr14: t["atr14"] ?? null,
-      support_zones: t["support_zones"] ?? [],
-      resistance_zones: t["resistance_zones"] ?? [],
-      pivots_day: t["pivots_day"] ?? null,
-      targets: t["targets"] ?? null,
+      ticker, grade: d["grade"] ?? null, prior_grade: d["prior_grade"] ?? null,
+      conviction: d["conviction"] ?? null, action: d["action"] ?? null,
+      stances: d["stances"] ?? null, veto_cap: d["veto_cap"] ?? null,
+      reasons: d["reasons"] ?? null, close: t["last_close"] ?? null,
+      close_as_of: t["as_of"] ?? null, atr14: t["atr14"] ?? null,
+      support_zones: t["support_zones"] ?? [], resistance_zones: t["resistance_zones"] ?? [],
+      pivots_day: t["pivots_day"] ?? null, targets: t["targets"] ?? null,
     };
   });
 
-const today = todayET(now);
 const earningsRaw = JSON.parse(earningsVerifiedContent) as Record<string, Array<Record<string, unknown>>>;
 const catalysts: { ticker: string; date: string; timing: string | null }[] = [];
 for (const [ticker, list] of Object.entries(earningsRaw)) {
@@ -192,32 +174,14 @@ for (const [ticker, p] of Object.entries(holdingsRaw.position_details ?? {})) {
   const close = (zonesRaw.tickers[ticker]?.["last_close"] as number | undefined) ?? null;
   if (p["kind"] === "shares") {
     const shares = Number(p["shares"]);
-    holdings.push({
-      ticker,
-      kind: "shares",
-      shares,
-      accounts: p["accounts"] ?? null,
-      close,
-      value: close != null ? Math.round(shares * close * 100) / 100 : null,
-    });
+    holdings.push({ ticker, kind: "shares", shares, accounts: p["accounts"] ?? null, close, value: close != null ? Math.round(shares * close * 100) / 100 : null });
   } else {
-    holdings.push({
-      ticker,
-      kind: p["kind"] ?? null,
-      contracts: p["contracts"] ?? null,
-      strike: p["strike"] ?? null,
-      expiry: p["expiry"] ?? null,
-      close,
-    });
+    holdings.push({ ticker, kind: p["kind"] ?? null, contracts: p["contracts"] ?? null, strike: p["strike"] ?? null, expiry: p["expiry"] ?? null, close });
   }
 }
 const heldSet = new Set(holdings.map((h) => String(h["ticker"])));
-const decisions = rows
-  .filter((r) => heldSet.has(r.ticker) || (r.action != null && r.action !== "Wait"))
-  .map((r) => r.ticker);
-const gradeChanges = rows
-  .filter((r) => r.prior_grade != null && r.prior_grade !== r.grade)
-  .map((r) => ({ ticker: r.ticker, from: r.prior_grade, to: r.grade }));
+const decisions = rows.filter((r) => heldSet.has(r.ticker) || (r.action != null && r.action !== "Wait")).map((r) => r.ticker);
+const gradeChanges = rows.filter((r) => r.prior_grade != null && r.prior_grade !== r.grade).map((r) => ({ ticker: r.ticker, from: r.prior_grade, to: r.grade }));
 
 // --- Shared composition inputs (same parsers as artifact server) ---
 const zonesFile = parseZonesFile(zonesContent);
@@ -234,17 +198,14 @@ const vwapState = vwapContent ? parseVwapHookState(vwapContent) : null;
 const destContent = await readOptional(join(homedir(), "hooks/state/risk-transfer-destination-alerts.json"));
 const destinationFires = destContent ? parseDestinationFires(destContent, riskDoc?.asOf ?? null) : [];
 const calendarContent = await readOptional(join(FILES, "h3-paper-trading/catalyst_calendar.json"));
-const macroCal = calendarContent
-  ? parseCatalystCalendar(calendarContent)
-  : { fomc: [], cpi: [], jobs: [], ppi: [] };
+const macroCal = calendarContent ? parseCatalystCalendar(calendarContent) : { fomc: [], cpi: [], jobs: [], ppi: [] };
 const verifiedEarnings = parseVerifiedEarnings(earningsVerifiedContent);
 const verifiedFull = parseVerifiedEarningsFull(earningsVerifiedContent);
 
 const strategyStatus = await readOptional(join(FILES, "challenger-paper-trading/status.json"));
 const strategyLedger = await readOptional(join(FILES, "challenger-paper-trading/ledger.csv"));
 const h3Ledger = await readOptional(join(FILES, "h3-paper-trading/ledger.csv"));
-const strategyTrack =
-  strategyStatus && strategyLedger ? parseStrategyTrack(strategyStatus, strategyLedger, h3Ledger) : null;
+const strategyTrack = strategyStatus && strategyLedger ? parseStrategyTrack(strategyStatus, strategyLedger, h3Ledger) : null;
 const hybridStatus = await readOptional(join(FILES, "hybrid33-paper-trading/status.json"));
 const hybridLedger = await readOptional(join(FILES, "hybrid33-paper-trading/ledger.csv"));
 const hybrid33Track = hybridStatus && hybridLedger ? parseHybrid33Track(hybridStatus, hybridLedger) : null;
@@ -255,51 +216,299 @@ const c5v3Track = c5Status && c5Ledger ? parseC5v3Track(c5Status, c5Ledger) : nu
 const deskLatest = await readOptional(join(HIDDEN, "deepmatter-tracking/latest.json"));
 const deskHistory = await readOptional(join(HIDDEN, "deepmatter-tracking/snapshots.jsonl"));
 const deskBaseline = await readOptional(join(HIDDEN, "deepmatter-tracking/snapshots-baseline-2026-11-11.json"));
-const desk = deskLatest
-  ? buildDeskDoc(deskLatest, deskHistory, deskBaseline, parseDailyGrades(gradesContent))
-  : null;
+const desk = deskLatest ? buildDeskDoc(deskLatest, deskHistory, deskBaseline, parseDailyGrades(gradesContent)) : null;
 
-// --- Dashboard snapshots from zones closes + grades conviction ---
+// --- Earnings rows: earnings_dates next date per ticker (artifact
+// syncEarningsDates) merged with company-verified future dates. ---
+const earnRows: EarningsRow[] = [];
+{
+  const seen = new Set<string>();
+  const datesContent = await readOptional(join(FILES, "data/earnings_dates.json"));
+  if (datesContent) {
+    try {
+      const raw = JSON.parse(datesContent) as Record<string, { dates?: unknown }>;
+      for (const ticker of ALL_TICKERS) {
+        const dates = raw[ticker]?.dates;
+        if (!Array.isArray(dates)) continue;
+        const next = dates.filter((d): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today).sort()[0];
+        if (!next) continue;
+        earnRows.push({ ticker, eventDate: next, label: fmtDateFull(next) });
+        seen.add(`${ticker}|${next}`);
+      }
+    } catch { /* malformed file: verified rows below still serve */ }
+  }
+  for (const e of verifiedFull) {
+    if (e.date < today || seen.has(`${e.ticker}|${e.date}`)) continue;
+    earnRows.push({ ticker: e.ticker, eventDate: e.date, label: fmtDateFull(e.date) });
+  }
+  earnRows.sort((a, b) => a.eventDate.localeCompare(b.eventDate));
+}
+
+// --- Rich-flag fallback/cross-check (EV/fwd sales written nightly
+// from the dashboard payload; valuation-sources.json registry). ---
+interface RichFlag { date: string; evFwd: number; peerMedian: number | null; close: number | null }
+const richFlag = new Map<string, RichFlag>();
+{
+  const csv = await readOptional(join(FILES, "valuation-forward/rich-flag-log.csv"));
+  if (csv) {
+    const lines = csv.trim().split("\n");
+    const head = lines[0]!.split(",").map((h) => h.trim());
+    const ix = (n: string) => head.indexOf(n);
+    for (const line of lines.slice(1)) {
+      const c = line.split(",");
+      const ticker = c[ix("ticker")]?.trim().toUpperCase();
+      const date = c[ix("date")]?.trim();
+      const ev = Number(c[ix("ev_fwd_sales")]);
+      if (!ticker || !date || !Number.isFinite(ev)) continue;
+      const prev = richFlag.get(ticker);
+      if (!prev || date > prev.date) {
+        richFlag.set(ticker, {
+          date, evFwd: ev,
+          peerMedian: Number.isFinite(Number(c[ix("peer_median")])) ? Number(c[ix("peer_median")]) : null,
+          close: Number.isFinite(Number(c[ix("close")])) ? Number(c[ix("close")]) : null,
+        });
+      }
+    }
+  }
+}
+
+// --- Market data fetch with cache fallback ---
+interface DeskCache {
+  charts: Record<string, { fetchedAt: string; data: QuoteData }>;
+  weekly: Record<string, { fetchedAt: string; points: Bar[] }>;
+  quotes: Record<string, { fetchedAt: string; row: YahooQuoteRow }>;
+  valuations: Record<string, { fetchedAt: string; data: ValuationData }>;
+}
+let cache: DeskCache = { charts: {}, weekly: {}, quotes: {}, valuations: {} };
+try {
+  const raw = JSON.parse(await readFile(CACHE_PATH, "utf8")) as Partial<DeskCache>;
+  cache = { charts: raw.charts ?? {}, weekly: raw.weekly ?? {}, quotes: raw.quotes ?? {}, valuations: raw.valuations ?? {} };
+} catch { /* first run */ }
+
+async function batched<T>(items: string[], size: number, fn: (t: string) => Promise<T>): Promise<Map<string, T>> {
+  const out = new Map<string, T>();
+  for (let i = 0; i < items.length; i += size) {
+    const chunk = items.slice(i, i + size);
+    const settled = await Promise.allSettled(chunk.map(async (t) => ({ t, v: await fn(t) })));
+    for (const s of settled) if (s.status === "fulfilled") out.set(s.value.t, s.value.v);
+  }
+  return out;
+}
+
+const chartFetch = await batched(ALL_TICKERS, 8, (t) => fetchYahoo(t, "1d", "2y"));
+const charts = new Map<string, QuoteData>();
+const chartSource = new Map<string, string>();
+for (const t of ALL_TICKERS) {
+  const fresh = chartFetch.get(t);
+  if (fresh && fresh.points.length > 0) {
+    charts.set(t, fresh);
+    chartSource.set(t, `yahoo-chart ${now.toISOString()}`);
+    cache.charts[t] = { fetchedAt: now.toISOString(), data: fresh };
+  } else if (cache.charts[t]) {
+    charts.set(t, cache.charts[t]!.data);
+    chartSource.set(t, `yahoo-chart cache ${cache.charts[t]!.fetchedAt}`);
+  }
+}
+// Real weekly bars for IREN/QQQ only (artifact refresh mirror).
+const weeklyPoints = new Map<string, Bar[]>();
+for (const t of ["IREN", "QQQ"]) {
+  const fresh = await fetchYahoo(t, "1wk", "10y").catch(() => null);
+  if (fresh && fresh.points.length > 0) {
+    const pts = dedupePeriodBars(fresh.points);
+    weeklyPoints.set(t, pts);
+    cache.weekly[t] = { fetchedAt: now.toISOString(), points: pts };
+  } else if (cache.weekly[t]) weeklyPoints.set(t, cache.weekly[t]!.points);
+}
+
+const quoteFetch = await fetchYahooQuotes(ALL_TICKERS).catch(() => new Map<string, YahooQuoteRow>());
+const quotes = new Map<string, YahooQuoteRow>();
+for (const t of ALL_TICKERS) {
+  const fresh = quoteFetch.get(t);
+  if (fresh) {
+    quotes.set(t, fresh);
+    cache.quotes[t] = { fetchedAt: now.toISOString(), row: fresh };
+  } else if (cache.quotes[t]) quotes.set(t, cache.quotes[t]!.row);
+}
+
+const valuationStale = ALL_TICKERS.some((t) => {
+  const c = cache.valuations[t];
+  return !c || now.getTime() - Date.parse(c.fetchedAt) > VALUATION_TTL_MS;
+});
+const valuationFetch = valuationStale
+  ? await fetchYahooValuations(ALL_TICKERS).catch(() => new Map<string, ValuationData>())
+  : new Map<string, ValuationData>();
+const valuations = new Map<string, { data: ValuationData; fetchedAt: string; fresh: boolean }>();
+for (const t of ALL_TICKERS) {
+  const fresh = valuationFetch.get(t);
+  if (fresh) {
+    valuations.set(t, { data: fresh, fetchedAt: now.toISOString(), fresh: true });
+    cache.valuations[t] = { fetchedAt: now.toISOString(), data: fresh };
+  } else if (cache.valuations[t]) {
+    valuations.set(t, { data: cache.valuations[t]!.data, fetchedAt: cache.valuations[t]!.fetchedAt, fresh: false });
+  }
+}
+
+// Extended-session quotes (only when a session is live).
+const session = extSessionOf(now);
+const yahooExt = session === "pre" || session === "post" ? await fetchYahooExtended(ALL_TICKERS).catch(() => new Map()) : new Map();
+const cnbcExt = session === "pre" || session === "post" ? await fetchCnbcExtended(ALL_TICKERS).catch(() => new Map()) : new Map();
+const overnightContent = session === "overnight" ? await readOptional(join(HIDDEN, "overnight-prices.json")) : null;
+const overnight = overnightContent ? parseOvernightPrices(overnightContent, now) : new Map();
+
+// --- Compose snapshots ---
+const qqqPoints = charts.get("QQQ")?.points ?? [];
+const nullReasons: Record<string, Record<string, string>> = {};
+const sourceNotes: Record<string, Record<string, string>> = {};
+
 const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
   const snap = emptySnapshot(ticker);
-  const entry = zonesFile?.tickers.get(ticker);
-  if (entry) {
-    snap.price = entry.last_close;
-    snap.atr14 = entry.atr14 ?? null;
-    snap.asOf = entry.as_of;
+  const chart = charts.get(ticker);
+  const quote = quotes.get(ticker);
+  const zonesEntry = zonesFile?.tickers.get(ticker);
+  const points = chart?.points ?? [];
+  // Outside the regular session the price IS the last completed
+  // close (zones file parity); the v7 quote's regularMarketPrice
+  // drifts by cents off extended prints on a weekend.
+  const lastBarClose = points.length ? points[points.length - 1]!.close : null;
+  const price = session === "regular"
+    ? quote?.price ?? chart?.price ?? zonesEntry?.last_close ?? null
+    : zonesEntry?.last_close ?? lastBarClose ?? chart?.price ?? null;
+  snap.price = price;
+  snap.name = quote?.name ?? chart?.name ?? ticker;
+  snap.dayHigh = quote?.dayHigh ?? chart?.high ?? null;
+  snap.dayLow = quote?.dayLow ?? chart?.low ?? null;
+  snap.week52High = quote?.week52High ?? chart?.week52High ?? null;
+  snap.week52Low = quote?.week52Low ?? chart?.week52Low ?? null;
+  snap.marketCap = quote?.marketCap ?? null;
+  snap.asOf = chart?.asOf ?? zonesEntry?.as_of ?? null;
+
+  const bases = points.length ? dailySeriesBases(points, price, now) : null;
+  if (bases && price != null) {
+    snap.prevClose = bases.changeBase;
+    snap.change = Math.round((price - bases.changeBase) * 10000) / 10000;
+    snap.changePercent = (snap.change / bases.changeBase) * 100;
+  } else if (chart?.change != null) {
+    snap.change = chart.change;
+    snap.changePercent = chart.changePercent;
+    snap.prevClose = price != null ? price - chart.change : null;
   }
-  const rawEntry = zonesRaw.tickers[ticker];
-  if (rawEntry && typeof rawEntry["ema21"] === "number") snap.ema21 = rawEntry["ema21"] as number;
-  const grade = gradeByTicker.get(ticker);
-  if (grade && typeof grade["conviction"] === "number") snap.score = grade["conviction"] as number;
-  return snap;
+
+  if (price != null && points.length > 0) {
+    Object.assign(snap, buildTechnicals(ticker, points, price, (weeklyPoints.get(ticker) ?? []).filter((b): b is Bar & { close: number } => b.close != null)));
+  }
+
+  // Beta: Yahoo quote first (artifact primary), else OLS vs QQQ.
+  snap.beta = quote?.beta ?? null;
+  let betaNote = snap.beta != null ? "yahoo-quote beta" : "";
+  if (snap.beta == null && points.length > 0 && qqqPoints.length > 0) {
+    snap.beta = ticker === "QQQ" ? 1 : betaVsBenchmark(points, qqqPoints);
+    if (snap.beta != null) betaNote = ticker === "QQQ" ? "QQQ vs itself = 1 by construction" : "OLS daily returns vs QQQ, 252 sessions";
+  }
+
+  // Valuation: fresh/cached Yahoo quoteSummary, rich-flag fallback
+  // for EV/fwd sales only when Yahoo missed entirely.
+  const val = valuations.get(ticker);
+  let valNote = "";
+  if (val) {
+    const d = val.data;
+    snap.peTrailing = d.peTrailing; snap.peForward = d.peForward; snap.peg = d.peg;
+    snap.priceSales = d.priceSales; snap.evSales = d.evSales; snap.evEbitda = d.evEbitda;
+    snap.profitMargin = d.profitMargin; snap.revenueGrowth = d.revenueGrowth;
+    snap.valuationBasePrice = d.valuationBasePrice;
+    snap.sharesOutstanding = d.sharesOutstanding; snap.netDebt = d.netDebt;
+    snap.totalRevenue = d.totalRevenue; snap.ebitda = d.ebitda;
+    snap.epsTtm = d.epsTtm; snap.epsForward = d.epsForward;
+    snap.evSalesForward = d.evSalesForward; snap.priceSalesForward = d.priceSalesForward;
+    snap.revenueForward = d.revenueForward;
+    snap.evHistAvg = d.evHistAvg; snap.evHistQuarters = d.evHistQuarters;
+    snap.evHistSeries = d.evHistSeries ?? [];
+    snap.valuationAsOf = val.fetchedAt;
+    valNote = val.fresh ? "yahoo quoteSummary fresh" : `yahoo quoteSummary cache ${val.fetchedAt}`;
+    if (snap.marketCap == null && d.sharesOutstanding != null && price != null)
+      snap.marketCap = Math.round(d.sharesOutstanding * price);
+  }
+  const rf = richFlag.get(ticker);
+  if (snap.evSalesForward == null && rf) {
+    snap.evSalesForward = rf.evFwd;
+    if (snap.valuationAsOf == null) snap.valuationAsOf = rf.date;
+    if (snap.valuationBasePrice == null) snap.valuationBasePrice = rf.close;
+    valNote = valNote ? `${valNote}; evSalesForward rich-flag ${rf.date}` : `rich-flag-log ${rf.date} (Yahoo valuation missed)`;
+  }
+
+  // Extended line: live session print only, never stale.
+  const ext = resolveExtQuote(price, yahooExt.get(ticker), cnbcExt.get(ticker), overnight.get(ticker), session, now);
+  if (ext) {
+    snap.extPrice = ext.price;
+    snap.extChangePercent = ext.changePercent;
+    snap.extSession = ext.session;
+    snap.extAsOf = ext.asOf;
+  }
+
+  const live = applyLiveValuation(snap as Snapshot) as Snap;
+  if (live.evSalesForward != null || live.peForward != null) live.valuationLiveAt = now.toISOString();
+
+  // Honest-null reasons for everything still empty.
+  const reasons: Record<string, string> = {};
+  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY"].includes(ticker);
+  for (const [field, value] of Object.entries(live)) {
+    const empty = value == null || (Array.isArray(value) && value.length === 0) || value === "";
+    if (!empty) continue;
+    if (field.startsWith("ext")) reasons[field] = session === "regular" || session === "closed"
+      ? `no extended session live at build (${session})`
+      : `no fresh ${session} print in session window`;
+    else if (field === "ret3y") reasons[field] = "QQQ-only regime input by design";
+    else if (field === "candle") reasons[field] = "no named candle pattern on last bar";
+    else if (field === "beta") reasons[field] = "Yahoo quote beta absent and <60 aligned sessions vs QQQ";
+    else if (field === "marketCap") reasons[field] = etf ? "ETF: Yahoo quote carries no market cap" : "Yahoo quote market cap absent";
+    else if (field.startsWith("evHist")) reasons[field] = etf ? "ETF: no EDGAR issuer series" : "no usable EDGAR EV/S history series (20-F/foreign or <3 quarters)";
+    else if (["peTrailing", "peg"].includes(field)) reasons[field] = val ? "Yahoo quoteSummary: absent/negative EPS leg" : "Yahoo valuation missed; rich-flag carries EV/fwd sales only";
+    else if (field === "evEbitda" || field === "ebitda") reasons[field] = val ? "Yahoo quoteSummary: EBITDA absent/non-positive" : "Yahoo valuation missed; rich-flag carries EV/fwd sales only";
+    else if (field === "evSalesForward" || field === "priceSalesForward" || field === "revenueForward")
+      reasons[field] = etf ? "ETF: no NTM consensus revenue / peer group" : "no reliable NTM consensus revenue (gate) and no rich-flag row";
+    else if (["peForward", "priceSales", "evSales", "profitMargin", "revenueGrowth", "sharesOutstanding", "netDebt", "totalRevenue", "epsTtm", "epsForward", "valuationAsOf", "valuationBasePrice", "valuationLiveAt"].includes(field))
+      reasons[field] = val ? "Yahoo quoteSummary field absent/gated" : "Yahoo valuation missed; rich-flag carries EV/fwd sales only";
+    else reasons[field] = chart ? "insufficient bar history for this technical" : "Yahoo chart fetch missed and no cache";
+  }
+  if (Object.keys(reasons).length) nullReasons[ticker] = reasons;
+  sourceNotes[ticker] = {
+    bars: chartSource.get(ticker) ?? "none",
+    beta: betaNote || "none",
+    valuation: valNote || "none",
+    richFlag: rf ? `${rf.date} ev_fwd=${rf.evFwd}` : "none",
+  };
+  return live;
 });
 const byTicker = new Map(snapshots.map((s) => [s.ticker, s]));
-const guardRaw = (gradesRaw["guard_state"] as Record<string, unknown> | undefined) ?? {};
-const qqqSma200 = typeof guardRaw["qqq_200d"] === "number" ? (guardRaw["qqq_200d"] as number) : null;
-const qqqSnap = byTicker.get("QQQ");
-if (qqqSnap && qqqSma200 != null) qqqSnap.sma200 = qqqSma200;
 
-const settings = holdings
-  .filter((h) => h["kind"] === "shares")
-  .map((h) => ({
-    ticker: String(h["ticker"]),
-    shares: Number(h["shares"]),
-    entryPrice: null,
-    levels: [],
-    note: null,
-    noteUntil: null,
-  }));
-const irenShares = settings.find((s) => s.ticker === "IREN")?.shares ?? null;
-const ireShares = settings.find((s) => s.ticker === "IRE")?.shares ?? null;
+// Settings: seeded rows only (IREN/QQQ/VIX/SNDK) — AVAV/IRE never.
+const irenShares = holdings.find((h) => h["ticker"] === "IREN")?.["shares"] as number | undefined;
+const sndkShares = holdings.find((h) => h["ticker"] === "SNDK")?.["shares"] as number | undefined;
+const ireShares = (holdings.find((h) => h["ticker"] === "IRE")?.["shares"] as number | undefined) ?? null;
+const settings = seededSettings({ irenShares: irenShares ?? null, sndkShares: sndkShares ?? null });
+const irenSettings = settings.find((s) => s.ticker === "IREN") ?? null;
 
+const guard = buildGuard({
+  majorRows: MAJOR_EVENT_SEEDS,
+  vixyChangePercent: byTicker.get("VIXY")?.changePercent ?? null,
+  qqqPrice: byTicker.get("QQQ")?.price ?? null,
+  qqqSma200: byTicker.get("QQQ")?.sma200 ?? null,
+  now,
+});
+const peerGroups = buildPeerGroups(snapshots as Snapshot[]);
+const pointsByTicker = new Map(ALL_TICKERS.map((t) => [t, charts.get(t)?.points ?? []]));
+const buyCandidates = buildBuyCandidates({
+  deskGrades: desk?.grades ?? null,
+  byTicker: byTicker as Map<string, Snapshot>,
+  pointsByTicker,
+  regimeOn: strategyTrack?.lastRegime === "RISK-ON",
+  guard,
+});
+
+// Decision strips: held names the board carries (universe + zones).
 const decisionStrips: DashboardData["decisionStrips"] = {};
 for (const ticker of held) {
-  const snap = byTicker.get(ticker) ?? emptySnapshot(ticker);
-  if (!byTicker.has(ticker)) {
-    const entry = zonesFile?.tickers.get(ticker);
-    if (entry) snap.price = entry.last_close;
-  }
+  const snap = byTicker.get(ticker);
+  if (!snap) continue;
   const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, [], zonesFile, { now }), snap, now);
   if (strip) {
     const transfer = transfers.get(ticker);
@@ -308,86 +517,88 @@ for (const ticker of held) {
 }
 
 const rotation = buildRotation({ positions, cash, byTicker, zonesFile, riskDoc, track: strategyTrack, now });
+const qqqSma200 = byTicker.get("QQQ")?.sma200 ?? null;
 const brakeOverride = buildBrakeOverride(riskDoc, zonesFile?.tickers.get("QQQ") ?? null, qqqSma200);
 const statusPill = buildStatusPill(riskDoc, vwapState, brakeOverride, now);
 const catalystTimeline = buildCatalystTimeline(verifiedFull, macroCal, now);
 const actionQueue = buildActionQueue({
-  decisionStrips,
-  riskDoc,
-  vwap: vwapState,
-  destinationFires,
-  verifiedEarnings,
-  held,
-  positionDetails,
-  zonesFile,
+  decisionStrips, riskDoc, vwap: vwapState, destinationFires,
+  verifiedEarnings, held, positionDetails, zonesFile, now,
+});
+const earnings = mergeEarnings({
+  earnRows,
+  nameBlocks: grades?.nameBlocks ?? null,
+  nameOf: (t) => byTicker.get(t)?.name ?? null,
+  shortName: shortCompanyName,
   now,
 });
-const earnings = verifiedFull
-  .filter((e) => daysUntil(e.date, now) > 0)
-  .map((e) => ({
-    ticker: e.ticker,
-    eventDate: e.date,
-    label: `${e.ticker} earnings`,
-    daysAway: daysUntil(e.date, now),
-  }))
-  .sort((a, b) => a.daysAway - b.daysAway);
 
 const dashboard: DashboardData = {
   snapshots,
+  // Artifact catalysts are DB web-search rows; no file source exists
+  // for the desk builder — honest empty, recorded in parityNotes.
   catalysts: [],
   settings,
   earnings,
   catalystTimeline,
-  refreshedAt: zonesRaw.generated_at ?? null,
-  guard: {
-    active: guardRaw["active"] === true,
-    eventActive: guardRaw["entry_blocked"] === true,
-    reasons: Array.isArray(guardRaw["reasons"]) ? (guardRaw["reasons"] as string[]) : [],
-  },
-  majorEvents: [],
+  refreshedAt: now.toISOString(),
+  guard,
+  majorEvents: buildMajorEvents(MAJOR_EVENT_SEEDS, now),
   grades,
   strategyTrack,
   hybrid33Track,
   c5v3Track,
   desk,
   today: buildToday({
-    desk,
-    strategyTrack,
-    irenSettings: irenShares != null ? { shares: irenShares, note: null, noteUntil: null } : null,
+    desk, strategyTrack,
+    irenSettings: irenSettings ? { shares: irenSettings.shares, note: irenSettings.note, noteUntil: irenSettings.noteUntil } : null,
     now,
   }),
-  buyCandidates: [],
+  buyCandidates,
   decisionStrips,
   rotation,
   statusPill,
   actionQueue,
   ireShares,
-  peerGroups: [],
+  peerGroups,
   sourcesCheckedAt: now.toISOString(),
 };
 
-// Detail inputs: every graded name plus held names, zones verbatim.
-const detailTickers = new Set<string>([...gradeByTicker.keys(), ...held, ...ALL_TICKERS]);
+// --- Detail inputs ---
+const markersContent = await readOptional(join(FILES, "h3-paper-trading/grade_markers_daily.json"));
+const actionsContent = await readOptional(join(FILES, "h3-paper-trading/grade_actions_daily.json"));
+const markerDoc = markersContent ? parseGradeMarkersFile(markersContent) : null;
+const historyDoc = actionsContent ? parseGradeActionsHistoryFile(actionsContent) : null;
+const scenarioContent = await readOptional(join(FILES, "scenario-calls-log.md"));
+const scenarioCall = scenarioContent ? parseScenarioLog(scenarioContent) : null;
+
 const detailInputs: Record<string, unknown> = {};
-for (const ticker of detailTickers) {
+for (const ticker of ALL_TICKERS) {
   const grade = gradeByTicker.get(ticker);
+  const toneContent = await readOptional(join(FILES, `tone_layer_deepseek/${ticker}.json`));
+  const toneRec = toneContent ? pickToneRecord(toneContent, latestClose) : null;
   detailInputs[ticker] = {
     zonesEntry: zonesRaw.tickers[ticker] ?? null,
     grade: grade
-      ? {
-          grade: grade["grade"] ?? null,
-          priorGrade: grade["prior_grade"] ?? null,
-          conviction: grade["conviction"] ?? null,
-          vetoCap: grade["veto_cap"] ?? null,
-          reasons: grade["reasons"] ?? null,
-        }
+      ? { grade: grade["grade"] ?? null, priorGrade: grade["prior_grade"] ?? null, conviction: grade["conviction"] ?? null, vetoCap: grade["veto_cap"] ?? null, reasons: grade["reasons"] ?? null }
       : null,
-    shares: settings.find((s) => s.ticker === ticker)?.shares ?? null,
+    toneRec,
+    sleeveMarkers: enrichSleeveMarkers(markerDoc?.markersByTicker[ticker] ?? [], historyDoc?.actionsByTicker[ticker] ?? []),
   };
 }
 
+// Buy-candidate points for live recompose (A/A+ names only).
+const buyPoints: Record<string, Bar[]> = {};
+for (const c of buyCandidates) buyPoints[c.ticker] = (pointsByTicker.get(c.ticker) ?? []).slice(-260);
+if (desk?.grades) {
+  for (const [t, g] of Object.entries(desk.grades)) {
+    if ((g === "A" || g === "A+") && t !== "IREN" && t !== "QQQ" && !buyPoints[t])
+      buyPoints[t] = (pointsByTicker.get(t) ?? []).slice(-260);
+  }
+}
+
 const snapshot = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   generated_at: now.toISOString(),
   grades_as_of: gradesRaw["latest_close"] ?? null,
   grades_generated_at: gradesRaw["generated_at"] ?? null,
@@ -395,31 +606,32 @@ const snapshot = {
   holdings_updated_at: holdingsRaw.updated_at ?? null,
   guard: gradesRaw["guard_state"] ?? null,
   tone_stale: gradesRaw["tone_stale"] ?? null,
-  rows,
-  decisions,
-  grade_changes: gradeChanges,
-  catalysts,
-  holdings,
+  rows, decisions, grade_changes: gradeChanges, catalysts, holdings,
   sources: [
-    "h3-paper-trading/grades.json",
-    "zones_trendlines.json",
-    "current-holdings.json",
-    "data/earnings_verified.json",
+    "h3-paper-trading/grades.json", "zones_trendlines.json", "current-holdings.json",
+    "data/earnings_verified.json", "data/earnings_dates.json",
+    "valuation-forward/rich-flag-log.csv", "tone_layer_deepseek/<TICKER>.json",
+    "h3-paper-trading/grade_markers_daily.json", "h3-paper-trading/grade_actions_daily.json",
+    "scenario-calls-log.md", "yahoo chart/quote/quoteSummary (shared/compose)",
     "challenger-paper-trading/status.json+ledger.csv",
     "hybrid33-paper-trading/status.json+ledger.csv",
     "c5v3-paper-trading/status.json+ledger.csv",
     "deepmatter-tracking/latest.json+snapshots.jsonl+baseline",
-    "risk-transfer-state.json",
-    "h3-paper-trading/catalyst_calendar.json",
+    "risk-transfer-state.json", "h3-paper-trading/catalyst_calendar.json",
   ],
+  parityNotes: {
+    catalysts: "artifact catalysts are DB web-search rows (topic/title/source/url); no file source available to desk builder — honest empty",
+    pricesCsv: "data/prices CSVs stale (last bar 2026-11-06 vs zones 2026-12-11); Yahoo chart bars used instead",
+    qqqSettings: "seeded QQQ 400 sh row kept for artifact parity; holdings file carries QQQ kind none",
+  },
+  nullReasons,
+  sourceNotes,
   dashboard,
   detailInputs,
   composeInputs: {
     heldTickers: [...held],
     zonesGeneratedAt: zonesFile?.generatedAt ?? null,
-    zonesEntries: Object.fromEntries(
-      [...detailTickers].map((t) => [t, zonesRaw.tickers[t] ?? null]).filter(([, v]) => v != null),
-    ),
+    zonesEntries: Object.fromEntries(ALL_TICKERS.map((t) => [t, zonesRaw.tickers[t] ?? null]).filter(([, v]) => v != null)),
     riskDoc,
     transfers: Object.fromEntries(transfers),
     vwapState,
@@ -432,12 +644,25 @@ const snapshot = {
     cash,
     brakeOverride,
     qqqSma200,
+    majorRows: MAJOR_EVENT_SEEDS,
+    earnRows,
+    nameBlocks: grades?.nameBlocks ?? {},
+    scenarioCall: scenarioCall
+      ? { tickers: [...scenarioCall.tickers], overridePrices: scenarioCall.overridePrices, checkpointLevel: scenarioCall.checkpointLevel, asOf: scenarioCall.asOf }
+      : null,
+    individualShares: Object.fromEntries(positions),
+    buyPoints,
+    regimeOn: strategyTrack?.lastRegime === "RISK-ON",
   },
 };
 
 await mkdir(OUT, { recursive: true });
+await writeFile(CACHE_PATH, JSON.stringify(cache));
 await writeFile(join(OUT, "snapshot.json"), JSON.stringify(snapshot));
+const filled = snapshots.reduce((n, s) => n + Object.values(s).filter((v) => v != null && !(Array.isArray(v) && v.length === 0)).length, 0);
 console.log(
-  `desk snapshot rows=${rows.length} holdings=${holdings.length} decisions=${decisions.length} ` +
-    `grades_as_of=${String(snapshot.grades_as_of)} dashboard_snapshots=${snapshots.length}`,
+  `desk snapshot v3 rows=${rows.length} holdings=${holdings.length} snapshots=${snapshots.length} ` +
+    `filledFields=${filled} peerGroups=${peerGroups.length} buyCandidates=${buyCandidates.length} ` +
+    `majorEvents=${dashboard.majorEvents.length} earnings=${earnings.length} guard=${guard.active}/${guard.eventActive} ` +
+    `grades_as_of=${String(snapshot.grades_as_of)}`,
 );

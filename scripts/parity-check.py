@@ -69,12 +69,19 @@ chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
 # a dashboard payload composed by the same shared code as the artifact.
 # Independently verify its key fields against sources.
 dash = snap.get("dashboard") or {}
-chk(snap.get("schemaVersion") == 2, "snapshot schemaVersion != 2")
+chk(snap.get("schemaVersion") == 3, "snapshot schemaVersion != 3")
 snaps = {x["ticker"]: x for x in dash.get("snapshots", [])}
 chk(len(snaps) == 56, f"dashboard snapshots {len(snaps)} != 56")
+import zoneinfo
+_now_et = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
+_regular = _now_et.weekday() < 5 and datetime.time(9, 30) <= _now_et.time() < datetime.time(16, 0)
 for tick, row in snaps.items():
     entry = z["tickers"].get(tick, {})
-    chk(row.get("price") == entry.get("last_close"), f"dashboard {tick}.price mismatch")
+    if not _regular:
+        chk(row.get("price") is not None and abs(row["price"] - entry.get("last_close", -1)) < 0.011,
+            f"dashboard {tick}.price {row.get('price')} != zones close {entry.get('last_close')}")
+    else:
+        chk(row.get("price") is not None and row["price"] > 0, f"dashboard {tick}.price missing in session")
 desk_doc = dash.get("desk") or {}
 for d in g["daily_grades"]:
     chk((desk_doc.get("grades") or {}).get(d["ticker"]) == d["grade"],
@@ -90,11 +97,9 @@ chk(abs(sum(seg.get("pct", 0) for seg in rot.get("segments", [])) - 100) < 0.1,
     "rotation pct does not sum to 100")
 strips = dash.get("decisionStrips") or {}
 for tick in exp_hold:
-    if tick in z["tickers"]:
+    if tick in snaps:
         chk(tick in strips, f"decision strip missing for held {tick}")
-        if tick in strips:
-            chk(strips[tick].get("price") == z["tickers"][tick].get("last_close"),
-                f"decision strip {tick}.price mismatch")
+chk(not ({"IRE", "AVAV", "ASTS"} & set(strips)), f"decision strips must exclude IRE/AVAV/ASTS, got {sorted(strips)}")
 timeline = dash.get("catalystTimeline") or []
 chk(all(c.get("date", "") > today for c in timeline), "catalyst timeline has non-future entry")
 chk([c["date"] for c in timeline] == sorted(c["date"] for c in timeline),
@@ -112,9 +117,15 @@ try:
 except Exception as e:
     manifest = {}; page = ""; fails.append(f"bundle manifest/index unreadable {e}")
 h = hashlib.sha256()
+import glob as _glob
+_compose = sorted(os.path.relpath(x, ROOT) for x in _glob.glob(f"{ROOT}/dashboard/shared/compose/*.ts")
+                  if not x.endswith(".test.ts"))
 for rel in ("dashboard/shared/DashboardApp.tsx", "dashboard/shared/api.ts",
-             "dashboard/shared/theme.css", "dashboard/desk/src/main.tsx",
+             "dashboard/shared/theme.css", *_compose,
+             "dashboard/desk/src/main.tsx",
              "dashboard/desk/src/desk-api.ts", "dashboard/desk/index.html"):
+    h.update(rel.replace("dashboard/", "", 1).encode() if False else
+             (rel[len("dashboard/"):] if rel.startswith("dashboard/") else rel).encode())
     h.update(open(f"{ROOT}/{rel}", "rb").read())
 chk(manifest.get("sharedSourceHash") == h.hexdigest(),
     "bundle stale: shared source changed since desk build")
@@ -153,8 +164,123 @@ chk('"deep-matter.com/"' in wrangler, "apex root route missing (#desk bootstrap)
 chk("/desk/auth-check" in worker, "worker missing #desk bootstrap")
 chk("deep-matter.com/#desk" in worker, "worker missing canonical #desk redirect")
 chk("SNAPSHOT_KV" in wrangler, "snapshot KV binding missing")
+
+# --- Extended parity (Ani Dec 13): every snapshot field populated-or-
+# honest-null with reason, all 56 tickers; main-page sections; detail
+# composition via scripts/parity-detail.ts; marker bundle checks. ---
+null_reasons = snap.get("nullReasons") or {}
+filled = null_with_reason = 0
+for tick, row in snaps.items():
+    for field, value in row.items():
+        empty = value is None or value == [] or value == ""
+        if empty:
+            reason = (null_reasons.get(tick) or {}).get(field)
+            chk(bool(reason), f"{tick}.{field} null without honest reason")
+            null_with_reason += 1
+        else:
+            filled += 1
+    chk(row.get("name") not in (None, "", tick) or tick in ("VIXY",),
+        f"{tick}.name not resolved from source: {row.get('name')}")
+    chk(len(row.get("closes") or []) == 30, f"{tick}.closes len {len(row.get('closes') or [])} != 30")
+    if row.get("price") is not None and row.get("prevClose"):
+        chk(abs((row["price"] - row["prevClose"]) - (row.get("change") or 0)) < 0.011,
+            f"{tick} change arithmetic")
+        chk(abs(row["change"] / row["prevClose"] * 100 - (row.get("changePercent") or 0)) < 0.01,
+            f"{tick} changePercent arithmetic")
+    entry = z["tickers"].get(tick, {})
+    if row.get("ema21") is not None and entry.get("ema21") is not None:
+        chk(abs(row["ema21"] - entry["ema21"]) / entry["ema21"] < 0.02,
+            f"{tick}.ema21 {row['ema21']} vs zones {entry['ema21']} >2% apart")
+    if row.get("atr14") is not None and entry.get("atr14"):
+        chk(abs(row["atr14"] - entry["atr14"]) / entry["atr14"] < 0.05,
+            f"{tick}.atr14 {row['atr14']} vs zones {entry['atr14']} >5% apart")
+    if row.get("evSalesForward") is not None:
+        chk(bool(row.get("valuationAsOf")), f"{tick} evSalesForward without valuationAsOf")
+# Rich-flag cross-check: fresh Yahoo EV/fwd vs Dec 11 rich-flag log.
+import csv as _csv
+_rf = {}
+try:
+    for _r in _csv.DictReader(open(f"{GOAL}/valuation-forward/rich-flag-log.csv")):
+        if _r["ticker"] not in _rf or _r["date"] > _rf[_r["ticker"]]["date"]:
+            _rf[_r["ticker"]] = _r
+except Exception:
+    pass
+for tick, _r in _rf.items():
+    row = snaps.get(tick)
+    if row and row.get("evSalesForward"):
+        chk(abs(row["evSalesForward"] / float(_r["ev_fwd_sales"]) - 1) < 0.15,
+            f"{tick} evSalesForward {row['evSalesForward']} vs rich-flag {_r['ev_fwd_sales']} >15%")
+# Main page sections.
+settings = dash.get("settings") or []
+chk([x["ticker"] for x in settings] == ["IREN", "QQQ", "VIX", "SNDK"],
+    f"settings must be seeded rows only, got {[x['ticker'] for x in settings]}")
+_smap = {x["ticker"]: x for x in settings}
+chk(_smap.get("IREN", {}).get("entryPrice") == 22.46, "IREN entryPrice != 22.46")
+chk(_smap.get("SNDK", {}).get("entryPrice") == 94.3867, "SNDK entryPrice != 94.3867")
+chk(_smap.get("IREN", {}).get("shares") == exp_hold.get("IREN", {}).get("shares"), "IREN settings shares mismatch")
+_today = dash.get("today") or {}
+chk("Plaid verified" in (_today.get("positionLine") or ""), "today.positionLine missing settings note")
+chk(dash.get("ireShares") == exp_hold.get("IRE", {}).get("shares"), "ireShares mismatch")
+peer_groups = dash.get("peerGroups") or []
+chk(len(peer_groups) == 9, f"peerGroups {len(peer_groups)} != 9")
+for grp in peer_groups:
+    chk(len(grp.get("peers") or []) == len(grp.get("tickers") or []), f"peer group {grp.get('id')} peers incomplete")
+    _fwd = sorted(p["evSalesForward"] for p in grp["peers"] if p.get("evSalesForward") is not None)
+    if len(_fwd) >= 3:
+        chk(grp.get("basis") == "forward", f"peer group {grp.get('id')} basis != forward")
+        _med = _fwd[len(_fwd)//2] if len(_fwd) % 2 else (_fwd[len(_fwd)//2-1] + _fwd[len(_fwd)//2]) / 2
+        chk(abs((grp.get("medianEvSalesForward") or 0) - _med) < 0.011,
+            f"peer group {grp.get('id')} median {grp.get('medianEvSalesForward')} != recomputed {_med}")
+buy = dash.get("buyCandidates") or []
+chk(len(buy) > 0, "buyCandidates empty")
+for c in buy:
+    chk(c["grade"] in ("A", "A+"), f"buy candidate {c['ticker']} grade {c['grade']}")
+    chk(c["ticker"] not in ("IREN", "QQQ"), f"buy candidate {c['ticker']} is panel row")
+    chk(abs(c["distPct"] - round((c["triggerPrice"] - c["price"]) / c["price"] * 1000) / 10) < 0.11,
+        f"buy candidate {c['ticker']} distPct arithmetic")
+major = dash.get("majorEvents") or []
+chk(len(major) > 0, "majorEvents empty")
+chk(all(m["daysAway"] > 0 for m in major), "majorEvents non-future entry")
+chk([m["daysAway"] for m in major] == sorted(m["daysAway"] for m in major), "majorEvents not soonest-first")
+chk(bool((snap.get("parityNotes") or {}).get("catalysts")) or bool(dash.get("catalysts")),
+    "catalysts empty without honest reason")
+_guard = dash.get("guard") or {}
+_qqq = snaps.get("QQQ") or {}
+if _qqq.get("price") and _qqq.get("sma200") and _qqq["price"] < _qqq["sma200"]:
+    chk(_guard.get("active") is True and any("QQQ below 200-day" in r for r in _guard.get("reasons", [])),
+        "guard must flag QQQ below 200-day")
+earn = dash.get("earnings") or []
+chk(len(earn) > 0, "earnings strip empty")
+chk(all(e["daysAway"] > 0 for e in earn), "earnings strip non-future")
+chk([e["daysAway"] for e in earn] == sorted(e["daysAway"] for e in earn), "earnings not soonest-first")
+chk(len({(e["ticker"], e["eventDate"]) for e in earn}) == len(earn), "earnings duplicates")
+for _sec in ("strategyTrack", "hybrid33Track", "c5v3Track", "desk", "today", "rotation", "statusPill"):
+    chk(dash.get(_sec) is not None, f"dashboard.{_sec} missing")
+chk(isinstance(dash.get("actionQueue"), list), "actionQueue not a list")
+# Detail composition for all 56 via shared builders.
+import subprocess as _sp
+_detail = _sp.run(["bun", f"{ROOT}/scripts/parity-detail.ts"], capture_output=True, text=True, timeout=120)
+chk(_detail.returncode == 0, f"parity-detail failed: {_detail.stdout.strip()[:600]} {_detail.stderr.strip()[:200]}")
+_detail_line = _detail.stdout.strip().splitlines()[-1] if _detail.stdout.strip() else ""
+# Desk adapter must compose, not hard-code nulls.
+_desk_api = open(f"{ROOT}/dashboard/desk/src/desk-api.ts").read()
+for _needle in ("buildAnalyst", "buildScenarioSim", "buildActionable", "buildLiveGuard",
+                "buildEarningsBlock", "buildNextCatalyst", "peerGroupFor", "resolveMarkerBars",
+                "dedupePeriodBars", "buildPeerGroups", "buildBuyCandidates", "buildGuard"):
+    chk(_needle in _desk_api, f"desk-api missing {_needle} composition")
+for _bad in ("valuationPeerGroup: null,\n      chartLevels: levels", "scenarioSim: null,\n    } satisfies"):
+    chk(_bad not in _desk_api, "desk-api still hard-codes detail nulls")
+# Marker rendering every timeframe in shared UI + bundle.
+_app = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
+for _needle in ("gradeMarkers={detail.gradeMarkers}", "intraMarkers", "intradayMarkerBarKey",
+                "resolveMarkerBars(arrowMarkers"):
+    chk(_needle in _app, f"DashboardApp missing marker wiring {_needle}")
+for _needle in ("Desk grade changed to", "gradeMarkers"):
+    chk(_needle in bundle_js, f"bundle missing marker code {_needle}")
 if fails:
     print(f"PARITY FAIL ({len(fails)}):"); [print(" -", f) for f in fails[:40]]; sys.exit(1)
 print(f"PARITY PASS rows={len(rows)} holdings={len(desk_hold)} catalysts={len(exp_cats)} "
       f"decisions={len(exp_dec)} grades_as_of={snap['grades_as_of']} snapshot={snap['generated_at']} "
-      f"dashboard=shared-ui-bundle-fresh worker=tickers-only")
+      f"fields_filled={filled} null_with_reason={null_with_reason} peerGroups={len(peer_groups)} "
+      f"buyCandidates={len(buy)} majorEvents={len(major)} earnings={len(earn)}")
+print(_detail_line)

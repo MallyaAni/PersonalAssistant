@@ -1,0 +1,200 @@
+// Parity detail composition check: compose every ticker's detail
+// payload from the published desk snapshot inputs with the SAME
+// shared builders desk-api runs, asserting populated-or-honest-null
+// for every field, all 56 tickers. Daily bars come from the builder
+// cache (real Yahoo bars); weekly/monthly bars are aggregated from
+// them for marker-containment assertions. Run by parity-check.py;
+// also runnable directly: bun scripts/parity-detail.ts
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import {
+  actionableLevelsFor,
+  applyLiveValuation,
+  buildActionable,
+  buildAnalyst,
+  buildChartLevels,
+  buildDecisionStrip,
+  buildEarningsBlock,
+  buildLiveDowngrade,
+  buildLiveGuard,
+  buildNextCatalyst,
+  buildPeerGroups,
+  buildScenarioSim,
+  buildZonesTrendlinesPayload,
+  computeZonesTrendlines,
+  dedupePeriodBars,
+  deriveDeskTransitions,
+  intradayMarkerBarKey,
+  levelsForTicker,
+  mondayOf,
+  peerGroupFor,
+  resolveMarkerBars,
+  type Bar,
+  type Snapshot,
+} from "../dashboard/shared/compose";
+
+const root = join(homedir(), "workspace/stock-system");
+const snap = JSON.parse(readFileSync(join(root, "site/snapshot.json"), "utf8"));
+const cache = JSON.parse(readFileSync(join(root, "site/.desk-cache.json"), "utf8"));
+const dash = snap.dashboard;
+const inputs = snap.composeInputs;
+const fails: string[] = [];
+const chk = (cond: unknown, msg: string) => { if (!cond) fails.push(msg); };
+
+const allSnaps = dash.snapshots.map((s: Snapshot) => applyLiveValuation(s));
+const byTicker = new Map(allSnaps.map((s: Snapshot) => [s.ticker, s]));
+const peerGroups = buildPeerGroups(allSnaps);
+const zonesFile = {
+  generatedAt: inputs.zonesGeneratedAt,
+  tickers: new Map(Object.entries(inputs.zonesEntries)),
+};
+const now = new Date(snap.generated_at);
+const liveGuard = buildLiveGuard(inputs.majorRows, now);
+const liveDowngrade = buildLiveDowngrade({
+  vixyChangePercent: byTicker.get("VIXY")?.changePercent ?? null,
+  qqqPrice: byTicker.get("QQQ")?.price ?? null,
+  qqqSma200: byTicker.get("QQQ")?.sma200 ?? null,
+});
+
+function aggregate(points: Bar[], keyOf: (d: string) => string): Bar[] {
+  const out = new Map<string, Bar>();
+  for (const p of points) {
+    const k = keyOf(p.date);
+    const cur = out.get(k);
+    if (!cur) out.set(k, { ...p, date: k });
+    else {
+      cur.high = Math.max(cur.high ?? -Infinity, p.high ?? -Infinity);
+      cur.low = Math.min(cur.low ?? Infinity, p.low ?? Infinity);
+      cur.close = p.close;
+      cur.volume = (cur.volume ?? 0) + (p.volume ?? 0);
+    }
+  }
+  return dedupePeriodBars([...out.values()].sort((a, b) => a.date.localeCompare(b.date)));
+}
+
+let scenarioHeld = 0;
+let analystCount = 0;
+let peerCount = 0;
+let markerCounts = { daily: 0, weekly: 0, monthly: 0, intraday: 0, total: 0 };
+
+for (const row of allSnaps) {
+  const ticker = row.ticker;
+  const input = snap.detailInputs[ticker];
+  chk(input, `${ticker} detailInputs missing`);
+  if (!input) continue;
+  const points: Bar[] = cache.charts[ticker]?.data?.points ?? [];
+  chk(points.length >= 260, `${ticker} cached bars ${points.length} < 260`);
+  const bars = points.slice(-260);
+  const weekly = aggregate(points, mondayOf);
+  const monthly = aggregate(points, (d) => `${d.slice(0, 7)}-01`);
+  const zt = buildZonesTrendlinesPayload(ticker, bars.map((b) => ({ date: b.date, close: b.close })), zonesFile as never, {
+    now,
+    computedFallback: (pts) => computeZonesTrendlines(pts as Bar[]),
+  });
+  const settings = dash.settings.find((s: { ticker: string }) => s.ticker === ticker) ?? null;
+  const { levels } = levelsForTicker(settings, row, bars);
+  chk(levels.length > 0, `${ticker} levels empty`);
+  chk(buildChartLevels(levels).length > 0, `${ticker} chartLevels empty`);
+  const actionable = buildActionable(row, actionableLevelsFor(levels, zt), byTicker.get("QQQ") ?? null, (settings?.shares ?? 0) > 0, liveGuard, liveDowngrade);
+  chk(actionable && actionable.headline, `${ticker} actionable missing/headline empty`);
+  const peer = peerGroupFor(ticker, peerGroups);
+  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY"].includes(ticker);
+  if (etf) chk(peer == null, `${ticker} ETF must have honest-null peer group`);
+  else { chk(peer != null, `${ticker} valuationPeerGroup missing`); if (peer) peerCount++; }
+  const analyst = buildAnalyst({
+    ticker,
+    entry: input.grade?.grade ? { grade: input.grade.grade, vetoCap: input.grade.vetoCap } : null,
+    snap: row, allSnaps, valuationPeerGroup: peer,
+    toneRec: input.toneRec ?? null, toneStale: dash.grades?.toneStale ?? false,
+  });
+  chk(input.grade?.grade ? analyst != null : analyst == null, `${ticker} analyst ${input.grade?.grade ? "missing" : "must be honest-null (ungraded)"}`);
+  if (analyst) {
+    analystCount++;
+    for (const k of ["fund", "value", "rot", "sent"] as const)
+      chk(analyst.reasons[k]?.length > 0, `${ticker} analyst.${k} empty`);
+    if (input.toneRec) chk(analyst.reasons.sentDate === input.toneRec.reaction_date, `${ticker} sentDate ${analyst.reasons.sentDate} != tone ${input.toneRec.reaction_date}`);
+    else chk(analyst.reasons.sentDate == null, `${ticker} sentDate without tone record`);
+  }
+  const strip = dash.decisionStrips[ticker] ?? null;
+  const position = new Map(inputs.positionDetails).get(ticker) as { kind: string | null } | undefined;
+  const scenario = buildScenarioSim({
+    ticker, kind: position?.kind ?? null,
+    individualShares: inputs.individualShares[ticker] ?? 0,
+    beta: row.beta, close: input.zonesEntry?.last_close ?? row.price,
+    zonesAsOf: input.zonesEntry?.as_of ?? null,
+    decisionStrip: strip, snap: row,
+    call: inputs.scenarioCall ? { ...inputs.scenarioCall, tickers: new Set(inputs.scenarioCall.tickers) } : null,
+    majorRows: inputs.majorRows, now,
+  });
+  const shouldScenario = position?.kind === "shares" && (inputs.individualShares[ticker] ?? 0) > 1;
+  if (shouldScenario) {
+    chk(scenario != null, `${ticker} held scenarioSim missing`);
+    if (scenario) {
+      scenarioHeld++;
+      chk(scenario.beta === row.beta, `${ticker} scenario beta mismatch`);
+      for (const p of scenario.paths)
+        chk(Math.abs(p.price - Math.round(scenario.anchor * (1 + (scenario.beta * p.qqqMove) / 100) * 100) / 100) < 0.011, `${ticker} scenario path arithmetic`);
+    }
+  } else chk(scenario == null, `${ticker} scenarioSim must be null (not Individual holding >1)`);
+  const next = buildNextCatalyst({ ticker, earnRows: inputs.earnRows, majorRows: inputs.majorRows, now });
+  chk(next != null, `${ticker} nextCatalyst missing`);
+  if (next) {
+    const own = inputs.earnRows.filter((e: { ticker: string; eventDate: string }) => e.ticker === ticker && e.eventDate > snap.generated_at.slice(0, 10)).sort((a: never, b: never) => 0)[0];
+    const major = inputs.majorRows.filter((m: { eventDate: string }) => m.eventDate > snap.generated_at.slice(0, 10)).sort((a: { eventDate: string }, b: { eventDate: string }) => a.eventDate.localeCompare(b.eventDate))[0];
+    const expected = [own?.eventDate, major?.eventDate].filter(Boolean).sort()[0];
+    chk(next.date === expected, `${ticker} nextCatalyst ${next.date} != expected ${expected}`);
+  }
+  const block = buildEarningsBlock({ ticker, nameBlocks: inputs.nameBlocks, earnRows: inputs.earnRows, now });
+  const ownSoon = inputs.earnRows.some((e: { ticker: string; eventDate: string }) => {
+    if (e.ticker !== ticker) return false;
+    const d = Math.round((Date.parse(e.eventDate) - Date.parse(snap.generated_at.slice(0, 10))) / 86400000);
+    return d >= 1 && d <= 5;
+  });
+  chk(ownSoon ? block != null : true, `${ticker} earningsBlock missing despite earnings within 5d`);
+  // Markers: sleeve + desk transitions resolve on every timeframe.
+  const merged = [...(input.sleeveMarkers ?? []), ...deriveDeskTransitions(dash.desk?.transitions?.[ticker] ?? [], bars)]
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const resolved = resolveMarkerBars(merged, bars, weekly, monthly);
+  for (const m of resolved) {
+    markerCounts.total++;
+    if (m.barDate) markerCounts.daily++;
+    if (m.weekBarDate) markerCounts.weekly++;
+    if (m.monthBarDate) markerCounts.monthly++;
+    // A transition inside the daily window must resolve weekly+monthly.
+    if (m.date >= bars[0]!.date && m.date <= bars[bars.length - 1]!.date) {
+      chk(m.weekBarDate != null, `${ticker} marker ${m.date} no weekly bar`);
+      chk(m.monthBarDate != null, `${ticker} marker ${m.date} no monthly bar`);
+    }
+    if (m.weekBarDate) chk(mondayOf(m.date) === m.weekBarDate, `${ticker} marker ${m.date} week ${m.weekBarDate} != monday ${mondayOf(m.date)}`);
+    if (m.monthBarDate) chk(m.monthBarDate === `${m.date.slice(0, 7)}-01`, `${ticker} marker ${m.date} month ${m.monthBarDate}`);
+  }
+  // 15m mapping against synthetic intraday bars of the last 5 sessions.
+  const intraBars = bars.slice(-5).map((b) => ({ ts: `${b.date}T14:30:00.000Z` }));
+  for (const m of resolved) {
+    if (intradayMarkerBarKey(m.date, intraBars, (ts) => ts.slice(0, 10))) markerCounts.intraday++;
+  }
+  if (["IREN", "SNDK"].includes(ticker)) {
+    const transitions = dash.desk?.transitions?.[ticker] ?? [];
+    chk(transitions.length > 0, `${ticker} desk transitions missing`);
+    const last = resolved.filter((m) => m.type === "GradeChange").pop();
+    chk(last?.weekBarDate != null && last?.monthBarDate != null, `${ticker} latest transition not on weekly/monthly`);
+  }
+}
+
+// Settings entry prices + guard composition.
+const iren = dash.settings.find((s: { ticker: string }) => s.ticker === "IREN");
+const sndk = dash.settings.find((s: { ticker: string }) => s.ticker === "SNDK");
+chk(iren?.entryPrice === 22.46, "IREN entryPrice != 22.46");
+chk(sndk?.entryPrice === 94.3867, "SNDK entryPrice != 94.3867");
+chk(liveGuard == null || typeof liveGuard === "string", "liveGuard shape");
+
+if (fails.length) {
+  console.log(`PARITY-DETAIL FAIL (${fails.length}):`);
+  for (const f of fails.slice(0, 40)) console.log(" -", f);
+  process.exit(1);
+}
+console.log(
+  `PARITY-DETAIL PASS tickers=${allSnaps.length} analyst=${analystCount} peerGroups=${peerCount} ` +
+  `scenarioHeld=${scenarioHeld} markers=${JSON.stringify(markerCounts)} liveGuard=${liveGuard} liveDowngrade=${liveDowngrade}`,
+);

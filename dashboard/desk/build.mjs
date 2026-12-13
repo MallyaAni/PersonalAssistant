@@ -49,14 +49,20 @@ for (const output of result.outputs) {
 // Bundle manifest: parity checker verifies the deployed page was built
 // from the current shared source (hash of shared UI + desk adapter).
 const hash = createHash("sha256");
+const composeFiles = (await readdir("shared/compose"))
+  .filter((n) => n.endsWith(".ts") && !n.endsWith(".test.ts"))
+  .sort()
+  .map((n) => `shared/compose/${n}`);
 for (const file of [
   "shared/DashboardApp.tsx",
   "shared/api.ts",
   "shared/theme.css",
+  ...composeFiles,
   "desk/src/main.tsx",
   "desk/src/desk-api.ts",
   "desk/index.html",
 ]) {
+  hash.update(file);
   hash.update(await readFile(file));
 }
 const manifest = {

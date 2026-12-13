@@ -1,19 +1,46 @@
 // Desk data adapter: implements the shared DashboardApi against the
-// published snapshot.json (same source files + same composition code
-// as the artifact) and the Access-gated live worker (/api/live,
-// /api/history, /api/intraday, /api/live-session — tickers only).
-// Rendering is entirely the shared DashboardApp; this file is data.
+// published snapshot.json (schema v3 — same source files + same
+// shared composition code as the artifact) and the Access-gated live
+// worker (/api/live, /api/history, /api/intraday, /api/live-session —
+// tickers only). Rendering is entirely the shared DashboardApp; this
+// file is data. Detail composition mirrors artifact getTickerDetail
+// through shared/compose builders — no hard-coded nulls.
 
 import {
+  actionableLevelsFor,
+  applyLiveValuation,
   buildActionQueue,
+  buildActionable,
+  buildAnalyst,
+  buildBuyCandidates,
   buildCatalystTimeline,
+  buildChartLevels,
   buildDecisionStrip,
+  buildEarningsBlock,
+  buildGuard,
+  buildLiveDowngrade,
+  buildLiveGuard,
+  buildNextCatalyst,
+  buildPeerGroups,
   buildRotation,
+  buildScenarioSim,
   buildStatusPill,
   buildZonesTrendlinesPayload,
+  computeZonesTrendlines,
+  dedupePeriodBars,
+  deriveDeskTransitions,
   emaSeries,
+  levelsForTicker,
+  peerGroupFor,
+  resolveMarkerBars,
   todayET,
-  tradingDaysUntil,
+  type Bar,
+  type ChartMarker,
+  type EarningsRow,
+  type MajorEventRow,
+  type NameBlock,
+  type Snapshot,
+  type ToneRecord,
   type ZonesFileEntry,
 } from "../../shared/compose";
 import type {
@@ -39,6 +66,13 @@ interface ComposeInputs {
   rotationPositions: [string, number][];
   cash: number | null;
   brakeOverride: { asOf: string } | null;
+  majorRows: MajorEventRow[];
+  earnRows: EarningsRow[];
+  nameBlocks: Record<string, NameBlock[]>;
+  scenarioCall: { tickers: string[]; overridePrices: [number, number] | null; checkpointLevel: number | null; asOf: string | null } | null;
+  individualShares: Record<string, number>;
+  buyPoints: Record<string, Bar[]>;
+  regimeOn: boolean;
 }
 
 interface DetailInput {
@@ -50,7 +84,8 @@ interface DetailInput {
     vetoCap: string | null;
     reasons: { fund: string; value: string; rot: string; sent: string } | null;
   } | null;
-  shares: number | null;
+  toneRec: ToneRecord | null;
+  sleeveMarkers: ChartMarker[];
 }
 
 interface DeskSnapshot {
@@ -68,6 +103,11 @@ interface LiveQuote {
   pct: number | null;
   quote_time: string | null;
   name: string | null;
+  day_high: number | null;
+  day_low: number | null;
+  week52_high: number | null;
+  week52_low: number | null;
+  market_state: string | null;
 }
 
 interface WorkerBar {
@@ -94,7 +134,7 @@ async function loadSnapshot(force = false): Promise<DeskSnapshot> {
   const res = await fetch(BASE ? `${BASE}/snapshot.json` : "./snapshot.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`snapshot ${res.status}`);
   const snap = (await res.json()) as DeskSnapshot;
-  if (snap.schemaVersion !== 2 || !snap.dashboard) throw new Error("snapshot schema mismatch");
+  if (snap.schemaVersion !== 3 || !snap.dashboard) throw new Error("snapshot schema mismatch");
   snapshotCache = snap;
   dashboardCache = structuredClone(snap.dashboard);
   return snap;
@@ -108,28 +148,28 @@ function zonesFileOf(snap: DeskSnapshot) {
 }
 
 // Recompose the live-sensitive panels from current snapshot prices
-// with the same shared functions the artifact server runs per serve.
+// with the same shared functions the artifact server runs per serve:
+// guard, peer groups, buy candidates, decision strips, rotation,
+// status, timeline, action queue.
 function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
   const now = new Date();
   const inputs = snap.composeInputs;
   const zonesFile = zonesFileOf(snap);
-  const byTicker = new Map(dash.snapshots.map((s) => [s.ticker, s]));
+  const snapshots = dash.snapshots.map((s) => applyLiveValuation(s as Snapshot)) as DashboardData["snapshots"];
+  const byTicker = new Map(snapshots.map((s) => [s.ticker, s]));
   const held = new Set(inputs.heldTickers);
+  const guard = buildGuard({
+    majorRows: inputs.majorRows,
+    vixyChangePercent: byTicker.get("VIXY")?.changePercent ?? null,
+    qqqPrice: byTicker.get("QQQ")?.price ?? null,
+    qqqSma200: byTicker.get("QQQ")?.sma200 ?? null,
+    now,
+  });
   const decisionStrips: DashboardData["decisionStrips"] = {};
   for (const ticker of held) {
     const row = byTicker.get(ticker);
-    const priceSnap = row ?? {
-      ticker,
-      price: inputs.zonesEntries[ticker]?.last_close ?? null,
-      extPrice: null,
-      extSession: null,
-      extAsOf: null,
-    };
-    const strip = buildDecisionStrip(
-      buildZonesTrendlinesPayload(ticker, [], zonesFile, { now }),
-      priceSnap,
-      now,
-    );
+    if (!row) continue;
+    const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, [], zonesFile, { now }), row, now);
     if (strip) {
       const transfer = inputs.transfers[ticker];
       decisionStrips[ticker] = transfer ? { ...strip, transfer } : strip;
@@ -137,6 +177,16 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
   }
   return {
     ...dash,
+    snapshots,
+    guard,
+    peerGroups: buildPeerGroups(snapshots as Snapshot[]),
+    buyCandidates: buildBuyCandidates({
+      deskGrades: dash.desk?.grades ?? null,
+      byTicker: byTicker as Map<string, Snapshot>,
+      pointsByTicker: new Map(Object.entries(inputs.buyPoints)),
+      regimeOn: inputs.regimeOn,
+      guard,
+    }),
     decisionStrips,
     rotation: buildRotation({
       positions: new Map(inputs.rotationPositions),
@@ -184,6 +234,10 @@ async function refreshLivePrices(): Promise<{ updated: number; failed: string[];
     row.change = quote.prev_close != null ? quote.price - quote.prev_close : null;
     row.changePercent = quote.pct;
     if (quote.name) row.name = quote.name;
+    if (quote.day_high != null) row.dayHigh = quote.day_high;
+    if (quote.day_low != null) row.dayLow = quote.day_low;
+    if (quote.week52_high != null) row.week52High = quote.week52_high;
+    if (quote.week52_low != null) row.week52Low = quote.week52_low;
     row.asOf = quote.quote_time;
     updated++;
   }
@@ -223,12 +277,17 @@ function toDetailBars(bars: WorkerBar[], interval: "1d" | "1wk" | "1mo"): Detail
       return { ...b, date };
     })
     .sort((a, b) => a.date.localeCompare(b.date));
-  const closes = dated.map((b) => b.close!);
+  // Yahoo stamps the in-progress weekly/monthly bar with the last
+  // session's date; conversion collapses it onto the period key.
+  // Duplicate categories break marker x-lookups (weekly/monthly
+  // chips vanished, daily rendered) — keep the last bar per key.
+  const deduped = dedupePeriodBars(dated);
+  const closes = deduped.map((b) => b.close!);
   const e9 = emaSeries(closes, 9);
   const e21 = emaSeries(closes, 21);
   const e50 = emaSeries(closes, 50);
   const e200 = interval === "1wk" && closes.length >= 200 ? emaSeries(closes, 200) : closes.map(() => null);
-  return dated.map((b, i) => ({
+  return deduped.map((b, i) => ({
     date: b.date,
     open: b.open,
     high: b.high,
@@ -260,7 +319,24 @@ export const deskApi: DashboardApi = {
     const dash = dashboardCache ?? snap.dashboard;
     const input = snap.detailInputs[ticker];
     const row = dash.snapshots.find((s) => s.ticker === ticker) ?? null;
-    if (!input && !row) {
+    const deskGrade = dash.desk?.grades[ticker];
+    const gradeSince = dash.desk?.gradeSince?.[ticker] ?? null;
+    const tenureDays =
+      gradeSince && dash.desk?.capturedAt
+        ? Math.round((new Date(`${dash.desk.capturedAt.slice(0, 10)}T00:00:00Z`).getTime() - new Date(`${gradeSince}T00:00:00Z`).getTime()) / 86400000)
+        : null;
+    const deskInfo = deskGrade
+      ? {
+          grade: deskGrade,
+          deskAsOf: dash.desk?.deskAsOf ?? null,
+          change: dash.desk?.lastChanges[ticker] ?? null,
+          gradeSince,
+          tenureDays: tenureDays != null && tenureDays >= 0 ? tenureDays : null,
+        }
+      : null;
+    // Artifact parity: no snapshot row = not a served ticker (IRE,
+    // AVAV, ASTS have no detail view), desk/gradeState still served.
+    if (!row) {
       return {
         found: false,
         snapshot: null,
@@ -279,14 +355,16 @@ export const deskApi: DashboardApi = {
         liveDowngrade: null,
         earningsBlock: null,
         gradeMarkers: [],
-        gradeState: null,
+        gradeState: dash.grades ? { lastReset: dash.grades.lastReset, nextReset: dash.grades.nextReset } : null,
         valuationPeerGroup: null,
         chartLevels: [],
-        desk: null,
+        desk: deskInfo,
         analyst: null,
         scenarioSim: null,
       } satisfies TickerDetail;
     }
+    const now = new Date();
+    const inputs = snap.composeInputs;
     const [daily, weekly, monthly] = await Promise.all([
       fetchHistory(ticker, "1d"),
       fetchHistory(ticker, "1wk"),
@@ -295,68 +373,67 @@ export const deskApi: DashboardApi = {
     const bars = toDetailBars(daily.bars, "1d").slice(-260);
     const weeklyBars = toDetailBars(weekly.bars, "1wk");
     const monthlyBars = toDetailBars(monthly.bars, "1mo");
-    const snapshotRow = row
-      ? { ...row, name: daily.name ?? row.name }
-      : {
-          ...structuredClone(dash.snapshots[0]!),
-          ticker,
-          name: daily.name ?? ticker,
-          price: input?.zonesEntry?.last_close ?? null,
-          atr14: input?.zonesEntry?.atr14 ?? null,
-        };
+    const allSnaps = dash.snapshots.map((s) => applyLiveValuation(s as Snapshot)) as DashboardData["snapshots"];
+    const snapshotRow = { ...(allSnaps.find((s) => s.ticker === ticker) ?? row), name: daily.name ?? row.name };
+    const points: Bar[] = bars.map((b) => ({ date: b.date, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume }));
     const zonesTrendlines = buildZonesTrendlinesPayload(
       ticker,
       bars.map((b) => ({ date: b.date, close: b.close })),
       zonesFileOf(snap),
+      { now, computedFallback: (pts) => computeZonesTrendlines(pts as Bar[]) },
     );
-    const held = new Set(snap.composeInputs.heldTickers);
-    let decisionStrip = held.has(ticker) ? buildDecisionStrip(zonesTrendlines, snapshotRow) : null;
-    const transfer = snap.composeInputs.transfers[ticker];
+    const held = new Set(inputs.heldTickers);
+    let decisionStrip = held.has(ticker) ? buildDecisionStrip(zonesTrendlines, snapshotRow, now) : null;
+    const transfer = inputs.transfers[ticker];
     if (decisionStrip && transfer) decisionStrip = { ...decisionStrip, transfer };
-    const deskGrade = dash.desk?.grades[ticker];
-    const gradeSince = dash.desk?.gradeSince?.[ticker] ?? null;
-    const tenureDays =
-      gradeSince && dash.desk?.capturedAt
-        ? Math.round(
-            (new Date(`${dash.desk.capturedAt.slice(0, 10)}T00:00:00Z`).getTime() -
-              new Date(`${gradeSince}T00:00:00Z`).getTime()) /
-              86400000,
-          )
-        : null;
-    const transitions = dash.desk?.transitions?.[ticker] ?? [];
-    const resolveBarDate = (date: string, series: DetailBar[]) => {
-      let found: string | null = null;
-      for (const b of series) if (b.date <= date) found = b.date;
-      return found;
-    };
-    const gradeMarkers: TickerDetail["gradeMarkers"] = transitions.map((t) => ({
-      date: t.date,
-      type: "GradeChange" as const,
-      price: 0,
-      sharesBefore: null,
-      sharesAfter: null,
-      pctBefore: 0,
-      pctAfter: 0,
-      reason: `Desk grade changed to ${t.to} — Desk snapshot ${t.date}`,
-      source: "desk",
-      barDate: resolveBarDate(t.date, bars),
-      weekBarDate: resolveBarDate(mondayOf(t.date), weeklyBars),
-      monthBarDate: resolveBarDate(`${t.date.slice(0, 7)}-01`, monthlyBars),
-      origin: "desk" as const,
-      grade: t.to,
-      conviction: null,
-      gradeLabel: t.to,
-    }));
-    const next = dash.catalystTimeline.find((c) => c.date > todayET());
-    const levels: TickerDetail["levels"] = [];
-    if (zonesTrendlines) {
-      for (const z of zonesTrendlines.supportZones)
-        levels.push({ label: `Support zone ${z.lo}–${z.hi}`, price: z.lo, kind: "support", priceHi: z.hi });
-      for (const z of zonesTrendlines.resistanceZones)
-        levels.push({ label: `Resistance zone ${z.lo}–${z.hi}`, price: z.lo, kind: "resistance", priceHi: z.hi });
-      for (const target of zonesTrendlines.targets)
-        levels.push({ label: "Sell target", price: target, kind: "target" });
-    }
+
+    const settings = dash.settings.find((s) => s.ticker === ticker) ?? null;
+    const { levels, levelsSource } = levelsForTicker(settings, snapshotRow as Snapshot, points);
+    const liveGuard = buildLiveGuard(inputs.majorRows, now);
+    const liveDowngrade = buildLiveDowngrade({
+      vixyChangePercent: allSnaps.find((s) => s.ticker === "VIXY")?.changePercent ?? null,
+      qqqPrice: allSnaps.find((s) => s.ticker === "QQQ")?.price ?? null,
+      qqqSma200: allSnaps.find((s) => s.ticker === "QQQ")?.sma200 ?? null,
+    });
+    const actionable = buildActionable(
+      snapshotRow as Snapshot,
+      actionableLevelsFor(levels, zonesTrendlines),
+      (allSnaps.find((s) => s.ticker === "QQQ") as Snapshot | undefined) ?? null,
+      (settings?.shares ?? 0) > 0,
+      liveGuard,
+      liveDowngrade,
+    );
+    const valuationPeerGroup = peerGroupFor(ticker, buildPeerGroups(allSnaps as Snapshot[]));
+    const analyst = buildAnalyst({
+      ticker,
+      entry: input?.grade?.grade ? { grade: input.grade.grade, vetoCap: input.grade.vetoCap } : null,
+      snap: snapshotRow as Snapshot,
+      allSnaps: allSnaps as Snapshot[],
+      valuationPeerGroup,
+      toneRec: input?.toneRec ?? null,
+      toneStale: dash.grades?.toneStale ?? false,
+    });
+    const position = new Map(inputs.positionDetails).get(ticker);
+    const scenarioSim = buildScenarioSim({
+      ticker,
+      kind: position?.kind ?? null,
+      individualShares: inputs.individualShares[ticker] ?? 0,
+      beta: snapshotRow.beta,
+      close: input?.zonesEntry?.last_close ?? snapshotRow.price,
+      zonesAsOf: input?.zonesEntry?.as_of ?? null,
+      decisionStrip,
+      snap: snapshotRow,
+      call: inputs.scenarioCall
+        ? { ...inputs.scenarioCall, tickers: new Set(inputs.scenarioCall.tickers) }
+        : null,
+      majorRows: inputs.majorRows,
+      now,
+    });
+    const mergedMarkers: ChartMarker[] = [
+      ...(input?.sleeveMarkers ?? []),
+      ...deriveDeskTransitions(dash.desk?.transitions?.[ticker] ?? [], bars),
+    ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const gradeMarkers = resolveMarkerBars(mergedMarkers, bars, weeklyBars, monthlyBars);
     return {
       found: true,
       snapshot: snapshotRow,
@@ -366,44 +443,21 @@ export const deskApi: DashboardApi = {
       zonesTrendlines,
       decisionStrip,
       ireShares: ticker === "IREN" ? dash.ireShares : null,
-      nextCatalyst: next
-        ? { label: next.label, date: next.date, tradingDays: tradingDaysUntil(next.date) }
-        : null,
+      nextCatalyst: buildNextCatalyst({ ticker, earnRows: inputs.earnRows, majorRows: inputs.majorRows, now }),
       levels,
-      levelsSource: zonesTrendlines?.source ?? "none",
-      actionable: null,
-      settings:
-        input?.shares != null
-          ? { ticker, shares: input.shares, entryPrice: null, levels, note: null, noteUntil: null }
-          : null,
-      liveGuard: null,
-      liveDowngrade: null,
-      earningsBlock: null,
+      levelsSource,
+      actionable,
+      settings,
+      liveGuard,
+      liveDowngrade,
+      earningsBlock: buildEarningsBlock({ ticker, nameBlocks: inputs.nameBlocks, earnRows: inputs.earnRows, now }),
       gradeMarkers,
-      gradeState: dash.grades
-        ? { lastReset: dash.grades.lastReset, nextReset: dash.grades.nextReset }
-        : null,
-      valuationPeerGroup: null,
-      chartLevels: levels,
-      desk: deskGrade
-        ? {
-            grade: deskGrade,
-            deskAsOf: dash.desk?.deskAsOf ?? null,
-            change: dash.desk?.lastChanges[ticker] ?? null,
-            gradeSince,
-            tenureDays: tenureDays != null && tenureDays >= 0 ? tenureDays : null,
-          }
-        : null,
-      analyst:
-        input?.grade?.grade && input.grade.reasons
-          ? {
-              grade: input.grade.grade,
-              vetoCap: input.grade.vetoCap,
-              toneStale: dash.grades?.toneStale ?? false,
-              reasons: { ...input.grade.reasons, sentDate: null },
-            }
-          : null,
-      scenarioSim: null,
+      gradeState: dash.grades ? { lastReset: dash.grades.lastReset, nextReset: dash.grades.nextReset } : null,
+      valuationPeerGroup,
+      chartLevels: buildChartLevels(levels),
+      desk: deskInfo,
+      analyst,
+      scenarioSim,
     } satisfies TickerDetail;
   },
 
