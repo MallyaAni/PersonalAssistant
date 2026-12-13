@@ -36,7 +36,9 @@ best + runner-up in 2 lines; full ranked table logged to
 `hidden_files/delta-risk-analyst-tables.jsonl`, every evaluation
 to `hidden_files/delta-risk-analyst-log.jsonl`.
 
-Premium at modeled mid, no haircut (Ani fills at mid). Modeled
+Premium at modeled mid, no haircut (Ani fills at mid, incl.
+far-OTM; confirmed Dec 13). Schwab Tier 4 margin (Ani Dec 13):
+margin not a binding constraint; audit guards informational. Modeled
 because no real chain quote source exists here (Yahoo options
 401, cached chains cap 65 DTE) — labeled modeled in the alert.
 
