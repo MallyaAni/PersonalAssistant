@@ -1,0 +1,298 @@
+{
+ "gate": {
+  "events": 59,
+  "names": 22,
+  "put_found": 41,
+  "pass": true
+ },
+ "summary": {
+  "Hold": {
+   "mean_ret": 0.18117037878470937,
+   "med_ret": 0.09444060272530663,
+   "mean_maxdd": -0.21906163045728783,
+   "calmar": 0.8270292629819241,
+   "mean_utility": -0.1587758635862136,
+   "p_be": 0.6440677966101694,
+   "cvar5": -0.348697884572926,
+   "premium": 0.0,
+   "assigned": 0,
+   "called": 0,
+   "bs_marks": 0,
+   "chain_marks": 0,
+   "rebuys": 0.0,
+   "mean_maxdd_intr": -0.21906163045728783,
+   "exit_bs": 0,
+   "choices": {
+    "Hold": 59
+   }
+  },
+  "Cash": {
+   "mean_ret": 0.15388232196700297,
+   "med_ret": 0.08016201231651077,
+   "mean_maxdd": -0.19139697768998273,
+   "calmar": 0.8039955689177887,
+   "mean_utility": -0.17634052373795228,
+   "p_be": 0.5932203389830508,
+   "cvar5": -0.29650570188698705,
+   "premium": 0.0,
+   "assigned": 0,
+   "called": 0,
+   "bs_marks": 0,
+   "chain_marks": 0,
+   "rebuys": 0.0,
+   "mean_maxdd_intr": -0.19139697768998273,
+   "exit_bs": 0,
+   "choices": {
+    "cash": 59
+   }
+  },
+  "Analyst": {
+   "mean_ret": 0.17788745326297195,
+   "med_ret": 0.09444060272530663,
+   "mean_maxdd": -0.2149760515657443,
+   "calmar": 0.8274756744640002,
+   "mean_utility": -0.1593604731608044,
+   "p_be": 0.6440677966101694,
+   "cvar5": -0.3400864051389702,
+   "premium": 37249.5,
+   "assigned": 2,
+   "called": 0,
+   "bs_marks": 723,
+   "chain_marks": 0,
+   "rebuys": 27.0,
+   "mean_maxdd_intr": -0.21507815536281538,
+   "exit_bs": 0,
+   "choices": {
+    "hold_no_contract": 9,
+    "hold_iv_skew": 15,
+    "hold_vix": 6,
+    "convert": 29
+   }
+  },
+  "ConvertAlways": {
+   "mean_ret": 0.17519257660683485,
+   "med_ret": 0.09444060272530663,
+   "mean_maxdd": -0.21358422101321622,
+   "calmar": 0.8202505586589856,
+   "mean_utility": -0.1617044664869881,
+   "p_be": 0.6271186440677966,
+   "cvar5": -0.32828204508666525,
+   "premium": 42580.5,
+   "assigned": 3,
+   "called": 0,
+   "bs_marks": 1030,
+   "chain_marks": 0,
+   "rebuys": 38.0,
+   "mean_maxdd_intr": -0.21372709219844419,
+   "exit_bs": 0,
+   "choices": {
+    "hold_no_contract": 18,
+    "convert": 41
+   }
+  },
+  "Delayed": {
+   "mean_ret": 0.1401549520805695,
+   "med_ret": 0.09444060272530663,
+   "mean_maxdd": -0.22613448214681361,
+   "calmar": 0.6197858493317994,
+   "mean_utility": -0.19169712466046535,
+   "p_be": 0.576271186440678,
+   "cvar5": -0.3759230993759099,
+   "premium": 47716.5,
+   "assigned": 6,
+   "called": 0,
+   "bs_marks": 513,
+   "chain_marks": 0,
+   "rebuys": 15.0,
+   "mean_maxdd_intr": -0.22656842152069534,
+   "exit_bs": 0,
+   "choices": {
+    "hold_no_delayed_ctx": 11,
+    "hold_iv_skew": 15,
+    "hold_vix": 4,
+    "hold_no_contract": 8,
+    "convert": 21
+   }
+  },
+  "Placebo": {
+   "mean_ret": 0.21394696116295328,
+   "med_ret": 0.12319080236507189,
+   "mean_maxdd": -0.20174817149948684,
+   "calmar": 1.0604654286222241,
+   "mean_utility": -0.1094705483509432,
+   "p_be": 0.6466101694915255,
+   "cvar5": -0.057592626980865085,
+   "premium": 43890.15,
+   "assigned": 5,
+   "called": 0,
+   "bs_marks": 528,
+   "chain_marks": 7,
+   "rebuys": 17.45,
+   "mean_maxdd_intr": -0.202094910562901,
+   "exit_bs": 0,
+   "choices": {
+    "placebo_20draws": 59
+   }
+  }
+ },
+ "paired_vs_Cash": {
+  "Hold": {
+   "mean": 0.027288056817706404,
+   "nw_t": 2.6689064184962414,
+   "boot_ci": [
+    0.012275731581931923,
+    0.04366710790264891
+   ],
+   "n": 59
+  },
+  "Analyst": {
+   "mean": 0.024005131295968988,
+   "nw_t": 2.658416545430049,
+   "boot_ci": [
+    0.010254211592317012,
+    0.03920524190231935
+   ],
+   "n": 59
+  },
+  "ConvertAlways": {
+   "mean": 0.02131025463983183,
+   "nw_t": 2.6143394526878203,
+   "boot_ci": [
+    0.00875399996793163,
+    0.03539948692786398
+   ],
+   "n": 59
+  },
+  "Delayed": {
+   "mean": -0.013727369886433484,
+   "nw_t": -0.7285419737658975,
+   "boot_ci": [
+    -0.06035785469651558,
+    0.03136673415932209
+   ],
+   "n": 59
+  },
+  "Placebo": {
+   "mean": 0.06006463919595028,
+   "nw_t": 2.0099842914039767,
+   "boot_ci": [
+    -0.012084479031104772,
+    0.13819950431562697
+   ],
+   "n": 59
+  }
+ },
+ "utility_pair": {
+  "mean": 0.01698005057714785,
+  "nw_t": 2.107151188779179,
+  "boot_ci": [
+   0.0019725359535800627,
+   0.0320500182660807
+  ],
+  "n": 59
+ },
+ "placebo_pair": {
+  "mean": -0.049889924809861236,
+  "nw_t": -0.9397427213486655,
+  "boot_ci": [
+   -0.16491066494733825,
+   0.060912986156171085
+  ],
+  "n": 59
+ },
+ "subperiods": [
+  0.02620153133665327,
+  0.04765728238135985,
+  -0.0032038698893732793
+ ],
+ "without_top5": 0.011287379738283566,
+ "robust": {
+  "dist15": 0.017628878701113217,
+  "ret10": 0.021673178836997122
+ },
+ "bars": {
+  "gate": true,
+  "1_utility": true,
+  "2_return": true,
+  "3_dd_calmar": false,
+  "4_p_be": true,
+  "5_placebo": false,
+  "6_robustness": true,
+  "7_implementable": true
+ },
+ "a6": {
+  "crossed_quotes": 0,
+  "max_premium_ledger_diff": 0.0,
+  "fill_hand_checks": [
+   {
+    "sym": "AMAT",
+    "date": "2024-08-13",
+    "contract": [
+     "P",
+     180.0,
+     "2024-09-20",
+     1.5,
+     3.8
+    ],
+    "exact_row": true,
+    "chain_bid": 3.8
+   },
+   {
+    "sym": "AMAT",
+    "date": "2026-01-05",
+    "contract": [
+     "P",
+     255.0,
+     "2026-02-06",
+     1.5,
+     3.7
+    ],
+    "exact_row": true,
+    "chain_bid": 3.7
+   },
+   {
+    "sym": "AMAT",
+    "date": "2026-04-09",
+    "contract": [
+     "P",
+     350.0,
+     "2026-05-15",
+     1.5,
+     10.25
+    ],
+    "exact_row": true,
+    "chain_bid": 10.25
+   },
+   {
+    "sym": "AMAT",
+    "date": "2026-08-04",
+    "contract": [
+     "P",
+     440.0,
+     "2026-09-04",
+     1.5,
+     14.75
+    ],
+    "exact_row": true,
+    "chain_bid": 14.75
+   },
+   {
+    "sym": "AMD",
+    "date": "2025-10-06",
+    "contract": [
+     "P",
+     162.5,
+     "2025-11-07",
+     1.5,
+     2.22
+    ],
+    "exact_row": true,
+    "chain_bid": 2.22
+   }
+  ],
+  "iv_pct_null": 4,
+  "earn_in_life": 0,
+  "analyst_convert_rate_gated": 0.7631578947368421
+ },
+ "verdict": "FAIL"
+}
