@@ -117,3 +117,14 @@ Nothing integrated; next formulation = 90d spread + stage 2
 gated by alignment state at reclaim, new registration.
 Last-week replay: IREN armed Dec 11, SNDK armed Dec 10,
 neither fired by Dec 11; P&L = hold-to-expiry both names.
+
+## Test #117 gated stage-two snapback (2026-12-13)
+90d entry-wing spread + alignment-gated partial stage 2.
+Hist bars PASS (snap +4.28pp, DD -0.31pp), MC FAIL
+(snap median wealth +0.09/-0.66pts, DD -2.96/-5.10pp).
+Gate never binds: identical to ungated, median delay 0 —
+entry reclaim at daily close already implies alignment
+confirmation. Share restoration remains the unsolved
+piece; next candidates intraday thrust confirmation,
+options-only delta ramp, or larger spread-only sizing.
+Nothing integrated.
