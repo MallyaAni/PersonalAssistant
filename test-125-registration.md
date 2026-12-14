@@ -67,3 +67,40 @@ headline tone, options IV/skew, analyst revisions.
 No hindsight proxies for these; forward collection
 only if Ani wants.
 Adoption is Ani's. Live grades unchanged by test.
+
+## Outcome (2026-12-14)
+Window: 52 resets, 2022-10-03..2026-10-27, 56 names.
+Control reproduced exactly (CTRL match, variant(1)
+== live C5-V3). Control: port +750.8% (bench EW
++463.2%), maxDD -46.7%, period mean +4.91%/20d,
+A+ n=105 excess +5.23% hit 62%, A/A+ excess +2.37%.
+Part 1 FAIL all weights: w1.5 +554.1%, w2 +534.7%,
+w3 +593.9%; A/A+ excess falls to ~+1.9% each; both
+halves worse. Mechanism: higher sentiment weight
+lets tone-bullish names into A (319->511 at w1.5)
+and A+ (105->227 at w2, excess +5.23%->+2.99%):
+dilution, not sharpening. Drawdown improves
+(-46.7%->-39.5% at w3) but return cost is larger.
+Keep sentiment weight 1.
+Part 2 standalone gates: peer-flow FAIL (h1 spread
+-0.94pp, IC -0.015; h2 strong +4.33pp — recent
+regime only, exactly Ani's observation, not stable);
+earnings reaction FAIL (17/52 resets covered, h1
+spread -0.33pp); short interest FAIL (h1 spread
+-0.40pp). Volume surge PASS both halves (spread
++2.42/+2.86pp, IC +0.022/+0.026).
+Part 2b blend tone+vol-surge, weight 1: PASS all
+bars. Port +861.3%, maxDD -43.1%, period +5.05%,
+halves 4.60/5.50 vs control 4.43/5.40, A+ n=112
+excess +5.27% hit 60%, A/A+ excess +2.48%, spread
++1.28%. Cost sensitivity 0/15bp preserves ranking.
+Caveats: period-mean gain modest (+0.14pp/20d),
+down-regime periods worse (8.47 vs 9.71, n=9),
+universe is today's 56 names (survivorship,
+inherited), vol surge is attention/flow not news
+sentiment. News tone / IV-skew / revisions: no PIT
+archive, not backtestable, forward-collect only.
+Verdict: do NOT raise sentiment weight. Candidate
+for Ani adoption: blend volume-surge into sentiment
+score at weight 1 (forward paper track first is the
+conservative route). Live grades unchanged.
