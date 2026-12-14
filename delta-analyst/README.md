@@ -99,3 +99,21 @@ but debit at elevated IV + late trigger (median session
 26-39) eats capture, and stage-2 full restoration re-imports
 drawdown in MC. Nothing integrated; next formulation needs
 earlier/cheaper convexity + partial stage-2, new registration.
+
+## Test #116 leading convex snapback (2026-12-13)
+Memo + registration pushed before results (38cdf215):
+thrust-weighted continuous alignment trigger (VWAP/EMA9/
+slope/thrust/volume/trend-distance/level/IV, ATR-normalized),
+60d ATM/entry-wing spread, partial stage two (half at entry,
+rest at +10%). Leading bar PASS: median trigger session 28
+hist vs 39 #115, lag from arming 9 vs 20 sessions (9 vs
+18/14 MC), debit 1.75 vs 4.07 pts, whipsaw bounded better.
+All other bars FAIL: 60d expiry too short for real snapbacks
+(stage-2a 30% of triggers, hist snap -0.78pp; 90d sensitivity
+snap +4.28pp), MC snap median wealth -0.32/-1.01pts, DD
+-2.84/-4.97pp. Spread-only DD -0.6pp but capture ~+0.4pp:
+stage-2 restoration remains capture and drawdown in one.
+Nothing integrated; next formulation = 90d spread + stage 2
+gated by alignment state at reclaim, new registration.
+Last-week replay: IREN armed Dec 11, SNDK armed Dec 10,
+neither fired by Dec 11; P&L = hold-to-expiry both names.
