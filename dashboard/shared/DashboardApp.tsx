@@ -3750,8 +3750,8 @@ function DecisionChip({ strip }: { strip: DecisionStripData }) {
 // board, above the donut. Its state is composed server-side from the
 // alert system's own state files (getDashboard's statusPill), so it
 // can never disagree with an alert: an armed transfer in the
-// attention colour, a VWAP extension the hook fired today, the
-// drawdown brake, or the calm "Wait" default. A state whose source
+// attention colour, a VWAP extension the hook fired today, or the
+// calm "Wait" default. (Drawdown brake removed by Ani 2026-12-14.) A state whose source
 // file is older than today renders muted with its date — never as
 // live. It rides the same getDashboard payload the board's 90-second
 // poll invalidates.
@@ -3764,9 +3764,7 @@ function StatusPill({ pill }: { pill: StatusPillData }) {
       ? { background: "var(--accent)", color: "var(--on-accent)" }
       : pill.kind === "vwap"
         ? { background: "color-mix(in srgb, var(--accent) 20%, transparent)", color: "var(--accent)" }
-        : pill.kind === "brake" && !pill.stale
-          ? { background: "color-mix(in srgb, var(--accent) 16%, transparent)", color: "var(--accent)" }
-          : { background: "var(--surface2)", color: "var(--dim)" };
+        : { background: "var(--surface2)", color: "var(--dim)" };
   return (
     <div className="flex justify-center" role="status" aria-label={`Status: ${pill.label}${pill.stale && pill.asOf ? `, as of ${monDay(pill.asOf)}` : ""}`}>
       <span

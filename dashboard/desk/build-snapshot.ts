@@ -27,7 +27,6 @@ import {
   applyLiveValuation,
   betaVsBenchmark,
   buildActionQueue,
-  buildBrakeOverride,
   buildBuyCandidates,
   buildCatalystTimeline,
   buildDecisionStrip,
@@ -397,7 +396,19 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
   }
 
   if (price != null && points.length > 0) {
-    Object.assign(snap, buildTechnicals(ticker, points, price, (weeklyPoints.get(ticker) ?? []).filter((b): b is Bar & { close: number } => b.close != null)));
+    // Technicals run on COMPLETED bars through the zones/grades close
+    // (zones as_of), never today's in-progress bar: including the
+    // partial bar made atr14/ema21 drift >5%/>2% from the close-based
+    // zones file intraday and parity blocked every market-hours
+    // publish (2026-12-14, 46 mismatches; same bug class as the
+    // 2026-12-08 false TRIM). Live price overlays separately above.
+    const techAsOf = zonesEntry?.as_of ?? latestClose ?? today;
+    const completed = points.filter((p) => p.date <= techAsOf);
+    const techPoints = completed.length >= 60 ? completed : points;
+    const weekly = (weeklyPoints.get(ticker) ?? []).filter(
+      (b): b is Bar & { close: number } => b.close != null && b.date <= techAsOf,
+    );
+    Object.assign(snap, buildTechnicals(ticker, techPoints, price, weekly));
   }
 
   // Beta: Yahoo quote first (artifact primary), else OLS vs QQQ.
@@ -418,7 +429,15 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
     snap.priceSales = d.priceSales; snap.evSales = d.evSales; snap.evEbitda = d.evEbitda;
     snap.profitMargin = d.profitMargin; snap.revenueGrowth = d.revenueGrowth;
     snap.valuationBasePrice = d.valuationBasePrice;
-    snap.sharesOutstanding = d.sharesOutstanding; snap.netDebt = d.netDebt;
+    // Total shares implied by the quote's market cap ÷ price when
+    // available: cached/stored sharesOutstanding can be single-class
+    // (GOOGL class A only), which halved live EV/fwd sales and
+    // blocked parity on 2026-12-14. Market cap counts all classes.
+    snap.sharesOutstanding =
+      quote?.marketCap != null && quote?.price != null && quote.price > 0
+        ? quote.marketCap / quote.price
+        : d.sharesOutstanding;
+    snap.netDebt = d.netDebt;
     snap.totalRevenue = d.totalRevenue; snap.ebitda = d.ebitda;
     snap.epsTtm = d.epsTtm; snap.epsForward = d.epsForward;
     snap.evSalesForward = d.evSalesForward; snap.priceSalesForward = d.priceSalesForward;
@@ -525,8 +544,7 @@ for (const ticker of held) {
 
 const rotation = buildRotation({ positions, cash, byTicker, zonesFile, riskDoc, track: strategyTrack, now });
 const qqqSma200 = byTicker.get("QQQ")?.sma200 ?? null;
-const brakeOverride = buildBrakeOverride(riskDoc, zonesFile?.tickers.get("QQQ") ?? null, qqqSma200);
-const statusPill = buildStatusPill(riskDoc, vwapState, brakeOverride, now);
+const statusPill = buildStatusPill(riskDoc, vwapState, now);
 const catalystTimeline = buildCatalystTimeline(verifiedFull, macroCal, now);
 const actionQueue = buildActionQueue({
   decisionStrips, riskDoc, vwap: vwapState, destinationFires,
@@ -664,7 +682,6 @@ const snapshot = {
     positionDetails: [...positionDetails.entries()],
     rotationPositions: [...positions.entries()],
     cash,
-    brakeOverride,
     qqqSma200,
     majorRows: MAJOR_EVENT_SEEDS,
     earnRows,

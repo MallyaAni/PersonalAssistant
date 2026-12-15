@@ -23,12 +23,17 @@ score     : mark every ledger row's transfer / hold / cash legs forward
             from its entry close and report returns + max drawdowns.
 alert-diff: diff hidden_files/risk-transfer-state.json against the
             stored alert snapshot (hidden_files/
-            risk-transfer-alert-state.json); print an arm / brake-flip /
-            disarm alert ONLY on a change, then refresh the snapshot
+            risk-transfer-alert-state.json); print an arm / disarm
+            alert ONLY on a change, then refresh the snapshot
             atomically. First-ever run seeds the snapshot silently.
             Alerting only — no engine logic runs in this mode.
---selftest: full evaluation table against Friday 2026-12-04 data plus a
-            forced-brake simulation; writes nothing.
+--selftest: full evaluation table against Friday 2026-12-04 data;
+            writes nothing.
+
+Drawdown brake REMOVED by Ani 2026-12-14 ("I want to remove the
+brake"): no brake is computed, recorded, alerted, or consulted
+anywhere. #72 regime, destination filters, grades and trim rules
+are unchanged.
 """
 
 import argparse
@@ -57,11 +62,9 @@ ROOM_MIN_ATR = 1.5                 # min room to strength zone, in ATR
 DEST_SUPPORT_MIN_DIST_ATR = 0.5    # min distance above own support floor
 EARNINGS_EXCLUDE_TRADING_DAYS = 5  # destination earnings exclusion window
 EARNINGS_HALVE_DAYS = 14           # calendar days -> step halved
-BRAKE_VIX_CLOSE = 30.0             # drawdown brake: VIX close >= this
-SMA_WINDOW = 200                   # drawdown brake: QQQ vs 200-day SMA
 REGIME_VIX_MAX = 25.0              # #72 gate leg (close-based)
 REGIME_VIX_MAX_1D_CHG_PCT = 10.0   # #72 gate leg (close-based)
-HISTORY_CALENDAR_DAYS = 560        # fetch span: covers SMA200 + corr window
+HISTORY_CALENDAR_DAYS = 560        # fetch span: covers corr/RS windows
 
 # Leveraged products — hard-excluded from the rotation logic entirely
 # (Ani, 2026-12-06: "leveraged products will not be in the rotation
@@ -237,7 +240,7 @@ def trim_trigger_context(ticker, entry, price):
 
 
 # ---------------------------------------------------------------------------
-# Regime (#72, close-based legs) and drawdown brake
+# Regime (#72, close-based legs)
 # ---------------------------------------------------------------------------
 
 def evaluate_regime(hist, zones, anchor):
@@ -254,7 +257,7 @@ def evaluate_regime(hist, zones, anchor):
     # published when this ran: prefer the zones file's VIX last_close when
     # its as_of is the anchor (zones is rebuilt from the completed close;
     # yfinance daily bars can lag a session at the 20:00 run — Dec 10, 2026
-    # the brake/regime read Dec 9 closes 26.23/653.69 instead of 26.49/632.60).
+    # the regime read Dec 9 closes instead of the Dec 10 closes).
     # The 1d change is then vs the prior history bar.
     vix_entry = zones["tickers"].get("VIX")
     if (vix_entry is not None and vix_entry.get("as_of") == anchor
@@ -293,56 +296,6 @@ def evaluate_regime(hist, zones, anchor):
         "leader": leader,
     }
 
-
-def evaluate_brake(hist, anchor, zones=None):
-    reasons = []
-    detail = {}
-    if "QQQ" not in hist:
-        return {"on": True, "reasons": ["brake input missing: QQQ history"],
-                "detail": detail}
-    q = hist["QQQ"]["close"]
-    q = q[q.index <= anchor]
-    if len(q) < SMA_WINDOW:
-        return {"on": True,
-                "reasons": [f"brake input short: QQQ sessions {len(q)} < {SMA_WINDOW}"],
-                "detail": detail}
-    sma = float(q.iloc[-SMA_WINDOW:].mean())
-    # Close inputs must be the anchor close: prefer the zones file's
-    # last_close when its as_of is the anchor (same lag as the regime leg —
-    # yfinance daily bars can lag a session at the 20:00 run; Dec 10, 2026
-    # the brake read QQQ 653.69 / VIX 26.23, the Dec 9 closes, instead of
-    # 632.60 / 26.49). The 200-day SMA still comes from history — a trailing
-    # average, not a point-in-time close.
-    tickers = (zones or {}).get("tickers", {}) if zones else {}
-    qqq_entry = tickers.get("QQQ")
-    if (qqq_entry is not None and qqq_entry.get("as_of") == anchor
-            and qqq_entry.get("last_close") is not None):
-        qqq_close = float(qqq_entry["last_close"])
-        detail["qqq_close_source"] = "zones"
-    else:
-        qqq_close = float(q.iloc[-1])
-        detail["qqq_close_source"] = "yfinance"
-    detail["qqq_close"] = round(qqq_close, 2)
-    detail["qqq_sma200"] = round(sma, 2)
-    if qqq_close < sma:
-        reasons.append(f"QQQ close {qqq_close:.2f} below 200-day SMA {sma:.2f}")
-    if "^VIX" not in hist:
-        reasons.append("brake input missing: VIX history")
-    else:
-        vix_entry = tickers.get("VIX")
-        if (vix_entry is not None and vix_entry.get("as_of") == anchor
-                and vix_entry.get("last_close") is not None):
-            v = float(vix_entry["last_close"])
-            detail["vix_close_source"] = "zones"
-        else:
-            v = _at(hist["^VIX"]["close"], anchor)
-            detail["vix_close_source"] = "yfinance"
-        detail["vix_close"] = round(v, 2) if v is not None else None
-        if v is None:
-            reasons.append("brake input missing: VIX close at anchor")
-        elif v >= BRAKE_VIX_CLOSE:
-            reasons.append(f"VIX close {v:.2f} >= {BRAKE_VIX_CLOSE:.0f}")
-    return {"on": bool(reasons), "reasons": reasons, "detail": detail}
 
 
 # ---------------------------------------------------------------------------
@@ -550,7 +503,7 @@ LEDGER_FIELDS = [
     "date", "source", "trigger_reasons", "source_shares_held", "slice_pct",
     "slice_shares", "source_close", "source_atr14", "destination",
     "dest_shares", "dest_close", "dest_atr14", "dest_pct_of_equity",
-    "corr_src_dest", "dest_rs_rank", "dest_rs_universe_n", "brake_state",
+    "corr_src_dest", "dest_rs_rank", "dest_rs_universe_n",
     "cf_hold_shares", "cf_cash_value", "notes",
 ]
 
@@ -585,14 +538,14 @@ def aggregate_equity(ctx_in, hist, anchor):
     return total, parts
 
 
-def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
+def evaluate(as_of=None, dry_run=False, verbose=False):
     ctx_in = load_inputs()
     anchor = as_of or ctx_in["anchor"]
     zones = ctx_in["zones"]["tickers"]
 
     # "VIX" is a context-only zones entry (added 2026-12-06 for
     # vix_context.py) — not a stock, and yfinance has no "VIX" symbol
-    # (it 404s); the brake reads "^VIX", already in this set. Never
+    # (it 404s); the regime reads "^VIX", already in this set. Never
     # fetch the zones key as a ticker.
     fetch_syms = set(ctx_in["grades"]) | (set(zones) - {"VIX"}) | {"QQQ", "^VIX"}
     fetch_syms |= {t for t, v in ctx_in["positions"].items()
@@ -602,10 +555,6 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
     hist = fetch_history(fetch_syms, anchor)
 
     regime = evaluate_regime(hist, ctx_in["zones"], anchor)
-    brake = evaluate_brake(hist, anchor, zones=ctx_in["zones"])
-    if force_brake:
-        brake = {"on": True, "reasons": ["FORCED for selftest simulation"],
-                 "detail": brake.get("detail", {})}
     equity, equity_parts = aggregate_equity(ctx_in, hist, anchor)
     rs_universe = {t for t in ctx_in["grades"] if t not in LEVERAGED_BLOCKLIST}
     rs, ranks, rs_n = relative_strength(hist, anchor, rs_universe)
@@ -623,9 +572,6 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
             f"leader: {regime['leader']}")
     else:
         lines.append(f"  #72 regime: UNKNOWN — {regime.get('reason')}")
-    lines.append(f"  Drawdown brake: {'ON — ' + '; '.join(brake['reasons']) if brake['on'] else 'off'} "
-                 f"(QQQ {brake['detail'].get('qqq_close')} vs SMA200 {brake['detail'].get('qqq_sma200')}; "
-                 f"VIX {brake['detail'].get('vix_close')})")
     lines.append(f"  Aggregate equity (Ani shares positions): ${equity:,.2f} "
                  f"{equity_parts if verbose else ''}")
 
@@ -719,13 +665,10 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
                 f"{STEP_PCT:.0%} step of {shares_held} sh rounds to "
                 f"{slice_shares} sh — no actionable transfer.")
             continue
-        # Brake rule B (Ani, 2026-12-12): the drawdown brake no longer
-        # blocks transfers. Destination eligibility already requires
-        # grade A/A+ and correlation < CORR_MAX, so a triggered trim may
-        # rotate into any eligible A/A+ destination while the brake is
-        # on; with no eligible destination it trims to cash as before.
-        # The brake state is still computed, reported, and alerted on
-        # flips — it gates fresh-cash buys elsewhere, not transfers.
+        # Drawdown brake removed by Ani 2026-12-14: nothing pauses a
+        # triggered trim. Destination eligibility (grade A/A+,
+        # correlation < CORR_MAX, RS/room/safety/earnings filters)
+        # decides rotation vs trim-to-cash, as before.
 
         # Destination selection: walk the RS ranking, correlation per source.
         chosen = None
@@ -760,7 +703,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
             })
             _ledger_append(anchor, ticker, reasons, shares_held, STEP_PCT,
                            slice_shares, src_close, src_atr, None, 0, None,
-                           None, 0.0, None, None, rs_n, brake,
+                           None, 0.0, None, None, rs_n,
                            "no eligible destination passed correlation filter",
                            dry_run)
             continue
@@ -819,7 +762,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
         _ledger_append(anchor, ticker, reasons, shares_held, eff_step,
                        eff_slice, src_close, src_atr, cand["ticker"],
                        dest_shares, dest_close, dest_atr, pct_equity, corr,
-                       cand["rs_rank"], rs_n, brake,
+                       cand["rs_rank"], rs_n,
                        (halve_note + cap_note).strip(), dry_run)
 
     if not blocks:
@@ -829,8 +772,6 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
     state = {
         "generated_at": datetime.now().astimezone().isoformat(),
         "as_of": anchor,
-        "brake": {"on": brake["on"], "reasons": brake["reasons"],
-                  "detail": brake["detail"]},
         "regime": {k: regime.get(k) for k in
                    ("known", "gate_on", "leader", "basket_rs20")},
         "aggregate_equity": round(equity, 2),
@@ -849,7 +790,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False, force_brake=False):
 def _ledger_append(anchor, source, reasons, shares_held, step_pct,
                    slice_shares, src_close, src_atr, destination, dest_shares,
                    dest_close, dest_atr, pct_equity, corr, rs_rank, rs_n,
-                   brake, notes, dry_run):
+                   notes, dry_run):
     if dry_run:
         return
     exists = LEDGER_PATH.exists()
@@ -870,7 +811,6 @@ def _ledger_append(anchor, source, reasons, shares_held, step_pct,
         "dest_atr14": dest_atr or "", "dest_pct_of_equity": round(pct_equity, 2),
         "corr_src_dest": round(corr, 4) if corr is not None else "",
         "dest_rs_rank": rs_rank or "", "dest_rs_universe_n": rs_n,
-        "brake_state": "on" if brake["on"] else "off",
         "cf_hold_shares": slice_shares,
         "cf_cash_value": round(slice_shares * src_close, 2),
         "notes": notes,
@@ -888,7 +828,7 @@ def _ledger_append(anchor, source, reasons, shares_held, step_pct,
 # only on a change, then refreshes the snapshot atomically. The snapshot
 # is shared by the pre-close check and the EOD note, so a change alerts
 # exactly once, in whichever run sees it first. No engine logic here:
-# triggers, ranking, sizing and the brake are never recomputed.
+# triggers, ranking and sizing are never recomputed.
 # ---------------------------------------------------------------------------
 
 def _fmt_pct(step_pct):
@@ -911,13 +851,6 @@ def _short_trigger(reason):
     return reason
 
 
-def _short_brake_reason(reason):
-    if "below 200-day SMA" in reason:
-        return "QQQ below its 200-day SMA"
-    if "VIX close" in reason and ">=" in reason:
-        return f"VIX closed at or above {BRAKE_VIX_CLOSE:.0f}"
-    return reason
-
 
 def _transfer_key(t):
     return (t.get("source"), t.get("destination"), t.get("action"))
@@ -930,8 +863,6 @@ def _dest_label(t):
 def _state_summary(state):
     return {
         "as_of": state.get("as_of"),
-        "brake_on": bool(state.get("brake", {}).get("on")),
-        "brake_reasons": list(state.get("brake", {}).get("reasons", [])),
         "transfers": [
             {"source": t.get("source"),
              "destination": t.get("destination"),
@@ -971,15 +902,6 @@ def alert_diff(state_path=STATE_PATH, snapshot_path=ALERT_SNAPSHOT_PATH):
         previous = json.load(fh)
 
     blocks = []
-    if bool(previous.get("brake_on")) != current["brake_on"]:
-        if current["brake_on"]:
-            why = "; ".join(_short_brake_reason(r)
-                            for r in current["brake_reasons"])
-            blocks.append("Risk-transfer brake ON — A/A+ transfers still arm.\n"
-                          f"Reason: {why or 'brake inputs unavailable'}.")
-        else:
-            blocks.append(
-                "Risk-transfer brake off.")
     prev_arms = {_transfer_key(t): t for t in previous.get("transfers", [])}
     cur_arms = {_transfer_key(t): t for t in current["transfers"]}
     for key, t in cur_arms.items():
@@ -1114,13 +1036,6 @@ def selftest():
           f"{half_slice} sh; vol-parity destination shares = "
           f"floor({half_slice} x {src_atr:.2f} / {dst_atr:.2f}) = "
           f"{math.floor(half_slice * src_atr / dst_atr)} sh ORCL.")
-    print()
-    print("=== SELFTEST — forced-brake simulation (same close) ===")
-    text2, _ = evaluate(as_of="2026-12-04", dry_run=True, verbose=False,
-                        force_brake=True)
-    for line in text2.splitlines():
-        if "HOLD, DO NOT TRANSFER" in line or "TRIGGERED" in line:
-            print(line)
     print()
     print("Selftest expectations to hand-check: IREN triggered (grade C; "
           "#72 gate off on the Dec 4 close); ORCL appears in the candidate "

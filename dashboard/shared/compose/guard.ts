@@ -4,7 +4,6 @@
 // the desk builder composes the same rows from the same seeds plus
 // the catalyst calendar file's FOMC dates.
 import { daysUntil, fmtDateShort, guardWindowArmed, isGuardEvent, todayET, tradingDaysUntil } from "./time";
-import { fmt } from "./technicals";
 import { ownEarningsGuardText, type NameBlock } from "./grades";
 
 export interface MajorEventRow {
@@ -52,9 +51,9 @@ export function buildGuard(args: {
       guardReasons.push(`${m.label} — guard open, entries Wait`);
     }
   }
-  if ((args.vixyChangePercent ?? 0) >= 5) guardReasons.push(`Vol spiking (VIXY ${fmt(args.vixyChangePercent, 1)}%)`);
-  if (args.qqqSma200 != null && args.qqqPrice != null && args.qqqPrice < args.qqqSma200)
-    guardReasons.push(`QQQ below 200-day (${fmt(args.qqqSma200)}) — STRONG → WEAK / Wait`);
+  // Drawdown brake removed by Ani 2026-12-14: QQQ-vs-200-day and
+  // vol-spike no longer downgrade/block buys. Catalyst guard only.
+  void args.vixyChangePercent; void args.qqqPrice; void args.qqqSma200;
   return { active: guardReasons.length > 0, eventActive: guardEventActive, reasons: guardReasons };
 }
 
@@ -67,16 +66,13 @@ export function buildLiveGuard(majorRows: MajorEventRow[], now: Date = new Date(
   return eventReasons.length ? eventReasons.join(" · ") : null;
 }
 
-export function buildLiveDowngrade(args: {
+export function buildLiveDowngrade(_args: {
   vixyChangePercent: number | null;
   qqqPrice: number | null;
   qqqSma200: number | null;
 }): string | null {
-  const reasons: string[] = [];
-  if ((args.vixyChangePercent ?? 0) >= 5) reasons.push(`vol spiking (VIXY ${fmt(args.vixyChangePercent, 1)}%)`);
-  if (args.qqqSma200 != null && args.qqqPrice != null && args.qqqPrice < args.qqqSma200)
-    reasons.push(`QQQ below 200-day (${fmt(args.qqqSma200)})`);
-  return reasons.length ? reasons.join(" · ") : null;
+  // Drawdown brake removed by Ani 2026-12-14: no STRONG downgrade.
+  return null;
 }
 
 export interface EarningsRow {

@@ -305,7 +305,7 @@ export function parseRiskTransfers(content: string): Map<string, { dest: string;
 // slice. If ANY in-scope shares position has no usable price
 // the whole payload is null: the visual hides rather than show wrong
 // weights. The flow overlay is the risk-transfer state file verbatim
-// (brake + armed transfers); the basket label is the #72 track's own
+// (armed transfers; brake removed 2026-12-14); the basket label is the #72 track's own
 // stance (strategyTrack), falling back to the state file's regime
 // block — never invented.
 // ---------------------------------------------------------------------------

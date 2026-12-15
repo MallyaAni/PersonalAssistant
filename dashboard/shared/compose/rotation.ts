@@ -21,7 +21,6 @@ export const rotationSchema = z.object({
   scope: z.literal("individual"),
   segments: z.array(rotationSegmentSchema),
   total: z.number(),
-  brakeOn: z.boolean(),
   transfers: z.array(z.object({ source: z.string(), dest: z.string(), pct: z.number() })),
   // The #72 rotation's active basket, e.g. "QQQ (risk-off)"; null
   // when neither the track nor the state file names one.
@@ -44,13 +43,11 @@ export type Rotation = z.infer<typeof rotationSchema>;
 //      extension alert; shown only when its date IS today's ET session
 //      ("VWAP ext · fired 10:31"). An unreadable state file removes
 //      this state silently — no VWAP is ever computed here.
-//   3. brake on — the same state file's brake flag: "Brake on".
-//   4. otherwise the calm default: "Wait".
+//   3. otherwise the calm default: "Wait".
+// (Drawdown brake removed by Ani 2026-12-14.)
 // Staleness: a risk-transfer state whose as_of is before today's ET
 // date is not the live state — the pill carries stale=true with the
-// as_of date and renders muted + dated, never as live. The one
-// exception is the brake leg when a newer completed close makes it
-// decisive — see buildStatusPill's brake-override note.
+// as_of date and renders muted + dated, never as live.
 // ---------------------------------------------------------------------------
 
 export function parseHoldingsPositions(content: string): {
@@ -93,22 +90,19 @@ export function parseHoldingsPositions(content: string): {
 }
 
 export type RiskTransferDoc = {
-  brakeOn: boolean;
   transfers: { source: string; dest: string; pct: number }[];
   asOf: string | null;
   leader: string | null;
   gateOn: boolean | null;
 };
 
-// The risk-transfer state file as a whole doc (brake, armed transfers
+// The risk-transfer state file as a whole doc (armed transfers
 // as a LIST, regime) — the donut's flow overlay. Same tolerant rules
 // as parseRiskTransfers; a malformed doc contributes nothing.
 export function parseRiskTransferDoc(content: string): RiskTransferDoc | null {
   try {
     const raw = JSON.parse(content) as Record<string, unknown>;
     if (!raw || typeof raw !== "object") return null;
-    const brake = raw.brake as Record<string, unknown> | null;
-    const brakeOn = brake != null && typeof brake === "object" ? brake.on === true : false;
     const regime = raw.regime as Record<string, unknown> | null;
     const leader =
       regime != null && typeof regime === "object" && typeof regime.leader === "string" && regime.leader ? regime.leader : null;
@@ -132,7 +126,7 @@ export function parseRiskTransferDoc(content: string): RiskTransferDoc | null {
         }
       }
     }
-    return { brakeOn, transfers, asOf, leader, gateOn };
+    return { transfers, asOf, leader, gateOn };
   } catch {
     return null;
   }
@@ -230,7 +224,6 @@ export function buildRotation(args: {
     scope: "individual" as const,
     segments,
     total: r2(total),
-    brakeOn: args.riskDoc?.brakeOn ?? false,
     transfers: args.riskDoc?.transfers ?? [],
     basketLabel,
     asOf: args.riskDoc?.asOf ?? null,

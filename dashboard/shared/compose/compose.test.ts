@@ -3,7 +3,6 @@
 // Run: bun test shared/compose/compose.test.ts (from dashboard/)
 import { describe, expect, test } from "bun:test";
 import {
-  buildBrakeOverride,
   buildCatalystTimeline,
   buildDecisionStrip,
   buildDeskDoc,
@@ -71,21 +70,14 @@ describe("decision strip", () => {
 
 describe("status pill", () => {
   const now = new Date("2026-12-12T15:00:00Z"); // Sat Dec 12 ET
-  test("transfer beats vwap beats brake beats wait", () => {
-    const risk = { asOf: "2026-12-12", brakeOn: true, leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "SNDK", pct: 15 }] };
-    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, null, now).kind).toBe("transfer");
+  test("transfer beats vwap beats wait (brake removed 2026-12-14)", () => {
+    const risk = { asOf: "2026-12-12", leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "SNDK", pct: 15 }] };
+    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, now).kind).toBe("transfer");
     expect(
-      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, null, now).kind,
+      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, now).kind,
     ).toBe("vwap");
-    expect(buildStatusPill({ ...risk, transfers: [] }, null, null, now).kind).toBe("brake");
-    expect(buildStatusPill(null, null, null, now)).toEqual({ kind: "wait", label: "Wait", stale: false, asOf: null });
-  });
-  test("brake override only when QQQ close below 200d and state older", () => {
-    const risk = { asOf: "2026-12-10", brakeOn: false, leader: null, gateOn: false, transfers: [] };
-    expect(buildBrakeOverride(risk, { as_of: "2026-12-11", last_close: 640.57 }, 686.11)).toEqual({
-      asOf: "2026-12-11",
-    });
-    expect(buildBrakeOverride(risk, { as_of: "2026-12-11", last_close: 700 }, 686.11)).toBeNull();
+    expect(buildStatusPill({ ...risk, transfers: [] }, null, now).kind).toBe("wait");
+    expect(buildStatusPill(null, null, now)).toEqual({ kind: "wait", label: "Wait", stale: false, asOf: null });
   });
 });
 

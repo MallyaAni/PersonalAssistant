@@ -265,10 +265,12 @@ chk([m["daysAway"] for m in major] == sorted(m["daysAway"] for m in major), "maj
 chk(bool((snap.get("parityNotes") or {}).get("catalysts")) or bool(dash.get("catalysts")),
     "catalysts empty without honest reason")
 _guard = dash.get("guard") or {}
-_qqq = snaps.get("QQQ") or {}
-if _qqq.get("price") and _qqq.get("sma200") and _qqq["price"] < _qqq["sma200"]:
-    chk(_guard.get("active") is True and any("QQQ below 200-day" in r for r in _guard.get("reasons", [])),
-        "guard must flag QQQ below 200-day")
+# Drawdown brake removed by Ani 2026-12-14: guard is catalyst-only;
+# QQQ-vs-200-day must never appear as a guard/downgrade reason.
+chk(not any("QQQ below 200-day" in r for r in _guard.get("reasons", [])),
+    "guard still flags QQQ below 200-day (brake removed 2026-12-14)")
+chk((dash.get("statusPill") or {}).get("kind") != "brake",
+    "status pill still shows brake (removed 2026-12-14)")
 earn = dash.get("earnings") or []
 chk(len(earn) > 0, "earnings strip empty")
 chk(all(e["daysAway"] > 0 for e in earn), "earnings strip non-future")

@@ -48,8 +48,6 @@ from a prior run.
 | `DEST_SUPPORT_MIN_DIST_ATR` | 0.5 | skip a destination whose operative support zone's lower edge is closer than this below its price |
 | `EARNINGS_EXCLUDE_TRADING_DAYS` | 5 | destination ineligible if it reports within this many trading days |
 | `EARNINGS_HALVE_DAYS` | 14 | if the chosen destination reports within this many calendar days, the step is halved |
-| `BRAKE_VIX_CLOSE` | 30.0 | drawdown brake: VIX close ≥ this pauses transfers |
-| `SMA_WINDOW` | 200 | drawdown brake: QQQ close below its 200-day SMA pauses transfers |
 | `REGIME_VIX_MAX` | 25.0 | #72 regime leg: VIX prior close must be below this |
 | `REGIME_VIX_MAX_1D_CHG_PCT` | +10.0 | #72 regime leg: VIX 1-day change must be ≤ this % |
 | `LEVERAGED_BLOCKLIST` | IRE, TQQQ, SQQQ, SOXL, SOXS, UPRO, SPXU | leveraged products hard-excluded from the rotation logic by type (Ani, 2026-12-06) — never a destination, never a source, out of the equity base |
@@ -167,28 +165,24 @@ that slice (stated plainly, with the reason).
 - Output leads with ACTION + SIZE in shares and % of aggregate equity
   (house style); dollar figures appear only as supporting detail.
 
-## Drawdown brake
+## Drawdown brake — REMOVED (Ani, 2026-12-14)
 
-Rule B (Ani, 2026-12-12, superseding the Dec 6 pause): if QQQ's anchor
-close is below its 200-day SMA **or** VIX's anchor close is ≥
-`BRAKE_VIX_CLOSE`, the brake is ON, but it no longer blocks transfers.
-Destination eligibility already requires grade A/A+ and correlation <
-`CORR_MAX`, so a triggered trim may rotate into any eligible A/A+
-destination while the brake is on; with no eligible destination it
-trims to cash. The brake state is still computed, recorded in the state
-file, reported in the note, and alerted on flips — it gates fresh-cash
-buys elsewhere, not transfers. If either brake input cannot be
-computed, the brake is treated as ON and the missing input is named
-(this no longer blocks a transfer).
+Ani directed removal on Dec 14, 2026 ("I want to remove the brake"),
+superseding the Dec 6 pause and Dec 12 Rule B. No brake is computed,
+recorded in the state file, reported, alerted, or consulted anywhere:
+nothing pauses a triggered trim, a rotation, or a fresh-cash buy on
+QQQ-vs-200-day or VIX ≥ 30. Destination eligibility (grade, RS, room,
+safety, earnings, correlation) and the #72 regime gate are unchanged
+and still decide rotation vs trim-to-cash.
 
 ## Outputs
 
 - `evaluate` — one block per triggered source: trigger reasons,
-  destination (or trim-to-cash / brake / no-eligible-destination),
+  destination (or trim-to-cash / no-eligible-destination),
   size in shares and % of equity, and the filter evidence (grade, RS
   rank, correlation, room, earnings distance).
 - `hidden_files/risk-transfer-state.json` — written by every evaluate
-  run: anchor date, brake state, aggregate equity, and the armed
+  run: anchor date, aggregate equity, and the armed
   transfers (source, destination, step %, shares). The dashboard reads
   this file the same way it reads `overnight-prices.json`.
 - `hidden_files/risk-transfer-ledger.csv` — one row per armed transfer
@@ -206,8 +200,8 @@ computed, the brake is treated as ON and the missing input is named
 ## Alerting (added 2026-12-06, Ani's ask: "will it alert me when transfer arms?")
 
 `risk_transfer.py alert-diff` is the dedicated arm alert. It compares
-the current `hidden_files/risk-transfer-state.json` (armed-transfer set
-+ brake on/off) against a stored snapshot in
+the current `hidden_files/risk-transfer-state.json` (armed-transfer set)
+against a stored snapshot in
 `hidden_files/risk-transfer-alert-state.json` and prints alert text
 **only on a change**, then refreshes the snapshot atomically
 (temp file + rename). Both crons that run the engine run `alert-diff`
@@ -225,17 +219,13 @@ Alert forms (house format, ≤ 3 short lines each):
   IREN).` / `Trigger: <shortened trigger reasons>.` / `Execution is
   yours — nothing has been traded.` (A trim-to-cash arm reads
   `→ CASH`.)
-- **Brake flips ON:** `Risk-transfer brake ON — A/A+ transfers still
-  arm.` / `Reason: <QQQ below its 200-day SMA / VIX closed at or
-  above 30>.`
-- **Brake flips OFF:** `Risk-transfer brake off.`
 - **Disarm** (a previously armed transfer no longer in the state —
   price recovered / trigger cleared, not executed): one line,
   `Risk transfer disarmed — IREN → ORCL (trigger cleared; not
   executed).`
 
 Alerting only: `alert-diff` never recomputes a trigger, ranking,
-size, or brake state — it diffs the state file the engine wrote.
+size — it diffs the state file the engine wrote.
 
 ## What this system does NOT change
 

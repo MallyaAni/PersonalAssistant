@@ -142,7 +142,7 @@ const CURRENT_HOLDINGS_PATH =
   "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/current-holdings.json";
 
 // The risk-transfer mechanism's live state (Ani directive, 2026-12-06):
-// { "as_of": "YYYY-MM-DD", "brake": { "on": bool, "reasons": [...] },
+// { "as_of": "YYYY-MM-DD", (drawdown brake removed 2026-12-14)
 // "transfers": [ { "source": "IREN", "destination": "ORCL" | null,
 // "step_pct": 0.15, "slice_shares": n, "dest_shares": n,
 // "action": "transfer" | "trim_to_cash" } ] }, written by the

@@ -103,7 +103,6 @@ export function buildBuyCandidates(args: {
     if (!confirmed) blockers.push(`needs close >$${fmt(triggerPrice)}`);
     if (!args.regimeOn) blockers.push("#72 regime off");
     if (args.guard.eventActive) blockers.push("catalyst guard on");
-    else if (args.guard.active) blockers.push("STRONG downgraded — QQQ/vol");
     out.push({
       ticker: c.ticker, grade: c.grade, price: snap.price, changePercent: snap.changePercent,
       triggerLabel, triggerPrice,

@@ -66,7 +66,6 @@ interface ComposeInputs {
   positionDetails: [string, { kind: string | null; shares: number | null; expiry: string | null }][];
   rotationPositions: [string, number][];
   cash: number | null;
-  brakeOverride: { asOf: string } | null;
   majorRows: MajorEventRow[];
   earnRows: EarningsRow[];
   nameBlocks: Record<string, NameBlock[]>;
@@ -199,7 +198,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       track: dash.strategyTrack,
       now,
     }),
-    statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, inputs.brakeOverride, now),
+    statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, now),
     catalystTimeline: buildCatalystTimeline(inputs.verifiedFull, inputs.macroCal, now),
     actionQueue: buildActionQueue({
       decisionStrips,

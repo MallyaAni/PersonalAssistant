@@ -11,11 +11,9 @@ and end-of-day reads can frame the volatility backdrop in one line.
 CONTEXT ONLY. Ani's standing doctrine: VIX is a context/timing layer,
 never a standalone trigger, and EMAs are never decision levels. This
 module emits NO classification and NO recommendation, changes no
-trigger, no gate and no brake mechanic:
+trigger and no gate mechanic (the drawdown brake was removed by
+Ani 2026-12-14; VIX 30 is no longer a rule line):
 
-  * the risk-transfer drawdown brake still trips on a VIX close >= 30
-    and releases below 30 (files/risk_transfer.py) — a zone-based
-    brake release is a separate future decision for Ani, NOT made here;
   * the #72 regime gate still wants a VIX prior close < 25 with a
     1-day change <= +10% — the 25 line below is that rule's level,
     quoted as a rule line, not a zone.
@@ -53,8 +51,6 @@ from pathlib import Path
 
 # Ani's standing VIX rule lines (NOT zones — quoted as rules, with the
 # mechanic that owns each one):
-BRAKE_LINE = 30.0   # risk-transfer drawdown brake: trips on a VIX close
-                    # >= this line, releases below it (risk_transfer.py)
 GATE_LINE = 25.0    # #72 regime gate: wants a VIX prior close < this
                     # line (with the 1-day change <= +10% leg)
 
@@ -141,7 +137,7 @@ def compute_vix_context(zones_path=None):
     Returns a dict: close (+ its source and as_of), position state
     (inside a zone / between zones), the nearest support and
     resistance zones with touch quality and distances, the two rule
-    lines (brake 30, #72 gate 25) kept distinct from zones, and a
+    line (#72 gate 25) kept distinct from zones, and a
     one-line framing sentence. Context only — no classification, no
     recommendation.
     """
@@ -203,10 +199,6 @@ def compute_vix_context(zones_path=None):
         "nearest_support": support,
         "nearest_resistance": resistance,
         "rule_lines": {
-            "brake": _rule_line_view(
-                BRAKE_LINE, close, "drawdown_brake",
-                "risk-transfer brake trips on a VIX close >= 30, "
-                "releases below 30 (mechanic unchanged by this module)"),
             "gate72": _rule_line_view(
                 GATE_LINE, close, "regime_gate_72",
                 "#72 regime gate wants a VIX prior close < 25 "
@@ -236,7 +228,6 @@ def build_framing(ctx):
     close = ctx["close"]
     pos = ctx["position"]
     sup, res = ctx["nearest_support"], ctx["nearest_resistance"]
-    brake = ctx["rule_lines"]["brake"]
     gate = ctx["rule_lines"]["gate72"]
 
     if pos["state"] == "inside_zone":
@@ -281,8 +272,7 @@ def build_framing(ctx):
         return f"close sits exactly on {label} {view['level']:.0f}"
 
     parts.append(
-        "rule lines (not zones): "
-        + _rule_phrase(brake, "brake line") + "; "
+        "rule line (not a zone): "
         + _rule_phrase(gate, "#72 gate line"))
     parts.append("context only — VIX levels set no decision")
     return "; ".join(parts) + "."
