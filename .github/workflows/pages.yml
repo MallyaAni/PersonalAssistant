@@ -1,9 +1,9 @@
 name: Publish AniOS documentation
 
-# Publishes ONLY the allowlisted, sanitised documentation site built by
-# .github/pages/build_site.py. Never point GitHub Pages at the docs/
-# folder directly: it contains operational and personal material, and
-# Pages sites are public even when the repository is private.
+# Publishes the complete documentation site built by
+# .github/pages/build_site.py: previous architecture page as landing,
+# every document under docs/, secrets/internal addresses redacted in
+# rendering. Repository is public temporarily at the owner's direction.
 # In repository Settings > Pages, set Source to "GitHub Actions".
 
 on:

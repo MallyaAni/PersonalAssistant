@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Build the public AniOS documentation site from an allowlist.
+"""Build the AniOS documentation site: previous documentation, complete.
 
-Only the documents named in PAGES (plus ADRs and diagram SVGs) are
-published. Operational/personal documents (NEXT_SESSION, CHANGELOG,
-DEVELOPMENT_GUIDE, RESTORE, trading/, research/, architecture.html)
-are deliberately excluded: GitHub Pages sites are public even when the
-repository is private. Internal addresses and account identifiers are
-redacted from every published page.
+Base is the previous documentation as-is: docs/architecture.html is the
+landing page with its structure, content and design unchanged except
+stale-information corrections (frozen status, final runtime, dates).
+Every markdown document under docs/ is published, organised by section,
+with frozen/historical banners where a document is a record of its time.
+Only true secrets/credentials are redacted, plus internal addresses,
+personal emails and home paths in the rendered site.
 
 Usage: python3 .github/pages/build_site.py [output_dir]   (default _site)
 Requires: markdown (pip install markdown)
 """
 import html
+import json
 import pathlib
+import posixpath
 import re
 import shutil
 import sys
@@ -20,34 +23,55 @@ import sys
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+DOCS = ROOT / "docs"
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
+REPO_BLOB = "https://github.com/MallyaAni/PersonalAssistant/blob/docs/anios-staleness-fix-2026-12-14/"
 
-# (source path under docs/, nav label, section)
-PAGES = [
+# Curated core documents, in reading order: (source, label, section)
+CORE = [
     ("STATUS.md", "Status", "Start here"),
     ("ARCHITECTURE.md", "Architecture", "System"),
     ("ML_SYSTEM_DESIGN.md", "ML system design", "System"),
     ("MODEL_EVALUATION.md", "Model evaluation", "System"),
     ("DGX_MIGRATION.md", "DGX migration", "System"),
     ("RUNTIME_CAPABILITIES.md", "Runtime capabilities", "System"),
+    ("AGENT_PLATFORM_PLAN.md", "Agent platform plan", "Agents & tools"),
     ("AGENT_CATALOG.md", "Agent catalog", "Agents & tools"),
     ("TOOL_CATALOG.md", "Tool catalog", "Agents & tools"),
     ("RUNS_ARCHITECTURE.md", "Runs", "Agents & tools"),
     ("TASKS_ARCHITECTURE.md", "Tasks", "Agents & tools"),
     ("EVENTS_ARCHITECTURE.md", "Events", "Agents & tools"),
     ("CHECKIN_ARCHITECTURE.md", "Check-ins", "Agents & tools"),
+    ("ROUTER_ARCHITECTURE_OPTIONS.md", "Router options", "Agents & tools"),
     ("GROUP_CHATS_ARCHITECTURE.md", "Group chats", "Product surfaces"),
     ("DOCUMENT_KNOWLEDGE_ARCHITECTURE.md", "Document knowledge", "Product surfaces"),
     ("BROWSER_ARCHITECTURE.md", "Browser", "Product surfaces"),
+    ("MARKET_SLICE_1_REVIEW.md", "Market slice review", "Product surfaces"),
     ("SECURITY.md", "Security", "Trust"),
-    ("ROADMAP.md", "Roadmap (frozen)", "History"),
+    ("DEVELOPMENT_GUIDE.md", "Development guide", "Operations & history"),
+    ("RESTORE.md", "Restore", "Operations & history"),
+    ("ROADMAP.md", "Roadmap (frozen)", "Operations & history"),
+    ("CHANGELOG.md", "Changelog (frozen)", "Operations & history"),
+    ("NEXT_SESSION.md", "Session handoff (frozen)", "Operations & history"),
+    ("TRADING_ROADMAP.md", "Trading roadmap (frozen)", "Operations & history"),
 ]
-ADR_DIR = ROOT / "docs" / "adr"
-DIAGRAM_DIR = ROOT / "docs" / "diagrams"
+CORE_SRC = {src for src, _, _ in CORE}
+# Documents that are records of their time: banner on the rendered page.
+HISTORICAL = {
+    "NEXT_SESSION.md", "CHANGELOG.md", "ROADMAP.md", "TRADING_ROADMAP.md",
+    "MARKET_SLICE_1_REVIEW.md", "ROUTER_ARCHITECTURE_OPTIONS.md",
+    "AGENT_PLATFORM_PLAN.md",
+}
 
 REDACTIONS = [
-    (re.compile(r"\b172\.16\.8\.\d+\b"), "spark-lan"),
+    # true secrets first
+    (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\b"), "[redacted]"),
+    (re.compile(r"(Bearer\s+)[A-Za-z0-9._-]{20,}"), r"\1[redacted]"),
+    (re.compile(r"(?i)\b(password|passwd)\s*[:=]\s*[\"']?[^\s\"']+"), r"\1=[redacted]"),
+    # internal addresses / personal identifiers in rendered site
     (re.compile(r"[\w.+-]+@172\.16\.8\.\d+"), "user@spark-lan"),
+    (re.compile(r"172\.16\.8\.\d+"), "spark-lan"),
+    (re.compile(r"192\.168\.\d+\.\d+"), "lan-host"),
     (re.compile(r"/home/animallya96\b"), "/home/user"),
     (re.compile(r"/home/sparkuser\b"), "/home/user"),
     (re.compile(r"animallya96@gmail\.com"), "the owner"),
@@ -59,111 +83,49 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.65 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:30;background:var(--bg)}
 header .brand{font-weight:700;font-size:20px;color:var(--ink);padding:6px 0}
 header .tag{color:var(--muted);font-size:14px}
-.mobile-nav{display:none;margin-left:auto}
+header .top-links{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.mobile-nav{display:none}
 .mobile-nav summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;
 padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
 color:var(--ink);font-weight:600}
 .mobile-nav summary::-webkit-details-marker{display:none}
 .mobile-nav summary:focus-visible,nav a:focus-visible,header .brand:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mobile-nav .menu{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--bg);
-border-bottom:1px solid var(--line);padding:8px 24px 20px;max-height:75vh;overflow:auto;
+border-bottom:1px solid var(--line);padding:8px 24px 28px;max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain;
 box-shadow:0 18px 32px rgba(0,0,0,.45)}
-header{position:relative}
 .mobile-nav nav{width:auto;padding:0;border-right:none;position:static;height:auto;overflow:visible}
 .layout{display:flex;max-width:1280px;margin:0 auto}
-nav{width:260px;flex:none;padding:24px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}
+nav{width:270px;flex:none;padding:24px;border-right:1px solid var(--line);position:sticky;top:65px;height:calc(100vh - 65px);overflow:auto}
 nav h3,.mobile-nav h3{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 6px}
-nav a,.mobile-nav .menu a{display:block;padding:6px 0;color:var(--ink);font-size:14px}
+nav a,.mobile-nav .menu a{display:block;padding:5px 0;color:var(--ink);font-size:14px}
 nav a.active,.mobile-nav .menu a.active{color:var(--accent);font-weight:600}
+nav details{margin:4px 0}nav summary{cursor:pointer;color:var(--muted);font-size:13px;padding:5px 0}
 main{flex:1;min-width:0;padding:32px 40px 80px}
 main h1{font-size:32px;line-height:1.2}main h2{margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:6px}
-code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:.9em}
+code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:.9em;word-break:break-word}
 pre{background:var(--panel);padding:14px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}
-table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:max-content;min-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted);background:var(--panel)}
 img{max-width:100%;background:#fff;border-radius:8px}
+.crumbs{color:var(--muted);font-size:13px;margin-bottom:18px}
+.banner{border:1px solid var(--accent);background:var(--panel);border-radius:8px;padding:12px 16px;margin:0 0 24px;font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0;font-size:14px}
+figure.diagram{margin:24px 0;overflow-x:auto;border:1px solid var(--line);border-radius:8px}figure.diagram img{width:100%;display:block}@media(max-width:820px){figure.diagram img{min-width:720px}}
+input[type=search]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);
+background:var(--panel);color:var(--ink);font-size:16px}
+.result{padding:12px 0;border-bottom:1px solid var(--line)}.result p{color:var(--muted);margin:4px 0;font-size:14px}
 @media(max-width:820px){
-header{padding:10px 16px;gap:10px}header .tag{display:none}
-.mobile-nav{display:block}.layout>nav{display:none}main{padding:24px 18px}
+header{padding:10px 16px;gap:10px}header .tag{display:none}header .top-links{display:none}
+.mobile-nav{display:block;margin-left:auto}.layout>nav{display:none}main{padding:24px 18px}
 .mobile-nav .menu a{padding:11px 4px;font-size:16px;border-bottom:1px solid var(--line)}
 .mobile-nav h3{margin:18px 0 4px}main h1{font-size:28px}
 }
 """
-
-LANDING = """
-<h1>AniOS</h1>
-<p><strong>A personal agentic assistant that ran on hardware in one house.</strong>
-Two DGX Sparks served every model it used, and the database sat beside them, so
-conversations and everything it remembered stayed on those machines. Only two
-kinds of traffic left: web searches, screened first so personal facts were not
-sent out, and the messages it sent its owner.</p>
-<blockquote><strong>Status, December 2026: frozen.</strong> Built and run in
-daily use through autumn 2026; development stopped that November. This site is
-the accurate record of the system as built, including which numbers are
-historical measurements rather than current claims.
-<a href="status.html">Read the status page</a>.</blockquote>
-
-<h2>A ten-minute walkthrough</h2>
-<ol>
-<li><strong>The serving problem.</strong> One model, two small machines, finite
-memory: quantisation, KV cache, context length, and tensor parallelism traded
-against each other with measurements, not model cards.
-<a href="ml-system-design.html">ML system design</a>.</li>
-<li><strong>The agent loop.</strong> The model picks tools from a shortlist
-assembled per turn; every tool carries a contract (what it changes, whether it
-is safe to retry, whether it needs permission), and the loop is bounded by a
-clock, a step count, and a repeat guard.
-<a href="tool-catalog.html">Tool catalog</a> ·
-<a href="agent-catalog.html">Agent catalog</a>.</li>
-<li><strong>Memory that can be corrected.</strong> Facts are saved as you talk,
-shown back, and deletable; a hard limit removes a suggestion outright rather
-than ranking it lower. <a href="architecture.html">Architecture</a>.</li>
-<li><strong>Durable work.</strong> Reminders, recurring messages, and agent
-runs survive restarts on a queue, with every run inspectable.
-<a href="runs-architecture.html">Runs</a> ·
-<a href="tasks-architecture.html">Tasks</a>.</li>
-<li><strong>Trust boundaries.</strong> Invitation-only accounts, revocable
-sessions, per-user ownership derived server-side, and a model that may only
-say what something else stated. <a href="security.html">Security</a> ·
-<a href="adr/index.html">Decision records</a>.</li>
-</ol>
-
-<div class="cards">
-<div class="card"><h3>Model serving</h3><p>DeepSeek-V4.1-Flash (EXL3) tensor-parallel
-across two DGX Sparks, also serving vision; earlier FP8 and 1M-context
-configurations measured and documented as history.</p></div>
-<div class="card"><h3>Backend</h3><p>FastAPI with PostgreSQL + pgvector for memory,
-conversations and artifacts, and Redis for queues and short-lived state.</p></div>
-<div class="card"><h3>Evaluation</h3><p>Blind model comparisons, functional-test ship
-gates, and reviewer agents that report only findings they can point to in the
-code. <a href="model-evaluation.html">Model evaluation</a>.</p></div>
-<div class="card"><h3>Decisions</h3><p>24 architecture decision records, including the
-ones that were superseded and why. <a href="adr/index.html">ADR index</a>.</p></div>
-</div>
-
-<h2>What it did</h2>
-<ul>
-<li><strong>Remembered you</strong> — preferences, constraints, corrections.</li>
-<li><strong>Searched when needed</strong> — and said so when search found nothing.</li>
-<li><strong>Handled pictures</strong> — local generation/editing, photo reading, retrieval by description.</li>
-<li><strong>Made keepable things</strong> — editable diagrams, documents, slide decks.</li>
-<li><strong>Did things later</strong> — reminders and recurring work on a durable queue.</li>
-<li><strong>Worked in group chats</strong> — reading the room, answering when spoken to, keeping private facts private.</li>
-<li><strong>Ran agents on its own</strong> — code and security reviewers, a daily self-review that asked before changing anything.</li>
-</ul>
-<p>Full documents are in the navigation. Operational and personal material is
-deliberately not published; see the <a href="status.html">status page</a>.</p>
-"""
-
-
-def slug(src: str) -> str:
-    return src[:-3].lower().replace("_", "-") + ".html"
 
 
 def redact(text: str) -> str:
@@ -172,108 +134,405 @@ def redact(text: str) -> str:
     return text
 
 
-def nav_html(active: str, prefix: str = "") -> str:
-    parts, section = [], None
-    for src, label, sec in PAGES:
+def out_path(src_rel: str) -> str:
+    """docs-relative markdown path -> site-relative html path."""
+    p = pathlib.PurePosixPath(src_rel)
+    if len(p.parts) == 1:
+        return p.stem.lower().replace("_", "-") + ".html"
+    return str(p.with_suffix(".html"))
+
+
+def title_of(text: str, src_rel: str) -> str:
+    for line in text.splitlines()[:40]:
+        if line.startswith("# "):
+            return line[2:].strip().strip("*`")[:120]
+    return pathlib.PurePosixPath(src_rel).stem.replace("_", " ").replace("-", " ").title()
+
+
+def section_of(src_rel: str) -> str:
+    for src, _, sec in CORE:
+        if src == src_rel:
+            return sec
+    top = src_rel.split("/")[0]
+    return {
+        "adr": "Decisions",
+        "trading": "Trading",
+        "research": "Research",
+        "diagrams": "Diagrams",
+    }.get(top, "Documents")
+
+
+# ---- inventory -------------------------------------------------------------
+ALL_MD = sorted(
+    str(p.relative_to(DOCS)).replace("\\", "/") for p in DOCS.rglob("*.md")
+)
+PAGES = {}  # src_rel -> dict(out, title, section, label)
+for src in ALL_MD:
+    text = (DOCS / src).read_text(errors="ignore")
+    label = next((lbl for s, lbl, _ in CORE if s == src), None)
+    PAGES[src] = {
+        "out": out_path(src),
+        "title": label or title_of(text, src),
+        "section": section_of(src),
+        "text": text,
+    }
+# unique titles: append section on collision
+seen = {}
+for src, info in PAGES.items():
+    t = info["title"]
+    if t in seen and seen[t] != src:
+        info["title"] = f"{t} ({info['section']})"
+    seen[info["title"]] = src
+
+
+def rel_link(from_out: str, to_out: str) -> str:
+    return posixpath.relpath(to_out, posixpath.dirname(from_out) or ".")
+
+
+def nav_html(active_out: str, from_out: str) -> str:
+    def a(to, label):
+        cls = ' class="active" aria-current="page"' if to == active_out else ""
+        return f'<a{cls} href="{rel_link(from_out, to)}">{html.escape(label)}</a>'
+
+    parts = ["<h3>Start here</h3>", a("index.html", "Architecture (full)"),
+             a("search.html", "Search"), a("all-documents.html", "All documents")]
+    section = None
+    for src, label, sec in CORE:
         if sec != section:
             parts.append(f"<h3>{html.escape(sec)}</h3>")
             section = sec
-        cls = ' class="active" aria-current="page"' if slug(src) == active else ""
-        parts.append(f'<a{cls} href="{prefix}{slug(src)}">{html.escape(label)}</a>')
+        parts.append(a(PAGES[src]["out"], label))
     parts.append("<h3>Decisions</h3>")
-    cls = ' class="active" aria-current="page"' if active == "adr/index.html" else ""
-    parts.append(f'<a{cls} href="{prefix}adr/index.html">ADR index</a>')
+    parts.append(a("adr/index.html", "ADR index"))
+    adr_links = "".join(
+        a(PAGES[s]["out"], PAGES[s]["title"])
+        for s in ALL_MD if s.startswith("adr/")
+    )
+    open_attr = " open" if active_out.startswith("adr/") else ""
+    parts.append(f"<details{open_attr}><summary>All decision records</summary>{adr_links}</details>")
+    parts.append("<h3>Diagrams</h3>")
+    parts.append(a("diagrams/index.html", "All diagrams"))
+    parts.append("<h3>Trading</h3>")
+    for s in ALL_MD:
+        if s.startswith("trading/"):
+            parts.append(a(PAGES[s]["out"], PAGES[s]["title"]))
+    parts.append("<h3>Research & evaluations</h3>")
+    parts.append(a("research/index.html", "Research index"))
+    parts.append(a("evals/index.html", "Model evaluations"))
+    # siblings in current directory, when small enough to be useful
+    cur_dir = posixpath.dirname(active_out)
+    siblings = [s for s in ALL_MD if posixpath.dirname(PAGES[s]["out"]) == cur_dir]
+    if 1 < len(siblings) <= 40 and cur_dir:
+        parts.append("<h3>In this section</h3>")
+        for s in siblings:
+            parts.append(a(PAGES[s]["out"], PAGES[s]["title"]))
     return "\n".join(parts)
 
 
-def page(title: str, body: str, active: str, prefix: str = "") -> str:
-    # Landing title is already "AniOS"; avoid "AniOS · AniOS".
+def page(title: str, body: str, active_out: str, crumbs: str = "") -> str:
     full_title = title if title == "AniOS" or title.endswith("· AniOS") else f"{title} · AniOS"
-    nav = nav_html(active, prefix)
+    nav = nav_html(active_out, active_out)
+    home = rel_link(active_out, "index.html")
+    search = rel_link(active_out, "search.html")
+    alldocs = rel_link(active_out, "all-documents.html")
+    crumb_html = f'<p class="crumbs">{crumbs}</p>' if crumbs else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title><style>{CSS}</style></head>
 <body>
-<header><a class="brand" href="{prefix}index.html">AniOS</a>
+<header><a class="brand" href="{home}">AniOS</a>
 <span class="tag">A personal agentic assistant on two DGX Sparks · frozen November 2026</span>
+<span class="top-links"><a href="{search}">Search</a><a href="{alldocs}">All documents</a></span>
 <details class="mobile-nav"><summary aria-label="Open navigation menu">☰ Menu</summary>
 <div class="menu"><nav aria-label="Documentation">{nav}</nav></div></details></header>
-<div class="layout"><nav aria-label="Documentation">{nav}</nav><main>{body}</main></div>
+<div class="layout"><nav aria-label="Documentation">{nav}</nav><main>{crumb_html}{body}</main></div>
 </body></html>
 """
 
 
-def rewrite_links(md_text: str, adr: bool = False) -> str:
-    """Point intra-doc links at published pages; unlink the rest."""
-    published = {src: slug(src) for src, _, _ in PAGES}
-    adrs = {p.name: p.name[:-3] + ".html" for p in ADR_DIR.glob("*.md")}
+def rewrite_links(md_text: str, src_rel: str) -> str:
+    """Resolve relative links against the source document's location."""
+    src_dir = posixpath.dirname(src_rel)
+    from_out = PAGES[src_rel]["out"]
 
     def sub(m):
-        label, target = m.group(1), m.group(2).strip()
-        base = target.split("#")[0].split("/")[-1]
-        anchor = "#" + target.split("#", 1)[1] if "#" in target else ""
+        label, target = m.group(1), m.group(2).strip().strip("<>")
         if target.startswith(("http://", "https://", "#", "mailto:")):
             return m.group(0)
-        if base in published:
-            return f"[{label}]({'../' if adr else ''}{published[base]}{anchor})"
-        if base in adrs:
-            return f"[{label}]({'' if adr else 'adr/'}{adrs[base]}{anchor})"
-        if base.endswith(".svg"):
-            return f"[{label}]({'../' if adr else ''}diagrams/{base})"
-        return label  # unpublished target: keep the words, drop the link
+        path, _, anchor = target.partition("#")
+        anchor = "#" + anchor if anchor else ""
+        if not path:
+            return m.group(0)
+        resolved = posixpath.normpath(posixpath.join(src_dir, path))
+        if resolved in PAGES:
+            return f"[{label}]({rel_link(from_out, PAGES[resolved]['out'])}{anchor})"
+        if resolved.startswith("diagrams/") and resolved.endswith((".svg", ".mmd")):
+            return f"[{label}]({rel_link(from_out, resolved)}{anchor})"
+        if resolved.startswith("evals/"):
+            return f"[{label}]({rel_link(from_out, resolved)}{anchor})"
+        if resolved == "architecture.html":
+            return f"[{label}]({rel_link(from_out, 'index.html')}{anchor})"
+        # anything else (code, data files): link to the repository copy
+        repo_path = "docs/" + resolved if not resolved.startswith("../") else resolved[3:]
+        return f"[{label}]({REPO_BLOB}{repo_path}{anchor})"
 
-    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", sub, md_text)
+    return re.sub(r"(!?\[[^\]]*\])\(([^)]+)\)", sub, md_text)
 
 
-def render(src_path: pathlib.Path, adr: bool = False) -> str:
-    text = redact(src_path.read_text(errors="ignore"))
-    text = rewrite_links(text, adr=adr)
-    return markdown.markdown(
+def render(src_rel: str) -> str:
+    text = redact(PAGES[src_rel]["text"])
+    text = rewrite_links(text, src_rel)
+    # a line starting "#50925" is an issue reference, not a heading
+    text = re.sub(r"^#(\d)", r"\\#\1", text, flags=re.M)
+    body = markdown.markdown(
         text, extensions=["tables", "fenced_code", "toc", "sane_lists"]
     )
+    # wide tables scroll inside their own container, never the page
+    body = body.replace("<table>", '<div class="table-wrap"><table>')
+    body = body.replace("</table>", "</table></div>")
+    # no space before punctuation after inline code/links/emphasis
+    body = re.sub(r"(</(?:code|a|strong|em)>)\s+([.,;:!?])", r"\1\2", body)
+    banner = ""
+    if src_rel in HISTORICAL or src_rel.startswith(("research/", "trading/")):
+        banner = (
+            '<div class="banner"><strong>Historical record.</strong> '
+            "AniOS development stopped in November 2026; this document is "
+            "kept as written at the time, with stale serving claims "
+            "corrected on the <a href=\""
+            + rel_link(PAGES[src_rel]["out"], "status.html")
+            + '">status page</a>.</div>'
+        )
+    return banner + body
+
+
+def landing() -> str:
+    """Previous architecture.html, unchanged except stale-information fixes."""
+    t = (DOCS / "architecture.html").read_text(errors="ignore")
+    t = redact(t)
+    # stale: title/eyebrow present it as current
+    t = t.replace(
+        "<title>AniOS architecture &mdash; current diagrams</title>",
+        "<title>AniOS architecture — frozen November 2026</title>",
+    )
+    t = t.replace(
+        "AniOS &middot; canonical suite &middot; 33 diagrams synchronized",
+        "AniOS &middot; canonical suite &middot; 33 diagrams &middot; frozen November 2026",
+    )
+    # stale: evals link target is the published evals page (same path, kept).
+    # Insert frozen-status + full-docs bar after <body><div class="wrap">
+    bar = """
+<div style="border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;
+padding:14px 18px;margin:0 0 28px;font-size:.95rem">
+<strong>Status, December 2026: frozen.</strong> AniOS was built and run in daily
+use through autumn 2026; development stopped that November, and
+deep-matter.com now serves a trading desk rather than this system. The final
+runtime was DeepSeek-V4.1-Flash-1017 (EXL3, tensor-parallel across two DGX
+Sparks, 262,144-token context), also serving vision; earlier FP8, separate
+Qwen3-VL vision, and 1M-context configurations below are historical
+measurements, labelled as such where they appear. Everything else on this
+page is the previous documentation as written.
+<br><br>
+<strong>All documentation:</strong>
+<a href="all-documents.html">every document</a> ·
+<a href="search.html">search</a> ·
+<a href="architecture.html">architecture</a> ·
+<a href="ml-system-design.html">ML system design</a> ·
+<a href="agent-catalog.html">agent catalog</a> ·
+<a href="tool-catalog.html">tool catalog</a> ·
+<a href="adr/index.html">decision records</a> ·
+<a href="diagrams/index.html">diagrams</a> ·
+<a href="research/index.html">research</a> ·
+<a href="evals/index.html">evaluations</a> ·
+<a href="status.html">status</a>
+</div>
+"""
+    t = t.replace('<div class="wrap">', '<div class="wrap">' + bar, 1)
+    # point the previous page's document links at the published pages
+    def fix(m):
+        href = m.group(1)
+        path, _, anchor = href.partition("#")
+        anchor = "#" + anchor if anchor else ""
+        if path in PAGES:
+            return f'href="{PAGES[path]["out"]}{anchor}"'
+        if path.startswith("../"):
+            return f'href="{REPO_BLOB}{path[3:]}{anchor}"'
+        return m.group(0)
+    t = re.sub(r'href="([^"]+\.md(?:#[^"]*)?)"', fix, t)
+    return t
+
+
+def index_page(title: str, intro: str, rows: list, out: str) -> str:
+    body = f"<h1>{html.escape(title)}</h1><p>{intro}</p>" + "".join(rows)
+    return page(title, body, out)
 
 
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
-    (OUT / "adr").mkdir(parents=True)
-    (OUT / "diagrams").mkdir(parents=True)
+    OUT.mkdir(parents=True)
 
-    (OUT / "index.html").write_text(page("AniOS", LANDING, "index.html"))
-    for src, label, _ in PAGES:
-        body = render(ROOT / "docs" / src)
-        (OUT / slug(src)).write_text(page(label, body, slug(src)))
+    # landing: previous documentation
+    (OUT / "index.html").write_text(landing())
 
+    # every markdown document
+    for src in ALL_MD:
+        info = PAGES[src]
+        dest = OUT / info["out"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        crumbs = (
+            f'<a href="{rel_link(info["out"], "index.html")}">AniOS</a> / '
+            f'{html.escape(info["section"])} / {html.escape(info["title"])}'
+            f' &nbsp;·&nbsp; <span>docs/{html.escape(src)}</span>'
+        )
+        dest.write_text(page(info["title"], render(src), info["out"], crumbs))
+
+    # ADR index (keep previous format)
     adr_rows = []
-    for p in sorted(ADR_DIR.glob("*.md")):
-        text = p.read_text(errors="ignore")
-        title = text.split("\n", 1)[0].lstrip("# ").strip()
-        status_m = re.search(r"## Status\s*\n+([^\n]+)", text)
-        status = status_m.group(1).strip() if status_m else ""
-        out_name = p.name[:-3] + ".html"
-        (OUT / "adr" / out_name).write_text(
-            page(title, render(p, adr=True), "adr/index.html", prefix="../")
-        )
+    for src in [s for s in ALL_MD if s.startswith("adr/")]:
+        text = PAGES[src]["text"]
+        m = (re.search(r"## Status\s*\n+([^\n]+)", text)
+             or re.search(r"^- Status:\s*(.+)$", text, re.M)
+             or re.search(r"Status:\s*([^\n]+)", text)
+             or re.search(r"^# [^\n]+\n+([^\n]+)", text))
+        status = redact(m.group(1).strip()) if m else ""
+        status = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", status)
+        status = status.replace("`", "").replace("**", "").strip()
         adr_rows.append(
-            f'<tr><td><a href="{out_name}">{html.escape(title)}</a></td>'
-            f"<td>{html.escape(status[:110])}</td></tr>"
+            f'<tr><td><a href="{pathlib.PurePosixPath(PAGES[src]["out"]).name}">'
+            f'{html.escape(PAGES[src]["title"])}</a></td>'
+            f"<td>{html.escape(status[:140])}</td></tr>"
         )
-    adr_index = (
-        "<h1>Architecture decision records</h1><p>Every significant choice, "
-        "including superseded ones and why they changed.</p>"
-        "<table><tr><th>Decision</th><th>Status</th></tr>"
-        + "".join(adr_rows)
-        + "</table>"
-    )
-    (OUT / "adr" / "index.html").write_text(
-        page("ADR index", adr_index, "adr/index.html", prefix="../")
-    )
+    (OUT / "adr" / "index.html").write_text(index_page(
+        "Architecture decision records",
+        "Every significant choice, including superseded ones and why they changed.",
+        ["<table><tr><th>Decision</th><th>Status</th></tr>"] + adr_rows + ["</table>"],
+        "adr/index.html",
+    ))
 
-    for svg in DIAGRAM_DIR.glob("*.svg"):
+    # diagrams: index + one page per diagram, SVG embedded, source linked
+    diag_dir = DOCS / "diagrams"
+    (OUT / "diagrams").mkdir(exist_ok=True)
+    cards = []
+    for svg in sorted(diag_dir.glob("*.svg")):
         shutil.copy(svg, OUT / "diagrams" / svg.name)
+        mmd = svg.with_suffix(".mmd")
+        if mmd.exists():
+            shutil.copy(mmd, OUT / "diagrams" / mmd.name)
+        name = svg.stem.replace("-", " ").title()
+        body = (
+            f"<h1>{html.escape(name)}</h1>"
+            f'<figure class="diagram"><a href="{svg.name}"><img src="{svg.name}" alt="{html.escape(name)} diagram"></a></figure>'
+            "<p>Tap the diagram to open it full-size; on small screens it scrolls sideways at readable size.</p>"
+            f'<p><a href="{svg.name}">Open full-size SVG</a>'
+            + (f' · <a href="{mmd.name}">Mermaid source</a>' if mmd.exists() else "")
+            + ' · <a href="index.html">All diagrams</a></p>'
+        )
+        (OUT / "diagrams" / (svg.stem + ".html")).write_text(
+            page(name + " diagram", body, "diagrams/index.html")
+        )
+        cards.append(
+            f'<div class="card"><h3><a href="{svg.stem}.html">{html.escape(name)}</a></h3>'
+            f'<p><a href="{svg.name}">SVG</a></p></div>'
+        )
+    (OUT / "diagrams" / "index.html").write_text(index_page(
+        "Diagrams",
+        "All 33 architecture diagrams, as in the previous documentation.",
+        ['<div class="cards">'] + cards + ["</div>"],
+        "diagrams/index.html",
+    ))
 
-    print(f"site built at {OUT}: {len(list(OUT.rglob('*.html')))} pages")
+    # research index (all research documents)
+    rows, cur = [], None
+    for src in [s for s in ALL_MD if s.startswith("research/")]:
+        sub = posixpath.dirname(src)
+        if sub != cur:
+            rows.append(f"<h2>{html.escape(sub)}</h2><ul>")
+            if cur is not None:
+                rows.insert(len(rows) - 1, "</ul>")
+            cur = sub
+        rows.append(
+            f'<li><a href="{rel_link("research/index.html", PAGES[src]["out"])}">'
+            f'{html.escape(PAGES[src]["title"])}</a> '
+            f'<span style="color:var(--muted)">{html.escape(src)}</span></li>'
+        )
+    if cur is not None:
+        rows.append("</ul>")
+    (OUT / "research" / "index.html").write_text(index_page(
+        "Research",
+        "Every research note, plan, preregistration and result, as written. "
+        "Historical record; AniOS development stopped in November 2026.",
+        rows, "research/index.html",
+    ))
+
+    # evals: previous evals page + result data, as-is with redactions
+    evals_src = DOCS / "evals"
+    if evals_src.exists():
+        shutil.copytree(evals_src, OUT / "evals")
+        idx = OUT / "evals" / "index.html"
+        if idx.exists():
+            idx.write_text(redact(idx.read_text(errors="ignore")))
+
+    # all-documents index, grouped by section
+    rows, cur = [], None
+    ordered = sorted(ALL_MD, key=lambda s: (PAGES[s]["section"], s))
+    for src in ordered:
+        sec = PAGES[src]["section"]
+        if sec != cur:
+            if cur is not None:
+                rows.append("</ul>")
+            rows.append(f"<h2>{html.escape(sec)}</h2><ul>")
+            cur = sec
+        rows.append(
+            f'<li><a href="{PAGES[src]["out"]}">{html.escape(PAGES[src]["title"])}</a> '
+            f'<span style="color:var(--muted)">docs/{html.escape(src)}</span></li>'
+        )
+    if cur is not None:
+        rows.append("</ul>")
+    (OUT / "all-documents.html").write_text(index_page(
+        "All documents",
+        f"Every one of the {len(ALL_MD)} documents under docs/, plus "
+        "diagrams and evaluations. Nothing curated out.",
+        rows, "all-documents.html",
+    ))
+
+    # search: static index + client-side filter
+    index = []
+    for src in ALL_MD:
+        text = PAGES[src]["text"]
+        headings = [h.strip() for h in re.findall(r"^#{1,3}\s+(.+)$", text, re.M)][:20]
+        plain = re.sub(r"[#>*`|\[\]()]", " ", text)
+        plain = re.sub(r"\s+", " ", plain).strip()
+        index.append({
+            "title": PAGES[src]["title"],
+            "url": PAGES[src]["out"],
+            "section": PAGES[src]["section"],
+            "headings": headings,
+            "excerpt": redact(plain[:400]),
+        })
+    (OUT / "search-index.json").write_text(json.dumps(index))
+    search_body = """
+<h1>Search the documentation</h1>
+<p>Searches every document title, heading and opening text.</p>
+<input type="search" id="q" placeholder="e.g. KV cache, router, memory, trading" autofocus>
+<div id="results"></div>
+<script>
+let idx=[];fetch('search-index.json').then(r=>r.json()).then(d=>{idx=d;run();});
+const q=document.getElementById('q'),box=document.getElementById('results');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function run(){const terms=q.value.toLowerCase().split(/\\s+/).filter(Boolean);
+ const hits=idx.filter(d=>{const hay=(d.title+' '+d.section+' '+d.headings.join(' ')+' '+d.excerpt).toLowerCase();
+  return terms.every(t=>hay.includes(t));}).slice(0,100);
+ box.innerHTML='<p>'+hits.length+' result(s)</p>'+hits.map(d=>
+  '<div class="result"><a href="'+d.url+'">'+esc(d.title)+'</a> '+
+  '<span style="color:var(--muted)">'+esc(d.section)+'</span><p>'+esc(d.excerpt)+'</p></div>').join('');}
+q.addEventListener('input',run);
+</script>
+"""
+    (OUT / "search.html").write_text(page("Search", search_body, "search.html"))
+
+    print(f"site built at {OUT}: {len(list(OUT.rglob('*.html')))} pages, "
+          f"{len(ALL_MD)} documents")
 
 
 if __name__ == "__main__":
