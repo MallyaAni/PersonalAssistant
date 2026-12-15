@@ -1,5 +1,10 @@
 # AniOS Roadmap
 
+> **Frozen 2026-12-14.** This roadmap is a historical record. AniOS
+> development stopped in November 2026; entries below describe the system as
+> it was then and are not current status. See [STATUS.md](STATUS.md).
+
+
 This document is the canonical milestone tracker. It records durable status at a higher level than the frequently rewritten [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Status definitions

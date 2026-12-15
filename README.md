@@ -1,15 +1,24 @@
 # AniOS
 
+> **Status, 2026-12-14: frozen.** AniOS development stopped in November 2026
+> (last code change 2026-11-06). This code lives on the
+> `archive/pre-stock-system-2026-12-12` branch; the repository's `main` branch
+> is now a separate trading system, and deep-matter.com serves that system's
+> desk, not AniOS. The description below is accurate for AniOS as built and
+> run in autumn 2026, not a claim about what is running today. See
+> [docs/STATUS.md](docs/STATUS.md).
+
+
 AniOS is a personal assistant that runs on hardware in one house. Two DGX
 Sparks serve every model it uses, and the database sits beside them, so your
 conversations and everything it remembers about you stay on those machines.
 Only two kinds of traffic leave: web searches, screened first so personal
 facts are not sent out, and the messages it sends you.
 
-You use it in a browser at [deep-matter.com](https://deep-matter.com), or by
+As built, you used it in a browser (then at deep-matter.com), or by
 text message, one to one or in a group.
 
-It is a real system in daily use rather than a finished product. Anything that
+It was a real system in daily use rather than a finished product. Anything that
 is planned rather than working is labelled as such; see
 [the roadmap](docs/ROADMAP.md) for what is next and
 [the handoff](docs/NEXT_SESSION.md) for the state of the running system today.

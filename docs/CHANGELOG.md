@@ -1,5 +1,10 @@
 # Changelog
 
+> **Frozen 2026-12-14.** This changelog is a historical record. AniOS
+> development stopped in November 2026; entries below describe the system as
+> it was then and are not current status. See [STATUS.md](STATUS.md).
+
+
 ## 2026-10-21 — make historical replay limits visible on stock charts
 
 - Deployed `0940f6a8` shows that historical sizing/timing uses the current model,

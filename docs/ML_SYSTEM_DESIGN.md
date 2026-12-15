@@ -1,5 +1,16 @@
 # ML system design
 
+> **Status, 2026-12-14: historical measurements, read with care.** The
+> runtime that last ran was DeepSeek-V4.1-Flash-1017 (EXL3 2.75 bpw,
+> tensor-parallel 2 across two DGX Sparks, `max_model_len` 262,144), which
+> also served vision; there was no separate Qwen3-VL-8B at the end. Sections
+> below describing DeepSeek-V4-Flash FP8, 1M context, and a separate vision
+> model are the measured history that led there. Their numbers were **not**
+> re-measured for V4.1 and must not be quoted as current. Where this document
+> says 1M context, the later FP8 configuration was 393,216 and the final
+> V4.1 configuration 262,144.
+
+
 How the models in AniOS are served, retrieved from, and decoded - and why each
 setting is what it is. This is the ML systems engineering behind the
 architecture: the decisions an ML engineer makes about quantisation, KV
@@ -15,7 +26,7 @@ This document is owned under the rule in [AGENTS.md](../AGENTS.md): any change
 to a serving flag, quantisation, model, cache, context, threshold, or token
 budget updates it in the same change, with what was tried and rejected.
 
-## 1. The reply model: DeepSeek-V4-Flash on two DGX Sparks
+## 1. The reply model: DeepSeek-V4-Flash on two DGX Sparks (historical FP8 configuration)
 
 > **Superseded runtime, 2026-10-27.** What runs now is DeepSeek-V4.1-Flash-1017 (EXL3 2.75 bpw, image `ghcr.io/henryous/deepseek-v41-1017-dgx-spark:v4i`, vLLM `0.31.1.dev0+g6e517b15.dsv41gb10`, units `ds41-head` on spark1 `:8000` and `ds41-worker` on spark2, tensor-parallel 2, `max_model_len` 262,144), served as `deepseek-v4.1-flash-1017` with the compatibility aliases `deepseek-v4-flash` and `qwen3-vl-8b`.
 > It reads images, so it also serves the vision role and the separate Qwen3-VL-8B
@@ -109,7 +120,7 @@ number would.
 
 ## 2. Memory arithmetic: context, KV cache, and the utilisation ceiling
 
-**Decision.** 1M context at 0.81 utilisation, and the ceiling is decided by
+**Decision (historical).** 1M context at 0.81 utilisation, and the ceiling is decided by
 spark2, not spark1.
 
 **The arithmetic.** Weights plus overhead are ~89.9 GiB per node; every
@@ -241,7 +252,7 @@ diverged from computed KV at temperature 0; a permanent deadlock at
 worked it was ~300x on a 32k restore, which is why it is worth re-testing
 when the pins move; today the supported path is vLLM's own prefix cache.
 
-## 4. Vision: Qwen3-VL-8B, AWQ, on spark2
+## 4. Vision: Qwen3-VL-8B, AWQ, on spark2 (historical; superseded 2026-10-27, vision folded into the reply model)
 
 **Decision.** `cyankiwi/Qwen3-VL-8B-Instruct-AWQ-4bit` (7.55 GB) at
 `--gpu-memory-utilization 0.09` with an explicit `--kv-cache-memory-bytes`

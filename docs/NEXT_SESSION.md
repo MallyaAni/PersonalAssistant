@@ -1,5 +1,10 @@
 # Next session
 
+> **Frozen 2026-12-14.** This handoff log is a historical record. AniOS
+> development stopped in November 2026; entries below describe the system as
+> it was then and are not current status. See [STATUS.md](STATUS.md).
+
+
 ## CURRENT 2026-11-04 — the /3 forward record is unblocked and starts tonight
 
 **Repair installed and deployed.** The expired October monthly generation no

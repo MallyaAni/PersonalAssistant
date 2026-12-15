@@ -1,5 +1,8 @@
 # AniOS Agent Instructions
 
+> **Frozen 2026-12-14.** AniOS development stopped in November 2026. Corrections to stale entries below: there are 69 prompt files under `prompts/` (not 39); the gateway DNS fix described in the "used to break" entry is the current behaviour, and the later "Recreating the backend requires restarting the gateway" entry is superseded; image generation is FLUX.2 Klein via ComfyUI, and Qwen FP8 references describe the earlier RTX 5080 profile superseded by ADR 0015.
+
+
 **Trading work** (backend/market, backend/agents/trading, backend/cli/market_*, the Desk panel): first read [docs/trading/RULES.md](docs/trading/RULES.md) and [docs/trading/PROGRAM-DIRECTION.md](docs/trading/PROGRAM-DIRECTION.md). Every trading label is an enum; every model answer the code acts on is schema-constrained.
 
 ## Source of truth
@@ -498,8 +501,8 @@ so expect it after any image job that coincides with a vLLM restart.
 
 **ComfyUI is a host process and nothing restarts it.** It runs from
 `COMFYUI_HOST_PATH` rather than in Compose — the host install is far lighter than
-the CUDA container image, and Qwen is quantized to FP8 specifically to leave GPU
-headroom for it. So `restart: unless-stopped` does not apply, and after a reboot
+the CUDA container image, and Qwen was quantized to FP8 specifically to leave GPU
+headroom for it (RTX 5080-era profile; superseded, see ADR 0015). So `restart: unless-stopped` does not apply, and after a reboot
 every image request fails while every container reports healthy. Started by
 `scripts/start-anios.sh`, by the `DeepMatter ComfyUI` logon task, or by hand;
 `docker compose --profile comfyui up -d` runs the containerized alternative.
@@ -586,7 +589,7 @@ finds listings, including a single Eventbrite event, while passing an index of
 festivals in another city. The field stays only because the evaluation harness
 needs something to tune against.
 
-**Recreating the backend requires restarting the gateway.** Nginx resolves its
+**Recreating the backend requires restarting the gateway. (Superseded: fixed by the DNS-resolver change described above; kept as history.)** Nginx resolves its
 upstream once at startup, so a recreated `backend` gets a new container IP that
 the gateway does not know about, and every request 502s while both containers
 report healthy and the backend's own log says startup complete. `docker compose

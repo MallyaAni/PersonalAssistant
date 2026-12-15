@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted and runtime verified on the RTX 5080 profile.
+Superseded by [ADR 0015](0015-deepseek-on-two-sparks-text-roles-consolidated.md) (2026-08-23). Originally accepted and runtime verified on the RTX 5080 profile.
 
 ## Context
 
