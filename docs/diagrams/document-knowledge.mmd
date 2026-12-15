@@ -5,7 +5,7 @@ flowchart TB
     Share([A file shared in iMessage,<br/>the web, or the API]) --> Classify[Type proven by first bytes<br/>text stays here]
     Drive([A Google Drive folder,<br/>read-only, every 15 min]) -. new or changed files .-> Queue
     Classify -->|PDF · Word · PowerPoint| Probe{Parser<br/>answering?}
-    Probe -->|yes| Docling[Docling on the desktop GPU<br/>Markdown with page breaks<br/>pictures above 5% of the page<br/>described by spark2 vision]
+    Probe -->|yes| Docling[Docling on the desktop GPU<br/>Markdown with page breaks<br/>pictures above 5% of the page<br/>described by the vision role]
     Probe -->|no| Queue[(Durable parse queue<br/>claim + lease, so two workers never<br/>read the same file · a crashed worker's<br/>row is reclaimed when its lease lapses<br/>health-gated passes · a failing job is<br/>closed, never blocks the pass<br/>no attempts burned while down)]
     Queue -. when the desktop returns .-> Docling
     Queue -. read, or why not, once .-> Said[One turn in the conversation<br/>that uploaded the file]

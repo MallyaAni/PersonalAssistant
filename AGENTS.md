@@ -716,6 +716,11 @@ can still be stale UI.
   default - and the measurement that would change it; a flag with no origin is
   a flag nobody can defend or safely change.
 - `docs/adr/`: durable architectural decisions.
+- `docs/walkthrough/`: the presentation layer of the documentation site, eleven
+  pages for a peer engineer. It owns no facts: every claim restates a fact the
+  owning document above records, and links to it. Correct the owning document
+  first, then the walkthrough page that restates it. `.github/pages/build_site.py`
+  renders it with every other document under `docs/`.
 
 After implementation or debugging, rewrite `NEXT_SESSION.md` when runtime evidence or the next task changed. Update other documents only when facts within their ownership changed. Never record code as complete in the changelog unless its intended behavior passed functional validation.
 

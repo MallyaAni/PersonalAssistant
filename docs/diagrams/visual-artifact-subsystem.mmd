@@ -8,8 +8,8 @@ flowchart TB
 
     Route -->|diagram| Diagram[DeepSeek V4 Flash<br/>validated Mermaid]
     Route -->|new or edit| Image[FLUX.2 Klein<br/>generation or source edit]
-    Route -->|analyze| Vision[Qwen3-VL-8B inspection<br/>plus optional specialist retry]
-    Route -->|recall| Recall[One Qwen modality gate<br/>then ranked owned retrieval]
+    Route -->|analyze| Vision[DeepSeek V4.1 Flash inspection<br/>plus optional specialist retry]
+    Route -->|recall| Recall[One modality gate<br/>then ranked owned retrieval]
 
     Vision --> Confidence[Evidence-aware answer<br/>only high-confidence identity is indexed]
     Diagram --> Repository[Owned artifact repository]

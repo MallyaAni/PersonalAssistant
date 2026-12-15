@@ -1,9 +1,11 @@
 name: Publish AniOS documentation
 
-# Publishes the complete documentation site built by
-# .github/pages/build_site.py: previous architecture page as landing,
-# every document under docs/, secrets/internal addresses redacted in
-# rendering. Repository is public temporarily at the owner's direction.
+# Publishes the documentation site built by .github/pages/build_site.py:
+# the architecture walkthrough (docs/walkthrough/) as the landing, every
+# other document under docs/ as a reference library, and the previous
+# architecture atlas whole. Credentials, internal addresses, and personal
+# identifiers are redacted in rendering. Repository is public temporarily
+# at the owner's direction.
 # In repository Settings > Pages, set Source to "GitHub Actions".
 
 on:
