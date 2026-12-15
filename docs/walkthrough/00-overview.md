@@ -38,7 +38,7 @@ Out of scope: multi-tenant scale, high availability (one model replica, no failo
 
 ![System overview](../diagrams/anios-system.svg "Major components, ownership, and external boundaries.")
 
-Two channels reach one FastAPI backend: a React console behind a Cloudflare tunnel, and an iMessage bridge on a Mac. Identity is resolved first. The main action selector then asks the model, through a native tool call, what the turn needs. Orchestration, memory, and the specialised agents are application code. Models sit behind provider-neutral adapters. PostgreSQL with pgvector is the system of record, and Redis holds only coordination state. Background workers run scheduled work and durable agent runs from leased rows in the same database.
+Two entry points reach one FastAPI backend: a React console behind a Cloudflare tunnel, and an iMessage bridge on a Mac that carries both one-to-one and group chats. Identity is resolved first. The main action selector then asks the model, through a native tool call, what the turn needs. Orchestration, memory, and the specialised agents are application code. Models sit behind provider-neutral adapters. PostgreSQL with pgvector is the system of record, and Redis holds only coordination state. Background workers run scheduled work and durable agent runs from leased rows in the same database.
 
 ## Design principles
 
