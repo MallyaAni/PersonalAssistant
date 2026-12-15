@@ -26,5 +26,8 @@
     "src/**/*",
     "../shared/**/*",
     "../server/src/**/*"
+  ],
+  "exclude": [
+    "../shared/**/*.test.ts"
   ]
 }

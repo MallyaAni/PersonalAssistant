@@ -20,5 +20,8 @@
     "src/**/*",
     ".generated/**/*",
     "../shared/compose/**/*"
+  ],
+  "exclude": [
+    "../shared/**/*.test.ts"
   ]
 }
