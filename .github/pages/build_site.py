@@ -3,7 +3,7 @@
 
 The landing page is a presentation surface: the system in one read,
 written for a peer engineer. Depth is preserved behind it - every
-markdown document under docs/ is published, organised by section, and
+markdown document under docs/ is published, organized by section, and
 the previous architecture.html is kept complete as architecture-full.html.
 Frozen/historical banners mark documents that are records of their time.
 Only true secrets/credentials are redacted, plus internal addresses,
@@ -123,7 +123,7 @@ img{max-width:100%;background:#fff;border-radius:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0;font-size:14px}
-figure.diagram{margin:24px 0;overflow-x:auto;border:1px solid var(--line);border-radius:8px}figure.diagram img{width:100%;display:block}@media(max-width:820px){figure.diagram img{min-width:720px}}
+figure.diagram{margin:24px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}figure.diagram .zoom{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}figure.diagram img{width:100%;display:block}figure.diagram.zoomed{overflow:auto;max-height:85vh}figure.diagram.zoomed .zoom{width:1100px;max-width:none;cursor:zoom-out}.scroll-hint{display:none;color:var(--muted);font-size:13px;margin:0 0 6px}@media(max-width:820px){.scroll-hint{display:block}}
 input[type=search]{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);
 background:var(--panel);color:var(--ink);font-size:16px}
 .result{padding:12px 0;border-bottom:1px solid var(--line)}.result p{color:var(--muted);margin:4px 0;font-size:14px}
@@ -412,24 +412,26 @@ def landing() -> str:
 <h1>AniOS</h1>
 <p class="meta">Personal agentic assistant, self-hosted on two DGX Sparks ·
 built and run in daily use, autumn 2026 · frozen November 2026</p>
-<p class="lede">AniOS is a personal assistant that runs entirely on hardware
-in one house. Two DGX Sparks serve every model it uses; PostgreSQL and Redis
-sit beside them. Conversations, memory, and artifacts never leave those
-machines. The only outbound traffic is screened web-search queries and the
-messages the system sends its owner.</p>
+<p class="lede">AniOS is a personal assistant that runs on hardware in one
+house. Two DGX Sparks serve the main model; PostgreSQL and Redis run on one
+of them, and image generation runs on a desktop GPU in the same house. No
+conversation is sent to a model provider. Three things do leave: screened
+web-search queries, browser traffic carried by a Cloudflare tunnel, and
+iMessages, which travel through Apple.</p>
 <p>It was a working system, not a demo: browser and iMessage surfaces, typed
-long-term memory, search over every past conversation, image generation and
+long-term memory, search across past conversations, image generation and
 editing, diagrams and decks as editable artifacts, scheduled work, group
-chats, and autonomous reviewer agents. This page is the design in one read.
-The full record - 341 documents, 33 diagrams, 24 decision records - is
+chats, and reviewer agents run through the durable-run runtime. This page is the design in one read.
+The full record - 341 documents, 33 diagrams, 24 decision-record files - is
 linked throughout and indexed under
 <a href="all-documents.html">All documents</a>.</p>
 
-<figure class="diagram"><a href="diagrams/anios-system.svg">
-<img src="diagrams/anios-system.svg" alt="AniOS system diagram"></a>
-<figcaption>System overview. Diagram labels predate the final runtime
-(DeepSeek-V4.1-Flash-1017, vision on the same server); see Model serving.
-Tap to open full-size. All 33 diagrams: <a href="diagrams/index.html">Diagrams</a>.</figcaption>
+<figure class="diagram" id="hero-diagram"><button class="zoom" type="button"
+aria-label="Zoom system diagram" onclick="document.getElementById('hero-diagram').classList.toggle('zoomed')">
+<img src="diagrams/anios-system.svg" alt="AniOS system diagram"></button>
+<figcaption>System overview; diagram labels predate the final runtime
+(see Model serving). Tap to zoom in place, tap again to fit.
+All 33 diagrams: <a href="diagrams/index.html">Diagrams</a>.</figcaption>
 </figure>
 
 <h2>Constraints that shaped the design</h2>
@@ -438,29 +440,31 @@ Tap to open full-size. All 33 diagrams: <a href="diagrams/index.html">Diagrams</
 words runs locally. That single constraint drives the serving design, the
 memory arithmetic, and most of the tradeoffs below.</li>
 <li><strong>Fixed, small hardware.</strong> Two GB10 nodes, 121.7 GiB unified
-memory each, 273 GB/s memory bandwidth. Over-allocating GPU memory hangs a
-node outright, so headroom is a safety margin, not an optimisation.</li>
+memory each, 273 GB/s memory bandwidth (see Model serving for what that
+forces). Over-allocating GPU memory hangs a node outright, so headroom is a
+safety margin, not an optimization.</li>
 <li><strong>One household, real use.</strong> Latency is judged against a
 person waiting for a reply, not a benchmark. Admission control, caching, and
-degradation behaviour are sized for that.</li>
+degradation behavior are sized for that.</li>
 <li><strong>Decisions are recorded.</strong> Serving flags, thresholds, and
 architecture choices carry what was measured, what was rejected, and what
-would change the decision. Superseded records stay, labelled.</li>
+would change the decision. Superseded records stay, labeled.</li>
 </ul>
 
 <h2>Architecture</h2>
 <p>FastAPI backend; PostgreSQL with pgvector for memory, conversations, and
 artifacts; Redis for queues and short-lived state. A React console and an
-iMessage bridge are the surfaces; the database, model servers, and workers
-are not reachable from outside. Each model role sits behind one
+iMessage bridge are the surfaces; the database and Redis listen on loopback
+and are not directly reachable from outside. Each model role sits behind one
 OpenAI-compatible boundary and is configured independently, so a role can
 move to a different model without touching callers
 (<a href="adr/0008-provider-neutral-inference-boundary.html">ADR 0008</a>).</p>
-<p>A plain message costs four model calls: embedding, routing, reply, and a
-classifier that decides whether anything said is worth remembering. Context
-is assembled under token budgets - recent window, rolling digest, matched
-memories, retrieved evidence - rather than concatenated whole, which keeps
-prompts bounded and prefix-cache friendly. Detail:
+<p>A plain first message costs four model calls: embedding, routing, reply,
+and a classifier that decides whether anything said is worth remembering.
+Follow-ups and extra tool steps add calls. Context is assembled under token
+budgets - recent window, rolling digest, matched memories, and retrieved
+evidence when search or recall runs - rather than concatenated whole, which
+keeps prompts bounded and prefix-cache friendly. Detail:
 <a href="architecture.html">Architecture</a>,
 <a href="architecture-full.html">full architecture document</a>.</p>
 
@@ -469,23 +473,26 @@ prompts bounded and prefix-cache friendly. Detail:
 2.75 bits per weight, tensor-parallel across both Sparks under vLLM,
 262,144-token context, also serving vision. Embeddings are
 nomic-embed-text-v1.5 with an aligned image embedder; reranking is a CPU
-cross-encoder; image generation is FLUX.2 Klein on a desktop GPU, honestly
-unavailable when that machine is off.</p>
-<p>The serving history is where the engineering is. A 13B-active MoE is what
-273 GB/s can decode at conversational speed; dense models stream every
-weight per token and measured 7 tok/s. The reply model was chosen by blind
-read-off and a judge harness, then kept because an answer in 11 seconds
-beats a slightly better one in 90. Earlier configurations - DeepSeek-V4-Flash
-FP8, a separate Qwen3-VL-8B vision model, 1M then 393,216 context - are
-measured history, labelled as such, and were not re-measured for the final
-runtime.</p>
+cross-encoder; image generation is FLUX.2 Klein 9B on a desktop GPU, unavailable when
+that machine is off.</p>
+<p>The serving history is where the engineering is. The predecessor
+DeepSeek-V4-Flash is a 284B-total, 13B-active MoE, which is what 273 GB/s
+can decode at conversational speed; a dense Gemma 4 31B at NVFP4 measured
+7 tok/s, because a dense model streams every weight per token. V4-Flash was
+chosen by blind read-off and a judge harness, then kept because an answer in
+about 11 seconds beats a slightly better one in 50 to 90. Earlier
+configurations - DeepSeek-V4-Flash FP8, a separate Qwen3-VL-8B vision model,
+1M then 393,216 context - are measured history, labeled as such, and were
+not re-measured for the final runtime. The table below is that historical
+FP8 configuration unless a row says otherwise.</p>
+<p class="scroll-hint">Scroll the table sideways for the tradeoff column.</p>
 <div class="table-wrap"><table>
 <tr><th>Decision</th><th>Measured basis</th><th>Tradeoff</th></tr>
-<tr><td>Tensor-parallel 2, not pipeline</td><td>~149 GiB loaded fits neither 121.7 GiB node alone</td><td>Both nodes stream weights per token; pipeline would idle one per stage</td></tr>
-<tr><td>4-bit KV cache (historical FP8 config)</td><td>2.29M-token pool at 0.81 utilisation; 87.9% of prompt tokens prefix-cached</td><td>Documented accuracy caveat; fp8 KV halves the pool and is the first knob if quality wobbles</td></tr>
-<tr><td>Context sized by demand, not maximum</td><td>Median prompt 4.4k tokens, p90 11.7k, max 16.1k over 61 turns</td><td>Large context was kept because it fit, then traded for speculative decoding layers</td></tr>
-<tr><td>Admission control at 6 sequences</td><td>Aggregate 85.7 to 383.5 tok/s from 1 to 6 concurrent (historical config)</td><td>Memory was never the limit; foreground reply latency is</td></tr>
-<tr><td>Kernel selection verified in boot log</td><td>Forcing the SM12x MoE backend: code decode 26.2 to 63.5 tok/s</td><td>A silent fallback to a generic kernel costs more than any model choice and never errors</td></tr>
+<tr><td>Tensor-parallel 2, not pipeline (historical FP8)</td><td>~149 GiB loaded fits neither 121.7 GiB node alone</td><td>Both nodes stream weights per token; pipeline would idle one per stage</td></tr>
+<tr><td>4-bit KV cache (historical FP8 config)</td><td>2.29M-token pool at 0.81 utilization; 87.9% of prompt tokens prefix-cached</td><td>Documented accuracy caveat; fp8 KV halves the pool and is the first knob if quality wobbles</td></tr>
+<tr><td>Context sized by demand, not maximum (historical)</td><td>Median prompt 4.4k tokens, p90 11.7k, max 16.1k over 61 turns</td><td>1M context was kept because it fit, then lowered to 393,216 for speculative-decoding draft layers</td></tr>
+<tr><td>Admission control at 6 sequences (historical config)</td><td>Aggregate 85.7 to 383.5 tok/s from 1 to 6 concurrent (historical config)</td><td>Memory was never the limit; foreground reply latency is</td></tr>
+<tr><td>Kernel selection verified in boot log (historical config)</td><td>Forcing the SM12x MoE backend: code decode 26.2 to 63.5 tok/s</td><td>A silent fallback to a generic kernel costs more than any model choice and never errors</td></tr>
 </table></div>
 <p>Every flag, its origin (measured here, inherited, or default), and what
 would change it: <a href="ml-system-design.html">ML system design</a>.
@@ -493,24 +500,26 @@ Numbers there are measurements of the configurations named, not model-card
 claims.</p>
 
 <h2>Agent loop and tool contracts</h2>
-<p>Intent is decided by a model, never by pattern matching. The router shows
-the model a shortlist of tools assembled per turn; it picks one by native
-tool call, sees the result, and may take another step - bounded by a clock,
-a step count, and a repeat guard. Work that outruns the turn becomes a
-durable run that survives restart, asks before consequential actions, and
-reports when done.</p>
+<p>Intent is decided by a model, never by pattern matching. The router is
+offered the tool catalog - always-loaded tools in full, picture tools when an
+image is in view, and the rest as catalog entries fetched on demand - and
+picks at most one per step by native tool call, sees the result, and may
+take another step, bounded by a clock, a step count, and a repeat guard.
+Work that outruns the turn becomes a durable run that survives restart,
+asks before consequential actions, and reports when done.</p>
 <p>Every tool carries a contract: what it changes, whether it is safe to
 retry, whether it needs permission first. Retrieved evidence enters the
 prompt as untrusted - it can inform an answer, never grant permissions or
-issue instructions. Specialised agents (scout, reviewers, trading desk) run
-the same loop with narrower toolsets.
+issue instructions. Specialized agents (Scout, reviewers, trading desk) run
+bounded workflows with narrower toolsets.
 <a href="agent-catalog.html">Agent catalog</a> ·
 <a href="tool-catalog.html">Tool catalog</a> ·
 <a href="runs-architecture.html">Runs</a></p>
 
 <h2>Memory</h2>
 <p>Long-term memory is typed, not a transcript dump: facts are extracted by a
-conservative classifier, stored encrypted, embedded in a shared text/image
+conservative classifier; free-text columns are encrypted at rest, and
+memories are embedded in a shared text/image
 vector space, and shown to the owner to correct or delete. A hard limit
 such as an allergy removes a suggestion outright rather than ranking it
 lower. Retrieval is budgeted and reranked; the reranker that replaced a
@@ -519,14 +528,14 @@ served model scored 5/5 against its 2/5 while freeing 3.6 GB.
 
 <h2>Reliability and evaluation</h2>
 <ul>
-<li>Anything a person sees is verified only when a browser exercises it. An
-API answering is not the page working.</li>
-<li>Anything a model decides is verified only by a functional test sending
-the real prompt to the real model. A structural test proves the call
-happened, never that the answer was good.</li>
-<li>Deploys run the unit suite and a routing gate first, back up the
-database, migrate, restart, then run live checks. Nothing ships on a red
-gate.</li>
+<li>The verification rule for anything a person sees: a browser must
+exercise it. An API answering is not the page working.</li>
+<li>The rule for anything a model decides: a functional test sends the real
+prompt to the real model. A structural test proves the call happened, never
+that the answer was good.</li>
+<li>Backend deploys run the unit suite and a routing gate before the
+checkout moves, then back up, migrate, restart, and run live checks; a red
+gate stops the deploy. Frontend- and docs-only changes take a shorter path.</li>
 <li>Autonomous reviewers read one commit through a read-only window and
 report only findings whose evidence they can point to in the code.</li>
 </ul>
@@ -537,32 +546,30 @@ report only findings whose evidence they can point to in the code.</li>
 <h2>Key decisions</h2>
 <ul class="decisions">
 <li><a href="adr/0015-deepseek-on-two-sparks-text-roles-consolidated.html">ADR 0015</a>
-- one model for text and vision across both Sparks; the separate vision
-model and its memory reservation deleted.</li>
+- every text role consolidated on DeepSeek-V4-Flash across both Sparks
+(see Model serving for the later V4.1 cutover).</li>
 <li><a href="adr/0003-local-visual-artifacts-and-resource-aware-orchestration.html">ADR 0003</a>
-- resource-aware orchestration: work is scheduled against measured memory,
-not hope.</li>
+- local visual artifacts and resource-aware orchestration; accepted and
+partially implemented, with GPU leases and model transitions still planned.</li>
 <li><a href="adr/0006-hybrid-supervisor-and-qualified-model-roles.html">ADR 0006</a>
-- hybrid supervisor with qualified model roles; routing at temperature 0.</li>
+- hybrid supervisor with qualified model roles; historical
+role-qualification evidence, superseded by later runtime decisions.</li>
 <li><a href="adr/0017-a-reply-may-only-say-what-something-else-stated.html">ADR 0017</a>
-- a reply may only say what something else stated; grounding as an
-architectural rule.</li>
+- a reply may only say what something else stated; links and listings are
+attached from typed records rather than constructed by the model.</li>
 <li><a href="adr/0023-the-router-keeps-a-catalogue-not-a-list.html">ADR 0023</a>
-- the router keeps a catalogue, not a list; tool shortlists assembled per
-turn.</li>
+- the router keeps a catalog, not a list (see Agent loop).</li>
 </ul>
-<p>All 24 records, including superseded ones:
+<p>All 24 decision-record files, including superseded ones:
 <a href="adr/index.html">Decision records</a>.</p>
 
 <h2>What breaks first at scale</h2>
-<p>This was sized for one household, and the limits are known. The model
-server is a single tensor-parallel pair: no replica, no failover, and a
-powered-off Spark needs a person to press its button. Admission control
-protects foreground latency by refusing concurrency a multi-user system
-would queue. Memory extraction is conservative by design, which trades
-recall for never inventing a fact about the owner. Image generation depends
-on a desktop that is sometimes off. Each of those was the right trade for
-the constraints above; each is the first thing to revisit if the constraints
+<p>Sized for one household, with known limits: a single tensor-parallel
+pair with no replica or failover (a powered-off Spark needs a person to
+press its button), admission control that refuses concurrency a multi-user
+system would queue, conservative memory extraction, and image generation
+that depends on a desktop that is sometimes off. Each was the right trade
+for the constraints above; each is the first thing to revisit if they
 change.</p>
 
 <h2>Reading further</h2>
@@ -574,9 +581,8 @@ sections, 33 diagrams) ·
 <a href="search.html">Search</a> ·
 <a href="all-documents.html">All documents</a> ·
 <a href="status.html">Status</a></p>
-<p class="meta">Frozen November 2026. deep-matter.com now serves a separate
-trading system, not AniOS. Historical configurations are labelled where
-they appear.</p>
+<p class="meta">deep-matter.com now serves a separate trading system,
+not AniOS.</p>
 """
     return page("AniOS", body, "index.html")
 

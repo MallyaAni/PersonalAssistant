@@ -49,9 +49,10 @@ any other. The stored conversation, the memory, and every model stay put.
 | **Mac** (MacBook Pro) | `172.16.8.2` | The iMessage bridge - the only thing that can send or read texts - and the second backup mirror (ciphertext only) | Always |
 | **Desktop** (Windows, RTX 5080, 16 GB) | `172.16.8.6` | ComfyUI running FLUX.2 Klein for image generation and editing | Sometimes; when it is off, image requests get an honest "try again later" |
 
-Each Spark is a GB10 with 121.7 GiB of unified memory. The main model needs
-roughly 97 GiB on *each* of them, which is why it is split across the two
-(tensor-parallel 2). Since the DeepSeek-V4.1 cutover the main model also reads
+Each Spark is a GB10 with 121.7 GiB of unified memory. The main model is
+split across the two (tensor-parallel 2). The historical FP8 configuration
+loaded roughly 149 GiB in total and did not fit one node; the final EXL3
+configuration's loaded footprint was not re-measured for this document. Since the DeepSeek-V4.1 cutover the main model also reads
 images, so the separate vision model that used to live on spark2 (Qwen3-VL-8B,
 unit `anios-vlm`) is stopped and only returns on a cutover rollback. The Sparks have no remote management controller and no
 wake-on-LAN: a Spark that is powered off needs a person to press its button.

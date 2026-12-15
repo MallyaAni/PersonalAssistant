@@ -32,6 +32,6 @@ Development stopped in November 2026 (last code change 2026-11-06).
 ## Published in full
 
 The site publishes the complete documentation, including historical
-records, labelled as such. Internal network addresses, personal
+records, labeled as such. Internal network addresses, personal
 identifiers, and any credential-shaped strings are redacted in the
 rendered pages.
