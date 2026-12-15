@@ -5,7 +5,11 @@ export const TIERS: { tier: number; label: string; tickers: string[] }[] = [
   {
     tier: 3,
     label: "Big tech · AI · semis · memory",
-    tickers: ["NVDA", "MSFT", "GOOGL", "META", "AMD", "AVGO", "ORCL", "PLTR", "MU", "WDC", "STX", "SNDK", "TSM", "ASML", "LRCX", "AMAT", "KLAC", "SNPS", "CDNS", "ARM", "AAPL", "ETN", "CRDO", "COHR", "ANET", "CLS"],
+    // AMZN / NFLX joined the grading universe 2026-12-04 (56 graded
+    // names) but were missing here, so they showed a grade chip with
+    // no snapshot, watchlist row or detail view behind it
+    // (2026-12-15 fix).
+    tickers: ["NVDA", "MSFT", "GOOGL", "META", "AMD", "AVGO", "ORCL", "PLTR", "MU", "WDC", "STX", "SNDK", "TSM", "ASML", "LRCX", "AMAT", "KLAC", "SNPS", "CDNS", "ARM", "AAPL", "AMZN", "NFLX", "ETN", "CRDO", "COHR", "ANET", "CLS"],
   },
   { tier: 4, label: "Macro", tickers: ["SPY", "VIXY"] },
   {

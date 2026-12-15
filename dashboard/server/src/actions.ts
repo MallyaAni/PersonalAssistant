@@ -79,7 +79,13 @@ import {
   buildToday,
   dedupePeriodBars,
   deriveDeskTransitions,
+  deriveHistoryGradeChanges,
+  DESK_BASELINE_DATE,
   enrichSleeveMarkers,
+  mergeDeskHistory,
+  reconcileDeskDoc,
+  isCompletedGradeRun,
+  mergeGradeMarkers,
   gradeActionsHistoryDocSchema,
   gradeMarkersDocSchema,
   parseGradeActionsHistoryFile,
@@ -264,6 +270,13 @@ async function syncGradesSnapshot(ctx: Ctx): Promise<boolean> {
     if (!res.found || !res.content) return false;
     const parsed = parseGradesFile(res.content);
     if (!parsed) return false;
+    // Completed grades only (2026-12-15 META fix): an intraday
+    // provisional regeneration (latest_close = today, generated
+    // before the 16:00 ET close) never replaces the stored
+    // completed snapshot — the analyst strip and every grade
+    // surface keep reading the last completed run until the EOD
+    // run lands.
+    if (!isCompletedGradeRun(parsed.generatedAt, parsed.latestClose)) return false;
     const db = ctx.db<typeof schema>();
     await db.delete(schema.gradeSnapshots);
     await db.insert(schema.gradeSnapshots).values({
@@ -525,8 +538,12 @@ async function syncDeskSnapshot(ctx: Ctx): Promise<boolean> {
     } catch {
       /* completion is best-effort; the tracker doc stands on its own */
     }
-    const parsed = buildDeskDoc(res.latestContent, res.historyContent, res.baselineContent, daily);
-    if (!parsed) return false;
+    const built = buildDeskDoc(res.latestContent, res.historyContent, res.baselineContent, daily);
+    if (!built) return false;
+    // Accumulate recorded grade history across syncs so a merged
+    // name's transition/tenure survives past the one run that
+    // revealed it (mergeDeskHistory, 2026-12-15).
+    const parsed = mergeDeskHistory(await loadDesk(ctx), built);
     const db = ctx.db<typeof schema>();
     await db.delete(schema.deskSnapshots);
     await db.insert(schema.deskSnapshots).values({ payload: JSON.stringify(parsed), fetchedAt: new Date() });
@@ -542,7 +559,10 @@ async function loadDesk(ctx: Ctx): Promise<DeskDoc | null> {
   const last = rows[rows.length - 1];
   if (!last) return null;
   try {
-    return deskDocSchema.parse(JSON.parse(last.payload));
+    // Reconcile on every load so a stored doc carrying a superseded
+    // same-day provisional transition (META A+ → B, 2026-12-15)
+    // never serves it, even before the next sync rewrites the row.
+    return reconcileDeskDoc(deskDocSchema.parse(JSON.parse(last.payload)));
   } catch {
     return null;
   }
@@ -611,13 +631,16 @@ async function loadGradeMarkers(ctx: Ctx): Promise<GradeMarkersDoc | null> {
 // Buy = graded A/A+ and NOT held by the daily sleeve entering the
 // session; Hold = A/A+ and held; Sell = held and below A; Wait =
 // otherwise. The dashboard never computes grades — it stores this
-// history verbatim and uses it ONLY to enrich the sleeve markers with
-// their session grade / conviction / grade-change label. Since Ani's
-// 2026-11-11 Desk-only directive the history's own grades are never
-// turned into chart markers or displayed anywhere: the chart's grade
-// markers are the DeepMatter Desk transitions (see
-// deriveDeskTransitions), and the occupancy / transition actions were
-// never markers either.
+// history verbatim and uses it to enrich the sleeve markers with
+// their session grade / conviction / grade-change label, and (since
+// 2026-12-15, Ani: "historical grades dont show") to derive the
+// chart's historical grade-change chips for the span the Desk
+// tracker cannot speak for — before its 2026-11-11 baseline for
+// tracked names, every date for merged names it never carried (see
+// deriveHistoryGradeChanges). On/after the baseline a tracked
+// name's grade markers remain the Desk transitions alone, so the
+// history file's frozen basis never contradicts the live grade.
+// The occupancy / transition actions are never markers.
 //
 // The parser still normalises any bare `NaN` token (a name with no
 // price at a session — pre-IPO periods, all Wait rows, never markers)
@@ -680,25 +703,36 @@ async function syncFileSourcesIfStale(ctx: Ctx, includeMarkers: boolean): Promis
     rows: { fetchedAt: Date }[],
     sync: () => Promise<boolean>,
     reload: () => Promise<{ fetchedAt: Date }[]>,
+    force = false,
   ): Promise<void> => {
     let current = rows;
     const last = current[current.length - 1];
-    if (!last || now - last.fetchedAt.getTime() > SOURCE_SYNC_MAX_AGE_MS) {
+    if (force || !last || now - last.fetchedAt.getTime() > SOURCE_SYNC_MAX_AGE_MS) {
       await sync();
       current = await reload();
     }
     const after = current[current.length - 1];
     if (after) checkedAt = Math.max(checkedAt ?? 0, after.fetchedAt.getTime());
   };
+  // Grades + Desk doc sync on EVERY serve (2026-12-15, Ani: the
+  // dashboard listener must update automatically and not lag):
+  // these are two small local file reads, and the EOD grades run
+  // must be on the board at the first load/poll after it lands,
+  // not up to 3 minutes later. The grades-dashboard-listener hook
+  // wakes the worker on grades.json change to call refreshSources;
+  // this makes every ordinary load equally current. The heavier
+  // track/marker docs keep the 3-minute cadence below.
   await check(
     await db.select().from(schema.deskSnapshots).orderBy(asc(schema.deskSnapshots.id)),
     () => syncDeskSnapshot(ctx),
     async () => db.select().from(schema.deskSnapshots).orderBy(asc(schema.deskSnapshots.id)),
+    true,
   );
   await check(
     await db.select().from(schema.gradeSnapshots).orderBy(asc(schema.gradeSnapshots.id)),
     () => syncGradesSnapshot(ctx),
     async () => db.select().from(schema.gradeSnapshots).orderBy(asc(schema.gradeSnapshots.id)),
+    true,
   );
   await check(
     await db.select().from(schema.strategyTrackSnapshots).orderBy(asc(schema.strategyTrackSnapshots.id)),
@@ -1268,7 +1302,7 @@ const liveSessionAgg = new Map<string, { date: string; open: number; high: numbe
 
 export const Actions = {
   getDashboard: defineAction({
-    description: "Returns the cached dashboard: all ticker snapshots with computed technicals, holdings settings/levels, catalysts, earnings dates, market mood, the catalyst guard state, QQQ-gated IREN scenarios, the live strategy state — test #72 subsector rotation, the system of record since the Nov 13, 2026 session, run forward on the challenger paper track (regime, basket weight w, value, return, drawdown and its ledger series vs SPY/QQQ, read verbatim from the challenger track's status.json/ledger.csv, never computed here) with the H3 paper value series as a benchmark line only — plus the continuing #33 plain-hybrid PARALLEL paper track's alongside state (running value, cumulative return, drawdown, session count, read verbatim from the hybrid33-paper-trading status.json/ledger.csv, never computed here; #33 did not stop when #72 took over) — the C5-V3 forward paper track (completed DeepSeek-tone grades, test #47: cash, total value, started state, first reset / judgement dates, sessions, open sleeve position and its ledger series, read verbatim from the c5v3 track's status.json/ledger.csv, never computed here) — and the stored grades snapshot (kept server-side as the record behind the earnings guard's name blocks; the board displays no local grades anywhere — Ani's 2026-11-11 directive: Desk grades only, no comparison). The board carries only the live strategy — the superseded 9/21 reclaim system (backtests, signal arrows, Best Buy/Sell ideas, rotation) was removed entirely. Also serves the Desk doc (current Desk grades for every name the daily computation grades — the tracker's 32 tracked names from its snapshot files, completed server-side from the same daily snapshot (grades.json daily_grades) for the names outside the tracker's universe, since the tracker itself is written from that snapshot; and when the daily run's close date is newer than the tracker snapshot's, the run itself is the current snapshot for every name it carries — its grades, its prior_grade-anchored transitions and its date become the doc's, so the board never serves an older evening's grades under an older date once the newer close run exists — the Desk plan date, per-name last Desk grade changes and the full per-name change history from the tracker snapshots, each name's grade-tenure start date — the first snapshot date of its current grade's unbroken run, never earlier than the first tracked snapshot — and the latest snapshot's changes — read verbatim from the tracker files, null when no snapshot has ever been stored) and the composed Today strip (latest Desk changes, the live track's regime line, and the IREN position line from settings — shares plus the settings note while today is on or before its note-until date; each line empty/null when its data does not exist; the strip also carries ruleChanges — the grade crossings grading-rule changes caused on the current Desk snapshot's date (on the 2026-12-09 close: the soft-veto adoption — SNDK / MU / CRWV B → A — and the 2026-12-10 test #101 adoption removing the technical analyst — APLD / COHR / CORZ C → B, GOOGL / STX / WDC B → A, IREN C → B, CRWV / MU / SNDK A → A+), served from explicit annotations because the rebuilds' tracker re-baselines overwrote those names' prior grades, so ordinary change detection cannot be relied on to show or label them; empty on every other snapshot date), plus the VIX timing layer (verified ^VIX 10y Monday / intraday probabilities — gap +3.55% avg, open→close −1.49% avg, 93% spike-high rate, and the Fri≥30 Monday-down 68% cut — composed with the live ET session, the VIXY proxy and QQQ's zone/200-day position, all priced through the board's one live-price resolution so its VIXY/QQQ line never contradicts the cards; the windows and stats follow the panel's own day — the Monday arc and the Monday stats are served only on Monday-framed days (Monday, Friday, the weekend), other weekdays get their own session windows and no stats block; a timing/probability layer for WHEN/HOW to execute only, never a trigger), plus the buy-candidate list for the action panel: Desk A/A+ names only (below-A names are never buy candidates), each with its price-structure trigger (descending trendline or calculated pivot from its own stored bars, the chart's own computation), whether that trigger has confirmed on a close, and a state of buy only when confirmed + regime RISK-ON + guard off — otherwise waiting with the blockers named (blockers are only the unconfirmed trigger, regime off, and the catalyst guard — elections / major policy inside their 5-trading-day window only; FOMC is context only since the 2026-12-02 test #89 verdict and never arms it; QQQ-vs-200-day/vol-spike downgrade removed with the drawdown brake 2026-12-14; earnings are context only and never block a Buy); ranked buys first, then by distance to trigger. Freshness: before serving, the handler re-reads any file-backed source (Desk doc, grades snapshot, live track, #33 parallel track, C5-V3 track) whose stored copy is over 3 minutes old and reports sourcesCheckedAt, so no panel waits for the 8am/8pm full refresh to follow its source files. Also serves decisionStrips: the detail view's live decision strip (buildDecisionStrip — the trim_context.py ATR gate: classification WAIT / TRIM INTO STRENGTH / TRIM ON CONFIRMED CLOSE, operative support with distance in ATR, touch quality, the price's own session tag) computed per serve for every held name (the ticker keys of current-holdings.json, read fresh on every serve together with zones_trendlines.json), keyed by ticker, so the board's held-name rows/cards carry the same decision chip as the detail strip; a held name the zones file does not carry has no entry. Each strip also carries the risk-transfer mechanism's armed step for that name when one exists (transfer: read verbatim from hidden_files/risk-transfer-state.json on the same per-serve read path — destination ticker and step_pct as a whole percent, or CASH for a trim_to_cash step; null when no entry names the ticker or the state file is missing/unreadable), which the board chip renders as a compact '→ DEST pct%' suffix. Also serves rotation: the main board's Rotation donut payload, scoped to the Individual account only (Ani, 2026-12-07 — that account holds no leveraged products) — held-equity allocation segments (one per shares position held in the Individual account, from current-holdings.json's structured position_details per-account `accounts` splits, priced off the board's own snapshots with the decision strip's live-price resolution, the zones file's verified last_close for held names the board carries no snapshot for; IREN counts at its 8,405 Individual shares, not the 8,514 all-account total, and IRE — held only in the Roth / Rollover accounts — is excluded entirely, never a segment and no longer folded into IREN; AVAV and any position of one share or fewer are likewise excluded entirely — never a segment, never folded into Other, never counted in the total (Ani, restated 2026-12-07); remaining positions under $1,000 fold into an Other slice; a Cash segment only when the holdings file carries a structured cash figure), every armed risk transfer (drawdown brake removed 2026-12-14) (read verbatim from the same state file), and the #72 rotation's active-basket label from the live track's stance — null when any in-scope position has no usable price, so the visual hides rather than show wrong weights. Also serves statusPill: the main board's single status indicator, composed per serve from the alert system's own state — an armed transfer from risk-transfer-state.json ('→ DEST pct%'), else a VWAP extension the iren-vwap-fade-alerts hook actually fired today per its own state file ('VWAP ext · fired HH:MM'; the state is skipped silently when that file is unreadable — no VWAP is ever computed here), else the calm default 'Wait' (drawdown brake removed by Ani 2026-12-14); a risk-transfer state older than today's ET date is flagged stale with its as_of date so the pill renders muted + dated, never as live. Also serves actionQueue: the main board's action queue, composed per serve from the same live action states (armed transfers and decision-strip TRIM classifications from the reads above, the VWAP hook's fired-today state, the risk-transfer destination hook's fired state for the current arming, and company-verified earnings dates from earnings_verified.json for a held, non-excluded name reporting on the next trading day, with the earnings-eve checker's own exclusions); each row is verb + ticker + the one essential number/label, priority-ordered and capped at 5, and the array is empty when nothing is actionable so the board renders no queue section at all. Also serves ireShares: IRE's share count from the holdings file's structured position_details (null when no IRE position exists), for the folded 'IRE 45,600 sh' tag on IREN's holding card, detail view and Today line — IRE is a leveraged product derived from IREN and has no standalone presence anywhere on the board (no snapshot, no watchlist row, no holding card, no donut segment, no decision chip).",
+    description: "Returns the cached dashboard: all ticker snapshots with computed technicals, holdings settings/levels, catalysts, earnings dates, market mood, the catalyst guard state, QQQ-gated IREN scenarios, the live strategy state — test #72 subsector rotation, the system of record since the Nov 13, 2026 session, run forward on the challenger paper track (regime, basket weight w, value, return, drawdown and its ledger series vs SPY/QQQ, read verbatim from the challenger track's status.json/ledger.csv, never computed here) with the H3 paper value series as a benchmark line only — plus the continuing #33 plain-hybrid PARALLEL paper track's alongside state (running value, cumulative return, drawdown, session count, read verbatim from the hybrid33-paper-trading status.json/ledger.csv, never computed here; #33 did not stop when #72 took over) — the C5-V3 forward paper track (completed DeepSeek-tone grades, test #47: cash, total value, started state, first reset / judgement dates, sessions, open sleeve position and its ledger series, read verbatim from the c5v3 track's status.json/ledger.csv, never computed here) — and the stored grades snapshot (kept server-side as the record behind the earnings guard's name blocks; the board displays no local grades anywhere — Ani's 2026-11-11 directive: Desk grades only, no comparison). The board carries only the live strategy — the superseded 9/21 reclaim system (backtests, signal arrows, Best Buy/Sell ideas, rotation) was removed entirely. Also serves the Desk doc (current Desk grades for every name the daily computation grades — the tracker's 32 tracked names from its snapshot files, completed server-side from the same daily snapshot (grades.json daily_grades) for the names outside the tracker's universe, since the tracker itself is written from that snapshot; and when the daily run's close date is newer than the tracker snapshot's, the run itself is the current snapshot for every name it carries — its grades, its prior_grade-anchored transitions and its date become the doc's, so the board never serves an older evening's grades under an older date once the newer close run exists — the Desk plan date, per-name last Desk grade changes and the full per-name change history from the tracker snapshots, each name's grade-tenure start date — the first snapshot date of its current grade's unbroken run, never earlier than the first tracked snapshot — and the latest snapshot's changes — read verbatim from the tracker files, null when no snapshot has ever been stored) and the composed Today strip (latest Desk changes, the live track's regime line, and the IREN position line from settings — shares plus the settings note while today is on or before its note-until date; each line empty/null when its data does not exist; the strip also carries ruleChanges — the grade crossings grading-rule changes caused on the current Desk snapshot's date (on the 2026-12-09 close: the soft-veto adoption — SNDK / MU / CRWV B → A — and the 2026-12-10 test #101 adoption removing the technical analyst — APLD / COHR / CORZ C → B, GOOGL / STX / WDC B → A, IREN C → B, CRWV / MU / SNDK A → A+), served from explicit annotations because the rebuilds' tracker re-baselines overwrote those names' prior grades, so ordinary change detection cannot be relied on to show or label them; empty on every other snapshot date), plus the VIX timing layer (verified ^VIX 10y Monday / intraday probabilities — gap +3.55% avg, open→close −1.49% avg, 93% spike-high rate, and the Fri≥30 Monday-down 68% cut — composed with the live ET session, the VIXY proxy and QQQ's zone/200-day position, all priced through the board's one live-price resolution so its VIXY/QQQ line never contradicts the cards; the windows and stats follow the panel's own day — the Monday arc and the Monday stats are served only on Monday-framed days (Monday, Friday, the weekend), other weekdays get their own session windows and no stats block; a timing/probability layer for WHEN/HOW to execute only, never a trigger), plus the buy-candidate list for the action panel: Desk A/A+ names only (below-A names are never buy candidates), each with its price-structure trigger (descending trendline or calculated pivot from its own stored bars, the chart's own computation), whether that trigger has confirmed on a close, and a state of buy only when confirmed + regime RISK-ON + guard off — otherwise waiting with the blockers named (blockers are only the unconfirmed trigger, regime off, and the catalyst guard — elections / major policy inside their 5-trading-day window only; FOMC is context only since the 2026-12-02 test #89 verdict and never arms it; QQQ-vs-200-day/vol-spike downgrade removed with the drawdown brake 2026-12-14; earnings are context only and never block a Buy); ranked buys first, then by distance to trigger. Freshness: before serving, the handler re-reads the Desk doc and grades snapshot on every serve (completed grades only — an intraday provisional grades.json regeneration never replaces the last completed run, and a superseded same-day provisional transition is reconciled away so lastChanges always names a change into the current grade) and any other file-backed source (live track, #33 parallel track, C5-V3 track) whose stored copy is over 3 minutes old, and reports sourcesCheckedAt, so no panel waits for the 8am/8pm full refresh or lags the EOD grades run. Also serves decisionStrips: the detail view's live decision strip (buildDecisionStrip — the trim_context.py ATR gate: classification WAIT / TRIM INTO STRENGTH / TRIM ON CONFIRMED CLOSE, operative support with distance in ATR, touch quality, the price's own session tag) computed per serve for every held name (the ticker keys of current-holdings.json, read fresh on every serve together with zones_trendlines.json), keyed by ticker, so the board's held-name rows/cards carry the same decision chip as the detail strip; a held name the zones file does not carry has no entry. Each strip also carries the risk-transfer mechanism's armed step for that name when one exists (transfer: read verbatim from hidden_files/risk-transfer-state.json on the same per-serve read path — destination ticker and step_pct as a whole percent, or CASH for a trim_to_cash step; null when no entry names the ticker or the state file is missing/unreadable), which the board chip renders as a compact '→ DEST pct%' suffix. Also serves rotation: the main board's Rotation donut payload, scoped to the Individual account only (Ani, 2026-12-07 — that account holds no leveraged products) — held-equity allocation segments (one per shares position held in the Individual account, from current-holdings.json's structured position_details per-account `accounts` splits, priced off the board's own snapshots with the decision strip's live-price resolution, the zones file's verified last_close for held names the board carries no snapshot for; IREN counts at its 8,405 Individual shares, not the 8,514 all-account total, and IRE — held only in the Roth / Rollover accounts — is excluded entirely, never a segment and no longer folded into IREN; AVAV and any position of one share or fewer are likewise excluded entirely — never a segment, never folded into Other, never counted in the total (Ani, restated 2026-12-07); remaining positions under $1,000 fold into an Other slice; a Cash segment only when the holdings file carries a structured cash figure), every armed risk transfer (drawdown brake removed 2026-12-14) (read verbatim from the same state file), and the #72 rotation's active-basket label from the live track's stance — null when any in-scope position has no usable price, so the visual hides rather than show wrong weights. Also serves statusPill: the main board's single status indicator, composed per serve from the alert system's own state — an armed transfer from risk-transfer-state.json ('→ DEST pct%'), else a VWAP extension the iren-vwap-fade-alerts hook actually fired today per its own state file ('VWAP ext · fired HH:MM'; the state is skipped silently when that file is unreadable — no VWAP is ever computed here), else the calm default 'Wait' (drawdown brake removed by Ani 2026-12-14); a risk-transfer state older than today's ET date is flagged stale with its as_of date so the pill renders muted + dated, never as live. Also serves actionQueue: the main board's action queue, composed per serve from the same live action states (armed transfers and decision-strip TRIM classifications from the reads above, the VWAP hook's fired-today state, the risk-transfer destination hook's fired state for the current arming, and company-verified earnings dates from earnings_verified.json for a held, non-excluded name reporting on the next trading day, with the earnings-eve checker's own exclusions); each row is verb + ticker + the one essential number/label, priority-ordered and capped at 5, and the array is empty when nothing is actionable so the board renders no queue section at all. Also serves ireShares: IRE's share count from the holdings file's structured position_details (null when no IRE position exists), for the folded 'IRE 45,600 sh' tag on IREN's holding card, detail view and Today line — IRE is a leveraged product derived from IREN and has no standalone presence anywhere on the board (no snapshot, no watchlist row, no holding card, no donut segment, no decision chip).",
     request: z.object({}),
     response: dashboardResponse,
     privileged: [privileged.readGradesSnapshot, privileged.readChallengerTrack, privileged.readHybrid33Track, privileged.readH3Ledger, privileged.readC5v3Track, privileged.readDeskTracking, privileged.readEarningsDates, privileged.readZonesTrendlines, privileged.readCurrentHoldings, privileged.readRiskTransferState, privileged.readVwapHookState, privileged.readEarningsVerified, privileged.readDestinationHookState, privileged.readCatalystCalendar],
@@ -1331,7 +1365,7 @@ export const Actions = {
       // stored doc predating the transitions field (which the chart's
       // Desk markers derive from) is re-read once so it is present.
       let desk = await loadDesk(ctx);
-      if (!desk || desk.transitions === undefined || desk.gradeSince === undefined) {
+      if (!desk || desk.transitions === undefined || desk.gradeSince === undefined || desk.tracked === undefined) {
         await syncDeskSnapshot(ctx);
         desk = (await loadDesk(ctx)) ?? desk;
       }
@@ -1651,8 +1685,9 @@ export const Actions = {
           barDate: z.string().nullable(),
           weekBarDate: z.string().nullable(),
           monthBarDate: z.string().nullable(),
-          origin: z.enum(["sleeve", "desk"]),
+          origin: z.enum(["sleeve", "desk", "history"]),
           grade: z.string().nullable(),
+          fromGrade: z.string().nullable(),
           conviction: z.number().nullable(),
           gradeLabel: z.string().nullable(),
         }),
@@ -1760,9 +1795,13 @@ export const Actions = {
           historyDoc = (await loadGradeActionsHistory(ctx)) ?? historyDoc;
         }
       }
+      // Grades sync on every detail serve too (2026-12-15 no-lag
+      // rule): the analyst strip must read the same completed run
+      // the board's Desk grade came from. Provisional intraday
+      // regenerations are refused inside syncGradesSnapshot.
+      await syncGradesSnapshot(ctx);
       let gradesSnap = await loadGrades(ctx);
       if (!gradesSnap) {
-        await syncGradesSnapshot(ctx);
         gradesSnap = await loadGrades(ctx);
       } else if (!gradesSnap.nameBlocks || Object.keys(gradesSnap.nameBlocks).length === 0) {
         await syncGradesSnapshot(ctx);
@@ -1788,19 +1827,12 @@ export const Actions = {
       // from the tracker files so an open chart never shows a Desk
       // grade (or misses a Desk transition marker) the source has
       // already superseded.
-      let deskDoc = await loadDesk(ctx);
-      if (!deskDoc || deskDoc.transitions === undefined || deskDoc.gradeSince === undefined) {
-        await syncDeskSnapshot(ctx);
-        deskDoc = (await loadDesk(ctx)) ?? deskDoc;
-      } else {
-        const db = ctx.db<typeof schema>();
-        const deskRows = await db.select().from(schema.deskSnapshots).orderBy(asc(schema.deskSnapshots.id));
-        const lastDesk = deskRows[deskRows.length - 1];
-        if (lastDesk && Date.now() - lastDesk.fetchedAt.getTime() > SOURCE_SYNC_MAX_AGE_MS) {
-          await syncDeskSnapshot(ctx);
-          deskDoc = (await loadDesk(ctx)) ?? deskDoc;
-        }
-      }
+      // Desk doc syncs on every detail serve (2026-12-15 no-lag
+      // rule, same as getDashboard): header grade, last change and
+      // chart markers all read the freshest completed run, and
+      // loadDesk reconciles any superseded provisional transition.
+      await syncDeskSnapshot(ctx);
+      const deskDoc = await loadDesk(ctx);
       const deskGrade = deskDoc?.grades[ticker] ?? null;
       const deskSince = deskDoc?.gradeSince?.[ticker] ?? null;
       const deskTenureDays =
@@ -1954,18 +1986,25 @@ export const Actions = {
       // payload so later loads and refreshes keep them.
       // Merged chart markers for this ticker: the sleeve's actual
       // trades (grade_markers_daily.json — the anchor, served unchanged)
-      // enriched with their session grades, plus the Desk grade-
-      // transition markers derived from the DeepMatter tracker
-      // snapshot history (one per recorded Desk grade change for this
-      // name — never backfilled from the local grading files, so a
-      // name with no recorded Desk change carries no grade markers).
-      // Sorted by date; resolved onto bars below.
+      // enriched with their session grades, the Desk grade-transition
+      // markers derived from the tracker snapshot history (one per
+      // recorded Desk grade change for this name), and historical
+      // grade-change chips from the completed-grades history file
+      // (2026-12-15: the tracker carried only 32 names from its
+      // 2026-11-11 baseline, so most names showed no grade history
+      // at all). History chips fill only the span the tracker cannot
+      // speak for — before the baseline for tracked names, every
+      // date for merged names it never carried — so they can never
+      // contradict a Desk transition. Sorted by date; resolved onto
+      // bars below.
       const sleeveMarkers = markerDoc?.markersByTicker[ticker] ?? [];
       const historyEntries = historyDoc?.actionsByTicker[ticker] ?? [];
-      const mergedMarkers: ChartMarker[] = [
-        ...enrichSleeveMarkers(sleeveMarkers, historyEntries),
-        ...deriveDeskTransitions(deskDoc?.transitions?.[ticker] ?? [], points),
-      ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+      const isTracked = deskDoc?.tracked == null || deskDoc.tracked.includes(ticker);
+      const mergedMarkers: ChartMarker[] = mergeGradeMarkers(
+        enrichSleeveMarkers(sleeveMarkers, historyEntries),
+        deriveDeskTransitions(deskDoc?.transitions?.[ticker] ?? [], points),
+        deriveHistoryGradeChanges(historyEntries, isTracked ? DESK_BASELINE_DATE : undefined),
+      );
       let chartWkBars = raw.wkBars;
       const tickerMarkers = mergedMarkers;
       if (tickerMarkers.length > 0) {
@@ -2661,6 +2700,7 @@ export const Actions = {
             priceSales: p.priceSales ?? null,
             evSales: p.evSales ?? null,
             evEbitda: p.evEbitda ?? null,
+            priceBook: p.priceBook ?? null,
             profitMargin: p.profitMargin ?? null,
             revenueGrowth: p.revenueGrowth ?? null,
             valuationBasePrice: p.valuationBasePrice ?? null,
@@ -2980,6 +3020,7 @@ export const Actions = {
             priceSales: valMap.get(ticker)?.priceSales ?? priorStats.get(ticker)?.priceSales ?? null,
             evSales: valMap.get(ticker)?.evSales ?? priorStats.get(ticker)?.evSales ?? null,
             evEbitda: valMap.get(ticker)?.evEbitda ?? priorStats.get(ticker)?.evEbitda ?? null,
+            priceBook: valMap.get(ticker)?.priceBook ?? priorStats.get(ticker)?.priceBook ?? null,
             profitMargin: valMap.get(ticker)?.profitMargin ?? priorStats.get(ticker)?.profitMargin ?? null,
             revenueGrowth: valMap.get(ticker)?.revenueGrowth ?? priorStats.get(ticker)?.revenueGrowth ?? null,
             valuationAsOf: valMap.has(ticker) ? now.toISOString() : (priorStats.get(ticker)?.valuationAsOf ?? null),
@@ -3119,7 +3160,7 @@ export const Actions = {
   }),
 
   refreshSources: defineAction({
-    description: "Sources-only freshness sync for the open dashboard (Ani's 2026-11-12 rule: nothing stale at any time): re-reads every file-backed source — the Desk tracker (latest.json + snapshots.jsonl + baseline), the completed-grades snapshot (grades.json), the daily sleeve markers, the per-name grade-action history, the #72 live strategy track (challenger status.json/ledger.csv + H3 benchmark ledger), the #33 parallel track (hybrid33 status.json/ledger.csv), the C5-V3 track and the per-ticker earnings dates file (earnings_dates.json — each watchlist name's next report date) — and replaces the stored docs, so the Desk grades, Today panel, paper tracks, chart markers and earnings strip follow their source files within one poll cycle instead of waiting for the 8am/8pm full refresh. No quote fetches, no web search, no recomputation; each sync keeps the previously stored doc when its source file is missing or malformed. The client polls this every 3 minutes while the dashboard is open and visible, at any market state, and immediately when the tab becomes visible again.",
+    description: "Sources-only freshness sync for the open dashboard (Ani's 2026-11-12 rule: nothing stale at any time): re-reads every file-backed source — the Desk tracker (latest.json + snapshots.jsonl + baseline), the completed-grades snapshot (grades.json), the daily sleeve markers, the per-name grade-action history, the #72 live strategy track (challenger status.json/ledger.csv + H3 benchmark ledger), the #33 parallel track (hybrid33 status.json/ledger.csv), the C5-V3 track and the per-ticker earnings dates file (earnings_dates.json — each watchlist name's next report date) — and replaces the stored docs, so the Desk grades, Today panel, paper tracks, chart markers and earnings strip follow their source files within one poll cycle instead of waiting for the 8am/8pm full refresh. No quote fetches, no web search, no recomputation; each sync keeps the previously stored doc when its source file is missing or malformed. The grades-dashboard-listener hook wakes the worker the moment grades.json changes to call this; the open client also polls it every 20 seconds through the weekday EOD grades window (15:55–16:35 ET, when the completed run lands) and every 3 minutes otherwise, and immediately when the tab becomes visible again. Provisional intraday grades are refused — only a completed run replaces the stored grades/Desk doc.",
     request: z.object({}),
     response: refreshSourcesResponse,
     privileged: [privileged.readGradesSnapshot, privileged.readGradeMarkers, privileged.readGradeActionsHistory, privileged.readChallengerTrack, privileged.readHybrid33Track, privileged.readH3Ledger, privileged.readC5v3Track, privileged.readDeskTracking, privileged.readEarningsDates],

@@ -1,7 +1,7 @@
 // Analyst reason sentences, shared verbatim.
 import { z } from "zod";
 import { toneReleaseFileSchema, type AnalystReasons, type ToneRecord } from "./grades";
-import { PEER_GROUPS, medianOf, type PeerGroup } from "./peers";
+import { PEER_GROUPS, ETF_TICKERS, medianOf, metricValueOf, type PeerGroup } from "./peers";
 import type { Snapshot } from "./snapshot";
 import { fmt } from "./technicals";
 
@@ -59,29 +59,43 @@ export function multS(v: number): string {
   return `${fmt(v, 1)}×`;
 }
 
+// Value reason (2026-12-15 audit): cite the name's own display
+// metric (peers.ts — EV/Fwd Sales neoclouds, Fwd P/E profitable,
+// EV/EBITDA energy, P/E + P/B JPM) against its true peer-group
+// MEDIAN (anchor median for the two-name EDA/software groups,
+// labelled). It states the multiple and the comparison only; it
+// does not claim the display metric produced the value stance —
+// the stance is the grades run's, on the aligned metric. Missing
+// multiple = n/a and neutral, never a substituted basis.
 export function valueReason(snap: Snapshot, group: PeerGroup | null): string {
-  if (snap.evSalesForward != null && group) {
-    const vals = group.peers.map((p) => p.evSalesForward).filter((v): v is number => v != null);
-    if (vals.length >= 2) {
-      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-      const r = snap.evSalesForward / avg;
-      const verdict =
-        r <= 0.55 ? "far cheaper than its peers" : r <= 0.85 ? "cheaper than its peers" : r <= 1.15 ? "about in line with its peers" : r <= 1.6 ? "pricier than its peers" : "far pricier than its peers";
-      return capSentence(`${multS(snap.evSalesForward)} forward sales vs a ${multS(avg)} peer average — ${verdict}`);
-    }
+  if (ETF_TICKERS.has(snap.ticker)) return "ETF — no valuation multiple; value read neutral.";
+  if (!group) return "No peer group on file for this name; value read neutral.";
+  const verdictOf = (r: number): string =>
+    r <= 0.55 ? "far cheaper than its peers" : r <= 0.85 ? "cheaper than its peers" : r <= 1.15 ? "about in line with its peers" : r <= 1.6 ? "pricier than its peers" : "far pricier than its peers";
+  if (group.metric === "bank") {
+    const pe = snap.peForward != null ? `${multS(snap.peForward)} forward P/E` : "forward P/E n/a";
+    const pb = snap.priceBook != null ? `${multS(snap.priceBook)} book` : "P/B n/a";
+    return capSentence(`${pe} and ${pb}; no in-universe bank peers to compare — neutral`);
   }
-  if (snap.evSales != null && group?.medianEvSales != null) {
-    const r = snap.evSales / group.medianEvSales;
-    const verdict =
-      r <= 0.55 ? "far cheaper than its peers" : r <= 0.85 ? "cheaper than its peers" : r <= 1.15 ? "about in line with its peers" : r <= 1.6 ? "pricier than its peers" : "far pricier than its peers";
-    return capSentence(`${multS(snap.evSales)} trailing sales vs a ${multS(group.medianEvSales)} peer median — ${verdict}`);
+  const value = metricValueOf(snap, group.metric);
+  const metricName =
+    group.metric === "evSalesForward" ? "forward sales" : group.metric === "evEbitda" ? "EV/EBITDA" : "forward P/E";
+  if (value == null) {
+    return capSentence(`${group.metricLabel} n/a — no reliable ${metricName} figure on file; neutral, no substitute multiple`);
   }
-  if (snap.evSalesForward != null && snap.evHistAvg != null && snap.evHistAvg > 0) {
-    const r = snap.evSalesForward / snap.evHistAvg;
-    return capSentence(`${multS(snap.evSalesForward)} forward sales vs its own ${multS(snap.evHistAvg)} history average — ${r < 0.85 ? "cheaper than its own history" : r > 1.15 ? "pricier than its own history" : "in line with its own history"}`);
+  const memoryTail =
+    group.id === "memory"
+      ? snap.evEbitda != null
+        ? `; EV/EBITDA ${multS(snap.evEbitda)} — cycle-peak earnings flatter the P/E`
+        : "; cycle-peak earnings flatter the P/E"
+      : "";
+  if (group.noPeers || group.median == null) {
+    return capSentence(`${multS(value)} ${metricName}; ${group.note?.toLowerCase() ?? "no in-universe peers"} — neutral${memoryTail}`);
   }
-  if (snap.evSalesForward != null) return capSentence(`${multS(snap.evSalesForward)} forward sales; no peer or history anchor on file`);
-  return "No reliable sales multiple to compare with peers.";
+  const anchor = group.anchorLabel ? ` (${group.anchorLabel.toLowerCase()})` : "";
+  return capSentence(
+    `${multS(value)} ${metricName} vs a ${multS(group.median)} ${group.label} median${anchor} — ${verdictOf(value / group.median)}${memoryTail}`,
+  );
 }
 
 export function rotReason(ticker: string, snap: Snapshot, allSnaps: Snapshot[]): string {

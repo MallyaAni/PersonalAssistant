@@ -1,36 +1,113 @@
-// Peer groups, shared verbatim.
+// Peer groups + per-ticker valuation metric, shared verbatim.
 import { z } from "zod";
 import type { Snapshot } from "./snapshot";
 
 // ---------------------------------------------------------------------------
-// Sector (peer) groups for the valuation read. The group's MEDIAN
-// multiple is the sector's going rate — the market's price for that
-// kind of name — and each name's discount / premium is measured
-// against it (the client renders "Sector 24.6× fwd P/E · this name
-// 18.2× · 26% below sector — CHEAP"). Membership is by business, not
-// by the #72 baskets, except Memory which is the same four names.
-// `primary` is the metric the sector is priced on: EV/Sales for the
-// loss-making builders (Ani's standing rule: no forward P/E for
-// loss-making neoclouds — EV/Sales, EV/EBITDA), forward P/E elsewhere.
-// ETFs (QQQ / SPY / XLE / SCHD / VIXY) belong to no group and carry no
-// sector read.
+// Per-ticker valuation metric + true peer group (2026-12-15 audit,
+// Ani-approved display fix; grade value analyst aligns in the grades
+// pipeline — this module is display composition only and computes no
+// grade or stance). The old display priced EVERY name on EV/Forward
+// Sales vs 9 group means: PLTR inflated the big-tech mean, ANET/CLS/
+// ETN shared a group across 40%/7%/12% margins, JPM/NEE sat in
+// industrials, UNH vs pharma, staples vs retail. Now each name is
+// shown on the metric its economics are priced on, against true
+// peers, at the MEDIAN (one outlier must not move the bar for all):
+//   loss-making neoclouds  EV / Forward Sales (no earnings to price)
+//   profitable names       Forward P/E
+//   energy                 EV / EBITDA (DD&A + capital structure)
+//   JPM (bank)             Forward P/E + P/B, no in-universe peers
+//   NEE (utility)          Forward P/E, no in-universe peers
+//   ETFs                   none
+// Two-name groups (EDA, software) anchor their median to a wider
+// pool, labelled as an anchor, never passed off as a peer median.
+// Singleton splits (ANET networking / CLS EMS / ETN electrical, UNH
+// payer) carry no peer comparison at all — neutral, honestly
+// labelled, peers never invented. A missing multiple is n/a; a
+// different-basis multiple is never substituted.
 // ---------------------------------------------------------------------------
-export const PEER_GROUPS: { id: string; label: string; primary: "peForward" | "evSales"; tickers: string[] }[] = [
-  { id: "neoclouds", label: "Neoclouds", primary: "evSales", tickers: ["IREN", "CRWV", "NBIS", "APLD", "CIFR", "WULF", "CORZ"] },
-  { id: "memory", label: "Memory", primary: "peForward", tickers: ["MU", "WDC", "STX", "SNDK"] },
+export const valuationMetricSchema = z.enum(["evSalesForward", "peForward", "evEbitda", "bank", "none"]);
+export type ValuationMetric = z.infer<typeof valuationMetricSchema>;
+
+export interface PeerGroupDef {
+  id: string;
+  label: string;
+  metric: ValuationMetric;
+  metricLabel: string;
+  tickers: string[];
+  // Wider pool whose median anchors a two-name group (labelled).
+  anchorTickers?: string[];
+  anchorLabel?: string;
+  // Honest caveat rendered with the metric (cyclical, debt, split).
+  note?: string;
+  // True when the group has no in-universe peers to compare against.
+  noPeers?: boolean;
+}
+
+const BIG_TECH = ["MSFT", "GOOGL", "META", "AAPL", "AMZN", "NFLX"];
+const SOFTWARE = ["PLTR", "ORCL"];
+
+export const PEER_GROUPS: PeerGroupDef[] = [
   {
-    id: "semis",
-    label: "Semis & equipment",
-    primary: "peForward",
-    tickers: ["NVDA", "AMD", "AVGO", "ARM", "TSM", "ASML", "AMAT", "KLAC", "LRCX", "SNPS", "CDNS", "COHR", "CRDO"],
+    id: "neoclouds", label: "Neoclouds", metric: "evSalesForward", metricLabel: "EV/Fwd Sales",
+    tickers: ["IREN", "CRWV", "NBIS", "APLD", "CIFR", "WULF", "CORZ"],
+    note: "EV counts debt — equity can still be wiped",
   },
-  { id: "ai-hardware", label: "AI hardware & networking", primary: "peForward", tickers: ["ANET", "CLS", "ETN"] },
-  { id: "big-tech", label: "Big tech & platforms", primary: "peForward", tickers: ["MSFT", "GOOGL", "META", "AAPL", "ORCL", "PLTR"] },
-  { id: "energy", label: "Energy", primary: "peForward", tickers: ["XOM", "CVX", "COP", "EOG", "SLB"] },
-  { id: "healthcare", label: "Healthcare", primary: "peForward", tickers: ["JNJ", "UNH", "LLY"] },
-  { id: "consumer", label: "Consumer & retail", primary: "peForward", tickers: ["PG", "KO", "WMT", "COST", "HD"] },
-  { id: "industrials", label: "Industrials & diversified", primary: "peForward", tickers: ["GE", "CAT", "NEE", "LIN", "JPM"] },
+  {
+    id: "memory", label: "Memory", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["MU", "WDC", "STX", "SNDK"],
+    note: "Cyclical: cycle-peak earnings flatter fwd P/E — read with EV/EBITDA",
+  },
+  {
+    id: "semis", label: "Semis & equipment", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["NVDA", "AMD", "AVGO", "ARM", "TSM", "ASML", "AMAT", "KLAC", "LRCX", "COHR", "CRDO"],
+  },
+  {
+    id: "eda", label: "EDA", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["SNPS", "CDNS"], anchorTickers: SOFTWARE, anchorLabel: "Software median (anchor)",
+    note: "Two-name group — median anchored to software",
+  },
+  {
+    id: "networking", label: "Networking", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["ANET"], noPeers: true, note: "No in-universe networking peers",
+  },
+  {
+    id: "ems", label: "EMS", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["CLS"], noPeers: true, note: "No in-universe EMS peers",
+  },
+  {
+    id: "electrical", label: "Electrical", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["ETN"], noPeers: true, note: "No in-universe electrical peers",
+  },
+  { id: "big-tech", label: "Big tech & platforms", metric: "peForward", metricLabel: "Fwd P/E", tickers: BIG_TECH },
+  {
+    id: "software", label: "Software", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: SOFTWARE, anchorTickers: BIG_TECH, anchorLabel: "Big-tech median (anchor)",
+    note: "Two-name group — median anchored to big tech",
+  },
+  {
+    id: "energy", label: "Energy", metric: "evEbitda", metricLabel: "EV/EBITDA",
+    tickers: ["XOM", "CVX", "COP", "EOG", "SLB"], note: "SLB is oilfield services, not an E&P",
+  },
+  { id: "pharma", label: "Pharma", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["JNJ", "LLY"] },
+  {
+    id: "payer", label: "Health payer", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["UNH"], noPeers: true, note: "No in-universe payer peers",
+  },
+  { id: "staples", label: "Staples", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["PG", "KO"] },
+  { id: "retail", label: "Retail", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["WMT", "COST", "HD"] },
+  { id: "industrials", label: "Industrials", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["GE", "CAT", "LIN"] },
+  {
+    id: "bank", label: "Bank", metric: "bank", metricLabel: "Fwd P/E + P/B",
+    tickers: ["JPM"], noPeers: true, note: "No in-universe bank peers — neutral",
+  },
+  {
+    id: "utility", label: "Utility", metric: "peForward", metricLabel: "Fwd P/E",
+    tickers: ["NEE"], noPeers: true, note: "No in-universe utility peers — neutral",
+  },
 ];
+
+// ETFs carry no valuation multiple and no peer group.
+export const ETF_TICKERS = new Set(["QQQ", "SPY", "XLE", "SCHD", "VIXY"]);
 
 export function medianOf(vals: number[]): number | null {
   if (vals.length === 0) return null;
@@ -39,23 +116,40 @@ export function medianOf(vals: number[]): number | null {
   return s.length % 2 === 1 ? s[m]! : Math.round(((s[m - 1]! + s[m]!) / 2) * 100) / 100;
 }
 
+// The display multiple for a metric off a snapshot-shaped row. Bank
+// headlines on forward P/E with P/B beside it (see priceBook).
+export function metricValueOf(
+  row: { evSalesForward: number | null; peForward: number | null; evEbitda: number | null },
+  metric: ValuationMetric,
+): number | null {
+  switch (metric) {
+    case "evSalesForward": return row.evSalesForward;
+    case "peForward": return row.peForward;
+    case "evEbitda": return row.evEbitda;
+    case "bank": return row.peForward;
+    case "none": return null;
+  }
+}
+
 export const peerGroupSchema = z.object({
   id: z.string(),
   label: z.string(),
-  primary: z.enum(["peForward", "evSales"]),
+  // Legacy field kept for payload compatibility: the metric key.
+  primary: z.string(),
   tickers: z.array(z.string()),
+  metric: valuationMetricSchema.default("peForward"),
+  metricLabel: z.string().default("Fwd P/E"),
+  // Median of the group's metric (anchor pool when anchored; null
+  // for no-peer singletons — a name is never its own peer median).
+  median: z.number().nullable().default(null),
+  anchorLabel: z.string().nullable().default(null),
+  note: z.string().nullable().default(null),
+  noPeers: z.boolean().default(false),
   medianPeForward: z.number().nullable(),
   medianPeTrailing: z.number().nullable(),
   medianEvSales: z.number().nullable(),
   medianEvEbitda: z.number().nullable(),
   medianPriceSales: z.number().nullable(),
-  // Same-basis rule (2026-11-13): the group's comparison basis is
-  // "forward" (EV / fwd sales, NTM) when ≥3 members carry a reliable
-  // forward multiple, else the WHOLE group — headline and median
-  // together — falls back to trailing EV/S. medianEvSalesForward is
-  // computed ONLY from members that have a forward multiple; a peer
-  // without one is excluded from the median (shown n/a in the
-  // table), never substituted with its trailing figure.
   basis: z.enum(["forward", "trailing"]).default("trailing"),
   medianEvSalesForward: z.number().nullable().default(null),
   peers: z.array(
@@ -66,6 +160,7 @@ export const peerGroupSchema = z.object({
       evSales: z.number().nullable(),
       evEbitda: z.number().nullable(),
       priceSales: z.number().nullable(),
+      priceBook: z.number().nullable().default(null),
       evSalesForward: z.number().nullable().default(null),
       evHistAvg: z.number().nullable().default(null),
     }),
@@ -79,20 +174,32 @@ export function buildPeerGroups(snaps: Snapshot[]): PeerGroup[] {
   for (const g of PEER_GROUPS) {
     const members = g.tickers.map((t) => byTicker.get(t)).filter((s): s is Snapshot => s != null);
     if (members.length === 0) continue;
-    const med = (f: (s: Snapshot) => number | null): number | null =>
-      medianOf(members.map(f).filter((v): v is number => v != null));
+    const med = (rows: Snapshot[], f: (s: Snapshot) => number | null): number | null =>
+      medianOf(rows.map(f).filter((v): v is number => v != null));
+    const anchorMembers = (g.anchorTickers ?? [])
+      .map((t) => byTicker.get(t))
+      .filter((s): s is Snapshot => s != null);
+    const median = g.noPeers
+      ? null
+      : med(anchorMembers.length > 0 ? anchorMembers : members, (s) => metricValueOf(s, g.metric));
     out.push({
       id: g.id,
       label: g.label,
-      primary: g.primary,
+      primary: g.metric,
       tickers: g.tickers,
-      medianPeForward: med((s) => s.peForward),
-      medianPeTrailing: med((s) => s.peTrailing),
-      medianEvSales: med((s) => s.evSales),
-      medianEvEbitda: med((s) => s.evEbitda),
-      medianPriceSales: med((s) => s.priceSales),
+      metric: g.metric,
+      metricLabel: g.metricLabel,
+      median,
+      anchorLabel: g.anchorLabel ?? null,
+      note: g.note ?? null,
+      noPeers: g.noPeers ?? false,
+      medianPeForward: med(members, (s) => s.peForward),
+      medianPeTrailing: med(members, (s) => s.peTrailing),
+      medianEvSales: med(members, (s) => s.evSales),
+      medianEvEbitda: med(members, (s) => s.evEbitda),
+      medianPriceSales: med(members, (s) => s.priceSales),
       basis: members.filter((s) => s.evSalesForward != null).length >= 3 ? ("forward" as const) : ("trailing" as const),
-      medianEvSalesForward: med((s) => s.evSalesForward),
+      medianEvSalesForward: med(members, (s) => s.evSalesForward),
       peers: members.map((s) => ({
         ticker: s.ticker,
         peForward: s.peForward,
@@ -100,6 +207,7 @@ export function buildPeerGroups(snaps: Snapshot[]): PeerGroup[] {
         evSales: s.evSales,
         evEbitda: s.evEbitda,
         priceSales: s.priceSales,
+        priceBook: s.priceBook ?? null,
         evSalesForward: s.evSalesForward,
         evHistAvg: s.evHistAvg,
       })),

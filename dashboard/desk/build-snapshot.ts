@@ -31,6 +31,11 @@ import {
   buildCatalystTimeline,
   buildDecisionStrip,
   buildDeskDoc,
+  deriveHistoryGradeChanges,
+  DESK_BASELINE_DATE,
+  deskDocSchema,
+  mergeDeskHistory,
+  isCompletedGradeRun,
   buildGuard,
   buildMajorEvents,
   buildPeerGroups,
@@ -116,7 +121,7 @@ function emptySnapshot(ticker: string): Snap {
     bbUpper: null, bbMid: null, bbLower: null, atr14: null, rsi14: null,
     sma200: null, ret12m: null, ret3y: null, adx14: null, realisedVol: null,
     peTrailing: null, peForward: null, peg: null, priceSales: null,
-    evSales: null, evEbitda: null, profitMargin: null, revenueGrowth: null,
+    evSales: null, evEbitda: null, priceBook: null, profitMargin: null, revenueGrowth: null,
     valuationAsOf: null, valuationBasePrice: null, sharesOutstanding: null,
     netDebt: null, totalRevenue: null, ebitda: null, epsTtm: null,
     epsForward: null, valuationLiveAt: null,
@@ -187,7 +192,18 @@ const gradeChanges = rows.filter((r) => r.prior_grade != null && r.prior_grade !
 
 // --- Shared composition inputs (same parsers as artifact server) ---
 const zonesFile = parseZonesFile(zonesContent);
-const grades = parseGradesFile(gradesContent);
+let grades = parseGradesFile(gradesContent);
+// Completed grades only (2026-12-15 META fix, desk parity with the
+// artifact's syncGradesSnapshot): a provisional intraday
+// regeneration never replaces the last completed published grades
+// payload / detail grade inputs. buildDeskDoc already ignores the
+// provisional daily rows for grades/transitions.
+const gradesCompleted = isCompletedGradeRun(
+  typeof gradesRaw["generated_at"] === "string" ? (gradesRaw["generated_at"] as string) : null,
+  latestClose,
+);
+let prevDetailGrades: Record<string, unknown> | null = null;
+if (!gradesCompleted) grades = null; // refilled from the previous publish below, when one exists
 const held = parseHeldTickers(holdingsContent);
 const { individual: positions, cash } = parseHoldingsPositions(holdingsContent);
 const positionDetails = parsePositionDetails(holdingsContent);
@@ -218,7 +234,25 @@ const c5v3Track = c5Status && c5Ledger ? parseC5v3Track(c5Status, c5Ledger) : nu
 const deskLatest = await readOptional(join(HIDDEN, "deepmatter-tracking/latest.json"));
 const deskHistory = await readOptional(join(HIDDEN, "deepmatter-tracking/snapshots.jsonl"));
 const deskBaseline = await readOptional(join(HIDDEN, "deepmatter-tracking/snapshots-baseline-2026-11-11.json"));
-const desk = deskLatest ? buildDeskDoc(deskLatest, deskHistory, deskBaseline, parseDailyGrades(gradesContent)) : null;
+const deskBuilt = deskLatest ? buildDeskDoc(deskLatest, deskHistory, deskBaseline, parseDailyGrades(gradesContent)) : null;
+// Accumulate recorded grade history across publishes, exactly as the
+// artifact accumulates across syncs (mergeDeskHistory, 2026-12-15):
+// the previous published snapshot's Desk doc is the prior record, so
+// a merged name's transition/tenure survives past the one run that
+// revealed it on both surfaces.
+let desk = deskBuilt;
+if (deskBuilt) {
+  try {
+    const prevRaw = await readOptional(join(OUT, "snapshot.json"));
+    const prevSnap = prevRaw ? JSON.parse(prevRaw) : null;
+    const prevDesk = prevSnap ? deskDocSchema.safeParse(prevSnap?.dashboard?.desk) : null;
+    if (prevDesk?.success) desk = mergeDeskHistory(prevDesk.data, deskBuilt);
+    if (!gradesCompleted) {
+      grades = prevSnap?.dashboard?.grades ?? null;
+      prevDetailGrades = prevSnap?.detailInputs ?? null;
+    }
+  } catch { /* no usable previous snapshot — the fresh doc stands */ }
+}
 
 // --- Earnings rows: earnings_dates next date per ticker (artifact
 // syncEarningsDates) merged with company-verified future dates. ---
@@ -426,7 +460,7 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
   if (val) {
     const d = val.data;
     snap.peTrailing = d.peTrailing; snap.peForward = d.peForward; snap.peg = d.peg;
-    snap.priceSales = d.priceSales; snap.evSales = d.evSales; snap.evEbitda = d.evEbitda;
+    snap.priceSales = d.priceSales; snap.evSales = d.evSales; snap.evEbitda = d.evEbitda; snap.priceBook = d.priceBook;
     snap.profitMargin = d.profitMargin; snap.revenueGrowth = d.revenueGrowth;
     snap.valuationBasePrice = d.valuationBasePrice;
     // Total shares implied by the quote's market cap ÷ price when
@@ -484,6 +518,7 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
     else if (field === "marketCap") reasons[field] = etf ? "ETF: Yahoo quote carries no market cap" : "Yahoo quote market cap absent";
     else if (field.startsWith("evHist")) reasons[field] = etf ? "ETF: no EDGAR issuer series" : "no usable EDGAR EV/S history series (20-F/foreign or <3 quarters)";
     else if (["peTrailing", "peg"].includes(field)) reasons[field] = val ? "Yahoo quoteSummary: absent/negative EPS leg" : "Yahoo valuation missed; rich-flag carries EV/fwd sales only";
+    else if (field === "priceBook") reasons[field] = val ? "Yahoo quoteSummary: priceToBook absent" : "Yahoo valuation missed; rich-flag carries EV/fwd sales only";
     else if (field === "evEbitda" || field === "ebitda") reasons[field] = val ? "Yahoo quoteSummary: EBITDA absent/non-positive" : "Yahoo valuation missed; rich-flag carries EV/fwd sales only";
     else if (field === "evSalesForward" || field === "priceSalesForward" || field === "revenueForward")
       reasons[field] = etf ? "ETF: no NTM consensus revenue / peer group" : "no reliable NTM consensus revenue (gate) and no rich-flag row";
@@ -605,11 +640,20 @@ for (const ticker of ALL_TICKERS) {
   const toneRec = toneContent ? pickToneRecord(toneContent, latestClose) : null;
   detailInputs[ticker] = {
     zonesEntry: zonesRaw.tickers[ticker] ?? null,
-    grade: grade
-      ? { grade: grade["grade"] ?? null, priorGrade: grade["prior_grade"] ?? null, conviction: grade["conviction"] ?? null, vetoCap: grade["veto_cap"] ?? null, reasons: grade["reasons"] ?? null }
-      : null,
+    grade: !gradesCompleted
+      ? ((prevDetailGrades?.[ticker] as { grade?: unknown } | undefined)?.grade ?? null)
+      : grade
+        ? { grade: grade["grade"] ?? null, priorGrade: grade["prior_grade"] ?? null, conviction: grade["conviction"] ?? null, vetoCap: grade["veto_cap"] ?? null, reasons: grade["reasons"] ?? null }
+        : null,
     toneRec,
     sleeveMarkers: enrichSleeveMarkers(markerDoc?.markersByTicker[ticker] ?? [], historyDoc?.actionsByTicker[ticker] ?? []),
+    // Historical grade-change chips, same rule as the artifact:
+    // before the Desk baseline for tracked names, every date for
+    // merged names the tracker never carried.
+    historyMarkers: deriveHistoryGradeChanges(
+      historyDoc?.actionsByTicker[ticker] ?? [],
+      desk?.tracked == null || desk.tracked.includes(ticker) ? DESK_BASELINE_DATE : undefined,
+    ),
   };
 }
 

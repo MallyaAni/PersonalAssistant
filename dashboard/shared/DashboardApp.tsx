@@ -229,16 +229,19 @@ function CandleShape(props: {
 //   the held state lives in the grades view, and a long hold (MU: a
 //   year) otherwise buries the chart in dots that carry no new
 //   information. Only Buy / Sell / Trim arrows render.
-// - DESK GRADE-TRANSITION markers (origin "desk", type "GradeChange") —
-//   one per recorded DeepMatter Desk grade change for the name, drawn
-//   as a small neutral chip carrying the NEW Desk grade letter in a
-//   strip along the bottom of the plot, aligned by date. No arrows: a
-//   grade change is the grading itself, not an entry or exit. There
-//   is no Desk history before the 2026-11-11 baseline, so until the
-//   tracker records a change a chart carries no chips at all — never
-//   backfilled from local grades. A / A+ chips keep a green tint;
-//   other grades are neutral. On weekly / monthly bars DetailView
-//   passes at most one chip per bar — the last transition in the bar.
+// - GRADE-CHANGE markers (type "GradeChange") — one per recorded
+//   grade change for the name, drawn as a small neutral chip
+//   carrying the NEW grade letter in a strip along the bottom of
+//   the plot, aligned by date. No arrows: a grade change is the
+//   grading itself, not an entry or exit. Origin "desk" = a Desk
+//   tracker transition (tracked names, from the 2026-11-11
+//   baseline); origin "history" = a completed-grades history change
+//   filling the span the tracker cannot speak for (before the
+//   baseline, or merged names it never carried) — 2026-12-15, so
+//   every graded name's history shows, not only the 18 with a
+//   recorded Desk change. A / A+ chips keep a green tint; other
+//   grades are neutral. On weekly / monthly bars DetailView passes
+//   at most one chip per bar — the last transition in the bar.
 // Markers are positioned BY DATE (barDate resolved server-side per
 // timeframe); the trade-log Adj Close in the file is never used for
 // placement.
@@ -343,7 +346,7 @@ function GradeMarkersLayer(rawProps: unknown) {
               onClick={() => props.onTap!(m)}
               style={{ cursor: "pointer" }}
               role="button"
-              aria-label={`Desk grade changed to ${label} on ${m.date}`}
+              aria-label={`${m.origin === "desk" ? "Desk grade" : "Grade"} changed to ${label} on ${m.date}`}
             >
               <rect
                 x={clampCx(cx, w / 2) - w / 2}
@@ -2740,42 +2743,57 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // repeat them here are gone. A missing forward is never papered
   // over with a different-basis number.
   const valGroup = detail.valuationPeerGroup;
+  const isEtf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY"].includes(snap.ticker);
+  // Per-ticker display metric (2026-12-15 audit): EV/Fwd Sales only
+  // for loss-making neoclouds, Fwd P/E for profitable names,
+  // EV/EBITDA for energy, P/E + P/B for JPM, none for ETFs — against
+  // the true peer-group MEDIAN (anchor median for two-name groups).
+  // No EV/Forward Sales where that is the wrong metric, and a
+  // missing multiple renders n/a, never a substituted basis.
+  const metricValue =
+    valGroup == null
+      ? null
+      : valGroup.metric === "evSalesForward"
+        ? snap.evSalesForward
+        : valGroup.metric === "evEbitda"
+          ? snap.evEbitda
+          : snap.peForward;
+  const vsMedianPct =
+    metricValue != null && valGroup?.median != null && valGroup.median > 0
+      ? (metricValue / valGroup.median - 1) * 100
+      : null;
   const histLabel = histWindowLabel(snap.evHistQuarters);
   const fwdVsHistPct =
     snap.evSalesForward != null && snap.evHistAvg != null && snap.evHistAvg > 0
       ? ((snap.evSalesForward - snap.evHistAvg) / snap.evHistAvg) * 100
       : null;
-  // Fair-value range from the two anchors (see fairValueOf): peer
-  // median EV / fwd sales and the name's own-history avg EV/S, each
-  // applied to its NTM revenue, less net debt, over shares. The
-  // position word locates the live price against the range.
-  const fv = fairValueOf(snap, valGroup);
-  // Peer bars (2026-12-09): this name + every peer with a reliable
-  // forward multiple + the basket average (arithmetic mean of the
-  // same numbers, recomputed here from the served peer values).
-  // A name or peer without forward data is omitted — never a
-  // substituted basis; no forward for the name itself → no chart.
+  // Fair-value range (peer-median + own-history EV/S anchors) only
+  // where EV/Fwd Sales is the metric — the neoclouds. Everywhere
+  // else that range would price the name on the wrong metric.
+  const fv = valGroup?.metric === "evSalesForward" ? fairValueOf(snap, valGroup) : { peer: null, hist: null, low: null, high: null };
+  // Peer bars on the group's own metric: this name + peers carrying
+  // the multiple + the median (or anchor-median) bar. No-peer
+  // singletons (JPM/NEE/UNH/ANET/CLS/ETN) get no bars — a name is
+  // never charted against itself.
   const peerBars = (() => {
-    if (snap.evSalesForward == null || !valGroup) return null;
+    if (!valGroup || valGroup.noPeers || metricValue == null) return null;
+    const peerValue = (peer: PeerGroup["peers"][number]): number | null =>
+      valGroup.metric === "evSalesForward" ? peer.evSalesForward : valGroup.metric === "evEbitda" ? peer.evEbitda : peer.peForward;
     const entries = [
-      { ticker: snap.ticker, value: snap.evSalesForward },
+      { ticker: snap.ticker, value: metricValue },
       ...valGroup.peers
-        .filter((p) => p.ticker !== snap.ticker && p.evSalesForward != null)
-        .map((p) => ({ ticker: p.ticker, value: p.evSalesForward! })),
+        .filter((peer) => peer.ticker !== snap.ticker && peerValue(peer) != null)
+        .map((peer) => ({ ticker: peer.ticker, value: peerValue(peer)! })),
     ];
-    const avg = entries.reduce((a, e) => a + e.value, 0) / entries.length;
-    return [...entries, { ticker: "Avg", value: Math.round(avg * 100) / 100 }];
+    if (entries.length < 2) return null;
+    const medianBar =
+      valGroup.median != null
+        ? [{ ticker: valGroup.anchorLabel ? "Anchor" : "Median", value: valGroup.median }]
+        : [];
+    return [...entries, ...medianBar];
   })();
   const peerMax = peerBars ? Math.max(...peerBars.map((b) => b.value)) : 0;
-  const hasVal =
-    snap.evSales != null ||
-    snap.evSalesForward != null ||
-    snap.priceSalesForward != null ||
-    snap.priceSales != null ||
-    snap.peForward != null ||
-    snap.peTrailing != null ||
-    snap.evEbitda != null ||
-    snap.evHistAvg != null;
+  const hasVal = isEtf || valGroup != null;
   // The forming daily candle (2026-12-09 live pass): on the Daily
   // view during the regular session, the live-session feed's forming
   // bar (aggregated server-side from the session's 1-minute bars)
@@ -2950,11 +2968,26 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           <p className="mono mt-2 text-sm font-semibold">
             Desk {detail.desk.grade}
             {detail.desk.tenureDays != null && <> · {tenureLabel(detail.desk.tenureDays)}</>}
-            {detail.desk.change && (
+            {detail.desk.change ? (
               <span className="font-normal text-[var(--dim)]">
                 {" "}
                 · {detail.desk.change.from} → {detail.desk.change.to} {monDay(detail.desk.change.date)}
               </span>
+            ) : (
+              // No recorded Desk change (merged names, unchanged
+              // tracked names): the last historical grade change from
+              // the chart markers, so the grade's history reads here
+              // too instead of a bare letter (2026-12-15).
+              (() => {
+                const changes = detail.gradeMarkers.filter((m) => m.type === "GradeChange" && m.fromGrade);
+                const last = changes[changes.length - 1];
+                return last ? (
+                  <span className="font-normal text-[var(--dim)]">
+                    {" "}
+                    · {last.fromGrade} → {last.gradeLabel ?? last.grade} {shortDateMY(last.date)}
+                  </span>
+                ) : null;
+              })()
             )}
           </p>
         )}
@@ -3173,7 +3206,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           <div className="flex items-start justify-between gap-2">
             <div className="mono text-base font-bold">
               {tappedMarker.type === "GradeChange"
-                ? `Desk grade → ${tappedMarker.gradeLabel ?? tappedMarker.grade ?? ""}`
+                ? `${tappedMarker.origin === "desk" ? "Desk grade" : "Grade"} ${tappedMarker.fromGrade ? `${tappedMarker.fromGrade} → ` : "→ "}${tappedMarker.gradeLabel ?? tappedMarker.grade ?? ""}`
                 : tappedMarker.type === "Buy"
                   ? "▲ Buy"
                   : tappedMarker.type === "Trim"
@@ -3232,44 +3265,72 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
       {hasVal && (
         <>
           <p className="mono mx-4 mt-3 text-sm font-semibold leading-snug">
-            {snap.evSalesForward != null && <>EV/Fwd Sales {multFmt(snap.evSalesForward)} (NTM)</>}
-            {snap.evHistAvg != null ? (
+            {isEtf ? (
+              <>No valuation multiple — ETF</>
+            ) : valGroup ? (
               <>
-                {" "}· hist {multFmt(snap.evHistAvg)} ({histLabel})
-                {fwdVsHistPct != null && (
-                  <span style={{ color: fwdVsHistPct < 0 ? UP : fwdVsHistPct > 0 ? DOWN : "var(--dim)" }}>
-                    {" "}· {fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}% vs avg
-                  </span>
+                {valGroup.metricLabel} {metricValue != null ? multFmt(metricValue) : "n/a"}
+                {valGroup.metric === "bank" && <> · P/B {snap.priceBook != null ? multFmt(snap.priceBook) : "n/a"}</>}
+                {valGroup.id === "memory" && snap.evEbitda != null && <> · EV/EBITDA {multFmt(snap.evEbitda)}</>}
+                {valGroup.median != null && (
+                  <>
+                    {" "}· {valGroup.anchorLabel ?? `${valGroup.label} median`} {multFmt(valGroup.median)}
+                    {vsMedianPct != null && (
+                      <span style={{ color: vsMedianPct < 0 ? UP : vsMedianPct > 0 ? DOWN : "var(--dim)" }}>
+                        {" "}· {vsMedianPct < 0 ? "−" : "+"}{Math.abs(Math.round(vsMedianPct))}% vs median
+                      </span>
+                    )}
+                  </>
+                )}
+                {valGroup.metric === "evSalesForward" && snap.evHistAvg != null && (
+                  <>
+                    {" "}· hist {multFmt(snap.evHistAvg)} ({histLabel})
+                    {fwdVsHistPct != null && (
+                      <span style={{ color: fwdVsHistPct < 0 ? UP : fwdVsHistPct > 0 ? DOWN : "var(--dim)" }}>
+                        {" "}· {fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}% vs avg
+                      </span>
+                    )}
+                  </>
+                )}
+                {fv.low != null && fv.high != null && (
+                  <> · Fair ${fmt(fv.low)}–${fmt(fv.high)}</>
                 )}
               </>
-            ) : null}
-            {fv.low != null && fv.high != null && (
-              <> · Fair ${fmt(fv.low)}–${fmt(fv.high)}</>
+            ) : (
+              <>Valuation n/a</>
             )}
           </p>
-          {snap.valuationAsOf && (
+          {!isEtf && valGroup && (
             <p className="mono mx-4 mt-1 text-[11px] leading-snug text-[var(--dim)]">
-              Fwd sales: Yahoo Finance consensus NTM revenue · Hist: SEC EDGAR filings · Fair: peer median + own history · Fundamentals as of{" "}
-              {shortDate(ET_KEY_FMT.format(new Date(snap.valuationAsOf)))}
+              {valGroup.note ? `${valGroup.note} · ` : ""}
+              {valGroup.metric === "evSalesForward"
+                ? "EV/Fwd Sales: Yahoo Finance consensus NTM revenue · Hist: SEC EDGAR filings · Fair: peer median + own history"
+                : valGroup.metric === "evEbitda"
+                  ? "EV/EBITDA: Yahoo Finance enterprise value over TTM EBITDA"
+                  : valGroup.metric === "bank"
+                    ? "Fwd P/E: Yahoo Finance consensus EPS · P/B: Yahoo Finance book value"
+                    : "Fwd P/E: Yahoo Finance consensus EPS"}
+              {" "}· Display metric per Dec 15 audit
+              {snap.valuationAsOf && (
+                <> · Fundamentals as of {shortDate(ET_KEY_FMT.format(new Date(snap.valuationAsOf)))}</>
+              )}
             </p>
           )}
         </>
       )}
 
-      {/* Peer bars — EV/Fwd Sales, this name + peers + basket Avg.
-          Bar lengths carry the discount/premium. The Avg bar's
-          construction is labelled under the bars (2026-12-09 audit
-          fix: the average was unverifiable as drawn — it is the
-          SIMPLE MEAN of exactly the names shown, this name included,
-          recomputed from the same served values; verified at build:
-          memory 1.9 / 2.89 / 4.84 / 5.41 → 3.76, builders' seven
-          names → 7.70). */}
+      {/* Peer bars — the group's own metric (2026-12-15 audit), this
+          name + true peers + the MEDIAN bar (anchor median for the
+          two-name EDA/software groups, labelled Anchor). Median, not
+          mean: one outlier (PLTR in the old big-tech mean) must not
+          move the bar for everyone. Construction labelled under the
+          bars. */}
       {peerBars && peerMax > 0 && (
         <>
-          <div className="mx-4 mt-3 space-y-1" role="img" aria-label={`EV to forward sales versus peers: ${peerBars.map((b) => `${b.ticker} ${multFmt(b.value)}`).join(", ")}. The average is the simple mean of the ${peerBars.length - 1} names shown.`}>
+          <div className="mx-4 mt-3 space-y-1" role="img" aria-label={`${valGroup?.metricLabel ?? "Valuation"} versus ${valGroup?.label ?? "peers"}: ${peerBars.map((b) => `${b.ticker} ${multFmt(b.value)}`).join(", ")}.`}>
             {peerBars.map((b) => (
               <div key={b.ticker} className="flex items-center gap-2">
-                <span className="mono w-12 shrink-0 text-[12px] font-bold" style={{ color: b.ticker === snap.ticker ? AMBER : b.ticker === "Avg" ? "var(--dim)" : "var(--text)" }}>
+                <span className="mono w-12 shrink-0 text-[12px] font-bold" style={{ color: b.ticker === snap.ticker ? AMBER : b.ticker === "Median" || b.ticker === "Anchor" ? "var(--dim)" : "var(--text)" }}>
                   {b.ticker}
                 </span>
                 <div className="h-3.5 min-w-0 flex-1 rounded-sm bg-[var(--surface2)]">
@@ -3277,7 +3338,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                     className="h-full rounded-sm"
                     style={{
                       width: `${Math.max(2, (b.value / peerMax) * 100)}%`,
-                      background: b.ticker === snap.ticker ? AMBER : b.ticker === "Avg" ? "var(--dim)" : EMA9C,
+                      background: b.ticker === snap.ticker ? AMBER : b.ticker === "Median" || b.ticker === "Anchor" ? "var(--dim)" : EMA9C,
                     }}
                   />
                 </div>
@@ -3286,7 +3347,9 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             ))}
           </div>
           <p className="mono mx-4 mt-1.5 text-[11px] leading-snug text-[var(--dim)]">
-            Avg = simple mean of {peerBars.filter((b) => b.ticker !== "Avg").map((b) => b.ticker).join(", ")}
+            {valGroup?.anchorLabel
+              ? `${valGroup.anchorLabel} — two-name group, anchored median`
+              : `Median of ${peerBars.filter((b) => b.ticker !== "Median" && b.ticker !== "Anchor").map((b) => b.ticker).join(", ")}`}
           </p>
         </>
       )}
@@ -4369,13 +4432,17 @@ function DashboardBoard() {
 
   // Live sources: the file-backed panels (Desk grades, the paper
   // tracks, the grades snapshot behind the earnings guard, chart markers) must
-  // never sit still either (Ani, 2026-11-12). The open dashboard polls
-  // the sources-only refreshSources action every 3 minutes — at ANY
-  // market state, because the sources move in the evening (Desk
-  // tracker capture ~19:39, desk nightly record ~19:51, C5-V3 update
-  // 20:05) — and immediately when the tab becomes visible again, so
-  // returning to the board re-checks the sources on the spot. On
-  // success the board + any open detail view re-render in place.
+  // never sit still either (Ani, 2026-11-12). Grades land once, at
+  // the EOD completed run (~16:11 ET) — so the open dashboard polls
+  // refreshSources every 20 seconds only through that weekday
+  // window (15:55–16:35 ET), when a grade change must appear without
+  // lag, and every 3 minutes otherwise (the evening sources still
+  // move: Desk tracker capture ~19:39, desk nightly record ~19:51,
+  // C5-V3 update 20:05). The grades-dashboard-listener hook wakes
+  // the worker on grades.json change to refresh server-side at once;
+  // this poll is the open board catching that landing. Returning to
+  // the tab re-checks on the spot. On success the board + any open
+  // detail view re-render in place.
   const sourcesMut = useMutation({
     mutationFn: () => api.refreshSources({}),
     onSuccess: () => {
@@ -4387,7 +4454,14 @@ function DashboardBoard() {
   const sourcesMutateRef = useRef(sourcesMut.mutate);
   sourcesMutateRef.current = sourcesMut.mutate;
   useEffect(() => {
+    let id: number | undefined;
+    const schedule = () => {
+      const { weekday, minutes } = etNowParts();
+      const gradeWindow = weekday && minutes >= 955 && minutes < 995; // 15:55–16:35 ET
+      id = window.setTimeout(tick, gradeWindow ? 20_000 : 180_000);
+    };
     const tick = () => {
+      schedule();
       if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       if (sourcesBusyRef.current) return;
       sourcesBusyRef.current = true;
@@ -4398,13 +4472,15 @@ function DashboardBoard() {
       });
     };
     tick();
-    const id = window.setInterval(tick, 180_000);
     const onVisible = () => {
-      if (document.visibilityState === "visible") tick();
+      if (document.visibilityState === "visible") {
+        if (id !== undefined) window.clearTimeout(id);
+        tick();
+      }
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
-      window.clearInterval(id);
+      if (id !== undefined) window.clearTimeout(id);
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
@@ -4708,16 +4784,28 @@ function DashboardBoard() {
                         const st = statusFor(s, settingsBy.get(s.ticker)?.levels ?? []);
                         const strip = dash.decisionStrips[s.ticker] ?? null;
                         const lp = livePriceOf(s);
+                        // Every graded name carries its grade on its row
+                        // (2026-12-15: watchlist rows showed no grade at
+                        // all; only the Desk section and detail did).
+                        // SPY / VIXY are ungraded macro context — no letter.
+                        const grade = dash.desk?.grades[s.ticker];
                         return (
                           <button
                             key={s.ticker}
                             type="button"
                             onClick={() => openTicker(s.ticker)}
                             className="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-[var(--surface)] px-3 py-2 text-left"
-                            aria-label={`Open ${s.ticker} chart`}
+                            aria-label={`Open ${s.ticker} chart${grade ? `, Desk grade ${grade}` : ""}`}
                           >
                             <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: st.dot }} aria-hidden="true" />
-                            <span className="mono w-14 shrink-0 text-base font-bold">{s.ticker}</span>
+                            <span className="mono w-[4.5rem] shrink-0 text-base font-bold">
+                              {s.ticker}
+                              {grade && (
+                                <span className="ml-1.5 text-[13px]" style={{ color: grade === "A" || grade === "A+" ? UP : "var(--dim)" }}>
+                                  {grade}
+                                </span>
+                              )}
+                            </span>
                             <span className="min-w-0 flex-1">
                               <span className={`mono block text-sm font-semibold ${lp?.aged ? "opacity-55" : ""}`}>${fmt(lp?.price ?? s.price)}</span>
                               {strip && <DecisionChip strip={strip} />}

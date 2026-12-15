@@ -61,7 +61,13 @@ for tick, p in exp_hold.items():
     x = ph.get(tick, {}); close = z["tickers"].get(tick, {}).get("last_close")
     chk(x.get("shares") == p.get("shares"), f"header {tick}.shares {x.get('shares')} != {p.get('shares')}")
     chk(x.get("contracts") == p.get("contracts"), f"header {tick}.contracts mismatch")
-    chk(abs((x.get("avgCost") or -1) - COSTS[tick]) < 1e-9, f"header {tick}.avgCost {x.get('avgCost')} != {COSTS[tick]}")
+    # Mirror position.ts POSITION_COSTS[ticker] ?? null: a holding with no
+    # recorded cost base (e.g. IREN_PUT, credit unconfirmed 2026-12-15)
+    # must show avgCost null, never an invented number.
+    if tick in COSTS:
+        chk(abs((x.get("avgCost") or -1) - COSTS[tick]) < 1e-9, f"header {tick}.avgCost {x.get('avgCost')} != {COSTS[tick]}")
+    else:
+        chk(x.get("avgCost") is None, f"header {tick}.avgCost {x.get('avgCost')} != None (no recorded cost)")
     chk(x.get("close") == close, f"header {tick}.close mismatch")
     if close and COSTS.get(tick):
         chk(abs(x.get("pctVsCost", 1e9) - (close/COSTS[tick]-1)*100) < 1e-6, f"header {tick}.pctVsCost mismatch")
@@ -91,15 +97,21 @@ chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
 dash = snap.get("dashboard") or {}
 chk(snap.get("schemaVersion") == 3, "snapshot schemaVersion != 3")
 snaps = {x["ticker"]: x for x in dash.get("snapshots", [])}
-chk(len(snaps) == 56, f"dashboard snapshots {len(snaps)} != 56")
+# 56 graded names + SPY/VIXY macro context (AMZN/NFLX joined the
+# watchlist universe 2026-12-15; they were graded since Dec 4).
+chk(len(snaps) == 58, f"dashboard snapshots {len(snaps)} != 58")
 import zoneinfo
 _now_et = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
 _regular = _now_et.weekday() < 5 and datetime.time(9, 30) <= _now_et.time() < datetime.time(16, 0)
 for tick, row in snaps.items():
     entry = z["tickers"].get(tick, {})
-    if not _regular:
+    if not _regular and entry.get("last_close") is not None:
         chk(row.get("price") is not None and abs(row["price"] - entry.get("last_close", -1)) < 0.011,
             f"dashboard {tick}.price {row.get('price')} != zones close {entry.get('last_close')}")
+    elif not _regular:
+        # Zones file does not carry this name (e.g. NFLX) — price must
+        # still be a real positive print, never invented from zones.
+        chk(row.get("price") is not None and row["price"] > 0, f"dashboard {tick}.price missing")
     else:
         chk(row.get("price") is not None and row["price"] > 0, f"dashboard {tick}.price missing in session")
 desk_doc = dash.get("desk") or {}
@@ -242,7 +254,9 @@ _today = dash.get("today") or {}
 chk("Plaid verified" in (_today.get("positionLine") or ""), "today.positionLine missing settings note")
 chk(dash.get("ireShares") == exp_hold.get("IRE", {}).get("shares"), "ireShares mismatch")
 peer_groups = dash.get("peerGroups") or []
-chk(len(peer_groups) == 9, f"peerGroups {len(peer_groups)} != 9")
+# 17 groups since the 2026-12-15 valuation audit split (EDA, software,
+# networking/EMS/electrical, pharma/payer, staples/retail, bank, utility).
+chk(len(peer_groups) == 17, f"peerGroups {len(peer_groups)} != 17")
 for grp in peer_groups:
     chk(len(grp.get("peers") or []) == len(grp.get("tickers") or []), f"peer group {grp.get('id')} peers incomplete")
     _fwd = sorted(p["evSalesForward"] for p in grp["peers"] if p.get("evSalesForward") is not None)
@@ -297,7 +311,7 @@ _app = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
 for _needle in ("gradeMarkers={detail.gradeMarkers}", "intraMarkers", "intradayMarkerBarKey",
                 "resolveMarkerBars(arrowMarkers"):
     chk(_needle in _app, f"DashboardApp missing marker wiring {_needle}")
-for _needle in ("Desk grade changed to", "gradeMarkers"):
+for _needle in ("Desk grade changed", "gradeMarkers"):
     chk(_needle in bundle_js, f"bundle missing marker code {_needle}")
 
 # --- Phase 2 trader UX (Ani Dec 13): positions first, best buys ranked,
@@ -401,9 +415,9 @@ chk(_got_pos == _exp_pos, f"positions {_got_pos} != holdings {_exp_pos}")
 chk(not ({"CRWV", "TSLL", "RKLB", "NXT"} & set(_got_pos)), "stale names in positions")
 chk("IRE {" in _app_src and "sh</span>" in _app_src, "IRE tag label missing")
 chk("futureCount" in _app_src, "chart future cap missing")
-# Bar coverage: 3M daily window continuous for all 56 (no data gap).
+# Bar coverage: 3M daily window continuous for all 58 (no data gap).
 _cov = snap.get("barCoverage") or {}
-chk(len(_cov) == 56, f"barCoverage tickers {len(_cov)} != 56")
+chk(len(_cov) == 58, f"barCoverage tickers {len(_cov)} != 58")
 for _t, _c in _cov.items():
     chk(_c.get("bars60", 0) >= 55, f"{_t} 3M bars {_c.get('bars60')} < 55")
     chk(_c.get("maxGapDays", 99) <= 5, f"{_t} 3M max gap {_c.get('maxGapDays')}d > 5")

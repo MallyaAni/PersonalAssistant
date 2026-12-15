@@ -76,6 +76,10 @@ export const privileged = definePrivilegedContracts({
     request: z.object({}),
     response: z.object({ found: z.boolean(), content: z.string().nullable() }),
   },
+  readDeltaAnalystState: {
+    request: z.object({}),
+    response: z.object({ found: z.boolean(), content: z.string().nullable() }),
+  },
   readVwapHookState: {
     request: z.object({}),
     response: z.object({ found: z.boolean(), content: z.string().nullable() }),

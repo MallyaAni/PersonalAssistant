@@ -30,9 +30,11 @@ import {
   dedupePeriodBars,
   deriveDeskTransitions,
   emaSeries,
+  mergeGradeMarkers,
   levelsForTicker,
   peerGroupFor,
   repairPeriodTail,
+  reconcileDeskDoc,
   resolveMarkerBars,
   todayET,
   type Bar,
@@ -86,6 +88,9 @@ interface DetailInput {
   } | null;
   toneRec: ToneRecord | null;
   sleeveMarkers: ChartMarker[];
+  // Historical grade-change chips (2026-12-15); optional so a
+  // snapshot published before this field still renders.
+  historyMarkers?: ChartMarker[];
 }
 
 interface DeskSnapshot {
@@ -136,6 +141,10 @@ async function loadSnapshot(force = false): Promise<DeskSnapshot> {
   if (!res.ok) throw new Error(`snapshot ${res.status}`);
   const snap = (await res.json()) as DeskSnapshot;
   if (snap.schemaVersion !== 3 || !snap.dashboard) throw new Error("snapshot schema mismatch");
+  // Same reconciliation the artifact applies on load (2026-12-15
+  // META fix): a published doc carrying a superseded same-day
+  // provisional transition never serves it on the desk either.
+  if (snap.dashboard.desk) snap.dashboard.desk = reconcileDeskDoc(snap.dashboard.desk);
   snapshotCache = snap;
   dashboardCache = structuredClone(snap.dashboard);
   return snap;
@@ -440,10 +449,11 @@ export const deskApi: DashboardApi = {
       majorRows: inputs.majorRows,
       now,
     });
-    const mergedMarkers: ChartMarker[] = [
-      ...(input?.sleeveMarkers ?? []),
-      ...deriveDeskTransitions(dash.desk?.transitions?.[ticker] ?? [], bars),
-    ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const mergedMarkers: ChartMarker[] = mergeGradeMarkers(
+      input?.sleeveMarkers ?? [],
+      deriveDeskTransitions(dash.desk?.transitions?.[ticker] ?? [], bars),
+      input?.historyMarkers ?? [],
+    );
     const gradeMarkers = resolveMarkerBars(mergedMarkers, bars, weeklyBars, monthlyBars);
     return {
       found: true,

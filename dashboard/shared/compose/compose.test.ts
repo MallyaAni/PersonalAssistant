@@ -17,6 +17,16 @@ import {
   parseZonesFile,
   dedupePeriodBars,
   deriveDeskTransitions,
+  deriveHistoryGradeChanges,
+  mergeDeskHistory,
+  mergeGradeMarkers,
+  reconcileDeskDoc,
+  buildPeerGroups,
+  peerGroupFor,
+  valueReason,
+  PEER_GROUPS,
+  isCompletedGradeRun,
+  ALL_TICKERS,
   intradayMarkerBarKey,
   resolveMarkerBars,
   seededSettings,
@@ -205,6 +215,55 @@ describe("grade markers every timeframe", () => {
     expect(resolved.map((m) => m.monthBarDate)).toEqual(["2026-11-01", "2026-11-01", "2026-12-01"]);
     expect(markers[0]!.price).toBe(12);
   });
+  test("history grade chips: pre-baseline for tracked, all dates for merged, dedupe vs desk", () => {
+    const entry = (resetDate: string, grade: string) => ({
+      resetDate, grade, conviction: 1, action: "Wait" as const, actionOccupancy: "Wait" as const, resetCloseAdj: 10,
+    });
+    const entries = [
+      entry("2026-08-06", "A"), entry("2026-08-07", "A+"),
+      entry("2026-11-13", "A+"), entry("2026-11-24", "B"),
+    ];
+    // Tracked name: only the pre-baseline change chips; the Desk
+    // transitions own the baseline-onward span.
+    expect(deriveHistoryGradeChanges(entries, "2026-11-11").map((m) => [m.date, m.fromGrade, m.gradeLabel]))
+      .toEqual([["2026-08-07", "A", "A+"]]);
+    // Merged name: the whole history chips.
+    expect(deriveHistoryGradeChanges(entries).map((m) => m.date)).toEqual(["2026-08-07", "2026-11-24"]);
+    // A change recorded by both draws once, as the Desk chip.
+    const desk = deriveDeskTransitions([{ from: "A+", to: "B", date: "2026-11-24" }], []);
+    const merged = mergeGradeMarkers([], desk, deriveHistoryGradeChanges(entries));
+    expect(merged.map((m) => [m.date, m.origin])).toEqual([["2026-08-07", "history"], ["2026-11-24", "desk"]]);
+  });
+  test("desk history accumulates across syncs; fresh grades always win", () => {
+    const latest = (grades: Record<string, string>, asOf: string) =>
+      JSON.stringify({ captured_at: `${asOf}T19:40:00`, desk_as_of: asOf, grades });
+    const daily = (rows: [string, string, string][], asOf: string) =>
+      parseDailyGrades(JSON.stringify({
+        latest_close: asOf,
+        daily_grades: rows.map(([ticker, grade, prior]) => ({ ticker, grade, prior_grade: prior })),
+      }));
+    // Day 1: CLS (merged) changes A -> A+ on the daily run.
+    const day1 = buildDeskDoc(latest({ IREN: "B" }, "2026-12-11"), null, null,
+      daily([["IREN", "B", "B"], ["CLS", "A+", "A"]], "2026-12-11"))!;
+    expect(day1.transitions?.["CLS"]).toEqual([{ from: "A", to: "A+", date: "2026-12-11" }]);
+    expect(day1.tracked).toEqual(["IREN"]);
+    // Day 2: prior now equals grade — a stateless rebuild drops the
+    // transition and tenure; the merge keeps both.
+    const day2 = buildDeskDoc(latest({ IREN: "B" }, "2026-12-14"), null, null,
+      daily([["IREN", "B", "B"], ["CLS", "A+", "A+"]], "2026-12-14"))!;
+    expect(day2.transitions?.["CLS"]).toBeUndefined();
+    const merged = mergeDeskHistory(day1, day2);
+    expect(merged.transitions?.["CLS"]).toEqual([{ from: "A", to: "A+", date: "2026-12-11" }]);
+    expect(merged.gradeSince?.["CLS"]).toBe("2026-12-11");
+    expect(merged.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11" });
+    expect(merged.grades["CLS"]).toBe("A+");
+    expect(merged.deskAsOf).toBe("2026-12-14");
+  });
+  test("graded universe is in the watchlist universe (AMZN/NFLX)", () => {
+    expect(ALL_TICKERS).toContain("AMZN");
+    expect(ALL_TICKERS).toContain("NFLX");
+    expect(new Set(ALL_TICKERS).size).toBe(ALL_TICKERS.length);
+  });
   test("15m placement: first bar of ET date, absent outside window", () => {
     const bars = [{ ts: "2026-12-10T14:30:00.000Z" }, { ts: "2026-12-10T14:45:00.000Z" }, { ts: "2026-12-11T14:30:00.000Z" }];
     const key = (ts: string) => ts.slice(0, 10);
@@ -332,6 +391,181 @@ describe("repairPeriodTail current partial month (2026-12-13 Dec candle)", () =>
     const out = repairPeriodTail([nov], daily, monthKey);
     const resolved = resolveMarkerBars([{ date: "2026-12-10" }], daily, [], out);
     expect(resolved[0]!.monthBarDate).toBe("2026-12-01");
-    expect(out[out.length - 1]!.date).toBe(resolved[0]!.monthBarDate);
+    expect(out[out.length - 1]!.date).toBe(resolved[0]!.monthBarDate ?? "");
+  });
+});
+
+describe("completed grades only; META provisional B never sticks (2026-12-15)", () => {
+  const latest = (grades: Record<string, string>, asOf: string, captured = `${asOf}T19:40:00-05:00`) =>
+    JSON.stringify({ captured_at: captured, desk_as_of: asOf, grades });
+  const daily = (rows: [string, string, string][], asOf: string, generatedAt: string) =>
+    parseDailyGrades(JSON.stringify({
+      latest_close: asOf,
+      generated_at: generatedAt,
+      daily_grades: rows.map(([ticker, grade, prior]) => ({ ticker, grade, prior_grade: prior })),
+    }));
+  const regression = (doc: { grades: Record<string, string>; lastChanges: Record<string, { to: string }> }) => {
+    for (const [ticker, change] of Object.entries(doc.lastChanges)) {
+      expect(change.to).toBe(doc.grades[ticker] ?? "");
+    }
+  };
+
+  test("completed-run clock: intraday partial is provisional, EOD/morning completed", () => {
+    expect(isCompletedGradeRun("2026-12-15T11:00:00-05:00", "2026-12-15")).toBe(false);
+    expect(isCompletedGradeRun("2026-12-15T16:11:01-05:00", "2026-12-15")).toBe(true);
+    expect(isCompletedGradeRun("2026-12-16T07:39:00-05:00", "2026-12-15")).toBe(true);
+    expect(isCompletedGradeRun("2026-12-15T09:34:00-05:00", "2026-12-15")).toBe(false);
+  });
+
+  test("provisional intraday B sets no grade and records no transition", () => {
+    const doc = buildDeskDoc(latest({ META: "A+" }, "2026-12-14"), null, null,
+      daily([["META", "B", "A+"]], "2026-12-15", "2026-12-15T11:00:00-05:00"))!;
+    expect(doc.grades["META"]).toBe("A+");
+    expect(doc.deskAsOf).toBe("2026-12-14");
+    expect(doc.transitions?.["META"]).toBeUndefined();
+    expect(doc.lastChanges["META"]).toBeUndefined();
+    regression(doc);
+  });
+
+  test("provisional tracker capture is ignored for the completed snapshot", () => {
+    const history = latest({ META: "A+" }, "2026-12-14");
+    const doc = buildDeskDoc(
+      latest({ META: "B" }, "2026-12-15", "2026-12-15T11:00:00-05:00"),
+      history, null, null)!;
+    expect(doc.grades["META"]).toBe("A+");
+    expect(doc.transitions?.["META"]).toBeUndefined();
+    regression(doc);
+  });
+
+  test("completed EOD A+ reconciles away the recorded same-day A+ -> B", () => {
+    // Stored doc as the bug left it: current A+ everywhere, but the
+    // provisional transition survived as last change + marker.
+    const stored = {
+      capturedAt: "2026-12-15T16:11:01-05:00",
+      deskAsOf: "2026-12-15",
+      deskDisplay: null,
+      grades: { META: "A+", CLS: "A+" },
+      lastChanges: {
+        META: { from: "A+", to: "B", date: "2026-12-15" },
+        CLS: { from: "A", to: "A+", date: "2026-12-11" },
+      },
+      latestChanges: [{ ticker: "META", from: "A+", to: "B" }],
+      transitions: {
+        META: [{ from: "A+", to: "B", date: "2026-12-15" }],
+        CLS: [{ from: "A", to: "A+", date: "2026-12-11" }],
+      },
+      gradeSince: { META: "2026-11-11", CLS: "2026-12-11" },
+      tracked: ["META"],
+    };
+    const fixed = reconcileDeskDoc(stored);
+    expect(fixed.grades["META"]).toBe("A+");
+    expect(fixed.transitions?.["META"]).toBeUndefined();
+    expect(fixed.lastChanges["META"]).toBeUndefined();
+    expect(fixed.latestChanges).toEqual([]);
+    expect(fixed.gradeSince?.["META"]).toBe("2026-11-11");
+    expect(fixed.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11" });
+    regression(fixed);
+
+    // Same through the merge path: prev provisional doc (grade B on
+    // Dec 15) + fresh completed doc (A+, prior A+) accumulates no B.
+    const prev = { ...stored, grades: { META: "B", CLS: "A+" } };
+    const fresh = buildDeskDoc(latest({ META: "A+" }, "2026-12-14"), null, null,
+      daily([["META", "A+", "A+"], ["CLS", "A+", "A+"]], "2026-12-15", "2026-12-15T16:11:01-05:00"))!;
+    const merged = mergeDeskHistory(prev, fresh);
+    expect(merged.grades["META"]).toBe("A+");
+    expect(merged.transitions?.["META"]).toBeUndefined();
+    expect(merged.lastChanges["META"]).toBeUndefined();
+    expect(merged.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11" });
+    regression(merged);
+  });
+
+  test("genuine completed downgrade still records; morning run grades yesterday", () => {
+    const doc = buildDeskDoc(latest({ META: "A+" }, "2026-12-14"), null, null,
+      daily([["META", "B", "A+"]], "2026-12-15", "2026-12-16T07:39:00-05:00"))!;
+    expect(doc.grades["META"]).toBe("B");
+    expect(doc.transitions?.["META"]).toEqual([{ from: "A+", to: "B", date: "2026-12-15" }]);
+    expect(doc.lastChanges["META"]).toEqual({ from: "A+", to: "B", date: "2026-12-15" });
+    regression(doc);
+  });
+});
+
+describe("per-ticker valuation metric + peer groups (2026-12-15 audit)", () => {
+  const snap = (ticker: string, over: Record<string, number | null> = {}) =>
+    ({
+      ticker, peForward: 20, peTrailing: 25, evSales: 5, evEbitda: 12,
+      priceSales: 4, priceBook: 2, evSalesForward: 3, evHistAvg: 4, ...over,
+    }) as never;
+  const all = [
+    snap("IREN", { evSalesForward: 3 }), snap("CRWV", { evSalesForward: 9 }),
+    snap("META", { peForward: 18.5 }), snap("MSFT", { peForward: 28 }), snap("GOOGL", { peForward: 24 }),
+    snap("AAPL", { peForward: 32 }), snap("AMZN", { peForward: 23 }), snap("NFLX", { peForward: 15.6 }),
+    snap("PLTR", { peForward: 70 }), snap("ORCL", { peForward: 10 }),
+    snap("SNPS", { peForward: 19 }), snap("CDNS", { peForward: 40 }),
+    snap("NVDA", { peForward: 7.2 }), snap("COP", { evEbitda: 5.4 }), snap("XOM", { evEbitda: 6 }),
+    snap("CVX", { evEbitda: 7 }), snap("EOG", { evEbitda: 6.5 }), snap("SLB", { evEbitda: 9.9 }),
+    snap("JPM", { peForward: 11.3, priceBook: 2.1 }), snap("NEE", { peForward: 18.1 }),
+    snap("UNH", { peForward: 14.4 }), snap("HD", { peForward: 21 }), snap("WMT", { peForward: 37 }),
+    snap("COST", { peForward: 40 }), snap("PG", { peForward: 23 }), snap("KO", { peForward: 26 }),
+    snap("ANET", { peForward: 31.6 }), snap("CLS", { peForward: 9.1 }), snap("ETN", { peForward: 18.7 }),
+    snap("MU", { peForward: 3.7, evEbitda: 7.3 }), snap("SNDK", { peForward: 2.3, evEbitda: 4.4 }),
+    snap("WDC", { peForward: 8 }), snap("STX", { peForward: 9 }),
+  ];
+  const groups = buildPeerGroups(all as never[]);
+
+  test("defective groups split; PLTR/ORCL out of big-tech; JPM/NEE out of industrials", () => {
+    const byId = new Map(PEER_GROUPS.map((g) => [g.id, g]));
+    expect(byId.get("big-tech")!.tickers).not.toContain("PLTR");
+    expect(byId.get("big-tech")!.tickers).not.toContain("ORCL");
+    expect(byId.get("software")!.tickers).toEqual(["PLTR", "ORCL"]);
+    expect(byId.get("eda")!.tickers).toEqual(["SNPS", "CDNS"]);
+    expect(byId.get("semis")!.tickers).not.toContain("SNPS");
+    expect(byId.get("networking")!.tickers).toEqual(["ANET"]);
+    expect(byId.get("ems")!.tickers).toEqual(["CLS"]);
+    expect(byId.get("electrical")!.tickers).toEqual(["ETN"]);
+    expect(byId.get("staples")!.tickers).toEqual(["PG", "KO"]);
+    expect(byId.get("retail")!.tickers).toEqual(["WMT", "COST", "HD"]);
+    expect(byId.get("pharma")!.tickers).toEqual(["JNJ", "LLY"]);
+    expect(byId.get("payer")!.tickers).toEqual(["UNH"]);
+    expect(byId.get("industrials")!.tickers).toEqual(["GE", "CAT", "LIN"]);
+    expect(byId.get("bank")!.tickers).toEqual(["JPM"]);
+    expect(byId.get("utility")!.tickers).toEqual(["NEE"]);
+    expect(byId.get("energy")!.metric).toBe("evEbitda");
+    expect(byId.get("neoclouds")!.metric).toBe("evSalesForward");
+  });
+
+  test("median not mean; anchors labelled; singletons have no median", () => {
+    const meta = peerGroupFor("META", groups)!;
+    // big-tech peForward: 15.6,18.5,23,24,28,32 -> median 23.5 (mean 23.5 too here; PLTR excluded is the point)
+    expect(meta.median).toBe(23.5);
+    expect(meta.peers.map((x) => x.ticker)).not.toContain("PLTR");
+    const snps = peerGroupFor("SNPS", groups)!;
+    expect(snps.anchorLabel).toContain("anchor");
+    expect(snps.median).toBe(40); // software anchor median of 70/10
+    const pltr = peerGroupFor("PLTR", groups)!;
+    expect(pltr.median).toBe(23.5); // big-tech anchor
+    for (const t of ["JPM", "NEE", "UNH", "ANET", "CLS", "ETN"]) {
+      const g = peerGroupFor(t, groups)!;
+      expect(g.noPeers).toBe(true);
+      expect(g.median).toBeNull();
+    }
+    expect(peerGroupFor("QQQ", groups)).toBeNull();
+  });
+
+  test("value reason cites display metric; JPM/NEE neutral; memory caveat; n/a honest", () => {
+    const metaSnap = all.find((x) => (x as { ticker: string }).ticker === "META") as never;
+    expect(valueReason(metaSnap, peerGroupFor("META", groups))).toContain("forward P/E");
+    expect(valueReason(metaSnap, peerGroupFor("META", groups))).not.toContain("forward sales");
+    const jpmSnap = all.find((x) => (x as { ticker: string }).ticker === "JPM") as never;
+    const jpmReason = valueReason(jpmSnap, peerGroupFor("JPM", groups));
+    expect(jpmReason).toContain("book");
+    expect(jpmReason).toContain("no in-universe bank peers");
+    const muSnap = all.find((x) => (x as { ticker: string }).ticker === "MU") as never;
+    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("EV/EBITDA");
+    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("cycle-peak");
+    const copSnap = all.find((x) => (x as { ticker: string }).ticker === "COP") as never;
+    expect(valueReason(copSnap, peerGroupFor("COP", groups))).toContain("EV/EBITDA");
+    const missing = snap("NVDA", { peForward: null }) as never;
+    expect(valueReason(missing, peerGroupFor("NVDA", groups))).toContain("n/a");
+    expect(valueReason(snap("QQQ") as never, null)).toContain("ETF");
   });
 });

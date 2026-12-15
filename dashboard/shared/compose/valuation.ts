@@ -30,6 +30,7 @@ export type ValuationData = {
   priceSales: number | null;
   evSales: number | null;
   evEbitda: number | null;
+  priceBook: number | null;
   profitMargin: number | null;
   revenueGrowth: number | null;
   // Fundamentals captured alongside the multiples (see the snapshot
@@ -1191,6 +1192,7 @@ export async function fetchYahooValuations(tickers: string[], quarantines?: stri
       priceSales: r2(q?.marketCap != null && totalRevenue != null ? q.marketCap / totalRevenue : null),
       evSales,
       evEbitda,
+      priceBook: r2(pos(raw(ks.priceToBook))),
       profitMargin: pm != null ? Math.round(pm * 1000) / 10 : null,
       revenueGrowth: rg != null ? Math.round(rg * 1000) / 10 : null,
       valuationBasePrice: basePrice,
@@ -1315,6 +1317,7 @@ export function applyLiveValuation(rawSnap: Snapshot): Snapshot {
       evLive != null && snap.ebitda != null && snap.ebitda > 0
         ? r2v(evLive / snap.ebitda)
         : r2v(snap.evEbitda != null ? snap.evEbitda * ratio : null),
+    priceBook: r2v(snap.priceBook != null ? snap.priceBook * ratio : null),
     valuationLiveAt: snap.asOf,
   };
 }
@@ -1373,5 +1376,6 @@ export function liveValuationPatch(payload: Record<string, unknown>, newPrice: n
     mcapLive != null && revenueForward != null && revenueForward > 0 ? r2v(mcapLive / revenueForward) : r2v(clean.priceSalesForward != null ? clean.priceSalesForward * ratio : null);
   patch.evSales = evLive != null && totalRevenue != null && totalRevenue > 0 ? r2v(evLive / totalRevenue) : r2v(clean.evSales != null ? clean.evSales * ratio : null);
   patch.evEbitda = evLive != null && ebitda != null && ebitda > 0 ? r2v(evLive / ebitda) : r2v(clean.evEbitda != null ? clean.evEbitda * ratio : null);
+  patch.priceBook = r2v(numF("priceBook") != null ? numF("priceBook")! * ratio : null);
   return patch;
 }

@@ -99,6 +99,10 @@ export const snapshotSchema = z.object({
   priceSales: z.number().nullable().default(null),
   evSales: z.number().nullable().default(null),
   evEbitda: z.number().nullable().default(null),
+  // Price / book (2026-12-15 audit): the bank metric beside forward
+  // P/E for JPM. Yahoo defaultKeyStatistics priceToBook, live-scaled
+  // with price like the P/E family; null when absent, never invented.
+  priceBook: z.number().nullable().default(null),
   profitMargin: z.number().nullable().default(null),
   revenueGrowth: z.number().nullable().default(null),
   valuationAsOf: z.string().nullable().default(null),

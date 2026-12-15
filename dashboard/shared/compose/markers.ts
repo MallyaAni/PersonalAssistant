@@ -1,11 +1,23 @@
 // Grade markers — one composition path for artifact + desk.
 //
-// Two sources merge: the daily sleeve's actual trades
+// Three sources merge: the daily sleeve's actual trades
 // (grade_markers_daily.json — Buy/Hold/Sell, READ ONLY, never computed
 // here) enriched with session grades from grade_actions_daily.json,
-// plus Desk grade-transition markers derived from the tracker snapshot
+// Desk grade-transition markers derived from the tracker snapshot
 // history (one neutral GradeChange chip per recorded change, never a
-// trade action, never backfilled from local grades).
+// trade action), and historical grade-change chips derived from the
+// completed-grades history file itself (grade_actions_daily.json —
+// one chip per session where the recorded grade letter changed).
+// The tracker only ever carried 32 names from its 2026-11-11
+// baseline, so without the history chips 38 of 56 graded names
+// showed no grade history at all (2026-12-15 fix, Ani: "historical
+// grades dont show"). History chips fill exactly the span the
+// tracker cannot speak for: before the baseline for tracked names,
+// every date for merged names the tracker never carried. On/after
+// the baseline a tracked name's chips are the Desk transitions
+// alone — the history file's frozen basis (5 analysts, hard veto)
+// disagrees with the live grade there (IREN B in history while the
+// Desk held C, 2026-11-24 → 12-09) and must not contradict it.
 //
 // Placement is BY DATE on every timeframe: daily = the session's own
 // bar, weekly = the week containing the session, monthly = the
@@ -140,8 +152,11 @@ export function parseGradeActionsHistoryFile(content: string): GradeActionsHisto
 }
 
 export type ChartMarker = GradeMarker & {
-  origin: "sleeve" | "desk";
+  origin: "sleeve" | "desk" | "history";
   grade: string | null;
+  // The grade before a GradeChange (null for sleeve trades, whose
+  // letter is the session grade itself).
+  fromGrade: string | null;
   conviction: number | null;
   gradeLabel: string | null;
 };
@@ -174,10 +189,11 @@ export function deriveDeskTransitions(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Desk grade changed to ${c.to} — Desk snapshot ${c.date}`,
+      reason: `Desk grade changed ${c.from} → ${c.to} — Desk snapshot ${c.date}`,
       source: "Desk tracker snapshots",
       origin: "desk",
       grade: c.to,
+      fromGrade: c.from,
       conviction: null,
       gradeLabel: c.to,
     });
@@ -185,17 +201,80 @@ export function deriveDeskTransitions(
   return out;
 }
 
+// Historical grade-change chips from the completed-grades history
+// file: one GradeChange marker per session whose recorded grade
+// differs from the prior session's, carrying the new letter.
+// `before` bounds the span (tracked names: strictly before the Desk
+// baseline, where tracker transitions take over; merged names: no
+// bound — the tracker never carried them, so this file is their
+// whole grade history). Priced at the session's Adj Close from the
+// history row itself (reference only, like sleeve markers; placement
+// is by date). A name whose grade never changed in the record
+// (COST / HD / JPM / QQQ … C at every session) honestly gets no
+// chips — its header grade is the whole story.
+export function deriveHistoryGradeChanges(
+  entries: HistoryEntry[],
+  before?: string,
+): ChartMarker[] {
+  const out: ChartMarker[] = [];
+  for (let i = 1; i < entries.length; i++) {
+    const prev = entries[i - 1]!;
+    const cur = entries[i]!;
+    if (cur.grade === prev.grade) continue;
+    if (before != null && cur.resetDate >= before) continue;
+    out.push({
+      date: cur.resetDate,
+      type: "GradeChange",
+      price: cur.resetCloseAdj ?? 0,
+      sharesBefore: null,
+      sharesAfter: null,
+      pctBefore: 0,
+      pctAfter: 0,
+      reason: `Grade changed ${prev.grade} → ${cur.grade} — completed-grades history ${cur.resetDate}`,
+      source: "grade_actions_daily.json (completed-grades history)",
+      origin: "history",
+      grade: cur.grade,
+      fromGrade: prev.grade,
+      conviction: cur.conviction,
+      gradeLabel: cur.grade,
+    });
+  }
+  return out;
+}
+
+// The one marker merge both surfaces run: sleeve trades + Desk
+// transitions + history chips, sorted by date. A GradeChange chip
+// recorded by both the Desk doc and the history file (same date,
+// same new grade — a merged name's accumulated transition) draws
+// once, as the Desk chip.
+export function mergeGradeMarkers(
+  sleeve: ChartMarker[],
+  desk: ChartMarker[],
+  history: ChartMarker[],
+): ChartMarker[] {
+  const deskKeys = new Set(
+    desk.filter((m) => m.type === "GradeChange").map((m) => `${m.date}|${m.gradeLabel ?? m.grade ?? ""}`),
+  );
+  return [
+    ...sleeve,
+    ...desk,
+    ...history.filter((m) => !deskKeys.has(`${m.date}|${m.gradeLabel ?? m.grade ?? ""}`)),
+  ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
 export function enrichSleeveMarkers(sleeve: GradeMarker[], entries: HistoryEntry[]): ChartMarker[] {
   const idxByDate = new Map(entries.map((e, k) => [e.resetDate, k]));
   return sleeve.map((m) => {
     const k = idxByDate.get(m.date);
-    if (k == null) return { ...m, origin: "sleeve" as const, grade: null, conviction: null, gradeLabel: null };
+    if (k == null)
+      return { ...m, origin: "sleeve" as const, grade: null, fromGrade: null, conviction: null, gradeLabel: null };
     const cur = entries[k]!;
     const prev = k > 0 ? entries[k - 1]! : null;
     return {
       ...m,
       origin: "sleeve" as const,
       grade: cur.grade,
+      fromGrade: null,
       conviction: cur.conviction,
       gradeLabel: prev == null || prev.grade !== cur.grade ? cur.grade : null,
     };

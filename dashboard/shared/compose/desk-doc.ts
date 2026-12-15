@@ -1,5 +1,6 @@
 // Desk grade tracker assembly, shared verbatim.
 import { z } from "zod";
+import { etParts } from "./time";
 
 export const deskChangeSchema = z.object({ from: z.string(), to: z.string(), date: z.string() });
 export const deskDocSchema = z.object({
@@ -22,6 +23,13 @@ export const deskDocSchema = z.object({
   // with the 2026-11-11 baseline). Optional for the same stored-doc
   // reason as transitions; buildDeskDoc always writes it.
   gradeSince: z.record(z.string(), z.string()).optional(),
+  // The tracker snapshot's own universe (32 names). Names graded by
+  // the daily run but absent here are "merged" names: their current
+  // grade is completed from grades.json, and their grade history
+  // comes from the completed-grades history file instead of tracker
+  // snapshots (which never carried them). Optional for stored docs
+  // written before this field; read paths re-sync once when absent.
+  tracked: z.array(z.string()).optional(),
 });
 export type DeskDoc = z.infer<typeof deskDocSchema>;
 
@@ -67,7 +75,50 @@ export const dailyGradesFileSchema = z.object({
     )
     .optional(),
 });
-export type DailyGrades = { asOf: string; generatedAt: string | null; rows: { ticker: string; grade: string; prior: string | null }[] };
+export type DailyGrades = {
+  asOf: string;
+  generatedAt: string | null;
+  // True only when the run grades a COMPLETED close (see
+  // isCompletedGradeRun). A provisional intraday run must never set
+  // a current grade or record a transition.
+  completed: boolean;
+  rows: { ticker: string; grade: string; prior: string | null }[];
+};
+
+// ET wall-clock date + minutes for an ISO timestamp. Naive stamps
+// (no offset) are already ET wall time in these files; offset/Z
+// stamps convert through the ET formatter.
+export function etDateMinutes(iso: string): { date: string; minutes: number } | null {
+  const naive = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(iso);
+  if (naive && !/(Z|[+-]\d{2}:?\d{2})$/.test(iso.trim())) {
+    return { date: naive[1]!, minutes: Number(naive[2]) * 60 + Number(naive[3]) };
+  }
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const p = etParts(d);
+  return { date: p.key, minutes: p.minutes };
+}
+
+// Completed-close test for a grades run (2026-12-15 META fix). The
+// grading job can regenerate grades.json intraday off a partial bar
+// (latest_close = today, generated before the 16:00 ET close): that
+// grade is provisional — META printed B intraday, the completed
+// 16:11 run restored A+, and the recorded A+ → B transition kept
+// showing B. A run is completed when it was generated after the
+// close it grades: generated on a later ET date than latest_close
+// (the morning run grading yesterday), or on the same ET date at or
+// after the 16:00 close (the 16:11 EOD run). A missing generated_at
+// cannot prove provisional, so it stands as completed (legacy files
+// and fixtures); a generated date BEFORE latest_close is impossible
+// for a completed close and is provisional.
+export function isCompletedGradeRun(generatedAt: string | null | undefined, asOf: string | null | undefined): boolean {
+  if (!generatedAt || !asOf) return true;
+  const gen = etDateMinutes(generatedAt);
+  if (!gen) return true;
+  if (gen.date > asOf) return true;
+  if (gen.date < asOf) return false;
+  return gen.minutes >= 960; // 16:00 ET close
+}
 
 export function parseDailyGrades(content: string): DailyGrades | null {
   try {
@@ -76,6 +127,7 @@ export function parseDailyGrades(content: string): DailyGrades | null {
     return {
       asOf: raw.latest_close,
       generatedAt: raw.generated_at ?? null,
+      completed: isCompletedGradeRun(raw.generated_at, raw.latest_close),
       rows: raw.daily_grades.map((r) => ({ ticker: r.ticker.toUpperCase(), grade: r.grade, prior: r.prior_grade ?? null })),
     };
   } catch {
@@ -91,8 +143,12 @@ export function buildDeskDoc(
   latestContent: string,
   historyContent: string | null,
   baselineContent: string | null,
-  daily: DailyGrades | null = null,
+  dailyInput: DailyGrades | null = null,
 ): DeskDoc | null {
+  // Provisional intraday grades are ignored wholesale: they set no
+  // current grade and record no transition (2026-12-15 META fix).
+  // Only a completed grades.json snapshot is a grade source.
+  const daily = dailyInput?.completed ? dailyInput : null;
   const latest = parseDeskFileSnapshot(latestContent);
   if (!latest) return null;
   const byCaptured = new Map<string, DeskFileSnapshot>();
@@ -107,7 +163,20 @@ export function buildDeskDoc(
     }
   }
   put(latest);
-  const snaps = [...byCaptured.values()].sort((a, b) => a.captured_at.localeCompare(b.captured_at));
+  const allSnaps = [...byCaptured.values()].sort((a, b) => a.captured_at.localeCompare(b.captured_at));
+  // A tracker snapshot captured before the close of the very date it
+  // grades (desk_as_of == capture ET date, captured before 16:00 ET)
+  // is a provisional intraday capture — it must not set the current
+  // grade or record a transition either. Snapshots grading an
+  // earlier close (the evening capture, a midday re-capture of
+  // yesterday) are completed. If every snapshot is provisional there
+  // is no completed record to prefer, so the history stands.
+  const completedSnaps = allSnaps.filter((s) => {
+    const cap = etDateMinutes(s.captured_at);
+    const asOf = s.desk_as_of ?? cap?.date ?? s.captured_at.slice(0, 10);
+    return !(cap && cap.date === asOf && cap.minutes < 960);
+  });
+  const snaps = completedSnaps.length > 0 ? completedSnaps : allSnaps;
   // Current grades / plan date come from the NEWEST snapshot in the
   // assembled history — in practice latest.json itself, since the
   // tracker rewrites it every run.
@@ -122,7 +191,7 @@ export function buildDeskDoc(
   for (let i = 1; i < snaps.length; i++) {
     const prev = norm(snaps[i - 1]!.grades);
     const cur = norm(snaps[i]!.grades);
-    const date = snaps[i]!.captured_at.slice(0, 10);
+    const date = etDateMinutes(snaps[i]!.captured_at)?.date ?? snaps[i]!.captured_at.slice(0, 10);
     for (const ticker of Object.keys(cur)) {
       const from = prev[ticker];
       const to = cur[ticker];
@@ -156,52 +225,73 @@ export function buildDeskDoc(
     const g = currentGrades[ticker];
     let start = normSnaps.length - 1;
     while (start > 0 && normSnaps[start - 1]![ticker] === g) start--;
-    gradeSince[ticker] = snaps[start]!.captured_at.slice(0, 10);
+    gradeSince[ticker] = etDateMinutes(snaps[start]!.captured_at)?.date ?? snaps[start]!.captured_at.slice(0, 10);
   }
-  // Fresher daily run wins (2026-12-08 audit fix): the tracker files
-  // are written FROM this same daily computation, but on their own
-  // evening cadence — when the 16:10 close run has landed and the
-  // tracker has not yet re-captured it, the doc must not keep
-  // serving the older snapshot's grades under the older date (Dec 8:
-  // the run downgraded SNDK A+ → B at the close while the board
-  // still showed A+ under "Desk grades · Dec 7"). When the daily
-  // run's close date is strictly newer than the tracker's, the run
-  // IS the current snapshot: its grades become current for every
-  // name it carries; a name whose run grade differs from the shown
-  // grade — with the run's own prior_grade matching the shown grade
-  // (or the name new to the doc) — records its transition on the
-  // run's date and starts its tenure there; and the run's changes
-  // become the latest change set. The tracker history still supplies
-  // every earlier transition and the tenure of unchanged names. When
-  // the dates tie or the tracker is newer, the tracker stands
-  // exactly as before.
+  // Completed grades.json is the sole source of truth for the
+  // current grade (2026-12-08 fresher-run fix, strengthened
+  // 2026-12-15): the tracker files are written FROM this same daily
+  // computation, but on their own evening cadence — when the 16:11
+  // close run has landed and the tracker has not yet re-captured it,
+  // the doc must not keep serving the older snapshot's grades under
+  // the older date (Dec 8: the run downgraded SNDK A+ → B at the
+  // close while the board still showed A+ under "Desk grades ·
+  // Dec 7"). So whenever the completed run's close date is at least
+  // the tracker's, the run IS the current snapshot: its grades
+  // become current for every name it carries, even on a tie (a
+  // same-date tracker capture that disagrees with the completed run
+  // is the stale copy, never the other way round). A name whose
+  // prior_grade differs changed on the run's close date: that
+  // transition is recorded once (the tracker history may already
+  // carry it) and joins the latest change set. A grade that moved
+  // with no anchoring prior takes the run's grade with no tenure
+  // claim rather than an invented start date. The tracker history
+  // still supplies every earlier transition and the tenure of
+  // unchanged names; a tracker newer than the run stands as before.
   let effectiveAsOf = current.desk_as_of ?? null;
   let effectiveCapturedAt = current.captured_at;
   let latestChangesFinal = latestChanges;
-  if (daily && daily.asOf > (current.desk_as_of ?? current.captured_at.slice(0, 10))) {
+  const trackerAsOf = current.desk_as_of ?? etDateMinutes(current.captured_at)?.date ?? current.captured_at.slice(0, 10);
+  if (daily && daily.asOf >= trackerAsOf) {
     const dailyChanges: DeskDoc["latestChanges"] = [];
     for (const row of daily.rows) {
       const shown = currentGrades[row.ticker];
-      if (shown === row.grade) continue;
-      if (row.prior != null && row.prior !== row.grade && (shown == null || row.prior === shown)) {
-        const change = { from: row.prior, to: row.grade, date: daily.asOf };
-        lastChanges[row.ticker] = change;
-        (transitions[row.ticker] ??= []).push(change);
-        gradeSince[row.ticker] = daily.asOf;
-        dailyChanges.push({ ticker: row.ticker, from: row.prior, to: row.grade });
-      } else {
-        // The grade moved (or is new) but the run's stated prior
-        // cannot anchor a transition against what the board showed —
-        // take the run's grade, and claim no tenure for it rather
-        // than invent a start date.
-        delete gradeSince[row.ticker];
+      const changed = row.prior != null && row.prior !== row.grade;
+      if (changed) {
+        dailyChanges.push({ ticker: row.ticker, from: row.prior!, to: row.grade });
+        const already = (transitions[row.ticker] ?? []).some(
+          (c) => c.date === daily.asOf && c.from === row.prior && c.to === row.grade,
+        );
+        if (!already && (shown == null || shown === row.prior || shown === row.grade)) {
+          const change = { from: row.prior!, to: row.grade, date: daily.asOf };
+          lastChanges[row.ticker] = change;
+          (transitions[row.ticker] ??= []).push(change);
+          gradeSince[row.ticker] = daily.asOf;
+        }
       }
-      currentGrades[row.ticker] = row.grade;
+      if (shown !== row.grade) {
+        if (!changed || (shown != null && shown !== row.prior)) delete gradeSince[row.ticker];
+        currentGrades[row.ticker] = row.grade;
+      }
     }
     dailyChanges.sort((a, b) => a.ticker.localeCompare(b.ticker));
-    latestChangesFinal = dailyChanges;
+    if (daily.asOf > trackerAsOf) {
+      latestChangesFinal = dailyChanges;
+    } else {
+      // Same-date tie: keep tracker changes the run does not name
+      // (names outside the daily universe), daily rows win per name.
+      const named = new Set(dailyChanges.map((c) => c.ticker));
+      latestChangesFinal = [...dailyChanges, ...latestChanges.filter((c) => !named.has(c.ticker))].sort((a, b) =>
+        a.ticker.localeCompare(b.ticker),
+      );
+    }
     effectiveAsOf = daily.asOf;
-    if (daily.generatedAt) effectiveCapturedAt = daily.generatedAt;
+    if (daily.generatedAt) {
+      const gen = etDateMinutes(daily.generatedAt);
+      const cap = etDateMinutes(current.captured_at);
+      if (!gen || !cap || gen.date > cap.date || (gen.date === cap.date && gen.minutes >= cap.minutes)) {
+        effectiveCapturedAt = daily.generatedAt;
+      }
+    }
   }
   // Complete the doc from the daily computation for names the
   // tracker's 32-name universe does not carry (see parseDailyGrades):
@@ -214,7 +304,7 @@ export function buildDeskDoc(
   // grade did not change gets NO gradeSince — when its grade began is
   // not in either file, and tenure is never invented.
   if (daily) {
-    const captureDate = current.captured_at.slice(0, 10);
+    const captureDate = etDateMinutes(current.captured_at)?.date ?? current.captured_at.slice(0, 10);
     for (const row of daily.rows) {
       if (row.ticker in currentGrades) continue;
       currentGrades[row.ticker] = row.grade;
@@ -230,7 +320,7 @@ export function buildDeskDoc(
     }
     latestChanges.sort((a, b) => a.ticker.localeCompare(b.ticker));
   }
-  return {
+  return reconcileDeskDoc({
     capturedAt: effectiveCapturedAt,
     deskAsOf: effectiveAsOf,
     deskDisplay: current.desk_display ?? null,
@@ -239,6 +329,175 @@ export function buildDeskDoc(
     latestChanges: latestChangesFinal,
     transitions,
     gradeSince,
-  };
+    tracked: Object.keys(norm(current.grades)).sort(),
+  });
+}
+
+// The Desk tracker baseline capture date. Tracker transitions are
+// the grade history from this date on for tracked names; before it
+// (and for merged names at any date) the completed-grades history
+// file is the record — see deriveHistoryGradeChanges in markers.ts.
+export const DESK_BASELINE_DATE = "2026-11-11";
+
+
+// Reconcile a Desk doc against its own current (completed) grades
+// (2026-12-15 META fix). The failure: an intraday provisional run
+// recorded META A+ → B on Dec 15; the completed 16:11 run restored
+// A+ with prior A+, so no return transition was ever recorded, and
+// history accumulation kept serving the B as the last change and a
+// chart marker while every current-grade surface said A+. Rules:
+//  - A tail transition dated on/after the doc's as-of date whose
+//    `to` is not the current grade is a same-day provisional
+//    excursion the completed grade superseded — remove it (looping,
+//    so A+ → B → C same-day flips unwind fully).
+//  - A tail transition FROM the current grade to another grade,
+//    dated after the current grade's tenure start, with no later
+//    transition back, is the same excursion discovered a day late
+//    — remove it. A genuine change away followed by a recorded
+//    change back ends at the current grade and is untouched; a
+//    genuine change away whose return started a new tenure
+//    (gradeSince after it) is untouched too.
+//  - lastChanges / latestChanges only ever name a change INTO the
+//    current grade: lastChanges[t].to === grades[t] for every
+//    ticker, always. A last change that fails that is dropped, and
+//    the last surviving transition into the current grade takes
+//    its place when there is one.
+// Older genuine transitions stay in the chart history even when the
+// grade has since moved on — only the contradictory tail goes.
+// Undefined transitions/gradeSince (docs stored before those
+// fields) stay undefined so the read paths still re-sync once.
+export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
+  const grades = doc.grades;
+  const popped = new Set<string>();
+  let transitions: DeskDoc["transitions"];
+  if (doc.transitions !== undefined) {
+    transitions = {};
+    for (const [ticker, list] of Object.entries(doc.transitions)) {
+      const current = grades[ticker];
+      const kept = [...list].sort((a, b) => a.date.localeCompare(b.date));
+      while (kept.length > 0 && current != null) {
+        const last = kept[kept.length - 1]!;
+        if (last.to === current) break;
+        const sameDay = doc.deskAsOf != null && last.date >= doc.deskAsOf;
+        const since = doc.gradeSince?.[ticker];
+        const excursion = last.from === current && since != null && last.date > since;
+        if (!sameDay && !excursion) break;
+        kept.pop();
+        popped.add(ticker);
+      }
+      if (kept.length > 0) transitions[ticker] = kept;
+    }
+  }
+  const lastChanges: DeskDoc["lastChanges"] = {};
+  for (const [ticker, change] of Object.entries(doc.lastChanges)) {
+    if (grades[ticker] != null && change.to === grades[ticker]) lastChanges[ticker] = change;
+  }
+  if (transitions) {
+    for (const [ticker, list] of Object.entries(transitions)) {
+      const last = list[list.length - 1];
+      if (last && last.to === grades[ticker] && (!lastChanges[ticker] || last.date >= lastChanges[ticker]!.date)) {
+        lastChanges[ticker] = last;
+      }
+    }
+  }
+  const latestChanges = doc.latestChanges.filter(
+    (c) => grades[c.ticker] == null || c.to === grades[c.ticker],
+  );
+  let gradeSince: DeskDoc["gradeSince"];
+  if (doc.gradeSince !== undefined) {
+    gradeSince = { ...doc.gradeSince };
+    for (const ticker of popped) {
+      // Tenure that predates the excursion stands (META's A+ tenure
+      // never actually broke). Tenure claimed from the excursion
+      // date itself resets to the last surviving transition into
+      // the current grade, or is dropped rather than invented.
+      if (doc.deskAsOf != null && gradeSince[ticker] != null && gradeSince[ticker]! >= doc.deskAsOf) {
+        const list = transitions?.[ticker] ?? [];
+        const last = list[list.length - 1];
+        if (last && last.to === grades[ticker]) gradeSince[ticker] = last.date;
+        else delete gradeSince[ticker];
+      }
+    }
+  }
+  return { ...doc, transitions, lastChanges, latestChanges, gradeSince };
+}
+
+// Accumulate grade history across syncs (2026-12-15 fix). A merged
+// name's transition is visible to buildDeskDoc only on the one run
+// whose prior_grade differs — the next day's rebuild, from tracker
+// snapshots that never carried the name plus a daily run whose
+// prior now equals its grade, silently dropped the transition and
+// its tenure start, so 24 graded names could never show a grade
+// history (CLS A+ showed no change, no tenure, no chart chip).
+// Merging the previously stored doc's transitions / gradeSince into
+// each fresh doc makes recorded history persist; current grades,
+// dates and the latest change set always come from the fresh doc,
+// so accumulation can never resurrect a stale grade. Both surfaces
+// apply this same merge (artifact: its stored doc; desk builder:
+// the previous published snapshot's doc).
+export function mergeDeskHistory(prev: DeskDoc | null, next: DeskDoc): DeskDoc {
+  if (!prev) return reconcileDeskDoc(next);
+  const transitions: NonNullable<DeskDoc["transitions"]> = {};
+  const tickers = new Set([
+    ...Object.keys(prev.transitions ?? {}),
+    ...Object.keys(next.transitions ?? {}),
+  ]);
+  for (const ticker of tickers) {
+    const seen = new Set<string>();
+    const merged: { from: string; to: string; date: string }[] = [];
+    // A transition recorded on the previous doc's own as-of date
+    // whose `to` the fresh completed grade contradicts, with no
+    // later fresh transition explaining a move back, was a
+    // provisional excursion the completed run superseded (META
+    // A+ → B intraday Dec 15, completed A+ that evening) — it is
+    // not accumulated. A genuine move away followed by a recorded
+    // move back has that later transition and survives.
+    const nextList = next.transitions?.[ticker] ?? [];
+    const prevList = (prev.transitions?.[ticker] ?? []).filter((c) => {
+      const suspect =
+        prev.deskAsOf != null &&
+        c.date >= prev.deskAsOf &&
+        next.grades[ticker] != null &&
+        c.to !== next.grades[ticker] &&
+        (next.deskAsOf == null || next.deskAsOf >= c.date) &&
+        !nextList.some((n) => n.date > c.date);
+      return !suspect;
+    });
+    for (const c of [...prevList, ...nextList]) {
+      const key = `${c.date}|${c.from}|${c.to}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(c);
+    }
+    merged.sort((a, b) => a.date.localeCompare(b.date));
+    if (merged.length > 0) transitions[ticker] = merged;
+  }
+  const lastChanges: DeskDoc["lastChanges"] = { ...next.lastChanges };
+  for (const [ticker, list] of Object.entries(transitions)) {
+    const last = list[list.length - 1];
+    if (last && last.to === next.grades[ticker] && (!lastChanges[ticker] || last.date >= lastChanges[ticker]!.date)) {
+      lastChanges[ticker] = last;
+    }
+  }
+  const gradeSince: NonNullable<DeskDoc["gradeSince"]> = { ...(next.gradeSince ?? {}) };
+  for (const [ticker, grade] of Object.entries(next.grades)) {
+    if (gradeSince[ticker]) continue;
+    // Carry the tenure start while the grade it belongs to still
+    // holds; a changed grade starts at its recorded transition.
+    if (prev.grades[ticker] === grade && prev.gradeSince?.[ticker]) {
+      gradeSince[ticker] = prev.gradeSince[ticker]!;
+    } else {
+      const list = transitions[ticker] ?? [];
+      const last = list[list.length - 1];
+      if (last && last.to === grade) gradeSince[ticker] = last.date;
+    }
+  }
+  return reconcileDeskDoc({
+    ...next,
+    transitions,
+    lastChanges,
+    gradeSince,
+    tracked: next.tracked ?? prev.tracked,
+  });
 }
 
