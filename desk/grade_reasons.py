@@ -120,15 +120,81 @@ def _fund_reason(ticker, recs, fundamentals):
     return "Last reported quarter: " + ", ".join(bits) + "."
 
 
-def _value_reason(ticker, log_row, group_mean):
-    if log_row is None:
-        if ticker in ETF_NO_DATA:
-            return ("An index fund, not a company — no EV to forward "
-                    "sales applies.")
-        return ("No forward-sales multiple on file — the value read "
-                "comes from its rank among peers.")
-    ev = float(log_row["ev_fwd_sales"])
-    ratio = ev / group_mean if group_mean else float("nan")
+METRIC_LABEL = {"ev_sales": "EV/TTM sales", "ev_ebitda": "EV/TTM EBITDA", "pe": "trailing P/E"}
+
+
+def _value_multiples(universe, latest, load_history):
+    """Current per-ticker multiple + peer median, same basis as grade
+    value analyst (Ani adopted 2026-12-15). Missing -> (None, None)."""
+    import sys
+    sys.path.insert(0, os.path.join(FILES, "h3-paper-trading"))
+    import h3_paper_update as h
+    mult = {}
+    for t in universe:
+        metric = h.VALUE_METRIC.get(t)
+        if not metric:
+            continue
+        df = load_history(t)
+        sh = h.build_shares(t)
+        if df is None or not sh:
+            continue
+        df = df[df.index <= latest]
+        if df.empty:
+            continue
+        close = float(df["Close"].iloc[-1])
+        shares = [v for d, v in sh if d <= latest]
+        if not shares:
+            continue
+        cap = shares[-1] * close
+        qs, _ = h.build_quarters(t)
+        ttm_rev = ttm_ni = None
+        if len(qs) >= 4:
+            filed = [q["filed"] for q in qs]
+            k = max([i for i, d in enumerate(filed) if d <= latest], default=-1)
+            if k >= 3:
+                ttm_rev = sum(q["rev"] for q in qs[k-3:k+1])
+                nis = [q["ni"] for q in qs[k-3:k+1]]
+                ttm_ni = sum(nis) if all(v is not None for v in nis) else None
+        nd_series = h.build_net_debt(t)
+        nd = [v for d, v in nd_series if d <= latest]
+        ev = cap + nd[-1] if nd else None
+        val = None
+        if metric == "ev_sales" and ev and ttm_rev and ttm_rev > 0 and ev > 0:
+            val = ev / ttm_rev
+        elif metric == "ev_ebitda" and ev and ev > 0:
+            eb = [v for d, v in h.build_ttm_ebitda(t) if d <= latest]
+            if eb and eb[-1] > 0:
+                val = ev / eb[-1]
+        elif metric == "pe" and ttm_ni and ttm_ni > 0:
+            val = cap / ttm_ni
+        if val and val > 0:
+            mult[t] = val
+    out = {}
+    for t in universe:
+        g = h.VALUE_GROUP_OF.get(t)
+        if t not in mult or not g:
+            out[t] = (mult.get(t), None)
+            continue
+        anchor = h.VALUE_ANCHOR.get(g, h.VALUE_GROUPS[g])
+        peers = [mult[m] for m in anchor if m != t and m in mult]
+        out[t] = (mult[t], float(np.median(peers)) if peers else None)
+    return out
+
+
+def _value_reason(ticker, multiple, peer_median):
+    if ticker in ETF_NO_DATA:
+        return "An index fund, not a company — no valuation multiple applies."
+    if ticker in ("JPM", "NEE"):
+        return ("No in-universe peers for its sector — value analyst "
+                "stays neutral rather than inventing a comparison.")
+    import sys
+    sys.path.insert(0, os.path.join(FILES, "h3-paper-trading"))
+    import h3_paper_update as h
+    label = METRIC_LABEL.get(h.VALUE_METRIC.get(ticker, ""), "valuation multiple")
+    if multiple is None or peer_median is None:
+        return (f"No honest {label} on file (missing or non-USD "
+                f"fundamentals) — value analyst stays neutral.")
+    ratio = multiple / peer_median
     if ratio < 0.7:
         word = "far cheaper than its peers"
     elif ratio < 0.9:
@@ -139,8 +205,8 @@ def _value_reason(ticker, log_row, group_mean):
         word = "pricier than its peers"
     else:
         word = "far pricier than its peers"
-    return (f"{_x1(ev)}× forward sales vs a {_x1(group_mean)}× peer "
-            f"average — {word}.")
+    return (f"{_x1(multiple)}× {label} vs a {_x1(peer_median)}× peer "
+            f"median — {word}.")
 
 
 def _ret_30d(series):
@@ -256,6 +322,7 @@ def build_reasons(cal, universe, records, load_history, grade_conv=None):
         return histories[t]
 
     spy_adj = _adj("SPY")
+    value_mult = _value_multiples(universe, latest, load_history)
     out = {}
     for t in universe:
         recs = records.get(t) or ()
@@ -271,7 +338,7 @@ def build_reasons(cal, universe, records, load_history, grade_conv=None):
         label = f"{grp.title()} basket" if grp else None
         reasons = {
             "fund": _fund_reason(t, recs, fundamentals),
-            "value": _value_reason(t, log_row, gm),
+            "value": _value_reason(t, *value_mult.get(t, (None, None))),
             "rot": _rot_reason(t, adj, label, g_adj, spy_adj),
             "sent": _sent_reason(t, recs),
         }
