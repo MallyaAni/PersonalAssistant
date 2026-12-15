@@ -59,14 +59,25 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.65 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-header .brand{font-weight:700;font-size:20px;color:var(--ink)}
+header{border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header .brand{font-weight:700;font-size:20px;color:var(--ink);padding:6px 0}
 header .tag{color:var(--muted);font-size:14px}
+.mobile-nav{display:none;margin-left:auto}
+.mobile-nav summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;
+padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+color:var(--ink);font-weight:600}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary:focus-visible,nav a:focus-visible,header .brand:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mobile-nav .menu{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--bg);
+border-bottom:1px solid var(--line);padding:8px 24px 20px;max-height:75vh;overflow:auto;
+box-shadow:0 18px 32px rgba(0,0,0,.45)}
+header{position:relative}
+.mobile-nav nav{width:auto;padding:0;border-right:none;position:static;height:auto;overflow:visible}
 .layout{display:flex;max-width:1280px;margin:0 auto}
 nav{width:260px;flex:none;padding:24px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}
-nav h3{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 6px}
-nav a{display:block;padding:3px 0;color:var(--ink);font-size:14px}
-nav a.active{color:var(--accent);font-weight:600}
+nav h3,.mobile-nav h3{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 6px}
+nav a,.mobile-nav .menu a{display:block;padding:6px 0;color:var(--ink);font-size:14px}
+nav a.active,.mobile-nav .menu a.active{color:var(--accent);font-weight:600}
 main{flex:1;min-width:0;padding:32px 40px 80px}
 main h1{font-size:32px;line-height:1.2}main h2{margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:6px}
 code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:.9em}
@@ -77,7 +88,12 @@ img{max-width:100%;background:#fff;border-radius:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0;font-size:14px}
-@media(max-width:820px){nav{display:none}main{padding:24px 18px}}
+@media(max-width:820px){
+header{padding:10px 16px;gap:10px}header .tag{display:none}
+.mobile-nav{display:block}.layout>nav{display:none}main{padding:24px 18px}
+.mobile-nav .menu a{padding:11px 4px;font-size:16px;border-bottom:1px solid var(--line)}
+.mobile-nav h3{margin:18px 0 4px}main h1{font-size:28px}
+}
 """
 
 LANDING = """
@@ -162,23 +178,28 @@ def nav_html(active: str, prefix: str = "") -> str:
         if sec != section:
             parts.append(f"<h3>{html.escape(sec)}</h3>")
             section = sec
-        cls = ' class="active"' if slug(src) == active else ""
+        cls = ' class="active" aria-current="page"' if slug(src) == active else ""
         parts.append(f'<a{cls} href="{prefix}{slug(src)}">{html.escape(label)}</a>')
     parts.append("<h3>Decisions</h3>")
-    cls = ' class="active"' if active == "adr/index.html" else ""
+    cls = ' class="active" aria-current="page"' if active == "adr/index.html" else ""
     parts.append(f'<a{cls} href="{prefix}adr/index.html">ADR index</a>')
     return "\n".join(parts)
 
 
 def page(title: str, body: str, active: str, prefix: str = "") -> str:
+    # Landing title is already "AniOS"; avoid "AniOS · AniOS".
+    full_title = title if title == "AniOS" or title.endswith("· AniOS") else f"{title} · AniOS"
+    nav = nav_html(active, prefix)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} · AniOS</title><style>{CSS}</style></head>
+<title>{html.escape(full_title)}</title><style>{CSS}</style></head>
 <body>
 <header><a class="brand" href="{prefix}index.html">AniOS</a>
-<span class="tag">A personal agentic assistant on two DGX Sparks · frozen November 2026</span></header>
-<div class="layout"><nav>{nav_html(active, prefix)}</nav><main>{body}</main></div>
+<span class="tag">A personal agentic assistant on two DGX Sparks · frozen November 2026</span>
+<details class="mobile-nav"><summary aria-label="Open navigation menu">☰ Menu</summary>
+<div class="menu"><nav aria-label="Documentation">{nav}</nav></div></details></header>
+<div class="layout"><nav aria-label="Documentation">{nav}</nav><main>{body}</main></div>
 </body></html>
 """
 
