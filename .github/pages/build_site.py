@@ -107,7 +107,15 @@ main{flex:1;min-width:0;padding:32px 40px 80px}
 main h1{font-size:32px;line-height:1.2}main h2{margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:6px}
 code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:.9em;word-break:break-word}
 pre{background:var(--panel);padding:14px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}
-.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:max-content;min-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;
+background:linear-gradient(to right,var(--bg) 30%,transparent),linear-gradient(to left,var(--bg) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(88,166,255,.35),transparent),radial-gradient(farthest-side at 100% 50%,rgba(88,166,255,.35),transparent) 100% 0;
+background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll;
+scrollbar-width:thin;scrollbar-color:var(--accent) var(--panel)}
+.table-wrap::-webkit-scrollbar{height:10px}.table-wrap::-webkit-scrollbar-thumb{background:var(--accent);border-radius:5px}
+.table-wrap::-webkit-scrollbar-track{background:var(--panel)}
+table{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;max-width:300px;overflow-wrap:anywhere;vertical-align:top}
+th:first-child,td:first-child{max-width:230px}td code{word-break:break-all}
 blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:4px 16px;color:var(--muted);background:var(--panel)}
 img{max-width:100%;background:#fff;border-radius:8px}
 .crumbs{color:var(--muted);font-size:13px;margin-bottom:18px}
@@ -199,7 +207,8 @@ def nav_html(active_out: str, from_out: str) -> str:
     section = None
     for src, label, sec in CORE:
         if sec != section:
-            parts.append(f"<h3>{html.escape(sec)}</h3>")
+            if sec != "Start here":
+                parts.append(f"<h3>{html.escape(sec)}</h3>")
             section = sec
         parts.append(a(PAGES[src]["out"], label))
     parts.append("<h3>Decisions</h3>")
@@ -283,7 +292,9 @@ def rewrite_links(md_text: str, src_rel: str) -> str:
 def render(src_rel: str) -> str:
     text = redact(PAGES[src_rel]["text"])
     text = rewrite_links(text, src_rel)
-    # a line starting "#50925" is an issue reference, not a heading
+    # a wrapped "(vLLM\n#50925)" is an issue reference, not a heading:
+    # join it to the previous line, then escape any remaining line-start ref
+    text = re.sub(r"(\S)\n#(\d+\))", r"\1 #\2", text)
     text = re.sub(r"^#(\d)", r"\\#\1", text, flags=re.M)
     body = markdown.markdown(
         text, extensions=["tables", "fenced_code", "toc", "sane_lists"]
@@ -310,6 +321,29 @@ def landing() -> str:
     """Previous architecture.html, unchanged except stale-information fixes."""
     t = (DOCS / "architecture.html").read_text(errors="ignore")
     t = redact(t)
+    # sticky section strip must be opaque: body text showed through it
+    t = t.replace(
+        "background:color-mix(in srgb,var(--ground) 92%,transparent);\n     backdrop-filter:blur(8px);",
+        "background:var(--ground);",
+    )
+    # diagram node labels clipped at box edges in the rendered SVGs
+    t = t.replace(
+        "</style>",
+        ".canvas foreignObject{overflow:visible}"
+        ".canvas .label,.canvas .nodeLabel{overflow:visible}"
+        ".hist-note{color:var(--muted);font-size:.82rem;margin:.6rem 0 0}"
+        "</style>",
+        1,
+    )
+    # per-diagram historical caption: internals predate the final runtime
+    t = re.sub(
+        r'(<section class="d" id="[^"]+" data-diagram>\s*<header class="dh">)',
+        r'\1<p class="hist-note"><strong>Historical diagram.</strong> '
+        r"Labels inside predate the final runtime (DeepSeek-V4.1-Flash-1017 "
+        r"EXL3, vision on the same server); read model names as of the "
+        r"diagram's date.</p>",
+        t,
+    )
     # stale: title/eyebrow present it as current
     t = t.replace(
         "<title>AniOS architecture &mdash; current diagrams</title>",
@@ -330,7 +364,7 @@ deep-matter.com now serves a trading desk rather than this system. The final
 runtime was DeepSeek-V4.1-Flash-1017 (EXL3, tensor-parallel across two DGX
 Sparks, 262,144-token context), also serving vision; earlier FP8, separate
 Qwen3-VL vision, and 1M-context configurations below are historical
-measurements, labelled as such where they appear. Everything else on this
+measurements; each diagram below carries a historical caption saying so. Everything else on this
 page is the previous documentation as written.
 <br><br>
 <strong>All documentation:</strong>
@@ -406,7 +440,8 @@ def main() -> None:
     (OUT / "adr" / "index.html").write_text(index_page(
         "Architecture decision records",
         "Every significant choice, including superseded ones and why they changed.",
-        ["<table><tr><th>Decision</th><th>Status</th></tr>"] + adr_rows + ["</table>"],
+        ['<div class="table-wrap"><table><tr><th>Decision</th><th>Status</th></tr>']
+        + adr_rows + ["</table></div>"],
         "adr/index.html",
     ))
 
@@ -415,13 +450,27 @@ def main() -> None:
     (OUT / "diagrams").mkdir(exist_ok=True)
     cards = []
     for svg in sorted(diag_dir.glob("*.svg")):
-        shutil.copy(svg, OUT / "diagrams" / svg.name)
+        # full-size SVG: fit viewport width (was clipped right) and let
+        # node labels overflow their boxes instead of clipping
+        svg_text = svg.read_text(errors="ignore")
+        svg_text = re.sub(r"max-width:\s*[\d.]+px", "max-width:100%", svg_text, count=1)
+        svg_text = svg_text.replace(
+            "</style>",
+            "foreignObject{overflow:visible}.label,.nodeLabel{overflow:visible}</style>",
+            1,
+        )
+        (OUT / "diagrams" / svg.name).write_text(svg_text)
         mmd = svg.with_suffix(".mmd")
         if mmd.exists():
             shutil.copy(mmd, OUT / "diagrams" / mmd.name)
-        name = svg.stem.replace("-", " ").title()
+        name = svg.stem.replace("-", " ").title().replace("Anios", "AniOS")
         body = (
             f"<h1>{html.escape(name)}</h1>"
+            '<div class="banner"><strong>Historical diagram.</strong> '
+            "Labels inside predate the final runtime "
+            "(DeepSeek-V4.1-Flash-1017 EXL3, vision on the same server); "
+            "read model names as of the diagram's date. See the "
+            '<a href="../status.html">status page</a>.</div>'
             f'<figure class="diagram"><a href="{svg.name}"><img src="{svg.name}" alt="{html.escape(name)} diagram"></a></figure>'
             "<p>Tap the diagram to open it full-size; on small screens it scrolls sideways at readable size.</p>"
             f'<p><a href="{svg.name}">Open full-size SVG</a>'
@@ -503,12 +552,21 @@ def main() -> None:
         headings = [h.strip() for h in re.findall(r"^#{1,3}\s+(.+)$", text, re.M)][:20]
         plain = re.sub(r"[#>*`|\[\]()]", " ", text)
         plain = re.sub(r"\s+", " ", plain).strip()
+        # snippet: drop repeated title/filename lead-in, cut at a word
+        excerpt = plain
+        for lead in (PAGES[src]["title"], src, pathlib.PurePosixPath(src).name):
+            if excerpt.lower().startswith(lead.lower()):
+                excerpt = excerpt[len(lead):].lstrip(" -:·")
+        if len(excerpt) > 280:
+            excerpt = excerpt[:280].rsplit(" ", 1)[0] + "…"
         index.append({
             "title": PAGES[src]["title"],
             "url": PAGES[src]["out"],
             "section": PAGES[src]["section"],
+            "file": "docs/" + src,
             "headings": headings,
-            "excerpt": redact(plain[:400]),
+            "excerpt": redact(excerpt),
+            "body": redact(plain[:6000]),
         })
     (OUT / "search-index.json").write_text(json.dumps(index))
     search_body = """
@@ -521,11 +579,11 @@ let idx=[];fetch('search-index.json').then(r=>r.json()).then(d=>{idx=d;run();});
 const q=document.getElementById('q'),box=document.getElementById('results');
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function run(){const terms=q.value.toLowerCase().split(/\\s+/).filter(Boolean);
- const hits=idx.filter(d=>{const hay=(d.title+' '+d.section+' '+d.headings.join(' ')+' '+d.excerpt).toLowerCase();
+ const hits=idx.filter(d=>{const hay=(d.title+' '+d.file+' '+d.section+' '+d.headings.join(' ')+' '+d.body).toLowerCase();
   return terms.every(t=>hay.includes(t));}).slice(0,100);
  box.innerHTML='<p>'+hits.length+' result(s)</p>'+hits.map(d=>
   '<div class="result"><a href="'+d.url+'">'+esc(d.title)+'</a> '+
-  '<span style="color:var(--muted)">'+esc(d.section)+'</span><p>'+esc(d.excerpt)+'</p></div>').join('');}
+  '<span style="color:var(--muted)">'+esc(d.section)+' · '+esc(d.file)+'</span><p>'+esc(d.excerpt)+'</p></div>').join('');}
 q.addEventListener('input',run);
 </script>
 """

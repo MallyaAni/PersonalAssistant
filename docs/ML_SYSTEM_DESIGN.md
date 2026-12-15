@@ -265,8 +265,7 @@ because that build cannot read pixels.
 It does not." GLM-4.6V-Flash (8.86 GB). Qwen3-VL-8B took it on DocVQA 96.1 /
 ScreenSpot 94.4 / OCRBench 89.6 / MMMU 78.7 - reading photographs and
 documents is the job. **AWQ rather than NVFP4** because the CUTLASS FP4
-kernels target sm_120 and silently emit wrong output on sm_121 (vLLM
-#50925): on a vision model that failure would look like bad OCR, not an
+kernels target sm_120 and silently emit wrong output on sm_121 (vLLM #50925): on a vision model that failure would look like bad OCR, not an
 error.
 
 **Why the explicit KV cap here and never on the reply model.** The profiler
