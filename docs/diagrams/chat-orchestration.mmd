@@ -3,7 +3,7 @@ title: Chat and Delegation Flow
 ---
 flowchart TB
     User([User message]) --> API[Chat API]
-    API --> Interest[DeepSeek V4 Flash<br/>typed semantic memory agent]
+    API --> Interest[DeepSeek V4.1 Flash<br/>typed semantic memory agent]
     Interest --> Proposal[Auto-saved memory records<br/>written immediately, no approval step]
     API --> FollowUp[Follow-up resolver<br/>one reading of this · it · again<br/>picture · task · scout · draft · subject]
     FollowUp --> Selector{MainActionSelector<br/>one native tool call, all options together}
@@ -16,23 +16,23 @@ flowchart TB
 
     Selector -->|create_diagram| Diagram[DiagramAgent]
     Diagram --> Inference[Provider-neutral<br/>inference adapter]
-    Inference -->|diagram role| DiagramModel[DeepSeek V4 Flash<br/>diagram call via vLLM]
+    Inference -->|diagram role| DiagramModel[DeepSeek V4.1 Flash<br/>diagram call via vLLM]
     DiagramModel --> Artifact[Validate and persist<br/>Mermaid artifact]
 
     Selector -->|generate_image or edit_image| ImageAction[Generate or source-conditioned<br/>edit via ComfyUI FLUX]
     Selector -->|show_image| Referent
     Selector -->|discuss_image: the picture is recalled<br/>even with no active image| Memory
     ImageAction -->|explicit image| ImageArtifact[Persist ready/failed<br/>image artifact]
-    ImageAction -->|no explicit image| Referent[DeepSeek V4 Flash<br/>owned-image referent resolution]
+    ImageAction -->|no explicit image| Referent[DeepSeek V4.1 Flash<br/>owned-image referent resolution]
     Referent -->|one match| ImageArtifact
     Referent -->|show: newest match re-streamed<br/>as artifact_started + artifact_ready| Stream
     Referent -->|ambiguous edit or absent| Stream
 
     Selector -->|neither| Memory[MemoryCoordinatorAgent<br/>personal memory retrieval]
-    Memory --> ArtifactGate{DeepSeek V4 Flash<br/>artifact modality gate}
+    Memory --> ArtifactGate{DeepSeek V4.1 Flash<br/>artifact modality gate}
     ArtifactGate -->|image required| Visual[Owner-scoped pixel-vector lookup<br/>then description-vector fallback]
     ArtifactGate -->|no artifact needed| Context[Curated context]
-    Visual --> VisualPolicy[DeepSeek V4 Flash<br/>visual-memory selection]
+    Visual --> VisualPolicy[DeepSeek V4.1 Flash<br/>visual-memory selection]
     VisualPolicy --> Context
     Selector -->|search_web, search_history, get_weather,<br/>search_credits, a toolbox tool, schedule_task,<br/>manage_tasks, manage_check_ins, scout_schedule,<br/>scout_digest, save_skill, manage_skills, manage_runs| Steps
     Steps[Turn step loop · run_steps<br/>TURN_MAX_STEPS, TURN_STEP_BUDGET_SECONDS read<br/>before every decision and action,<br/>TURN_MAX_CREATES new things] --> Apply[Carry out one step · outcome recorded<br/>found, done, scheduled · failed, not_found,<br/>refused, blocked · unknown when cut at the deadline]
@@ -42,7 +42,7 @@ flowchart TB
     Contracts[Effect contracts on every tool row<br/>effect · cost · key · creates · approval · retry] -.-> Steps
     Contracts -.-> MCP
 
-    Apply -->|search_web query,<br/>model-authored| Personalize{DeepSeek V4 Flash<br/>does this depend on who is asking?<br/>which interests to search with}
+    Apply -->|search_web query,<br/>model-authored| Personalize{DeepSeek V4.1 Flash<br/>does this depend on who is asking?<br/>which interests to search with}
     Persona[Interests as a person<br/>seven dance rows are one fact<br/>cached on the interest set] -.-> Memory
     Personalize -->|terms held into the query in code,<br/>disposition kept for the ranking| Search[Privacy-screened internet search<br/>credit-accurate budget · a failed search<br/>becomes turn state the reply admits]
     Apply -->|search_history query| History[Transcript-store semantic search<br/>top 40 by vector, both voices, HNSW<br/>ONNX cross-encoder cuts to 12, fail-soft]
@@ -54,7 +54,7 @@ flowchart TB
     Sent --> Context
 
     Context --> Inference
-    Inference -->|main role| Main[DeepSeek-V4-Flash<br/>streaming call via DGX Spark]
+    Inference -->|main role| Main[DeepSeek V4.1 Flash<br/>streaming call via DGX Spark]
     Main --> Persist[Persist completed turn<br/>and lifecycle updates]
     Persist --> Stream[SSE response]
     Proposal --> Stream

@@ -3,7 +3,7 @@ title: Scout Discovery Subsystem
 ---
 flowchart LR
     User([User]) --> Chat[Chat or Scout setup]
-    Chat --> Understand[DeepSeek V4 Flash<br/>semantic interest proposal]
+    Chat --> Understand[DeepSeek V4.1 Flash<br/>semantic interest proposal]
     Understand --> Approval{User approves?}
     Approval -->|yes| Memory[Approved memory facts]
     Approval -->|no| Stop[No write]
@@ -13,16 +13,16 @@ flowchart LR
     Profile --> Sweep
     Feeds[Configured feeds] --> Sweep
     Memory --> Context[Screened personal context<br/>approved · bounded]
-    Context --> Aim[DeepSeek V4 Flash<br/>query subject and ranking vector]
+    Context --> Aim[DeepSeek V4.1 Flash<br/>query subject and ranking vector]
     Aim --> Sweep
     Sweep --> Search[MCP web search<br/>Tavily fallback]
     Search --> Candidates[Typed candidate events]
     Candidates --> Rank[Nomic embeddings<br/>deterministic novelty and ranking]
     Rank --> Precision[MiniLM cross-encoder<br/>CPU: orders and attributes]
-    Precision --> Reorder[DeepSeek V4 Flash<br/>orders the qualified shortlist]
+    Precision --> Reorder[DeepSeek V4.1 Flash<br/>orders the qualified shortlist]
     Context --> Reorder
     Reorder --> Poster[DeepSeek V4.1 vision<br/>captions a selected find's poster]
-    Poster --> Describe[DeepSeek V4 Flash<br/>bounded descriptions]
+    Poster --> Describe[DeepSeek V4.1 Flash<br/>bounded descriptions]
     Describe --> Result[Digest and calendar]
     Result --> Reactions[(Tapbacks recorded<br/>per subscriber, owner's own only)]
     Reactions --> Rank

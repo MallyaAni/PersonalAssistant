@@ -5,8 +5,14 @@ eyebrow: Architecture walkthrough
 summary: A self-hosted, multi-channel agentic assistant. Every model runs on two DGX Sparks in one house, and no conversation is sent to a model provider.
 ---
 
+## Architecture at a glance
+
+![System overview](../diagrams/anios-system.svg "Major components, ownership, and external boundaries.")
+
+Two entry points reach one FastAPI backend: a React console behind a Cloudflare tunnel, and an iMessage bridge on a Mac that carries both one-to-one and group chats. Identity is resolved first. The main action selector then asks the model, through a native tool call, what the turn needs. Orchestration, memory, and the specialised agents are application code. Models sit behind provider-neutral adapters. PostgreSQL with pgvector is the system of record, and Redis holds only coordination state. Background workers run scheduled work and durable agent runs from leased rows in the same database.
+
 <div class="stats">
-<div><b>284B</b><span>parameter MoE model, tensor-parallel across two DGX Sparks</span></div>
+<div><b>1 model</b><span>DeepSeek-V4.1-Flash-1017 serves every text and vision role, tensor-parallel across two DGX Sparks</span></div>
 <div><b>3</b><span>channels: web, iMessage one-to-one, iMessage groups</span></div>
 <div><b>4</b><span>model calls in a plain turn; up to 3 agent steps in 45 s</span></div>
 <div><b>23</b><span>architecture decision records, superseded ones kept</span></div>
@@ -34,12 +40,6 @@ summary: A self-hosted, multi-channel agentic assistant. Every model runs on two
 
 Out of scope: multi-tenant scale, high availability (one model replica, no failover), and voice.
 
-## Architecture at a glance
-
-![System overview](../diagrams/anios-system.svg "Major components, ownership, and external boundaries.")
-
-Two entry points reach one FastAPI backend: a React console behind a Cloudflare tunnel, and an iMessage bridge on a Mac that carries both one-to-one and group chats. Identity is resolved first. The main action selector then asks the model, through a native tool call, what the turn needs. Orchestration, memory, and the specialised agents are application code. Models sit behind provider-neutral adapters. PostgreSQL with pgvector is the system of record, and Redis holds only coordination state. Background workers run scheduled work and durable agent runs from leased rows in the same database.
-
 ## Design principles
 
 1. **The model decides meaning; the application decides authority.** Intent, relevance, and wording are model judgements. Code decides who may act, what is stored, and what runs.
@@ -54,16 +54,18 @@ Two entry points reach one FastAPI backend: a React console behind a Cloudflare 
 
 | Chapter | Covers |
 | --- | --- |
-| [1. Architecture](01-architecture.md) | Components, deployment, the life of a request, boundaries, trust |
-| [2. Agentic design](02-agentic-design.md) | The agent loop, tool contracts, grounding, memory, specialised agents |
-| [3. Distributed systems](03-distributed-systems.md) | How processes and machines interact; queues, leases, idempotency |
-| [4. Trade-offs](04-trade-offs.md) | The decisions that shaped the system, with alternatives and costs |
-| [5. Scalability](05-scalability.md) | Today's limits, what breaks first, and the path to scale |
-| [6. Reliability](06-reliability.md) | Failure modes, degradation, and data durability |
-| [7. Operations](07-operations.md) | Deploy pipeline, testing, observability, runbooks |
-| [8. Evolution](08-evolution.md) | How the architecture changed, and how changes were made safely |
-| [9. Lessons](09-lessons.md) | Incidents, root causes, and the principles they produced |
-| [10. Communicating decisions](10-communicating-decisions.md) | Decision records, provenance, status language, diagrams as code |
+| [1. Architecture](01-architecture.md) | Deployment, components, the life of a request, boundaries, trust |
+| [2. Agentic design](02-agentic-design.md) | The agent loop, tool contracts, structured decisions, grounding, memory |
+| [3. The agents](03-agents.md) | Seven specialised agents: what each produces, what the model decides, what code decides |
+| [4. ML systems](04-ml-systems.md) | Model selection, serving, memory arithmetic, decoding, retrieval, evaluation |
+| [5. Trade-offs](05-trade-offs.md) | The decisions that shaped the system, with alternatives and costs |
+| [6. Distributed systems](06-distributed-systems.md) | How processes and machines interact; queues, leases, idempotency |
+| [7. Scalability](07-scalability.md) | Today's limits, what breaks first, and the path to scale |
+| [8. Reliability](08-reliability.md) | Failure modes, degradation, and data durability |
+| [9. Operations](09-operations.md) | Deploy pipeline, testing, observability, runbooks |
+| [10. Evolution](10-evolution.md) | How the architecture changed, and how changes were made safely |
+| [11. Lessons](11-lessons.md) | Incidents, root causes, and the principles they produced |
+| [12. Communicating decisions](12-communicating-decisions.md) | Decision records, provenance, status language, diagrams as code |
 
 <!-- chapters:end -->
 

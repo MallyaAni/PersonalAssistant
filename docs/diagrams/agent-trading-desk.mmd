@@ -3,7 +3,7 @@ title: Trading desk - adopted execution and separate forward research
 ---
 flowchart TB
     Providers[Market and economic sources<br/>bars, filings, releases, calendar] --> Store[(As-of market store)]
-    Store --> Models[DeepSeek V4 Flash<br/>release and economic judgments, briefs]
+    Store --> Models[DeepSeek V4.1 Flash<br/>release and economic judgments, briefs]
     Store --> Grades[Analyst ranks and grades<br/>measured numerical rules]
     Models --> Grades
     Grades --> Plan[Adopted scheduled allocation<br/>risk caps and FOMC policy]

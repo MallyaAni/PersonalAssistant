@@ -2,7 +2,7 @@
 """Build the AniOS documentation site.
 
 The site has two layers. The walkthrough (docs/walkthrough/NN-*.md) presents
-the architecture in eleven pages for a peer engineer: overview, then one
+the architecture in thirteen pages for a peer engineer: overview, then one
 chapter per topic. The reference layer publishes every other document under
 docs/ with an index per kind (design documents, decision records, diagrams,
 research, evaluations), and keeps the previous self-contained architecture
@@ -472,7 +472,7 @@ def figures(body: str, page_out: str, first_is_hero: bool = False) -> str:
     return FIG_RE.sub(sub, body)
 
 
-LABELS = "Decision|Alternatives|Why|Cost|Revisit if|Outcome|What happened|Lesson|Now"
+LABELS = "Decision|Alternatives|Rationale|Why|Cost|Revisit if|Outcome|What happened|Lesson|Now"
 
 
 # Marks the labelled paragraphs of decision and lesson cards for styling.
@@ -549,7 +549,7 @@ def render_reference(src: str) -> str:
 
 
 # ---------------------------------------------------------------- page shell
-# Builds the left navigation for a page.
+# Builds the left navigation: the walkthrough, then the diagrams, then the reference library.
 def sidebar(out: str, kind: str) -> str:
     def link(target, label, num=None):
         on = ' class="on" aria-current="page"' if target == out else ""
@@ -559,12 +559,24 @@ def sidebar(out: str, kind: str) -> str:
     parts = ["<h2>Walkthrough</h2>"]
     for ch in CHAPTERS:
         parts.append(link(ch["out"], ch["nav"], f'{ch["n"]:02d}' if ch["n"] else "\u2022"))
+    parts.append("<h2>Diagrams</h2>")
+    parts.append(link("diagrams/index.html", "All diagrams"))
+    for group, _, slugs in DIAGRAM_GROUPS:
+        present = [s for s in slugs if s in DIAGRAM_SLUGS]
+        separate = group.startswith("Market research")
+        if not present or (separate and kind != "diagram"):
+            continue
+        if kind == "diagram":
+            parts.append(f'<h3>{esc(group)}</h3><div class="sub">')
+            parts.extend(link(f"diagrams/{s}.html", diagram_title(s)) for s in present)
+            parts.append("</div>")
+        else:
+            parts.append(link(f"diagrams/index.html#{slugify(group)}", group))
+    parts.append(link("architecture-full.html", "Architecture atlas"))
     parts.append("<h2>Reference</h2>")
     for target, label in [
         ("reference/index.html", "Reference library"),
         ("reference/adr/index.html", "Decision records"),
-        ("diagrams/index.html", "Diagrams"),
-        ("architecture-full.html", "Architecture atlas"),
         ("reference/research/index.html", "Research"),
         ("evals/index.html", "Model evaluations"),
         ("reference/all-documents.html", "All documents"),
@@ -574,10 +586,6 @@ def sidebar(out: str, kind: str) -> str:
     if kind == "adr":
         parts.append('<h2>Decision records</h2><div class="sub">')
         parts.extend(link(REF[s]["out"], REF[s]["title"]) for s in ADRS)
-        parts.append("</div>")
-    elif kind == "diagram":
-        parts.append('<h2>Diagrams</h2><div class="sub">')
-        parts.extend(link(f"diagrams/{s}.html", diagram_title(s)) for s in DIAGRAM_ORDER)
         parts.append("</div>")
     elif kind == "ref":
         group = None
@@ -620,9 +628,9 @@ def page(*, out: str, title: str, body: str, kind: str, description: str = "",
     if nxt:
         head_links += f'<link rel="next" href="{esc(rel_link(out, nxt["out"]))}">'
     tops = [
-        ("reference/index.html", "Reference", kind in ("ref", "research", "library")),
         ("diagrams/index.html", "Diagrams", kind in ("diagram", "gallery")),
         ("reference/adr/index.html", "Decisions", kind == "adr"),
+        ("reference/index.html", "Reference", kind in ("ref", "research", "library")),
     ]
     top_links = "".join(
         '<a{} href="{}{}">{}</a>'.format(' class="on"' if on else "", root, target, label)
@@ -639,14 +647,14 @@ def page(*, out: str, title: str, body: str, kind: str, description: str = "",
 <meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="{root}assets/site.css">{head_links}
+<link rel="stylesheet" href="{root}assets/site.css">{head_links}\n<script>try{{if(localStorage.getItem("anios-present")==="1")document.documentElement.classList.add("present")}}catch(e){{}}</script>
 </head><body class="k-{kind}">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
 <button class="menu-btn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
 <a class="brand" href="{root}index.html"><span class="logo">A</span>AniOS<span class="brand-sub">Architecture walkthrough</span></a>
 <div class="search" role="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><kbd>/</kbd><div class="search-pop" id="search-pop" hidden></div></div>
-<nav class="top-links" aria-label="Sections">{top_links}</nav>
+<button class="present-btn" type="button" aria-pressed="false" title="Presentation mode: hides the side panels and enlarges the page (P)">Present</button>\n<nav class="top-links" aria-label="Sections">{top_links}</nav>
 </header>
 <div class="scrim"></div>
 <div class="shell">
@@ -668,7 +676,7 @@ def pager(out: str, prev: dict, nxt: dict) -> str:
     if nxt:
         label = f'{nxt["n"]}. {nxt["title"]}'
         cells.append(f'<a class="next" href="{esc(rel_link(out, nxt["out"]))}"><span>Next \u2192</span><strong>{esc(label)}</strong></a>')
-    hint = '<p class="keyhint">Use <kbd>\u2190</kbd> and <kbd>\u2192</kbd> to move between chapters, and <kbd>/</kbd> to search.</p>'
+    hint = ('<p class="keyhint"><kbd>\u2190</kbd> <kbd>\u2192</kbd> move between chapters \u00b7 <kbd>P</kbd> presentation mode \u00b7 <kbd>/</kbd> search</p>')
     return f'<nav class="pager" aria-label="Chapters">{"".join(cells)}</nav>{hint}'
 
 
@@ -790,7 +798,7 @@ def build_diagrams() -> list:
             badge = DIAGRAM_BADGES.get(slug)
             badge_html = f'<span class="tag {badge[1]}">{esc(badge[0])}</span>' if badge else ""
             cards.append(
-                f'<a class="g-card" href="{slug}.html"><span class="g-thumb">'
+                f'<a class="g-card{" feature" if slug == "anios-system" else ""}" href="{slug}.html"><span class="g-thumb">'
                 f'<img src="{slug}.svg" alt="" loading="lazy" decoding="async"></span>'
                 f'<span class="g-text"><strong>{esc(diagram_title(slug))}</strong>'
                 f"<span>{esc(question)}</span>{badge_html}</span></a>"
@@ -882,7 +890,29 @@ def build_atlas() -> None:
         return f'href="{site_target(posixpath.normpath(path))}{sep}{anchor}"'
 
     t = re.sub(r'href="([^"]+\.md(?:#[^"]*)?)"', fix, t)
+    t = _atlas_in_gallery_order(t)
     (OUT / "architecture-full.html").write_text(t)
+
+
+# Reorders the atlas sections and its jump links: AniOS views in gallery order with the
+# full system first, then the long ML design essay, then the separate market system.
+def _atlas_in_gallery_order(t: str) -> str:
+    secs = list(re.finditer(r'<section class="d[^"]*" id="([^"]+)"[^>]*>.*?</section>', t, re.S))
+    if not secs or any(m.group(0).count("<section") != 1 for m in secs):
+        return t
+    blocks = {m.group(1): m.group(0) for m in secs}
+    market = {s for g, _, slugs in DIAGRAM_GROUPS if g.startswith("Market research") for s in slugs}
+    order = [s for s in DIAGRAM_ORDER if s in blocks and s not in market]
+    order += [s for s in blocks if s not in order and s not in market and s != "ml-system-design"]
+    order += ["ml-system-design"] if "ml-system-design" in blocks else []
+    order += [s for s in DIAGRAM_ORDER if s in blocks and s in market]
+    t = t[:secs[0].start()] + "\n\n".join(blocks[s] for s in order) + t[secs[-1].end():]
+    nav = re.search(r'<nav class="jump">(.*?)</nav>', t, re.S)
+    if nav:
+        anchors = {m.group(1): m.group(0) for m in re.finditer(r'<a href="#([^"]+)">.*?</a>', nav.group(1))}
+        ordered = [anchors[s] for s in order if s in anchors] + [a for s, a in anchors.items() if s not in order]
+        t = t[:nav.start(1)] + "\n".join(ordered) + t[nav.end(1):]
+    return t
 
 
 # ---------------------------------------------------------------- indexes

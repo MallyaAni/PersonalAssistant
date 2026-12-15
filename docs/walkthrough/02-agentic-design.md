@@ -41,7 +41,7 @@ The main action selector shows the model the tool catalogue and the conversation
 
 Code enforces two rules that prompts failed to hold. A later step is offered only tools whose contracts allow it: reads and internal writes that are fast and need no approval. It never gets an image render, a send, or a spend. A scheduled firing runs unattended and gets no tool that changes schedules or skills, so a reminder cannot reschedule itself. Told plainly not to repeat itself, the router once scheduled the same reminder three times in a row. The prompt asked, but only the guard actually stopped it.
 
-A turn that runs out of clock with work left hands the rest to a [durable run](03-distributed-systems.md#durable-runs) and says so. It never claims the work is done.
+A turn that runs out of clock with work left hands the rest to a [durable run](06-distributed-systems.md#durable-runs) and says so. It never claims the work is done.
 
 ## Tools are contracts
 
@@ -82,9 +82,7 @@ A recommendation once reached a phone with invented short links, and with a venu
 2. **Quote, then verify.** Event extraction asks the model to quote the phrase that states the day and the price. Code checks each quotation against its source and drops any that are not there.
 3. **Code writes listings.** For a turn about events, code renders the listing from verified records, and the model cannot change it.
 
-The reviewer and security agents follow the same rule. A finding whose quoted line is not at the cited location is dropped before anyone sees it.
-
-![Reviewer agent](../diagrams/agent-review.svg "Fixed read stages, two model judgements, and an evidence check in code.")
+The reviewer and security agents follow the same rule: a finding whose quoted line is not at the cited location is dropped before anyone sees it ([The agents](03-agents.md#reviewer-and-security)).
 
 ## Memory and context
 
@@ -93,19 +91,12 @@ The reviewer and security agents follow the same rule. A finding whose quoted li
 - **Typed long-term memory** lives in PostgreSQL: profile, episodic, semantic, entities and relations, procedures, and knowledge documents. A conservative classifier saves facts automatically, and the person can see, correct, export, and delete all of it ([ADR 0002](../adr/0002-typed-agent-memory-manager-and-pgvector-indexes.md)).
 - **Total recall.** Every exchange is embedded, both sides of it, and indexed with HNSW. When a question refers to something not in view, the router chooses history search. That fetches the top 40 matches by vector distance, a cross-encoder reranks them to 12, and the model reads those as evidence. Text is encrypted at rest, so search works only by meaning.
 - **Vectors carry a signature.** Each vector records the model and scheme that produced it. Retrieval matches only the current signature, and an idempotent backfill rebuilds a space. A changed embedder therefore degrades to "not yet rebuilt", never to wrong answers.
-- **Budgeted context.** Each section has a token budget and a priority. The system prompt and the query are never trimmed, evidence outranks history, and history keeps at least two turns. Append-only history comes first and volatile material last, which kept 87.9% of prompt tokens in the prefix cache.
+- **Budgeted context, observed before enforced.** Every turn's prompt is measured against a 32,768-token budget and recorded, but nothing is trimmed yet, because no section priority has been argued against real turn sizes. When enforcement comes, the system prompt and the query are never trimmed, evidence outranks history, and history keeps at least two turns. Append-only history comes first and volatile material last, which kept 87.9% of prompt tokens in the prefix cache.
 
 ![Context management](../diagrams/context-management.svg "How a turn's material becomes a bounded prompt, and what makes the second turn fast.")
 
 ## Specialised agents
 
-| Agent | The model decides | Decided for it |
-| --- | --- | --- |
-| Scout (standing work) | What to search for, the order of a qualified shortlist, and how a find reads | What qualifies, schedules, delivery |
-| Deck | Content and slide shape | Geometry, theme, editable objects, promotion after Office validation |
-| Diagram | The Mermaid source | Validation, size limits, storage |
-| Memory capture | What is worth remembering | Typed fields only; no write authority beyond them |
-| Reviewer and Security | Findings over one commit | Read-only access, scope checks, the evidence check |
-| Experience review | Where the assistant let someone down that day | Each finding checked against the turn's record; changes only on the person's yes |
+Seven specialised agents are built on these mechanisms: Scout, Deck, Diagram, Memory capture, Reviewer, Security, and Experience review. [The agents](03-agents.md) covers each one: what it produces, what the model decides in it, and what code decides for it.
 
 The turn loop is the only loop. An agent that needs to loop calls it rather than writing its own, because each of its stopping rules took an incident to discover.

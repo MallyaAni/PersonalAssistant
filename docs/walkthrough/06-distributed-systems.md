@@ -38,7 +38,7 @@ Scout sweeps, scheduled tasks, and agent runs are rows in PostgreSQL, not messag
 - **Fair claiming.** Runs are claimed by how many the same person already has running, then by age, so one person's queue cannot occupy every worker.
 - **Typed work.** A worker claims only the kinds of work it hosts, so hosts sharing a table never take each other's work.
 
-The queue lives in the database rather than a broker for three reasons. The work and its data commit in one transaction, there is one less system to operate, and the volume (hundreds of jobs a day) is far below what row leasing handles. A broker becomes worthwhile once claim contention or throughput becomes the problem rather than correctness ([Scalability](05-scalability.md)).
+The queue lives in the database rather than a broker for three reasons. The work and its data commit in one transaction, there is one less system to operate, and the volume (hundreds of jobs a day) is far below what row leasing handles. A broker becomes worthwhile once claim contention or throughput becomes the problem rather than correctness ([Scalability](07-scalability.md)).
 
 ![Tasks and skills](../diagrams/scheduled-tasks-subsystem.svg "How a request becomes a durable task and later runs as an ordinary turn.")
 
@@ -73,7 +73,7 @@ Most of the work was idempotency. A checkpointer that re-executes a step from th
 
 ## The model tier
 
-- **Tensor parallelism across nodes.** The FP8 checkpoint loaded about 149 GiB, more than one 121.7 GiB node holds, so every layer is split across both Sparks and every token needs collectives over RoCE. Pipeline parallelism would leave one node idle per stage.
+- **Tensor parallelism across nodes.** The original FP8 checkpoint loaded about 149 GiB, more than one 121.7 GiB node holds, so every layer is split across both Sparks and every token needs collectives over RoCE. The final runtime kept the same two-node layout. Pipeline parallelism would leave one node idle per stage.
 - **Admission and priority.** The server admits six concurrent sequences, and the limit is foreground latency, not memory. A Redis lease gives chat priority over background deck work, and the deck worker releases the lease between slides so a waiting chat can go first.
 - **Shared failure.** A wedged rank takes the model down while systemd still reports it `active`, so readiness is judged by an end-to-end request rather than by process state.
 - **The network is part of the model.** The QSFP port appears as two virtual NICs, and addressing only one halves collective bandwidth (98 Gb/s against 161). The serving script must be byte-identical on both nodes, or startup hangs in NCCL.

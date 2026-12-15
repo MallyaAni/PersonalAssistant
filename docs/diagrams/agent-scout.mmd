@@ -2,7 +2,7 @@
 title: Scout - Standing Work (the sweep, and anything else on a schedule)
 ---
 flowchart TB
-    Statement([User states profile facts]) --> Extract[DeepSeek V4 Flash<br/>returns typed memory proposals]
+    Statement([User states profile facts]) --> Extract[DeepSeek V4.1 Flash<br/>returns typed memory proposals]
     Extract --> Review{Visible approval}
     Review -->|approved| Profile[(User-scoped Scout profile)]
     Review -->|dismissed| NoWrite[Nothing saved]
@@ -15,18 +15,18 @@ flowchart TB
     Runner --> Sent([Delivered to their channel])
 
     Profile --> Sweep
-    Facts --> Aim[DeepSeek V4 Flash<br/>aims subjects and vectors]
+    Facts --> Aim[DeepSeek V4.1 Flash<br/>aims subjects and vectors]
     Aim --> Sweep
     Sweep --> Sources[Feeds and bounded<br/>MCP/Tavily searches]
     Sources --> Safety[Structural filtering<br/>novelty · familiarity]
     Safety --> Ranking[Nomic semantic ranking<br/>interest strength]
     Ranking --> Precision[MiniLM cross-encoder<br/>reads each pair together]
-    Precision --> Reorder[DeepSeek V4 Flash<br/>orders the shortlist]
+    Precision --> Reorder[DeepSeek V4.1 Flash<br/>orders the shortlist]
     Facts --> Reorder
     Facts -->|owner alone| Message
     Reorder --> Poster[DeepSeek V4.1 vision<br/>captions a selected find's poster]
-    Poster --> Description[DeepSeek V4 Flash<br/>writes descriptions]
-    Description --> Message[DeepSeek V4 Flash<br/>writes the message]
+    Poster --> Description[DeepSeek V4.1 Flash<br/>writes descriptions]
+    Description --> Message[DeepSeek V4.1 Flash<br/>writes the message]
     Message --> Digest[One message per find]
     Digest --> Tapback([Thumbs up or down])
     Tapback --> Signal[(Recorded per subscriber<br/>the owner's own opinion only)]

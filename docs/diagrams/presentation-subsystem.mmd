@@ -15,8 +15,8 @@ flowchart TB
     Research -->|disabled, blocked or failed| Gate
     Agent --> Gate[Redis foreground-priority gate]
     Gate --> Inference[Provider-neutral<br/>inference adapter]
-    Inference --> Qwen[DeepSeek V4 Flash via vLLM<br/>outline, slide, or edit]
-    Qwen --> Compiler[Deterministic editable<br/>DeckSpec compiler<br/>seven measured layouts]
+    Inference --> ReplyModel[DeepSeek V4.1 Flash via vLLM<br/>outline, slide, or edit]
+    ReplyModel --> Compiler[Deterministic editable<br/>DeckSpec compiler<br/>seven measured layouts]
     API -->|delete or reorder: no model| Permute[Deterministic deck permutation]
     Permute --> Render
     Compiler --> Visuals{Useful slide image?}
@@ -39,5 +39,5 @@ flowchart TB
     class User,UI,Feedback,Structure interface;
     class API,Worker,Agent,Gate,Inference,Compiler,Permute,Visuals,Render,Research,Egress application;
     class Job,Revision data;
-    class Qwen,Flux,Web external;
+    class ReplyModel,Flux,Web external;
     class Boundary warning;

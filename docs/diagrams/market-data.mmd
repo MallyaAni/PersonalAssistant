@@ -9,7 +9,7 @@ flowchart TB
 
     Edgar[(SEC EDGAR<br/>8-K events, XBRL company facts,<br/>press-release exhibits)] --> Filings[EDGAR layer<br/>earliest-filed facts, derived Q4,<br/>reaction windows, point in time]
     Filings --> Store
-    Filings --> Reader[Release reader<br/>DeepSeek V4 Flash scores what<br/>the company states: outlook, demand,<br/>pricing, capex, supply]
+    Filings --> Reader[Release reader<br/>DeepSeek V4.1 Flash scores what<br/>the company states: outlook, demand,<br/>pricing, capex, supply]
     Reader --> Store
     Store --> Panel[Panel<br/>sessions x tickers, shared calendar<br/>theme baskets = equal-weight members]
     Store --> Extras[Filing features<br/>growth, margins, capex, drift,<br/>release tone, all dated by filing]

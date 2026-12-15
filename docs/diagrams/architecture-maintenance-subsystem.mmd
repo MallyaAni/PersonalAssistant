@@ -6,8 +6,8 @@ flowchart TB
     Request --> Guards{Local model, safe paths,<br/>bounded context?}
     Guards -->|no| Reject[Reject request]
     Guards -->|yes| Agent[DiagramAgent]
-    Agent --> Qwen[DeepSeek V4 Flash via vLLM<br/>candidate call]
-    Qwen --> Validate{Valid passive Mermaid<br/>with required labels?}
+    Agent --> ReplyModel[DeepSeek V4.1 Flash via vLLM<br/>candidate call]
+    ReplyModel --> Validate{Valid passive Mermaid<br/>with required labels?}
     Validate -->|one correction| Agent
     Validate -->|no| Reject
     Validate -->|yes| Candidate[(New candidate<br/>Mermaid and SVG)]
@@ -27,5 +27,5 @@ flowchart TB
     class Maintainer,Request interface;
     class Guards,Agent,Validate,Review application;
     class Candidate,Canonical data;
-    class Qwen external;
+    class ReplyModel external;
     class Reject,Protection warning;

@@ -14,18 +14,6 @@ summary: A modular monolith with background workers on four machines, one public
 
 </div>
 
-## Components
-
-| Layer | Components | Responsibility |
-| --- | --- | --- |
-| Channels | React console served by the gateway; iMessage bridge on the Mac | Accept requests; deliver streamed replies, texts, and images |
-| API | FastAPI: auth, chat (SSE), memory, artifacts, runs | Resolve the owner, validate, stream; the only entry point |
-| Orchestration | Main action selector, turn step loop, conversation service, memory coordinator, specialised agents | Decide what a turn needs, assemble context, run tools, persist |
-| Workers | Discovery worker (Scout sweeps, scheduled tasks, iMessage polling, durable runs); presentation worker; maintenance timers | Work that outlives a request |
-| Inference | vLLM serving DeepSeek-V4.1-Flash (tensor-parallel 2); vLLM serving Nomic text embeddings; in-process ONNX reranker and image embedder; ComfyUI (FLUX.2 Klein) on the desktop | Every model call, behind role-level adapters |
-| State | PostgreSQL 16 with pgvector (system of record and work queues); Redis (coordination only); artifact files | Durable data, vectors, leases, rate windows |
-| External | Web search (Tavily, Brave); MCP servers; Apple iMessage; Cloudflare | The only outbound boundaries |
-
 ## Deployment
 
 ![Runtime and deployment](../diagrams/runtime-deployment.svg "What runs in Docker Compose, under systemd, and on each machine.")
@@ -36,6 +24,18 @@ summary: A modular monolith with background workers on four machines, one public
 | spark2 (DGX Spark) | Tensor-parallel rank 1; first backup mirror | Always on |
 | Mac | The iMessage bridge, the only process that touches Messages; second backup mirror, ciphertext only | Always on |
 | Desktop (RTX 5080, 16 GB) | ComfyUI for image generation and editing; Docling for document parsing | Intermittent; requests that need it say so when it is off |
+
+## Components
+
+| Layer | Components | Responsibility |
+| --- | --- | --- |
+| Channels | React console served by the gateway; iMessage bridge on the Mac | Accept requests; deliver streamed replies, texts, and images |
+| API | FastAPI: auth, chat (SSE), memory, artifacts, runs | Resolve the owner, validate, stream; the only entry point |
+| Orchestration | Main action selector, turn step loop, conversation service, memory coordinator, specialised agents | Decide what a turn needs, assemble context, run tools, persist |
+| Workers | Discovery worker (Scout sweeps, scheduled tasks, iMessage polling, durable runs); presentation worker; maintenance timers | Work that outlives a request |
+| Inference | vLLM serving DeepSeek-V4.1-Flash-1017 (tensor-parallel 2); vLLM serving Nomic text embeddings; in-process ONNX reranker and image embedder; ComfyUI (FLUX.2 Klein) on the desktop | Every model call, behind role-level adapters |
+| State | PostgreSQL 16 with pgvector (system of record and work queues); Redis (coordination only); artifact files | Durable data, vectors, leases, rate windows |
+| External | Web search (Tavily, Brave); MCP servers; Apple iMessage; Cloudflare | The only outbound boundaries |
 
 ## The life of a request
 

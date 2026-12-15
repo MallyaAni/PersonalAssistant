@@ -716,7 +716,7 @@ can still be stale UI.
   default - and the measurement that would change it; a flag with no origin is
   a flag nobody can defend or safely change.
 - `docs/adr/`: durable architectural decisions.
-- `docs/walkthrough/`: the presentation layer of the documentation site, eleven
+- `docs/walkthrough/`: the presentation layer of the documentation site, thirteen
   pages for a peer engineer. It owns no facts: every claim restates a fact the
   owning document above records, and links to it. Correct the owning document
   first, then the walkthrough page that restates it. `.github/pages/build_site.py`

@@ -438,7 +438,27 @@
     if (document.readyState !== "loading") fn();
     else document.addEventListener("DOMContentLoaded", fn);
   }
+  // Toggles presentation mode with the header button or P; the choice carries across pages.
+  function setupPresent() {
+    var btn = document.querySelector(".present-btn"), docEl = document.documentElement;
+    function set(on) {
+      docEl.classList.toggle("present", on);
+      if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+      try { localStorage.setItem("anios-present", on ? "1" : "0"); } catch (e) { /* private mode */ }
+    }
+    if (btn) {
+      btn.setAttribute("aria-pressed", docEl.classList.contains("present") ? "true" : "false");
+      btn.addEventListener("click", function () { set(!docEl.classList.contains("present")); });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.querySelector("dialog.viewer[open]")) return;
+      if (e.key === "p" || e.key === "P") set(!docEl.classList.contains("present"));
+    });
+  }
+
   ready(function () {
+    setupPresent();
     setupDrawer();
     setupQuickSearch();
     setupSearchPage();

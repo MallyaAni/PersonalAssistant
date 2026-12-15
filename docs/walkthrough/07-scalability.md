@@ -22,8 +22,8 @@ summary: What the system handles today, what breaks first, what is already shape
 | Concurrency | 6 sequences admitted by the model server |
 | Throughput | 85.7 tok/s for one stream, 383.5 tok/s aggregate for six (FP8 configuration) |
 | Prompt size | Median 4.4k tokens, p90 11.7k, maximum 16.1k |
-| KV capacity | 2.29M tokens, about 190 p90-sized conversations; nothing preempted in 1,511 requests |
-| Routing decision | 1.78 s median |
+| KV capacity | 2.29M tokens, about 190 p90-sized conversations; nothing preempted in 1,511 requests (FP8 configuration) |
+| Routing decision | 1.78 s median (FP8 configuration) |
 | Model calls per turn | 4 for a plain message, plus 1 for a follow-up and 1 per extra step |
 | Vector search | Top 10 in 0.5 ms over about 439 vectors with no index; 0.2 ms at 20k vectors with HNSW |
 

@@ -27,7 +27,7 @@ summary: How the system changed while people were using it, how each change was 
 - **2026-08-28 to 29. Groups and grounding.** A group chat becomes an account (ADR 0016). Replies may only state what a source stated (ADR 0017). Outside agents enter as tools or not at all (ADR 0018).
 - **2026-09-03 to 05. The agent platform.** The tool catalogue (ADR 0023), effect contracts on every tool, and durable runs. Trajectory evaluation rises from 10 to 15 of 18.
 - **2026-10-02. Gate first, touch second.** Deploys verify the target commit before changing anything.
-- **2026-10-27. DeepSeek-V4.1-Flash.** The new model reads images, so the separate vision model is retired and its GPU memory returned.
+- **2026-10-27. DeepSeek-V4.1-Flash-1017.** The new model reads images, so the separate vision model is retired and its GPU memory returned.
 - **2026-11-06. Last code change.** The system ran in daily use through the autumn and is now archived on its own branch.
 
 </div>
@@ -61,7 +61,7 @@ summary: How the system changed while people were using it, how each change was 
 - **Enforced boundaries.** A test fails when a lower layer imports the API, when unrelated code appears in a domain package, or when a second egress policy is defined.
 - **Deletion as progress.** Once the main model enforced grammars, 287 lines of fallback code were deleted, including a standby provider that answered worse instead of failing, with nothing in the reply saying so. The regex router, its classifier, and their settings were later deleted too.
 - **Registries over conditionals.** Tools, prompts, and capabilities are declared in registries that tests can enumerate, which is what lets the coverage guard fail when something has no test.
-- **Written reasoning.** Twenty-three ADRs, design documents with status tables, and a required comment above every new function saying what it is for. See [Communicating decisions](10-communicating-decisions.md).
+- **Written reasoning.** Twenty-three ADRs, design documents with status tables, and a required comment above every new function saying what it is for. See [Communicating decisions](12-communicating-decisions.md).
 
 ## What was next
 
@@ -70,5 +70,5 @@ The system was frozen with these open, in priority order:
 1. **Re-measure serving for V4.1.** The published serving numbers are for the earlier FP8 configuration.
 2. **An off-site backup.** Every copy is currently in one house.
 3. **Sharing by copy** (ADR 0011). Accepted, not built.
-4. **The inference scaling target.** Replicated pools behind application-owned placement, described in [Scalability](05-scalability.md).
+4. **The inference scaling target.** Replicated pools behind application-owned placement, described in [Scalability](07-scalability.md).
 5. **The remaining agent-platform phases.** Personalisation, then a security-investigation agent, then isolation and recovery hardening under load.

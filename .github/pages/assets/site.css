@@ -128,7 +128,7 @@ td:first-child{color:var(--ink);font-weight:550}
 .decision h3,.lesson h3{margin:1.1em 0 .8em;font-size:1.2rem}
 .decision p,.lesson p{margin:0 0 .75em}
 .lbl>strong:first-child{display:inline-block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-right:.35em;color:var(--muted)}
-.lbl-decision>strong:first-child,.lbl-why>strong:first-child,.lbl-lesson>strong:first-child{color:var(--accent-ink)}
+.lbl-decision>strong:first-child,.lbl-why>strong:first-child,.lbl-rationale>strong:first-child,.lbl-lesson>strong:first-child{color:var(--accent-ink)}
 .lbl-cost>strong:first-child{color:var(--warn)}
 .lbl-outcome>strong:first-child,.lbl-now>strong:first-child{color:var(--good)}
 .lbl-what-happened>strong:first-child{color:var(--bad)}
@@ -302,3 +302,21 @@ mark{background:#fff1a8;color:inherit;border-radius:2px;padding:0 1px}
   .v-bar [data-a="one"],.v-bar .v-open{display:none}
   .v-title{font-size:.9rem}
 }
+/* sidebar diagram groups on diagram pages */
+.sidebar h3{font-size:12px;font-weight:650;color:var(--muted);margin:12px 8px 2px}
+/* gallery: the full-system view spans the first row */
+.gallery .g-card.feature{grid-column:1/-1}
+.gallery .g-card.feature .g-thumb{height:320px}
+/* presentation mode: side panels hidden, the page centred and enlarged for screen sharing */
+.present-btn{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-2);
+  font:600 13.5px var(--sans);cursor:pointer;white-space:nowrap}
+.present-btn:hover{border-color:var(--accent-line);color:var(--accent-ink);background:var(--accent-soft)}
+html.present .present-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (min-width:901px){
+  html.present .sidebar,html.present .toc{display:none}
+  html.present .shell{grid-template-columns:minmax(0,1fr);max-width:1160px}
+  html.present .content{zoom:1.12;padding:32px 40px 96px}
+  html.present .doc,html.present .keyhint{max-width:960px;margin-left:auto;margin-right:auto}
+  html.present .pager{max-width:960px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:900px){.present-btn{display:none}}
