@@ -55,3 +55,27 @@ If none pass: implement least-bad Ani-consistent version
 explicit choice, NOT validated. Adoption of validated winner
 is pre-authorized by Ani's Dec 14 "fix it properly" direction;
 report verdict either way. n reported everywhere.
+
+## Outcome (2026-12-14)
+51 resets. Baselines mean fwd20: cash 0, random-A +4.34%
+(maxDD -29.4%), hold-below-A +3.97%, QQQ +2.08%.
+V0 current stack: picks 6/51 (12%), mean ~0.00%, total -2.7% —
+fails usability and every beat bar. The stack picks nothing.
+V1 grade+loc+room: picks 59%, mean +2.55%. V2 +earnings:
+55%, +3.38%. V3 grade+room/RS-rank: 98%, +7.35%, both halves
+beat random-A, but maxDD -48.8% fails DD bar. V4 grade/RS:
++2.90%, DD -57.2%. V5 V2 RS-ranked: 55%, +5.18%, total
++751.6%, maxDD -22.9% (better than random-A), beats cash/
+random-A/hold on mean; fails both-halves (H1 +2.85% vs
+random-A +3.73%; H2 +7.41% vs +4.93%).
+VERDICT: no variant passes all bars. Per registration,
+implement Ani-consistent grade+location+room+earnings,
+ranked by room (snapback; Ani Dec 14 same-volatility-ok,
+will not hold cash) — labeled Ani's explicit choice, not
+validated. RS/safety/extension/correlation demoted to
+info/ranking. V3 is a future-test candidate, not adopted
+on hindsight. Earnings data bug fixed (calendar merge;
+CRWV 2027-02-25, MU 2026-12-17); recently-reported names
+with no next date scheduled pass earnings gate.
+Live Dec 14: CRWV + GOOGL eligible; IREN->CRWV 612 sh
+(15% step 1,800 sh), corr 0.84 noted not gated.

@@ -403,8 +403,16 @@ def destination_check(ticker, ctx_in, rs, ranks, rs_n, anchor, hist):
     edate, eerr = next_earnings(ctx_in["earnings"], ticker, anchor)
     out["next_earnings"] = edate
     if edate is None:
-        out["earnings_ok"] = False
-        out["earnings_reason"] = eerr
+        # No future date on file: if it reported recently, next print is
+        # ~a quarter away, not imminent (ORCL Dec 14 2026). Only a name
+        # with no earnings history at all (ETF/no data) fails closed.
+        past=[d for d in (ctx_in["earnings"].get(ticker) or {}).get("dates",[]) if d<=anchor]
+        if past and (date.fromisoformat(anchor)-date.fromisoformat(past[-1])).days<=75:
+            out["earnings_ok"]=True
+            out["earnings_reason"]=f"reported {past[-1]}; next not yet scheduled"
+        else:
+            out["earnings_ok"]=False
+            out["earnings_reason"]=eerr
         out["earnings_trading_days"] = None
         out["earnings_calendar_days"] = None
     else:
@@ -432,12 +440,24 @@ def destination_check(ticker, ctx_in, rs, ranks, rs_n, anchor, hist):
         out["room_ok"] = True
         out["room_note"] = "no overhead zone on file — room test n/a"
 
-    checks = [out["grade_ok"], out["support_ok"], out["safety_ok"],
-              out["extension_ok"], out["earnings_ok"], out["rs_ok"],
-              out["room_ok"]]
+    # Test #126 (Dec 14 2026): stacked gates picked nothing (V0 picks
+    # 12% of resets, mean ~0). Live eligibility = grade + location +
+    # room + earnings. RS/safety/extension are ranking/info only.
+    # Location: inside support, within 0.5 ATR above support hi, or
+    # breakout close within 1 ATR above a resistance zone hi.
+    at_support = bool(zone) and state in ("inside","above") and \
+        (price - zone["hi"]) <= 0.5 * atr
+    breakout = any(z["hi"] < price <= z["hi"] + 1.0 * atr
+                   for z in entry.get("resistance_zones", []))
+    out["location_ok"] = bool(at_support or breakout)
+    out["location"] = "breakout" if breakout else ("at_support" if at_support else "mid_zone")
+    if breakout:
+        out["room_ok"] = True
+    checks = [out["grade_ok"], out["support_ok"], out["location_ok"],
+              out["earnings_ok"], out["room_ok"]]
     out["eligible"] = all(checks)
-    failed = [k for k in ("grade_ok", "support_ok", "safety_ok",
-                          "extension_ok", "earnings_ok", "rs_ok", "room_ok")
+    failed = [k for k in ("grade_ok", "support_ok", "location_ok",
+                          "earnings_ok", "room_ok")
               if not out[k]]
     out["failed"] = failed
     return out
@@ -597,8 +617,8 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         candidates[ticker] = destination_check(
             ticker, ctx_in, rs, ranks, rs_n, anchor, hist)
     eligible = [c for c in candidates.values() if c["eligible"]]
-    eligible.sort(key=lambda c: (-(c["rs"] if c["rs"] is not None else -9),
-                                 -(c["room_atr"] if c["room_atr"] is not None else 1e9)))
+    eligible.sort(key=lambda c: (-(c["room_atr"] if c["room_atr"] is not None else 1e9),
+                                 -(c["rs"] if c["rs"] is not None else -9)))
     if verbose:
         lines.append("  Destination candidates (grade A/A+ shown in full; "
                      "others summarised):")
@@ -677,21 +697,19 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
             if cand["ticker"] == ticker:
                 continue
             corr, cerr = correlation(hist, ticker, cand["ticker"], anchor)
-            if corr is None:
-                corr_notes.append(f"{cand['ticker']}: correlation unavailable ({cerr})")
-                continue
-            if corr < CORR_MAX:
-                chosen = (cand, corr)
-                break
-            corr_notes.append(
-                f"{cand['ticker']}: corr {corr:.2f} >= {CORR_MAX} — rejected")
+            # Correlation is info, not a gate (test #126 / Ani Dec 14:
+            # same volatility okay). Record it; take room-ranked first.
+            if corr is not None and corr >= CORR_MAX:
+                corr_notes.append(f"{cand['ticker']}: corr {corr:.2f} (same-trade, noted not gated)")
+            chosen = (cand, corr if corr is not None else 0.0)
+            break
         src_entry = zones[ticker]
         src_atr = float(src_entry["atr14"])
         src_close = float(src_entry["last_close"])
         if chosen is None:
             blocks.append(
                 f"{ticker}: TRIGGERED ({'; '.join(reasons)}). No eligible "
-                f"destination passed the correlation filter — recommendation: "
+                f"destination on this close — recommendation: "
                 f"TRIM TO CASH {slice_shares} sh ({STEP_PCT:.0%} step). "
                 + ("; ".join(corr_notes) if corr_notes else
                    "No eligible destinations at all on this close."))
@@ -704,7 +722,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
             _ledger_append(anchor, ticker, reasons, shares_held, STEP_PCT,
                            slice_shares, src_close, src_atr, None, 0, None,
                            None, 0.0, None, None, rs_n,
-                           "no eligible destination passed correlation filter",
+                           "no eligible destination",
                            dry_run)
             continue
 

@@ -1,0 +1,163 @@
+{
+ "resets": 51,
+ "variants": {
+  "V0": {
+   "n": 51,
+   "mean": -4.490742279685779e-05,
+   "median": 0.0,
+   "total": -0.02736886576610753,
+   "maxdd": -0.18554272524302484,
+   "h1": 0.001066551378043834,
+   "h2": -0.0011136178082206,
+   "picks": 6,
+   "pick_rate": 0.11764705882352941,
+   "bars": {
+    "beat_cash": false,
+    "beat_randomA": false,
+    "beat_hold": false,
+    "both_halves": false,
+    "dd_ok": true,
+    "usable": false
+   },
+   "pass": false
+  },
+  "V1": {
+   "n": 51,
+   "mean": 0.02553496900452628,
+   "median": 0.0,
+   "total": 1.4999214695176963,
+   "maxdd": -0.2880976692884867,
+   "h1": 0.011247049337698822,
+   "h2": 0.03927335329955268,
+   "picks": 30,
+   "pick_rate": 0.5882352941176471,
+   "bars": {
+    "beat_cash": true,
+    "beat_randomA": false,
+    "beat_hold": false,
+    "both_halves": false,
+    "dd_ok": true,
+    "usable": true
+   },
+   "pass": false
+  },
+  "V2": {
+   "n": 51,
+   "mean": 0.03382629915741644,
+   "median": 0.0,
+   "total": 2.7963134320600997,
+   "maxdd": -0.27298172267863874,
+   "h1": 0.024251372680099845,
+   "h2": 0.04303295923175932,
+   "picks": 28,
+   "pick_rate": 0.5490196078431373,
+   "bars": {
+    "beat_cash": true,
+    "beat_randomA": false,
+    "beat_hold": false,
+    "both_halves": false,
+    "dd_ok": true,
+    "usable": true
+   },
+   "pass": false
+  },
+  "V3": {
+   "n": 51,
+   "mean": 0.07345160729851233,
+   "median": 0.06298029463075255,
+   "total": 16.31028017708961,
+   "maxdd": -0.48844895913997755,
+   "h1": 0.09807435112968992,
+   "h2": 0.04977589207622618,
+   "picks": 50,
+   "pick_rate": 0.9803921568627451,
+   "bars": {
+    "beat_cash": true,
+    "beat_randomA": true,
+    "beat_hold": true,
+    "both_halves": true,
+    "dd_ok": false,
+    "usable": true
+   },
+   "pass": false
+  },
+  "V4": {
+   "n": 51,
+   "mean": 0.028965889170225502,
+   "median": -0.012643178841820034,
+   "total": 1.3284907833354476,
+   "maxdd": -0.5724036366644285,
+   "h1": 0.0335473683797297,
+   "h2": 0.024560620699548393,
+   "picks": 51,
+   "pick_rate": 1.0,
+   "bars": {
+    "beat_cash": true,
+    "beat_randomA": false,
+    "beat_hold": false,
+    "both_halves": false,
+    "dd_ok": false,
+    "usable": true
+   },
+   "pass": false
+  },
+  "V5": {
+   "n": 51,
+   "mean": 0.051756500575537184,
+   "median": 0.0,
+   "total": 7.516090526815129,
+   "maxdd": -0.22941073942283574,
+   "h1": 0.028534921045308442,
+   "h2": 0.07408494243152636,
+   "picks": 28,
+   "pick_rate": 0.5490196078431373,
+   "bars": {
+    "beat_cash": true,
+    "beat_randomA": true,
+    "beat_hold": true,
+    "both_halves": false,
+    "dd_ok": true,
+    "usable": true
+   },
+   "pass": false
+  }
+ },
+ "baselines": {
+  "cash": {
+   "n": 51,
+   "mean": 0.0,
+   "median": 0.0,
+   "total": 0.0,
+   "maxdd": 0,
+   "h1": 0.0,
+   "h2": 0.0
+  },
+  "randomA": {
+   "n": 51,
+   "mean": 0.04342259882453853,
+   "median": 0.032832537940938676,
+   "total": 5.838073144462196,
+   "maxdd": -0.2941015681699354,
+   "h1": 0.03734498531157268,
+   "h2": 0.04926645797162108
+  },
+  "hold": {
+   "n": 51,
+   "mean": 0.039677544593502055,
+   "median": 0.03326245262036006,
+   "total": 5.486497769836584,
+   "maxdd": -0.15094424092478864,
+   "h1": 0.044349666221986814,
+   "h2": 0.035185119950728254
+  },
+  "qqq": {
+   "n": 51,
+   "mean": 0.02084038097145569,
+   "median": 0.021114671136087892,
+   "total": 1.6999542580458553,
+   "maxdd": -0.14099574341953658,
+   "h1": 0.02521829270184403,
+   "h2": 0.016630850461466895
+  }
+ }
+}

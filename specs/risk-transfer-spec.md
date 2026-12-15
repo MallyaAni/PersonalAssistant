@@ -115,40 +115,27 @@ they appear in the universe. IRE's own staged exit already keys off
 IREN strength, which is consistent with this principle and is
 unaffected.
 
-## Destination eligibility (over the graded universe; ALL must pass)
+## Destination eligibility (test #126, Ani Dec 14 2026)
 
-- **Not a leveraged product** — not in `LEVERAGED_BLOCKLIST` (excluded
-  by type before ranking; see the leveraged-products rule above).
-- Live grade A or A+.
-- Not the source name itself; not a name already triggered as a source
-  in the same evaluation.
-- Price **inside or above** its operative support zone (not broken):
-  price is inside a support-side zone, or above the nearest one below it.
-- Not extended: close ≤ EMA21 + `MAX_EXTENSION_ATR` × ATR14.
-- No earnings within `EARNINGS_EXCLUDE_TRADING_DAYS` trading days
-  (sessions counted on the QQQ calendar strictly after the anchor date,
-  up to and including the earnings date). A name with no earnings entry,
-  or an entry flagged with an error, is **ineligible** (fail closed).
-- Trailing-20-session relative strength vs QQQ (name return − QQQ
-  return over the same 20 sessions) ranks in the **top decile** of all
-  universe names with computable RS (rank ≤ ceil(0.10 × N)).
-- Room: distance from close to the nearest resistance zone's near edge
-  ≥ `ROOM_MIN_ATR` × ATR14. If the file carries no resistance zone above
-  the price, the room test is not applicable and passes with a note
-  (an absent overhead zone is a market state, not missing data).
-- Destination safety: the operative support zone's lower edge is at
-  least `DEST_SUPPORT_MIN_DIST_ATR` × ATR14 below the close — do not
-  transfer into a name sitting on the edge of its own break.
+Audit: every gate was a Dec 6 Buddy default, never tested as a
+stack. Test #126: full stack picked in 12% of resets, mean ~0;
+no variant passed all bars. Ani will not hold cash and same
+volatility is okay, so live eligibility is his explicit choice,
+not validated: grade A/A+ AND location (inside support, within
+0.5 ATR above support hi, or breakout close within 1 ATR above
+a resistance hi) AND room >=1.5 ATR (waived on breakout) AND
+earnings >5 trading days (recently reported + next unscheduled
+passes; no earnings history at all fails). RS, safety,
+extension, correlation are info/ranking only, never gates.
+Rank eligible by room desc, RS tiebreak. Cap 35% sizing kept.
+Earnings fetcher merges Yahoo calendar date (stale-file bug
+fixed Dec 14: CRWV 2027-02-25, MU 2026-12-17).
 
 ## Destination selection
 
-Rank eligible names by RS (descending); tie-break by room-to-strength
-in ATR units (descending). Walk the ranking per source and take the
-first name whose 60-session correlation with the source is
-< `CORR_MAX`; a name rejected on correlation is recorded with its
-correlation value and the next-ranked name is tried. If no eligible
-name passes correlation, the recommendation is **trim to cash** for
-that slice (stated plainly, with the reason).
+Rank eligible by room desc, RS tiebreak; take first (not source).
+Correlation recorded, >=0.80 noted same-trade, never gated
+(Ani Dec 14). No eligible name = trim to cash, stated plainly.
 
 ## Sizing (volatility parity)
 
