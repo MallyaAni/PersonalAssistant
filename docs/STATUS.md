@@ -11,9 +11,11 @@ Development stopped in November 2026 (last code change 2026-11-06).
   documentation site are prepared on `docs/anios-staleness-fix-2026-12-14`.
 - Repository `main`: a separate trading system built afterwards.
   deep-matter.com serves that system's desk, not AniOS.
-- Documentation site: built by GitHub Actions from an allowlist of these
-  documents (`.github/pages/build_site.py`). Only allowlisted, sanitised
-  pages are published.
+- Documentation site: built by GitHub Actions
+  (`.github/pages/build_site.py`). The landing page is a presentation
+  summary; every document under `docs/` is published behind it, with
+  secrets, internal addresses, and personal identifiers redacted in the
+  rendering.
 
 ## What is accurate, and what is history
 
@@ -27,9 +29,9 @@ Development stopped in November 2026 (last code change 2026-11-06).
 - `NEXT_SESSION.md`, `CHANGELOG.md`, and `ROADMAP.md` are frozen historical
   records, not current status.
 
-## Deliberately not published
+## Published in full
 
-The public site excludes operational and personal material: the session
-handoff log, changelog, development/restore guides, trading documents and
-research notes, and the stale generated `architecture.html`. Internal
-network addresses and account identifiers are redacted from published pages.
+The site publishes the complete documentation, including historical
+records, labelled as such. Internal network addresses, personal
+identifiers, and any credential-shaped strings are redacted in the
+rendered pages.
