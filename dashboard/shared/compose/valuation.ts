@@ -1087,7 +1087,16 @@ export async function fetchYahooValuations(tickers: string[], quarantines?: stri
     const peForward = q?.peForward ?? pos(raw(ks.forwardPE));
     const evEbitdaRaw = pos(raw(ks.enterpriseToEbitda));
     const basePrice = q?.basePrice ?? pos(raw(fd.currentPrice));
-    const shares = q?.shares ?? pos(raw(ks.sharesOutstanding)) ?? (q?.marketCap != null && basePrice != null ? q.marketCap / basePrice : null);
+    // Total shares implied by market cap ÷ price FIRST: Yahoo's
+    // sharesOutstanding is single-class for dual-class names
+    // (GOOGL 5.888B class A vs ~12.3B total, META, CRWV), and the
+    // live recompute (shares × live price + net debt) halved
+    // GOOGL's EV/fwd sales to 2.49× vs the true ~5.4× on
+    // 2026-12-14 — parity caught it. Market cap counts all classes.
+    const shares =
+      q?.marketCap != null && basePrice != null
+        ? q.marketCap / basePrice
+        : q?.shares ?? pos(raw(ks.sharesOutstanding));
     const mcapAnchor = q?.marketCap ?? (basePrice != null && shares != null ? basePrice * shares : null);
     // --- Validation gate (see the gate note above): convert to
     // USD first, validate every input second, compute multiples
