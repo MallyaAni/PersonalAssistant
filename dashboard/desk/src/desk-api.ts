@@ -99,6 +99,9 @@ interface DetailInput {
 interface DeskSnapshot {
   schemaVersion: number;
   generated_at: string;
+  // Last completed bar close per ticker (2026-12-16); optional so a
+  // snapshot published before this field still renders.
+  completedCloses?: Record<string, { date: string; close: number }>;
   dashboard: DashboardData;
   detailInputs: Record<string, DetailInput>;
   positionHeaders?: Record<string, unknown>;
@@ -182,7 +185,12 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
   for (const ticker of held) {
     const row = byTicker.get(ticker);
     if (!row) continue;
-    const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, [], zonesFile, { now }), row, now);
+    const cc = snap.completedCloses?.[ticker];
+    const strip = buildDecisionStrip(
+      buildZonesTrendlinesPayload(ticker, cc ? [{ date: cc.date, close: cc.close }] : [], zonesFile, { now }),
+      row,
+      now,
+    );
     if (strip) {
       const transfer = inputs.transfers[ticker];
       decisionStrips[ticker] = transfer ? { ...strip, transfer } : strip;
@@ -467,7 +475,11 @@ export const deskApi: DashboardApi = {
       kind: position?.kind ?? null,
       individualShares: inputs.individualShares[ticker] ?? 0,
       beta: snapshotRow.beta,
-      close: input?.zonesEntry?.last_close ?? snapshotRow.price,
+      close:
+        snap.completedCloses?.[ticker] &&
+        (!input?.zonesEntry || snap.completedCloses[ticker]!.date >= input.zonesEntry.as_of)
+          ? snap.completedCloses[ticker]!.close
+          : (input?.zonesEntry?.last_close ?? snapshotRow.price),
       zonesAsOf: input?.zonesEntry?.as_of ?? null,
       decisionStrip,
       snap: snapshotRow,

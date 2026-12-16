@@ -188,6 +188,7 @@ import {
   primaryLooksWrong,
   repairPeriodTail,
   resolveExtQuote,
+  resolveRegularPrice,
   scenarioSimSchema,
   settingsSchema,
   shortCompanyName,
@@ -2910,7 +2911,13 @@ export const Actions = {
             failed.push(ticker);
             return;
           }
-          const price = inst.price;
+          // One regular-price resolution for both surfaces
+          // (2026-12-16 CLS parity failure): outside the regular
+          // session the price is the last completed bar close, so a
+          // lagging zones file / drifting provider print can never
+          // revert a name to a stale close on either surface.
+          const price =
+            resolveRegularPrice({ points, quotePrice: inst.price, now }).price ?? inst.price;
           let wkPoints: { date: string; close: number }[] = [];
           if (ticker === "IREN" || ticker === "QQQ") {
             try {
@@ -3297,7 +3304,15 @@ export const Actions = {
           // grades inputs, the fundamentals themselves and
           // valuationAsOf stay exactly as the last full refresh left
           // them.
-          const liveVal = liveValuationPatch(payload, quote.price, quote.asOf ?? now.toISOString());
+          const storedPoints = Array.isArray(payload.points) ? (payload.points as Bar[]) : [];
+          // Same regular-price resolution as the desk builder
+          // (2026-12-16): outside the regular session the completed
+          // bar close stands unless the fresh quote is materially
+          // away from a lagging stored series (the newer close).
+          const regularPrice =
+            resolveRegularPrice({ points: storedPoints, quotePrice: quote.price, now }).price ??
+            quote.price;
+          const liveVal = liveValuationPatch(payload, regularPrice, quote.asOf ?? now.toISOString());
           // The extended-hours line for the session in progress,
           // measured against this fresh regular price; null (cleared)
           // outside the extended sessions or before the name's first
@@ -3306,21 +3321,20 @@ export const Actions = {
           // session's price. Resolved first because the stored
           // prevClose base depends on whether this name carries a
           // live extended print (see dailySeriesBases).
-          const ext = resolveExtQuote(quote.price, extYahoo.get(ticker), extCnbc.get(ticker), extFile.get(ticker), extSession, now);
+          const ext = resolveExtQuote(regularPrice, extYahoo.get(ticker), extCnbc.get(ticker), extFile.get(ticker), extSession, now);
           // Day change / prev close from the stored daily series
           // only (see dailySeriesBases): the quote's own change —
           // and any prevClose derived from it — is never the base.
           // The quote values survive only as the fallback for a
           // stored series too short to compute from.
-          const storedPoints = Array.isArray(payload.points) ? (payload.points as Bar[]) : [];
-          const bases = dailySeriesBases(storedPoints, quote.price, now);
-          payload.price = quote.price;
-          payload.change = bases ? Math.round((quote.price - bases.changeBase) * 10000) / 10000 : quote.change;
-          payload.changePercent = bases ? ((quote.price - bases.changeBase) / bases.changeBase) * 100 : quote.changePercent;
+          const bases = dailySeriesBases(storedPoints, regularPrice, now);
+          payload.price = regularPrice;
+          payload.change = bases ? Math.round((regularPrice - bases.changeBase) * 10000) / 10000 : quote.change;
+          payload.changePercent = bases ? ((regularPrice - bases.changeBase) / bases.changeBase) * 100 : quote.changePercent;
           payload.prevClose = bases
             ? Math.round((ext ? bases.lastCompletedClose : bases.changeBase) * 100) / 100
             : quote.change != null
-              ? Math.round((quote.price - quote.change) * 100) / 100
+              ? Math.round((regularPrice - quote.change) * 100) / 100
               : (payload.prevClose ?? null);
           payload.dayHigh = quote.high;
           payload.dayLow = quote.low;

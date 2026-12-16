@@ -23,6 +23,19 @@ chk(snap.get("grades_generated_at") == g.get("generated_at"), "grades_generated_
 chk(snap.get("zones_generated_at") == z.get("generated_at"), "zones_generated_at mismatch")
 chk(snap.get("holdings_updated_at") == h.get("updated_at"), "holdings_updated_at mismatch")
 chk(snap.get("guard") == g.get("guard_state"), "guard mismatch")
+# Completed-close expectation (2026-12-16 CLS parity failure): the
+# zones file lags the market (as_of Dec 14 on the Dec 16 evening
+# publish), so the expected close is the snapshot's last completed
+# bar close when that bar is at least as current as the zones file —
+# never the stale zones last_close. The zones close stands only when
+# the zones run is newer than the bar series.
+_completed = snap.get("completedCloses") or {}
+def exp_close(tick):
+    entry = z["tickers"].get(tick, {})
+    cc = _completed.get(tick)
+    if cc and cc.get("date", "") >= entry.get("as_of", ""):
+        return cc.get("close")
+    return entry.get("last_close")
 rows = {r["ticker"]: r for r in snap.get("rows", [])}
 chk(len(rows) == len(g["daily_grades"]), f"row count {len(rows)} != {len(g['daily_grades'])}")
 for d in g["daily_grades"]:
@@ -30,7 +43,7 @@ for d in g["daily_grades"]:
     if not r: fails.append(f"{d['ticker']} missing from desk"); continue
     for f in ("grade", "prior_grade", "conviction", "action", "stances", "veto_cap", "reasons"):
         chk(r.get(f) == d.get(f), f"{d['ticker']}.{f} desk={r.get(f)!r} source={d.get(f)!r}")
-    chk(r.get("close") == t.get("last_close"), f"{d['ticker']}.close {r.get('close')} != {t.get('last_close')}")
+    chk(r.get("close") == exp_close(d["ticker"]), f"{d['ticker']}.close {r.get('close')} != completed close {exp_close(d['ticker'])}")
     chk(r.get("support_zones") == (t.get("support_zones") or []), f"{d['ticker']}.support_zones mismatch")
     chk(r.get("resistance_zones") == (t.get("resistance_zones") or []), f"{d['ticker']}.resistance_zones mismatch")
     chk(r.get("atr14") == t.get("atr14"), f"{d['ticker']}.atr14 mismatch")
@@ -41,7 +54,7 @@ for tick, p in (h.get("position_details") or {}).items():
 desk_hold = {x["ticker"]: x for x in snap.get("holdings", [])}
 chk(set(desk_hold) == set(exp_hold), f"holdings set {sorted(desk_hold)} != {sorted(exp_hold)}")
 for tick, p in exp_hold.items():
-    x = desk_hold.get(tick, {}); close = z["tickers"].get(tick, {}).get("last_close")
+    x = desk_hold.get(tick, {}); close = exp_close(tick)
     chk(x.get("close") == close, f"holding {tick}.close mismatch")
     if p.get("kind") == "shares":
         chk(x.get("shares") == p["shares"], f"holding {tick}.shares mismatch")
@@ -55,10 +68,10 @@ for tick, p in exp_hold.items():
 COSTS = {"IREN": (8000*((8405*22.46+3595*11.5586)/12000)+109*19.97)/8109, "SNDK": 82.85, "IRE": 69800/45600, "AVAV": 145.98, "ASTS": 27880/3000}
 ph = snap.get("positionHeaders") or {}
 chk(set(ph) == set(exp_hold), f"positionHeaders set {sorted(ph)} != {sorted(exp_hold)}")
-_book = sum(p["shares"] * z["tickers"][t]["last_close"] for t, p in exp_hold.items()
-            if p.get("kind") == "shares" and z["tickers"].get(t, {}).get("last_close"))
+_book = sum(p["shares"] * exp_close(t) for t, p in exp_hold.items()
+            if p.get("kind") == "shares" and exp_close(t))
 for tick, p in exp_hold.items():
-    x = ph.get(tick, {}); close = z["tickers"].get(tick, {}).get("last_close")
+    x = ph.get(tick, {}); close = exp_close(tick)
     chk(x.get("shares") == p.get("shares"), f"header {tick}.shares {x.get('shares')} != {p.get('shares')}")
     chk(x.get("contracts") == p.get("contracts"), f"header {tick}.contracts mismatch")
     # Mirror position.ts POSITION_COSTS[ticker] ?? null: a holding with no
@@ -103,16 +116,26 @@ snaps = {x["ticker"]: x for x in dash.get("snapshots", [])}
 # watchlist universe 2026-12-15; they were graded since Dec 4).
 chk(len(snaps) == 58, f"dashboard snapshots {len(snaps)} != 58")
 import zoneinfo
-_now_et = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
-_regular = _now_et.weekday() < 5 and datetime.time(9, 30) <= _now_et.time() < datetime.time(16, 0)
+# Session at snapshot generation, not at check time: a post-close
+# snapshot checked the next morning must still assert its completed
+# closes (2026-12-16).
+_gen_et = datetime.datetime.fromisoformat(snap["generated_at"].replace("Z", "+00:00")).astimezone(
+    zoneinfo.ZoneInfo("America/New_York"))
+_regular = _gen_et.weekday() < 5 and datetime.time(9, 30) <= _gen_et.time() < datetime.time(16, 0)
+chk(len(_completed) == len(snaps),
+    f"completedCloses {len(_completed)} != snapshots {len(snaps)}")
 for tick, row in snaps.items():
-    entry = z["tickers"].get(tick, {})
-    if not _regular and entry.get("last_close") is not None:
-        chk(row.get("price") is not None and abs(row["price"] - entry.get("last_close", -1)) < 0.011,
-            f"dashboard {tick}.price {row.get('price')} != zones close {entry.get('last_close')}")
+    cc = _completed.get(tick) or {}
+    chk(cc.get("close") is not None and cc["close"] > 0 and bool(cc.get("date")),
+        f"{tick} completedCloses missing/invalid")
+    _cov_last = (snap.get("barCoverage") or {}).get(tick, {}).get("last")
+    if not _regular:
+        chk(cc.get("date") == _cov_last,
+            f"{tick} completed date {cc.get('date')} != last bar {_cov_last}")
+    if not _regular and exp_close(tick) is not None:
+        chk(row.get("price") is not None and abs(row["price"] - exp_close(tick)) < 0.011,
+            f"dashboard {tick}.price {row.get('price')} != completed close {exp_close(tick)}")
     elif not _regular:
-        # Zones file does not carry this name (e.g. NFLX) — price must
-        # still be a real positive print, never invented from zones.
         chk(row.get("price") is not None and row["price"] > 0, f"dashboard {tick}.price missing")
     else:
         chk(row.get("price") is not None and row["price"] > 0, f"dashboard {tick}.price missing in session")

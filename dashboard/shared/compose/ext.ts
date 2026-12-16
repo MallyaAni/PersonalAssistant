@@ -460,3 +460,94 @@ export function dailySeriesBases(
   if (!(changeBase > 0) || !(lastCompletedClose > 0)) return null;
   return { changeBase, lastCompletedClose };
 }
+
+// ---------------------------------------------------------------------------
+// Regular-price resolution (2026-12-16 CLS parity failure). Outside
+// the regular session the snapshot price IS the last completed
+// regular close. The desk builder used to take that close from the
+// zones file unconditionally, but the zones file lags the market
+// (as_of 2026-12-14 on the Dec 16 evening publish): CLS reverted to
+// its Dec 14 close $201.17 after closing Dec 16 at $229.98, and
+// applyLiveValuation rescaled EV/fwd sales to the stale price
+// (0.56 vs the rich-flag log's 0.67), blocking parity. The dashboard
+// meanwhile showed the provider's Dec 16 close — the two surfaces
+// disagreed on the same name's price.
+//
+// One resolver for both surfaces: regular session → live quote;
+// otherwise the last completed daily bar's close when that bar is at
+// least as current as the zones file (the bar is the official close;
+// the v7 regularMarketPrice drifts by cents off extended prints on
+// a weekend). When the bar series itself lags a completed session
+// and the fresh quote sits materially away from the last bar, the
+// quote IS the newer close (an evening poll before the bar lands)
+// and wins. The zones close stands only when it is newer than the
+// bar series.
+// ---------------------------------------------------------------------------
+export interface ResolvedRegularPrice {
+  price: number | null;
+  source: "live-quote" | "completed-bar" | "zones-close" | "chart-quote" | "none";
+  completedDate: string | null;
+  completedClose: number | null;
+}
+
+export function lastCompletedBarOf(
+  points: Bar[],
+  now: Date,
+): { date: string; close: number } | null {
+  const bars = points.filter((p) => p.close != null && p.close > 0);
+  if (bars.length === 0) return null;
+  const last = bars[bars.length - 1]!;
+  if (extSessionOf(now) === "regular" && last.date >= etParts(now).key) {
+    const prev = bars.length >= 2 ? bars[bars.length - 2]! : null;
+    return prev ? { date: prev.date, close: prev.close! } : null;
+  }
+  return { date: last.date, close: last.close! };
+}
+
+export function resolveRegularPrice(args: {
+  points: Bar[];
+  quotePrice: number | null;
+  chartPrice?: number | null;
+  zonesEntry?: { as_of: string; last_close: number } | null;
+  now: Date;
+}): ResolvedRegularPrice {
+  const { points, quotePrice, chartPrice, zonesEntry, now } = args;
+  const completed = lastCompletedBarOf(points, now);
+  const base = {
+    completedDate: completed?.date ?? null,
+    completedClose: completed?.close ?? null,
+  };
+  const quote = quotePrice != null && quotePrice > 0 ? quotePrice : null;
+  const chart = chartPrice != null && chartPrice > 0 ? chartPrice : null;
+  if (extSessionOf(now) === "regular") {
+    if (quote != null) return { price: quote, source: "live-quote", ...base };
+    if (chart != null) return { price: chart, source: "chart-quote", ...base };
+    if (zonesEntry) return { price: zonesEntry.last_close, source: "zones-close", ...base };
+    return { price: completed?.close ?? null, source: completed ? "completed-bar" : "none", ...base };
+  }
+  // Zones file newer than the bar series: its verified close stands.
+  if (zonesEntry && (!completed || zonesEntry.as_of > completed.date)) {
+    // ...unless the fresh quote is materially away from it, which
+    // means a newer session has completed since the zones run.
+    if (quote != null && Math.abs(quote / zonesEntry.last_close - 1) > 0.005)
+      return { price: quote, source: "live-quote", ...base };
+    return { price: zonesEntry.last_close, source: "zones-close", ...base };
+  }
+  if (completed) {
+    // Bar series lags a completed session (evening poll, bar not yet
+    // stored): a materially different fresh quote is that close.
+    if (quote != null && Math.abs(quote / completed.close - 1) > 0.005) {
+      const { key: todayKey, minutes: t, wd } = etParts(now);
+      const session = extSessionOf(now);
+      const expected =
+        session === "post" || (session === "overnight" && t >= 1200 && wd !== "Sun")
+          ? todayKey
+          : prevWeekdayKey(todayKey);
+      if (completed.date < expected) return { price: quote, source: "live-quote", ...base };
+    }
+    return { price: completed.close, source: "completed-bar", ...base };
+  }
+  if (quote != null) return { price: quote, source: "live-quote", ...base };
+  if (chart != null) return { price: chart, source: "chart-quote", ...base };
+  return { price: null, source: "none", ...base };
+}

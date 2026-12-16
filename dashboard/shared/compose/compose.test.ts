@@ -35,6 +35,7 @@ import {
   chartDomain,
   niceTicks,
   repairPeriodTail,
+  resolveRegularPrice,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -622,5 +623,67 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
     const gate = destinationGate("CRWV", { price: 54.5, prevClose: 54.0, vwap: 54.2 }, entry, "2027-01-05");
     expect(gate.extended).toBe(true);
     expect(gate.reason).toBe("at resistance");
+  });
+});
+
+describe("resolveRegularPrice (2026-12-16 CLS parity failure)", () => {
+  const bar = (date: string, close: number) =>
+    ({ date, open: close, high: close, low: close, close, volume: 1 }) as never;
+  const clsBars = [bar("2026-12-14", 201.17), bar("2026-12-15", 203.42), bar("2026-12-16", 229.98)];
+  const staleZones = { as_of: "2026-12-14", last_close: 201.17 };
+
+  test("post-close: completed Dec 16 close beats stale Dec 14 zones close", () => {
+    const r = resolveRegularPrice({
+      points: clsBars, quotePrice: 229.98, zonesEntry: staleZones,
+      now: new Date("2026-12-16T21:02:00Z"), // 16:02 ET
+    });
+    expect(r.price).toBe(229.98);
+    expect(r.source).toBe("completed-bar");
+    expect(r.completedDate).toBe("2026-12-16");
+  });
+
+  test("weekend: completed bar close beats drifting provider print", () => {
+    const r = resolveRegularPrice({
+      points: clsBars, quotePrice: 230.41, zonesEntry: staleZones,
+      now: new Date("2026-12-19T17:00:00Z"), // Sat 12:00 ET
+    });
+    expect(r.price).toBe(229.98);
+  });
+
+  test("regular session: live quote wins, completed is prior bar", () => {
+    const r = resolveRegularPrice({
+      points: clsBars, quotePrice: 228.5, zonesEntry: staleZones,
+      now: new Date("2026-12-16T19:00:00Z"), // 14:00 ET
+    });
+    expect(r.price).toBe(228.5);
+    expect(r.completedDate).toBe("2026-12-15");
+  });
+
+  test("pre-market: prior completed close, not stale zones", () => {
+    const r = resolveRegularPrice({
+      points: clsBars.slice(0, 2), quotePrice: 203.9, zonesEntry: staleZones,
+      now: new Date("2026-12-16T13:00:00Z"), // 08:00 ET
+    });
+    expect(r.price).toBe(203.42);
+    expect(r.completedDate).toBe("2026-12-15");
+  });
+
+  test("evening poll with lagging stored bars: fresh quote is the close", () => {
+    const r = resolveRegularPrice({
+      points: clsBars.slice(0, 2), quotePrice: 229.98, zonesEntry: null,
+      now: new Date("2026-12-16T21:02:00Z"),
+    });
+    expect(r.price).toBe(229.98);
+    expect(r.source).toBe("live-quote");
+  });
+
+  test("zones newer than bar series: verified zones close stands", () => {
+    const r = resolveRegularPrice({
+      points: clsBars.slice(0, 1), quotePrice: 203.45,
+      zonesEntry: { as_of: "2026-12-15", last_close: 203.42 },
+      now: new Date("2026-12-16T13:00:00Z"),
+    });
+    expect(r.price).toBe(203.42);
+    expect(r.source).toBe("zones-close");
   });
 });

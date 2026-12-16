@@ -82,6 +82,7 @@ import {
   parseZonesFile,
   pickToneRecord,
   resolveExtQuote,
+  resolveRegularPrice,
   seededSettings,
   shortCompanyName,
   todayET,
@@ -398,19 +399,29 @@ const qqqPoints = charts.get("QQQ")?.points ?? [];
 const nullReasons: Record<string, Record<string, string>> = {};
 const sourceNotes: Record<string, Record<string, string>> = {};
 
+const completedCloses: Record<string, { date: string; close: number }> = {};
 const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
   const snap = emptySnapshot(ticker);
   const chart = charts.get(ticker);
   const quote = quotes.get(ticker);
   const zonesEntry = zonesFile?.tickers.get(ticker);
   const points = chart?.points ?? [];
-  // Outside the regular session the price IS the last completed
-  // close (zones file parity); the v7 quote's regularMarketPrice
-  // drifts by cents off extended prints on a weekend.
-  const lastBarClose = points.length ? points[points.length - 1]!.close : null;
-  const price = session === "regular"
-    ? quote?.price ?? chart?.price ?? zonesEntry?.last_close ?? null
-    : zonesEntry?.last_close ?? lastBarClose ?? chart?.price ?? null;
+  // One regular-price resolution for both surfaces (2026-12-16 CLS
+  // parity failure): outside the regular session the price is the
+  // last COMPLETED bar close, never the zones file's last_close when
+  // the zones run lags the market (Dec 14 zones reverted CLS to
+  // $201.17 after its Dec 16 close at $229.98 and rescaled its
+  // EV/fwd sales to 0.56 vs rich-flag 0.67).
+  const resolved = resolveRegularPrice({
+    points,
+    quotePrice: quote?.price ?? null,
+    chartPrice: chart?.price ?? null,
+    zonesEntry: zonesEntry ? { as_of: zonesEntry.as_of, last_close: zonesEntry.last_close } : null,
+    now,
+  });
+  const price = resolved.price;
+  if (resolved.completedDate != null && resolved.completedClose != null)
+    completedCloses[ticker] = { date: resolved.completedDate, close: resolved.completedClose };
   snap.price = price;
   snap.name = quote?.name ?? chart?.name ?? ticker;
   snap.dayHigh = quote?.dayHigh ?? chart?.high ?? null;
@@ -530,6 +541,7 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
   }
   if (Object.keys(reasons).length) nullReasons[ticker] = reasons;
   sourceNotes[ticker] = {
+    price: `${resolved.source}${resolved.completedDate ? ` completed=${resolved.completedDate}` : ""}`,
     bars: chartSource.get(ticker) ?? "none",
     beta: betaNote || "none",
     valuation: valNote || "none",
@@ -544,6 +556,25 @@ const irenShares = holdings.find((h) => h["ticker"] === "IREN")?.["shares"] as n
 const sndkShares = holdings.find((h) => h["ticker"] === "SNDK")?.["shares"] as number | undefined;
 const ireShares = (holdings.find((h) => h["ticker"] === "IRE")?.["shares"] as number | undefined) ?? null;
 const settings = seededSettings({ irenShares: irenShares ?? null, sndkShares: sndkShares ?? null });
+// Legacy rows/holdings closes: the last completed bar close when it
+// is at least as current as the zones file, same resolution as the
+// snapshot price above — never a stale zones close (2026-12-16).
+for (const r of rows) {
+  const cc = completedCloses[r.ticker];
+  const zAsOf = zonesRaw.tickers[r.ticker]?.["as_of"] as string | undefined;
+  if (cc && (!zAsOf || cc.date >= zAsOf)) {
+    r.close = cc.close;
+    r.close_as_of = cc.date;
+  }
+}
+for (const h of holdings) {
+  const cc = completedCloses[String(h["ticker"])];
+  const zAsOf = zonesRaw.tickers[String(h["ticker"])]?.["as_of"] as string | undefined;
+  if (cc && (!zAsOf || cc.date >= zAsOf)) {
+    h["close"] = cc.close;
+    if (typeof h["shares"] === "number") h["value"] = Math.round(h["shares"] * cc.close * 100) / 100;
+  }
+}
 // Position headers from holdings file ONLY (2026-12-13 conflation fix).
 const positionHeaders = buildPositionHeaders(holdingsContent, new Map(holdings.map((h) => [String(h["ticker"]), (h["close"] as number | null) ?? null])));
 const irenSettings = settings.find((s) => s.ticker === "IREN") ?? null;
@@ -572,7 +603,7 @@ const decisionStrips: DashboardData["decisionStrips"] = {};
 for (const ticker of held) {
   const snap = byTicker.get(ticker);
   if (!snap) continue;
-  const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, [], zonesFile, { now }), snap, now);
+  const strip = buildDecisionStrip(buildZonesTrendlinesPayload(ticker, charts.get(ticker)?.points ?? [], zonesFile, { now }), snap, now);
   if (strip) {
     const transfer = transfers.get(ticker);
     decisionStrips[ticker] = { ...strip, ...(transfer ? { transfer } : {}), analyst: analystStates.get(ticker) ?? null };
@@ -694,6 +725,7 @@ for (const t of ALL_TICKERS) {
 const snapshot = {
   schemaVersion: 3,
   barCoverage,
+  completedCloses,
   generated_at: now.toISOString(),
   grades_as_of: gradesRaw["latest_close"] ?? null,
   grades_generated_at: gradesRaw["generated_at"] ?? null,
