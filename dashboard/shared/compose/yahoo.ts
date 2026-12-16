@@ -223,6 +223,25 @@ export async function fetchYahooIntraday(ticker: string, interval: "1m" | "15m" 
   return [];
 }
 
+// Regular-session VWAP from 1-minute bars (Ani's standing
+// definition: cumulative typical price x volume, 09:30-16:00 ET,
+// today's session only). Null when no usable bar today — never a
+// stale session's VWAP.
+export function sessionVwap(bars: IntradayBar[], today: string): number | null {
+  let cumPV = 0;
+  let cumV = 0;
+  for (const b of bars) {
+    if (b.close == null || b.volume == null || b.volume <= 0) continue;
+    const d = new Date(b.ts);
+    if (ET_DATE_FMT.format(d) !== today) continue;
+    const hm = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+    if (hm < "09:30" || hm >= "16:00") continue;
+    cumPV += (((b.high ?? b.close) + (b.low ?? b.close) + b.close) / 3) * b.volume;
+    cumV += b.volume;
+  }
+  return cumV > 0 ? cumPV / cumV : null;
+}
+
 // Last-good intraday series per ticker|interval|range (2026-12-09
 // live-chart pass): the detail view now polls the intraday endpoints
 // every few seconds during the regular session, so a transient Yahoo

@@ -75,6 +75,9 @@ interface ComposeInputs {
   individualShares: Record<string, number>;
   buyPoints: Record<string, Bar[]>;
   regimeOn: boolean;
+  // Destination extension gate inputs (2026-12-16); optional so a
+  // snapshot published before this field still renders.
+  destinationQuotes?: [string, { price: number | null; prevClose: number | null; vwap: number | null }][];
 }
 
 interface DetailInput {
@@ -185,6 +188,18 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       decisionStrips[ticker] = transfer ? { ...strip, transfer } : strip;
     }
   }
+  // Destination gate quotes: live price/prevClose from the board
+  // rows, VWAP from the snapshot / live-session refresh.
+  const storedQuotes = new Map(inputs.destinationQuotes ?? []);
+  const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
+  for (const t of inputs.riskDoc?.transfers ?? []) {
+    const row = byTicker.get(t.dest);
+    destinationQuotes.set(t.dest, {
+      price: row?.price ?? storedQuotes.get(t.dest)?.price ?? null,
+      prevClose: row?.prevClose ?? storedQuotes.get(t.dest)?.prevClose ?? null,
+      vwap: storedQuotes.get(t.dest)?.vwap ?? null,
+    });
+  }
   return {
     ...dash,
     snapshots,
@@ -207,7 +222,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       track: dash.strategyTrack,
       now,
     }),
-    statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, now),
+    statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, now, { destinationQuotes, zonesFile }),
     catalystTimeline: buildCatalystTimeline(inputs.verifiedFull, inputs.macroCal, now),
     actionQueue: buildActionQueue({
       decisionStrips,
@@ -218,6 +233,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       held,
       positionDetails: new Map(inputs.positionDetails),
       zonesFile,
+      destinationQuotes,
       now,
     }),
     sourcesCheckedAt: now.toISOString(),
@@ -252,6 +268,18 @@ async function refreshLivePrices(): Promise<{ updated: number; failed: string[];
     updated++;
   }
   dash.refreshedAt = body.generated_at;
+  // Destination VWAP refresh for the extension gate (2026-12-16).
+  for (const t of snap.composeInputs.riskDoc?.transfers ?? []) {
+    try {
+      const live = await deskApi.getLiveSession({ ticker: t.dest });
+      if (live.vwap != null) {
+        const entries = new Map(snap.composeInputs.destinationQuotes ?? []);
+        const prev = entries.get(t.dest) ?? { price: null, prevClose: null, vwap: null };
+        entries.set(t.dest, { ...prev, vwap: live.vwap });
+        snap.composeInputs.destinationQuotes = [...entries.entries()];
+      }
+    } catch { /* stored VWAP stands */ }
+  }
   dashboardCache = recompose(snap, dash);
   return { updated, failed, refreshedAt: body.generated_at };
 }

@@ -10,6 +10,8 @@ import {
   buildRotationDonut,
   rankBuyCandidates,
   buildStatusPill,
+  buildActionQueue,
+  destinationGate,
   buildToday,
   buildZonesTrendlinesPayload,
   parseDailyGrades,
@@ -570,5 +572,55 @@ describe("per-ticker valuation metric + peer groups (2026-12-15 audit)", () => {
     const missing = snap("NVDA", { peForward: null }) as never;
     expect(valueReason(missing, peerGroupFor("NVDA", groups))).toContain("n/a");
     expect(valueReason(snap("QQQ") as never, null)).toContain("ETF");
+  });
+});
+
+describe("destination extension gate (2026-12-16 CRWV)", () => {
+  const zones = parseZonesFile(JSON.stringify({
+    generated_at: "2026-12-16T00:00:00Z",
+    tickers: {
+      CRWV: {
+        as_of: "2026-12-15", targets: [], last_close: 41.24, atr14: 4.7,
+        support_zones: [{ lo: 36.23, hi: 38.57, touches: 3, last_touch: "2026-12-14" }],
+        resistance_zones: [{ lo: 55.76, hi: 58.1, touches: 4, last_touch: "2026-12-03" }],
+        inside_zone: [{ lo: 39.41, hi: 41.75, touches: 3, last_touch: "2026-12-14" }],
+      },
+    },
+  }));
+  const entry = zones!.tickers.get("CRWV");
+  const risk = { asOf: "2026-12-16", leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "CRWV", pct: 15 }] };
+  const queue = (quote: { price: number; prevClose: number; vwap: number | null }, now: Date) =>
+    buildActionQueue({
+      decisionStrips: {}, riskDoc: risk, vwap: null, destinationFires: [],
+      verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
+      zonesFile: zones, destinationQuotes: new Map([["CRWV", quote]]), now,
+    });
+
+  test("extended destination reads WAIT + pullback, never TRIM move-now", () => {
+    // Dec 16 live shape: $46.09, prev $41.24, VWAP $44.40 (+3.8%, +1.03 ATR day).
+    const rows = queue({ price: 46.09, prevClose: 41.24, vwap: 44.4 }, new Date("2026-12-16T19:20:00Z"));
+    expect(rows[0]?.verb).toBe("WAIT");
+    expect(rows[0]?.detail).toContain("→ CRWV 15%");
+    expect(rows[0]?.detail).toContain("wait ≤$41.75");
+    const pill = buildStatusPill(risk, null, new Date("2026-12-16T19:20:00Z"), {
+      destinationQuotes: new Map([["CRWV", { price: 46.09, prevClose: 41.24, vwap: 44.4 }]]),
+      zonesFile: zones,
+    });
+    expect(pill.label).toBe("Wait → CRWV ≤$41.75");
+  });
+
+  test("index-removal window alone gates; after it, calm destination trims", () => {
+    const calm = { price: 42.5, prevClose: 41.24, vwap: 42.2 };
+    expect(destinationGate("CRWV", calm, entry, "2026-12-16").extended).toBe(true);
+    expect(destinationGate("CRWV", calm, entry, "2026-12-16").reason).toContain("NDX removal");
+    const rows = queue(calm, new Date("2026-12-22T19:20:00Z"));
+    expect(rows[0]?.verb).toBe("TRIM");
+    expect(rows[0]?.detail).toBe("→ CRWV 15%");
+  });
+
+  test("near resistance gates even on a calm day", () => {
+    const gate = destinationGate("CRWV", { price: 54.5, prevClose: 54.0, vwap: 54.2 }, entry, "2027-01-05");
+    expect(gate.extended).toBe(true);
+    expect(gate.reason).toBe("at resistance");
   });
 });

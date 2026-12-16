@@ -4209,7 +4209,8 @@ function VerbChip({ verb, color }: { verb: string; color: string }) {
 
 type QueueRow = Dash["actionQueue"][number];
 
-function queueVerbColor(kind: QueueRow["kind"]): string {
+function queueVerbColor(kind: QueueRow["kind"], verb?: string): string {
+  if (verb === "WAIT") return AMBER;
   switch (kind) {
     case "confirmed_trim":
     case "strength_trim":
@@ -4238,7 +4239,7 @@ function ActionQueue({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
             className="flex w-full items-center gap-3 rounded-xl bg-[var(--surface2)] px-3 py-2.5 text-left"
             aria-label={`${r.verb} ${r.ticker} ${r.detail}. Open chart and full plan`}
           >
-            <VerbChip verb={r.verb} color={queueVerbColor(r.kind)} />
+            <VerbChip verb={r.verb} color={queueVerbColor(r.kind, r.verb)} />
             <span className="text-[17px] font-bold">{r.ticker}</span>
             <span className="mono text-[15px] font-bold">{r.detail}</span>
             <span className="ml-auto self-center text-lg text-[var(--dim)]" aria-hidden="true">›</span>

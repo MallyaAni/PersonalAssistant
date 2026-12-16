@@ -171,6 +171,7 @@ import {
   fetchYahoo,
   fetchYahooExtended,
   fetchYahooIntradayCached,
+  sessionVwap,
   fetchYahooValuations,
   lazyHistExtendTried,
   lazyHistMissed,
@@ -1536,8 +1537,22 @@ export const Actions = {
         } catch {
           /* hook state unreadable → no VWAP pill state, never invented */
         }
+        // Destination extension gate inputs (2026-12-16): live
+        // destination price/prevClose from the board snapshots +
+        // session VWAP from 1-minute bars (cached fetch). A missed
+        // VWAP leaves the ATR/resistance/index legs to decide.
+        const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
+        for (const t of riskDoc?.transfers ?? []) {
+          if (t.dest === "CASH" || destinationQuotes.has(t.dest)) continue;
+          const snap = byTicker.get(t.dest);
+          let vwap: number | null = null;
+          try {
+            vwap = sessionVwap(await fetchYahooIntradayCached(t.dest, "1m", "1d"), todayET());
+          } catch { /* VWAP leg absent, other gate legs stand */ }
+          destinationQuotes.set(t.dest, { price: snap?.price ?? null, prevClose: snap?.prevClose ?? null, vwap });
+        }
         // Drawdown brake removed by Ani 2026-12-14: no brake state.
-        statusPill = buildStatusPill(riskDoc, vwapState);
+        statusPill = buildStatusPill(riskDoc, vwapState, new Date(), { destinationQuotes, zonesFile });
         // Action queue: composed from the SAME reads as the pill and
         // the strips above (risk-transfer doc, decision strips, VWAP
         // hook state) plus the two remaining alert-state files —
@@ -1584,6 +1599,7 @@ export const Actions = {
           held,
           positionDetails,
           zonesFile,
+          destinationQuotes,
         });
       }
 

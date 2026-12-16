@@ -2,6 +2,8 @@
 import { z } from "zod";
 import { todayET } from "./time";
 import type { RiskTransferDoc } from "./rotation";
+import { destinationGate, type DestinationQuote } from "./queue";
+import type { ZonesFileEntry } from "./zones";
 
 export const statusPillSchema = z.object({
   kind: z.enum(["transfer", "vwap", "wait"]),
@@ -59,11 +61,22 @@ export function buildStatusPill(
   riskDoc: RiskTransferDoc | null,
   vwap: { date: string; fireTimes: string[] } | null,
   now: Date = new Date(),
+  gateInputs?: {
+    destinationQuotes?: Map<string, DestinationQuote>;
+    zonesFile?: { tickers: Map<string, ZonesFileEntry> } | null;
+  },
 ): StatusPill {
   const today = todayET(now);
   const stale = riskDoc != null && (riskDoc.asOf == null || riskDoc.asOf < today);
   const first = riskDoc?.transfers[0] ?? null;
   if (riskDoc && first) {
+    // Destination extension gate (2026-12-16): extended destination
+    // reads WAIT, never an unconditional move-now arrow.
+    const gate = destinationGate(first.dest, gateInputs?.destinationQuotes?.get(first.dest), gateInputs?.zonesFile?.tickers.get(first.dest), today);
+    if (gate.extended) {
+      const wait = gate.pullback != null ? ` ≤$${gate.pullback.toFixed(2)}` : "";
+      return { kind: "wait", label: `Wait → ${first.dest}${wait}`, stale, asOf: riskDoc.asOf };
+    }
     return { kind: "transfer", label: `→ ${first.dest} ${first.pct}%`, stale, asOf: riskDoc.asOf };
   }
   if (vwap && vwap.date === today && vwap.fireTimes.length > 0) {

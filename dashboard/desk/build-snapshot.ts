@@ -51,6 +51,8 @@ import {
   fetchCnbcExtended,
   fetchYahoo,
   fetchYahooExtended,
+  fetchYahooIntraday,
+  sessionVwap,
   fetchYahooQuotes,
   fetchYahooValuations,
   fmtDateFull,
@@ -579,11 +581,20 @@ for (const ticker of held) {
 
 const rotation = buildRotation({ positions, cash, byTicker, zonesFile, riskDoc, track: strategyTrack, now });
 const qqqSma200 = byTicker.get("QQQ")?.sma200 ?? null;
-const statusPill = buildStatusPill(riskDoc, vwapState, now);
+// Destination extension gate inputs (2026-12-16) — same gate the
+// artifact runs per serve.
+const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
+for (const t of riskDoc?.transfers ?? []) {
+  if (t.dest === "CASH" || destinationQuotes.has(t.dest)) continue;
+  const snap = byTicker.get(t.dest);
+  const vwap = sessionVwap(await fetchYahooIntraday(t.dest, "1m", "1d").catch(() => []), todayET(now));
+  destinationQuotes.set(t.dest, { price: snap?.price ?? null, prevClose: snap?.prevClose ?? null, vwap });
+}
+const statusPill = buildStatusPill(riskDoc, vwapState, now, { destinationQuotes, zonesFile });
 const catalystTimeline = buildCatalystTimeline(verifiedFull, macroCal, now);
 const actionQueue = buildActionQueue({
   decisionStrips, riskDoc, vwap: vwapState, destinationFires,
-  verifiedEarnings, held, positionDetails, zonesFile, now,
+  verifiedEarnings, held, positionDetails, zonesFile, destinationQuotes, now,
 });
 const earnings = mergeEarnings({
   earnRows,
@@ -736,6 +747,7 @@ const snapshot = {
     individualShares: Object.fromEntries(positions),
     buyPoints,
     regimeOn: strategyTrack?.lastRegime === "RISK-ON",
+    destinationQuotes: [...destinationQuotes.entries()],
   },
 };
 

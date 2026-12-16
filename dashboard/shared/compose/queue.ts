@@ -21,6 +21,65 @@ export type ActionQueueRow = z.infer<typeof actionQueueRowSchema>;
 // no armed transfer names its own step for the name.
 export const TRIM_STEP_PCT = 15;
 
+// Destination extension gate (Ani, 2026-12-16: "why does it ask to
+// move to CRWV when its already up" — CRWV +12% in 2 sessions,
+// +3.8% above VWAP, while the Now queue printed an unconditional
+// TRIM IREN -> CRWV). An armed transfer is a destination DECISION,
+// not a chase order: when the destination is extended intraday the
+// row reads WAIT with the pullback price instead of move-now.
+// Extended = any of: >3% above session VWAP; up >1 ATR14 on the
+// day (price - prevClose); inside / within 0.5 ATR below a
+// resistance zone; or inside a known index-removal window (forced
+// index selling ahead — CRWV leaves the Nasdaq-100 effective
+// 2026-12-21, recorded Dec 16; window = 5 calendar days before
+// through the effective date). Pullback price = nearest
+// support-side zone top below price (inside zone first — the
+// breakout-retest level), else VWAP, else null (WAIT with no price
+// invented).
+export const INDEX_REMOVALS: Record<string, string> = { CRWV: "2026-12-21" };
+export type DestinationQuote = {
+  price: number | null;
+  prevClose: number | null;
+  vwap?: number | null;
+};
+export type DestinationGate = { extended: boolean; reason: string | null; pullback: number | null };
+export function destinationGate(
+  dest: string,
+  quote: DestinationQuote | undefined,
+  zonesEntry: ZonesFileEntry | null | undefined,
+  today: string,
+): DestinationGate {
+  const price = quote?.price ?? null;
+  const atr = zonesEntry?.atr14 && zonesEntry.atr14 > 0 ? zonesEntry.atr14 : null;
+  let pullback: number | null = null;
+  if (price != null && zonesEntry) {
+    const tops = [...zonesEntry.inside_zone, ...zonesEntry.support_zones]
+      .map((z) => z.hi)
+      .filter((hi) => hi < price)
+      .sort((a, b) => b - a);
+    pullback = tops[0] ?? null;
+  }
+  if (pullback == null && quote?.vwap != null && price != null && quote.vwap < price) pullback = Math.round(quote.vwap * 100) / 100;
+  const reasons: string[] = [];
+  if (price != null && quote?.vwap != null && quote.vwap > 0) {
+    const dist = (price / quote.vwap - 1) * 100;
+    if (dist > 3) reasons.push(`+${dist.toFixed(1)}% VWAP`);
+  }
+  if (price != null && quote?.prevClose != null && atr != null) {
+    const atrDay = (price - quote.prevClose) / atr;
+    if (atrDay > 1) reasons.push(`+${atrDay.toFixed(1)} ATR day`);
+  }
+  if (price != null && zonesEntry && atr != null) {
+    const near = zonesEntry.resistance_zones.some((z) => price >= z.lo - 0.5 * atr && price <= z.hi);
+    if (near) reasons.push("at resistance");
+  }
+  const removal = INDEX_REMOVALS[dest.toUpperCase()];
+  if (removal && today <= removal && shiftDateStr(today, 5) >= removal) {
+    reasons.push(`NDX removal ${removal.slice(5).replace("-", "/")}`);
+  }
+  return { extended: reasons.length > 0, reason: reasons[0] ?? null, pullback };
+}
+
 // Next trading day (Mon–Fri) after dateStr (YYYY-MM-DD). The
 // earnings-eve checker's holiday table lives in market-calendar.sh,
 // which the server cannot run; weekday stepping is the checker's
@@ -282,6 +341,7 @@ export function buildActionQueue(args: {
   held: Set<string>;
   positionDetails: Map<string, { kind: string | null; shares: number | null; expiry: string | null }>;
   zonesFile: { tickers: Map<string, ZonesFileEntry> } | null;
+  destinationQuotes?: Map<string, DestinationQuote>;
   now?: Date;
 }): ActionQueueRow[] {
   const today = todayET(args.now ?? new Date());
@@ -305,13 +365,27 @@ export function buildActionQueue(args: {
       rows.push({ kind: "strength_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
     }
   }
-  // Armed transfers.
+  // Armed transfers — destination extension gate: an extended
+  // destination reads WAIT + pullback price, never move-now.
   for (const t of args.riskDoc?.transfers ?? []) {
-    rows.push({ kind: "transfer", verb: "TRIM", ticker: t.source, detail: `→ ${t.dest} ${t.pct}%` });
+    const gate = destinationGate(t.dest, args.destinationQuotes?.get(t.dest), args.zonesFile?.tickers.get(t.dest), today);
+    if (gate.extended) {
+      const wait = gate.pullback != null ? ` · wait ≤$${gate.pullback.toFixed(2)}` : " · wait pullback";
+      rows.push({ kind: "transfer", verb: "WAIT", ticker: t.source, detail: `→ ${t.dest} ${t.pct}% · ${gate.reason}${wait}` });
+    } else {
+      rows.push({ kind: "transfer", verb: "TRIM", ticker: t.source, detail: `→ ${t.dest} ${t.pct}%` });
+    }
   }
-  // Destination at support (fired under the current arming).
+  // Destination at support (fired under the current arming) — same
+  // gate: extended never reads ENTER.
   for (const dest of args.destinationFires) {
-    rows.push({ kind: "destination", verb: "ENTER", ticker: dest, detail: "· at support" });
+    const gate = destinationGate(dest, args.destinationQuotes?.get(dest), args.zonesFile?.tickers.get(dest), today);
+    if (gate.extended) {
+      const wait = gate.pullback != null ? ` · wait ≤$${gate.pullback.toFixed(2)}` : " · wait pullback";
+      rows.push({ kind: "destination", verb: "WAIT", ticker: dest, detail: `· ${gate.reason}${wait}` });
+    } else {
+      rows.push({ kind: "destination", verb: "ENTER", ticker: dest, detail: "· at support" });
+    }
   }
   // VWAP extension fired today — the hook's ticker is IREN by
   // construction (iren-vwap-fade-alerts).
