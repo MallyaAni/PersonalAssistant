@@ -142,6 +142,9 @@ import {
   QQQ_BEAR_ZONE,
   MAJOR_EVENT_SEEDS,
   SNDK_ENTRY_PRICE,
+  IREN_ENTRY_PRICE,
+  IREN_SETTINGS_NOTE,
+  IREN_SETTINGS_NOTE_UNTIL,
   actionableLevelsFor,
   actionableSchema,
   aggregateWeekly,
@@ -1066,6 +1069,38 @@ async function ensureSeeds(ctx: Ctx) {
   const sndkEntry = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "SNDK")))[0];
   if (sndkEntry && sndkEntry.entryPrice == null) {
     await db.update(schema.tickerSettings).set({ entryPrice: SNDK_ENTRY_PRICE }).where(eq(schema.tickerSettings.ticker, "SNDK"));
+  }
+  // Dec 16, 2026 audit corrections (fingerprint-guarded, land once):
+  // SNDK 600 @ $94.3867 was sold Dec 14; the held lot is 700 @ $82.85
+  // (Dec 15 re-entry) — the old basis flipped the detail P/L sign.
+  // IREN entry/note/break-even still carried the Nov 25 basis after
+  // the Dec 14 buy + Dec 15 sale. QQQ 400 sh is not held (Dad's
+  // Rollover 100% cash since Dec 1) yet rendered "You hold 400 sh".
+  const sndkDec = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "SNDK")))[0];
+  if (sndkDec && sndkDec.entryPrice != null && near(sndkDec.entryPrice, 94.3867)) {
+    await db.update(schema.tickerSettings)
+      .set({ entryPrice: SNDK_ENTRY_PRICE, shares: sndkDec.shares === 600 ? 700 : sndkDec.shares })
+      .where(eq(schema.tickerSettings.ticker, "SNDK"));
+  }
+  const irenDec = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "IREN")))[0];
+  if (irenDec && irenDec.entryPrice != null && near(irenDec.entryPrice, 22.46)) {
+    const lv = parseLevels(irenDec.levels).map((l) =>
+      l.kind === "breakeven" && near(l.price, 22.46)
+        ? { ...l, label: "Break-even — his avg cost", price: IREN_ENTRY_PRICE }
+        : l,
+    );
+    await db.update(schema.tickerSettings)
+      .set({
+        entryPrice: IREN_ENTRY_PRICE,
+        levels: JSON.stringify(lv),
+        note: irenDec.note != null && irenDec.note.includes("8,514") ? IREN_SETTINGS_NOTE : irenDec.note,
+        noteUntil: irenDec.note != null && irenDec.note.includes("8,514") ? IREN_SETTINGS_NOTE_UNTIL : irenDec.noteUntil,
+      })
+      .where(eq(schema.tickerSettings.ticker, "IREN"));
+  }
+  const qqqDec = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "QQQ")))[0];
+  if (qqqDec && qqqDec.shares === 400) {
+    await db.update(schema.tickerSettings).set({ shares: null }).where(eq(schema.tickerSettings.ticker, "QQQ"));
   }
 }
 

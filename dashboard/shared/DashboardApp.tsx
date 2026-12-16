@@ -3284,10 +3284,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                 )}
                 {valGroup.metric === "evSalesForward" && snap.evHistAvg != null && (
                   <>
-                    {" "}· hist {multFmt(snap.evHistAvg)} ({histLabel})
+                    {" "}· hist TTM {multFmt(snap.evHistAvg)} ({histLabel})
                     {fwdVsHistPct != null && (
                       <span style={{ color: fwdVsHistPct < 0 ? UP : fwdVsHistPct > 0 ? DOWN : "var(--dim)" }}>
-                        {" "}· {fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}% vs avg
+                        {" "}· fwd {fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}% vs TTM avg
                       </span>
                     )}
                   </>

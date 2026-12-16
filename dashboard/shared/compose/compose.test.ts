@@ -271,10 +271,13 @@ describe("grade markers every timeframe", () => {
     expect(intradayMarkerBarKey("2026-11-13", bars, key)).toBeNull();
   });
   test("seeded settings never include AVAV/IRE, entry prices recorded", () => {
-    const settings = seededSettings({ irenShares: 8514, sndkShares: 600 });
+    const settings = seededSettings({ irenShares: 8109, sndkShares: 700 });
     expect(settings.map((x) => x.ticker)).toEqual(["IREN", "QQQ", "VIX", "SNDK"]);
-    expect(settings[0]!.entryPrice).toBe(22.46);
-    expect(settings[3]!.entryPrice).toBe(94.3867);
+    // Dec 16, 2026: IREN avg-cost blended after Dec 14 buy; SNDK is
+    // the Dec 15 re-entry lot; QQQ not held (shares null).
+    expect(settings[0]!.entryPrice).toBeCloseTo(19.2046, 3);
+    expect(settings[1]!.shares).toBeNull();
+    expect(settings[3]!.entryPrice).toBe(82.85);
   });
 });
 

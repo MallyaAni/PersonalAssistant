@@ -52,7 +52,7 @@ for tick, p in exp_hold.items():
 # Position headers (2026-12-13 conflation fix): recompute shares/avg/%/
 # value/%book per held ticker from holdings + zones close; costs mirror
 # compose/position.ts POSITION_COSTS.
-COSTS = {"IREN": (8405*22.46+109*19.97)/8514, "SNDK": 94.3867, "IRE": 69800/45600, "AVAV": 145.98, "ASTS": 27880/3000}
+COSTS = {"IREN": (8000*((8405*22.46+3595*11.5586)/12000)+109*19.97)/8109, "SNDK": 82.85, "IRE": 69800/45600, "AVAV": 145.98, "ASTS": 27880/3000}
 ph = snap.get("positionHeaders") or {}
 chk(set(ph) == set(exp_hold), f"positionHeaders set {sorted(ph)} != {sorted(exp_hold)}")
 _book = sum(p["shares"] * z["tickers"][t]["last_close"] for t, p in exp_hold.items()
@@ -69,8 +69,10 @@ for tick, p in exp_hold.items():
     else:
         chk(x.get("avgCost") is None, f"header {tick}.avgCost {x.get('avgCost')} != None (no recorded cost)")
     chk(x.get("close") == close, f"header {tick}.close mismatch")
-    if close and COSTS.get(tick):
+    if close and COSTS.get(tick) and p.get("kind") == "shares":
         chk(abs(x.get("pctVsCost", 1e9) - (close/COSTS[tick]-1)*100) < 1e-6, f"header {tick}.pctVsCost mismatch")
+    if p.get("kind") != "shares":
+        chk(x.get("pctVsCost") is None, f"header {tick}.pctVsCost must be null for options (credit vs underlying)")
     if p.get("kind") == "shares" and close:
         chk(abs(x.get("value", -1) - p["shares"]*close) < 0.01, f"header {tick}.value mismatch")
         chk(abs(x.get("pctBook", -1) - p["shares"]*close/_book*100) < 1e-6, f"header {tick}.pctBook mismatch")
@@ -247,11 +249,12 @@ settings = dash.get("settings") or []
 chk([x["ticker"] for x in settings] == ["IREN", "QQQ", "VIX", "SNDK"],
     f"settings must be seeded rows only, got {[x['ticker'] for x in settings]}")
 _smap = {x["ticker"]: x for x in settings}
-chk(_smap.get("IREN", {}).get("entryPrice") == 22.46, "IREN entryPrice != 22.46")
-chk(_smap.get("SNDK", {}).get("entryPrice") == 94.3867, "SNDK entryPrice != 94.3867")
+chk(abs(_smap.get("IREN", {}).get("entryPrice", 0) - COSTS["IREN"]) < 1e-9, "IREN entryPrice != blended avg cost")
+chk(_smap.get("SNDK", {}).get("entryPrice") == 82.85, "SNDK entryPrice != 82.85 (Dec 15 lot)")
+chk(_smap.get("QQQ", {}).get("shares") is None, "QQQ settings shares must be null (not held)")
 chk(_smap.get("IREN", {}).get("shares") == exp_hold.get("IREN", {}).get("shares"), "IREN settings shares mismatch")
 _today = dash.get("today") or {}
-chk("Plaid verified" in (_today.get("positionLine") or ""), "today.positionLine missing settings note")
+chk("8,514" not in (_today.get("positionLine") or "") and "Dec 15 sale" in (_today.get("positionLine") or ""), "today.positionLine stale/missing Dec 15 note")
 chk(dash.get("ireShares") == exp_hold.get("IRE", {}).get("shares"), "ireShares mismatch")
 peer_groups = dash.get("peerGroups") or []
 # 17 groups since the 2026-12-15 valuation audit split (EDA, software,

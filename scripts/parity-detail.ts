@@ -209,8 +209,8 @@ for (const row of allSnaps) {
 // Settings entry prices + guard composition.
 const iren = dash.settings.find((s: { ticker: string }) => s.ticker === "IREN");
 const sndk = dash.settings.find((s: { ticker: string }) => s.ticker === "SNDK");
-chk(iren?.entryPrice === 22.46, "IREN entryPrice != 22.46");
-chk(sndk?.entryPrice === 94.3867, "SNDK entryPrice != 94.3867");
+chk(Math.abs((iren?.entryPrice ?? 0) - 19.204551486003208) < 1e-9, "IREN entryPrice != blended avg cost");
+chk(sndk?.entryPrice === 82.85, "SNDK entryPrice != 82.85 (Dec 15 lot)");
 chk(liveGuard == null || typeof liveGuard === "string", "liveGuard shape");
 
 if (fails.length) {

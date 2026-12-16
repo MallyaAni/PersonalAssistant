@@ -2,8 +2,14 @@
 // position_details (shares/contracts) + recorded cost bases below.
 // Never seeded/DB settings: a stale settings row once showed IRE's
 // 45,600 sh on IREN and a wrong SNDK avg (2026-12-13). Cost bases:
-// IREN blended 8,405 @ $22.46 + 109 @ $19.97 (Plaid Nov 25);
-// SNDK $94.3867 eConfirm; IRE ~$69,800 / 45,600; AVAV $145.98;
+// IREN avg-cost blended Dec 16, 2026: Individual 8,405 @ $22.46
+// (Plaid Nov 25) + 3,595 @ $11.5586 (Dec 14 eConfirm) = 12,000 @
+// $19.1941; Dec 15 sale of 4,000 leaves 8,000 at that average
+// (avg-cost relief; fill price does not change per-share average),
+// plus 109 HSA @ $19.97. SNDK $82.85: the Dec 15 re-entry lot
+// (700 sh, Ani-reported; prior 600 @ $94.3867 sold Dec 14 — that
+// basis is retired and must never display again). IRE ~$69,800 /
+// 45,600; AVAV $145.98;
 // ASTS short puts ~$27,880 credit / 30 contracts.
 // cost bases recorded below (Plaid/eConfirm).
 export interface PositionHeader {
@@ -21,8 +27,8 @@ export interface PositionHeader {
   pctBook: number | null;
 }
 export const POSITION_COSTS: Record<string, number> = {
-  IREN: (8405 * 22.46 + 109 * 19.97) / 8514,
-  SNDK: 94.3867,
+  IREN: (8000 * ((8405 * 22.46 + 3595 * 11.5586) / 12000) + 109 * 19.97) / 8109,
+  SNDK: 82.85,
   IRE: 69800 / 45600,
   AVAV: 145.98,
   ASTS: 27880 / 3000,
@@ -48,7 +54,9 @@ export function buildPositionHeaders(
       strike: typeof p.strike === "number" ? p.strike : null,
       expiry: typeof p.expiry === "string" ? p.expiry : null,
       avgCost, close,
-      pctVsCost: avgCost && close != null ? (close / avgCost - 1) * 100 : null,
+      // Short puts: avgCost is premium credit/share; underlying close
+      // vs credit is not a return — pctVsCost stays null (2026-12-16).
+      pctVsCost: avgCost && close != null && p.kind === "shares" ? (close / avgCost - 1) * 100 : null,
       value: shares != null && close != null ? shares * close : null,
       bookValue: 0, pctBook: null,
     });
