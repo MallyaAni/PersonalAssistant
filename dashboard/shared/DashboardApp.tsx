@@ -4033,7 +4033,7 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
 // a near earnings catalyst (≤14d) when dated. Candidates are never
 // donut slices — the donut above is #72 allocation only.
 // ---------------------------------------------------------------------------
-function BestBuysPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void }) {
+function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<string, Snap>; onOpen: (t: string) => void }) {
   const [showAll, setShowAll] = useState(false);
   const conviction = new Map((dash.grades?.dailyGrades ?? []).map((g) => [g.ticker, g.conviction]));
   const catalystDays = new Map(dash.earnings.map((e) => [e.ticker, e.daysAway]));
@@ -4051,6 +4051,20 @@ function BestBuysPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
         {shown.map((c, i) => {
           const days = catalystDays.get(c.ticker);
           const erDate = earningsDate.get(c.ticker);
+          // Same live-price resolution as every other board row
+          // (livePriceOf): the candidate payload's price is the
+          // regular close, so after hours this panel showed the
+          // close while the watchlist showed the extended print
+          // (SNDK $82.25 vs $80.78 overnight, 2026-12-15 audit).
+          // Display price / day % / trigger distance / under-trigger
+          // all read the live price; eligibility, state, blockers
+          // and ranking stay server-composed off closes.
+          const snap = byTicker.get(c.ticker);
+          const lp = snap ? livePriceOf(snap) : null;
+          const dispPrice = lp?.price ?? c.price;
+          const dispPct = lp?.pctVsPrev ?? c.changePercent;
+          const dispDistPct = dispPrice > 0 ? Math.round(((c.triggerPrice - dispPrice) / dispPrice) * 1000) / 10 : c.distPct;
+          const dispBelow = c.confirmed && dispPrice < c.triggerPrice;
           return (
             <button
               key={c.ticker}
@@ -4066,14 +4080,14 @@ function BestBuysPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
                   <span className="ml-1.5 text-[13px]" style={{ color: UP }}>{c.grade}</span>
                 </span>
                 <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">
-                  {c.triggerLabel} ${fmt(c.triggerPrice)} · {pct(c.distPct)}{c.confirmed ? " ✓ close" : ""}
-                  {c.belowTrigger ? " · under trigger" : ""}
+                  {c.triggerLabel} ${fmt(c.triggerPrice)} · {pct(dispDistPct)}{c.confirmed ? " ✓ close" : ""}
+                  {dispBelow ? " · under trigger" : ""}
                   {days != null && days <= 14 && erDate ? ` · ER ${monDay(erDate)} (${days}d)` : ""}
                 </span>
               </span>
-              <span className="mono shrink-0 text-right">
-                <span className="block text-base font-bold">${fmt(c.price)}</span>
-                <span className="block text-[13px] font-bold" style={{ color: dirColor(c.changePercent) }}>{pct(c.changePercent)}</span>
+              <span className={`mono shrink-0 text-right ${lp?.aged ? "opacity-55" : ""}`}>
+                <span className="block text-base font-bold">${fmt(dispPrice)}</span>
+                <span className="block text-[13px] font-bold" style={{ color: dirColor(dispPct) }}>{pct(dispPct)}</span>
               </span>
               <span
                 className="mono w-[86px] shrink-0 rounded-lg px-2 py-1.5 text-center text-[12px] font-bold leading-tight"
@@ -4666,7 +4680,7 @@ function DashboardBoard() {
             rotation-vs-QQQ graph. */}
         {dash && <PositionsPanel dash={dash} byTicker={byTicker} onOpen={openTicker} />}
         {dash && <ConvertCard dash={dash} onOpen={openTicker} />}
-        {dash && <BestBuysPanel dash={dash} onOpen={openTicker} />}
+        {dash && <BestBuysPanel dash={dash} byTicker={byTicker} onOpen={openTicker} />}
         {dash && <TodayPanel today={dash.today} />}
         {dash && <ActionQueue dash={dash} onOpen={openTicker} />}
         {/* Rotation donut paired with Catalysts (2026-12-13: donut
