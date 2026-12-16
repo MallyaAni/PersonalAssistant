@@ -4082,7 +4082,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
                 <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">
                   {c.triggerLabel} ${fmt(c.triggerPrice)} · {Math.abs(dispDistPct).toFixed(1)}% {dispDistPct > 0 ? "below it" : "above it"}{c.confirmed ? " · already closed above it ✓" : ""}
                   {dispBelow ? " · now back below it" : ""}
-                  {days != null && days <= 14 && erDate ? ` · earnings ${monDay(erDate)} (${days} days)` : ""}
+                  {days != null && days <= 14 && erDate ? ` · earnings ${monDay(erDate)} (${days} day${days === 1 ? "" : "s"})` : ""}
                 </span>
               </span>
               <span className={`mono shrink-0 text-right ${lp?.aged ? "opacity-55" : ""}`}>
