@@ -528,6 +528,54 @@ LEDGER_FIELDS = [
 ]
 
 
+def _read_ledger_rows():
+    """Ledger rows normalized to LEDGER_FIELDS.
+
+    The drawdown-brake removal (2026-12-14) dropped brake_state from
+    LEDGER_FIELDS but the on-disk CSV kept the old header, so rows
+    appended after the change are one field short and shift left under
+    the old header (2026-12-15 row: cf_hold_shares landed in
+    brake_state). Parse by row length: a row matching LEDGER_FIELDS is
+    new-schema; a row matching the old header drops brake_state.
+    """
+    if not LEDGER_PATH.exists():
+        return []
+    with open(LEDGER_PATH, newline="") as fh:
+        raw = [r for r in csv.reader(fh) if r]
+    if not raw:
+        return []
+    header, body = raw[0], raw[1:]
+    rows = []
+    for r in body:
+        if len(r) == len(LEDGER_FIELDS):
+            rows.append(dict(zip(LEDGER_FIELDS, r)))
+        elif len(r) == len(header):
+            d = dict(zip(header, r))
+            rows.append({k: d.get(k, "") for k in LEDGER_FIELDS})
+        else:
+            raise RiskTransferError(
+                f"ledger row has {len(r)} fields, expected "
+                f"{len(LEDGER_FIELDS)} or {len(header)}: {r}")
+    return rows
+
+
+def _migrate_ledger_if_needed():
+    """Rewrite the ledger under the current header if it still carries
+    the pre-brake-removal schema, so future appends align."""
+    if not LEDGER_PATH.exists():
+        return
+    with open(LEDGER_PATH, newline="") as fh:
+        header = next(csv.reader(fh), [])
+    if header == LEDGER_FIELDS:
+        return
+    rows = _read_ledger_rows()
+    tmp = LEDGER_PATH.with_suffix(".csv.tmp")
+    with open(tmp, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=LEDGER_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    tmp.replace(LEDGER_PATH)
+
 def aggregate_equity(ctx_in, hist, anchor):
     """Ani's shares positions marked at the anchor close (see spec)."""
     zones = ctx_in["zones"]["tickers"]
@@ -811,12 +859,9 @@ def _ledger_append(anchor, source, reasons, shares_held, step_pct,
                    notes, dry_run):
     if dry_run:
         return
+    _migrate_ledger_if_needed()
     exists = LEDGER_PATH.exists()
-    seen = set()
-    if exists:
-        with open(LEDGER_PATH) as fh:
-            for row in csv.DictReader(fh):
-                seen.add((row["date"], row["source"]))
+    seen = {(row["date"], row["source"]) for row in _read_ledger_rows()}
     if (anchor, source) in seen:
         return
     row = {
@@ -952,8 +997,7 @@ def alert_diff(state_path=STATE_PATH, snapshot_path=ALERT_SNAPSHOT_PATH):
 def score():
     if not LEDGER_PATH.exists():
         return "No ledger yet — no recommendations to score."
-    with open(LEDGER_PATH) as fh:
-        rows = list(csv.DictReader(fh))
+    rows = _read_ledger_rows()
     if not rows:
         return "Ledger is empty — no recommendations to score."
     syms = set()
