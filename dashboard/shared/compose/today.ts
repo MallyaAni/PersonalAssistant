@@ -5,7 +5,7 @@ import { todayET } from "./time";
 export const RULE_CHANGE_ANNOTATIONS: { date: string; note: string; changes: { ticker: string; from: string; to: string }[] }[] = [
   {
     date: "2026-12-09",
-    note: "soft veto adopted",
+    note: "grading rule changed",
     changes: [
       { ticker: "SNDK", from: "B", to: "A" },
       { ticker: "MU", from: "B", to: "A" },
@@ -20,7 +20,7 @@ export const RULE_CHANGE_ANNOTATIONS: { date: string; note: string; changes: { t
     // separate rule changes hit them on the same close (soft veto
     // B → A, then technical removal A → A+).
     date: "2026-12-09",
-    note: "technical analyst removed (test #101 adopted)",
+    note: "grading rule changed",
     changes: [
       { ticker: "APLD", from: "C", to: "B" },
       { ticker: "COHR", from: "C", to: "B" },
@@ -68,17 +68,17 @@ export function buildToday({ desk, strategyTrack, irenSettings, now = new Date()
   let regimeLine: string | null = null;
   if (strategyTrack?.lastRegime) {
     if (strategyTrack.lastRegime === "RISK-OFF" || strategyTrack.lastRegime === "INDEX")
-      regimeLine = "#72 regime: RISK-OFF · 100% QQQ";
+      regimeLine = "Market weak — rotation paused · 100% QQQ";
     else if (strategyTrack.lastRegime === "RISK-ON")
-      regimeLine = strategyTrack.lastW != null ? `#72 regime: RISK-ON · w ${strategyTrack.lastW.toFixed(2)} basket` : "#72 regime: RISK-ON";
-    else regimeLine = `#72 regime: ${strategyTrack.lastRegime}`;
+      regimeLine = strategyTrack.lastW != null ? `Market strong — rotation on · ${Math.round(strategyTrack.lastW * 100)}% in the leading group` : "Market strong — rotation on";
+    else regimeLine = `Market state: ${strategyTrack.lastRegime}`;
   }
   let positionLine: string | null = null;
   let positionShares: string | null = null;
   if (irenSettings) {
     const parts: string[] = [];
     if (irenSettings.shares != null) {
-      positionShares = `IREN ${irenSettings.shares.toLocaleString("en-US", { maximumFractionDigits: 2 })} sh`;
+      positionShares = `IREN ${irenSettings.shares.toLocaleString("en-US", { maximumFractionDigits: 2 })} shares`;
       parts.push(positionShares);
     }
     const note = irenSettings.note?.trim() ? irenSettings.note.trim() : null;

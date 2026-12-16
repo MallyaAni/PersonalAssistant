@@ -74,15 +74,15 @@ export function buildStatusPill(
     // reads WAIT, never an unconditional move-now arrow.
     const gate = destinationGate(first.dest, gateInputs?.destinationQuotes?.get(first.dest), gateInputs?.zonesFile?.tickers.get(first.dest), today);
     if (gate.extended) {
-      const wait = gate.pullback != null ? ` ≤$${gate.pullback.toFixed(2)}` : "";
-      return { kind: "wait", label: `Wait → ${first.dest}${wait}`, stale, asOf: riskDoc.asOf };
+      const wait = gate.pullback != null ? ` at $${gate.pullback.toFixed(2)} or lower` : " for a pullback";
+      return { kind: "wait", label: `Wait for ${first.dest}${wait}`, stale, asOf: riskDoc.asOf };
     }
-    return { kind: "transfer", label: `→ ${first.dest} ${first.pct}%`, stale, asOf: riskDoc.asOf };
+    return { kind: "transfer", label: `Move ${first.pct}% to ${first.dest}`, stale, asOf: riskDoc.asOf };
   }
   if (vwap && vwap.date === today && vwap.fireTimes.length > 0) {
-    return { kind: "vwap", label: `VWAP ext · fired ${vwap.fireTimes[0]}`, stale: false, asOf: null };
+    return { kind: "vwap", label: `Stretched above average price · ${vwap.fireTimes[0]}`, stale: false, asOf: null };
   }
-  return { kind: "wait", label: "Wait", stale, asOf: riskDoc?.asOf ?? null };
+  return { kind: "wait", label: "Wait — no action", stale, asOf: riskDoc?.asOf ?? null };
 }
 
 // ---------------------------------------------------------------------------

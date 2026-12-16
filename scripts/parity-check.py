@@ -144,7 +144,7 @@ for d in g["daily_grades"]:
     chk((desk_doc.get("grades") or {}).get(d["ticker"]) == d["grade"],
         f"desk doc grade {d['ticker']} mismatch")
 chk((dash.get("today") or {}).get("positionShares") ==
-    (f"IREN {exp_hold['IREN']['shares']:,} sh" if "IREN" in exp_hold else None),
+    (f"IREN {exp_hold['IREN']['shares']:,} shares" if "IREN" in exp_hold else None),
     "today positionShares mismatch")
 rot = dash.get("rotation") or {}
 rot_tickers = [seg.get("ticker") for seg in rot.get("segments", [])]
@@ -198,10 +198,17 @@ for rel in manifest.get("outputs", []):
         bundle_js += open(f"{ROOT}/site/{rel}").read()
 for needle, what in (("/api/live?tickers=", "live endpoint"), ("/api/history", "history endpoint"),
                      ("/api/intraday", "intraday endpoint"), ("snapshot.json", "snapshot fetch"),
-                     ("Desk grades", "desk grades section"), ("Rotation", "rotation section"),
-                     ("Catalysts", "catalysts section")):
+                     ("Grades", "grades section"), ("Rotation plan", "rotation section"),
+                     ("Upcoming events", "upcoming events section")):
     chk(needle in bundle_js, f"bundle missing {what} ({needle})")
 chk("assets/" in page, "index.html does not reference bundled assets")
+# Plain language (Ani 2026-12-16): confusing labels must not render.
+for _jargon in ("regime off", "needs close", "#72 regime", "catalyst guard on",
+                "under trigger", "VWAP ext", "NDX removal", "at resistance",
+                "dist ok", "pp to trigger"):
+    chk(_jargon not in bundle_js, f"jargon label in bundle: {_jargon}")
+for _plain in ("Market weak — rotation paused", "Wait — buy only if it closes above"):
+    chk(_plain in bundle_js, f"plain label missing in bundle: {_plain}")
 try:
     worker = open(f"{ROOT}/desk-live/worker.js").read()
     wrangler = open(f"{ROOT}/desk-live/wrangler.toml").read()
@@ -337,7 +344,7 @@ _app = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
 for _needle in ("gradeMarkers={detail.gradeMarkers}", "intraMarkers", "intradayMarkerBarKey",
                 "resolveMarkerBars(arrowMarkers"):
     chk(_needle in _app, f"DashboardApp missing marker wiring {_needle}")
-for _needle in ("Desk grade changed", "gradeMarkers"):
+for _needle in ("Grade changed", "gradeMarkers"):
     chk(_needle in bundle_js, f"bundle missing marker code {_needle}")
 
 # --- Phase 2 trader UX (Ani Dec 13): positions first, best buys ranked,
@@ -439,7 +446,7 @@ _exp_pos = sorted(t for t, pp in exp_hold.items()
 _got_pos = sorted(x["ticker"] for x in dash.get("positions", []))
 chk(_got_pos == _exp_pos, f"positions {_got_pos} != holdings {_exp_pos}")
 chk(not ({"CRWV", "TSLL", "RKLB", "NXT"} & set(_got_pos)), "stale names in positions")
-chk("IRE {" in _app_src and "sh</span>" in _app_src, "IRE tag label missing")
+chk("IRE {" in _app_src and "shares</span>" in _app_src, "IRE tag label missing")
 chk("futureCount" in _app_src, "chart future cap missing")
 # Bar coverage: 3M daily window continuous for all 58 (no data gap).
 _cov = snap.get("barCoverage") or {}

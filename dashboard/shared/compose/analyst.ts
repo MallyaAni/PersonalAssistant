@@ -68,33 +68,33 @@ export function multS(v: number): string {
 // the stance is the grades run's, on the aligned metric. Missing
 // multiple = n/a and neutral, never a substituted basis.
 export function valueReason(snap: Snapshot, group: PeerGroup | null): string {
-  if (ETF_TICKERS.has(snap.ticker)) return "ETF — no valuation multiple; value read neutral.";
-  if (!group) return "No peer group on file for this name; value read neutral.";
+  if (ETF_TICKERS.has(snap.ticker)) return "Fund (ETF) — no single-company value score; treated as neutral.";
+  if (!group) return "No similar companies on file to compare; treated as neutral.";
   const verdictOf = (r: number): string =>
     r <= 0.55 ? "far cheaper than its peers" : r <= 0.85 ? "cheaper than its peers" : r <= 1.15 ? "about in line with its peers" : r <= 1.6 ? "pricier than its peers" : "far pricier than its peers";
   if (group.metric === "bank") {
-    const pe = snap.peForward != null ? `${multS(snap.peForward)} forward P/E` : "forward P/E n/a";
-    const pb = snap.priceBook != null ? `${multS(snap.priceBook)} book` : "P/B n/a";
-    return capSentence(`${pe} and ${pb}; no in-universe bank peers to compare — neutral`);
+    const pe = snap.peForward != null ? `${multS(snap.peForward)} price vs expected earnings` : "price vs expected earnings not available";
+    const pb = snap.priceBook != null ? `${multS(snap.priceBook)} price vs book value` : "price vs book value not available";
+    return capSentence(`${pe} and ${pb}; no similar banks on this board to compare — treated as neutral`);
   }
   const value = metricValueOf(snap, group.metric);
   const metricName =
-    group.metric === "evSalesForward" ? "forward sales" : group.metric === "evEbitda" ? "EV/EBITDA" : "forward P/E";
+    group.metric === "evSalesForward" ? "price vs expected sales" : group.metric === "evEbitda" ? "price vs operating profit" : "price vs expected earnings";
   if (value == null) {
-    return capSentence(`${group.metricLabel} n/a — no reliable ${metricName} figure on file; neutral, no substitute multiple`);
+    return capSentence(`${group.metricLabel} not available — no reliable figure on file; treated as neutral, nothing substituted`);
   }
   const memoryTail =
     group.id === "memory"
       ? snap.evEbitda != null
-        ? `; EV/EBITDA ${multS(snap.evEbitda)} — cycle-peak earnings flatter the P/E`
-        : "; cycle-peak earnings flatter the P/E"
+        ? `; price vs operating profit ${multS(snap.evEbitda)} — peak earnings can make it look cheaper than it is`
+         : "; peak earnings can make it look cheaper than it is"
       : "";
   if (group.noPeers || group.median == null) {
-    return capSentence(`${multS(value)} ${metricName}; ${group.note?.toLowerCase() ?? "no in-universe peers"} — neutral${memoryTail}`);
+    return capSentence(`${multS(value)} ${metricName}; ${group.note?.toLowerCase() ?? "no similar companies to compare"} — treated as neutral${memoryTail}`);
   }
   const anchor = group.anchorLabel ? ` (${group.anchorLabel.toLowerCase()})` : "";
   return capSentence(
-    `${multS(value)} ${metricName} vs a ${multS(group.median)} ${group.label} median${anchor} — ${verdictOf(value / group.median)}${memoryTail}`,
+    `${multS(value)} ${metricName} vs ${multS(group.median)} for the middle ${group.label} company${anchor} — ${verdictOf(value / group.median)}${memoryTail}`,
   );
 }
 
@@ -102,7 +102,7 @@ export function rotReason(ticker: string, snap: Snapshot, allSnaps: Snapshot[]):
   if (snap.ret1m == null) return "No recent relative-performance data on file.";
   const group = PEER_GROUPS.find((g) => g.tickers.includes(ticker)) ?? null;
   let refLabel: string | null = null;
-  let refNoun = "its basket";
+  let refNoun = "similar companies";
   let refMedian: number | null = null;
   if (group) {
     const rets = group.tickers
@@ -110,7 +110,7 @@ export function rotReason(ticker: string, snap: Snapshot, allSnaps: Snapshot[]):
       .filter((v): v is number => v != null);
     if (rets.length >= 3) {
       refMedian = medianOf(rets);
-      refLabel = `the ${group.label} basket`;
+      refLabel = `similar ${group.label} companies`;
     }
   }
   if (refMedian == null) {

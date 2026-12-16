@@ -87,22 +87,22 @@ export function buildBuyCandidates(args: {
     let confirmed = false;
     const desc = zt?.trendlines.descending ?? null;
     if (desc && zt) {
-      triggerLabel = "Trendline";
+      triggerLabel = "Buy line";
       triggerPrice = Math.round(trendlineValueAtDate(desc, zt.asOf) * 100) / 100;
       confirmed = desc.broken;
     } else {
       const pivot = calculatedLevels(snap, points).find((l) => l.kind === "pivot")?.price ?? null;
       if (pivot != null) {
-        triggerLabel = "Pivot";
+        triggerLabel = "Middle price line";
         triggerPrice = pivot;
         confirmed = lastClose >= pivot;
       }
     }
     if (triggerLabel == null || triggerPrice == null) continue;
     const blockers: string[] = [];
-    if (!confirmed) blockers.push(`needs close >$${fmt(triggerPrice)}`);
-    if (!args.regimeOn) blockers.push("#72 regime off");
-    if (args.guard.eventActive) blockers.push("catalyst guard on");
+    if (!confirmed) blockers.push(`Wait — buy only if it closes above $${fmt(triggerPrice)}`);
+    if (!args.regimeOn) blockers.push("Market weak — rotation paused");
+    if (args.guard.eventActive) blockers.push("Big event soon — wait to buy");
     out.push({
       ticker: c.ticker, grade: c.grade, price: snap.price, changePercent: snap.changePercent,
       triggerLabel, triggerPrice,

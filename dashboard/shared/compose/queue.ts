@@ -63,19 +63,19 @@ export function destinationGate(
   const reasons: string[] = [];
   if (price != null && quote?.vwap != null && quote.vwap > 0) {
     const dist = (price / quote.vwap - 1) * 100;
-    if (dist > 3) reasons.push(`+${dist.toFixed(1)}% VWAP`);
+    if (dist > 3) reasons.push(`${dist.toFixed(1)}% above today's average price`);
   }
   if (price != null && quote?.prevClose != null && atr != null) {
     const atrDay = (price - quote.prevClose) / atr;
-    if (atrDay > 1) reasons.push(`+${atrDay.toFixed(1)} ATR day`);
+    if (atrDay > 1) reasons.push(`up ${atrDay.toFixed(1)}× its usual daily move today`);
   }
   if (price != null && zonesEntry && atr != null) {
     const near = zonesEntry.resistance_zones.some((z) => price >= z.lo - 0.5 * atr && price <= z.hi);
-    if (near) reasons.push("at resistance");
+    if (near) reasons.push("at a price ceiling");
   }
   const removal = INDEX_REMOVALS[dest.toUpperCase()];
   if (removal && today <= removal && shiftDateStr(today, 5) >= removal) {
-    reasons.push(`NDX removal ${removal.slice(5).replace("-", "/")}`);
+    reasons.push(`leaves the Nasdaq-100 ${removal.slice(5).replace("-", "/")} — forced selling ahead`);
   }
   return { extended: reasons.length > 0, reason: reasons[0] ?? null, pullback };
 }
@@ -245,15 +245,15 @@ export function buildCatalystTimeline(verified: VerifiedEarning[], cal: { fomc: 
     out.push({ date: e.date, time: e.timing, label: `${e.ticker} earnings`, kind: "earnings", source: e.source ?? "earnings_verified.json" });
   }
   const macro: { dates: string[]; label: string; time: string }[] = [
-    { dates: cal.cpi, label: "CPI", time: "08:30" },
+    { dates: cal.cpi, label: "Inflation (CPI)", time: "08:30" },
     { dates: cal.jobs, label: "Jobs", time: "08:30" },
-    { dates: cal.ppi, label: "PPI", time: "08:30" },
-    { dates: cal.fomc, label: "FOMC", time: "14:00" },
+    { dates: cal.ppi, label: "Producer prices (PPI)", time: "08:30" },
+    { dates: cal.fomc, label: "Fed rate decision", time: "14:00" },
   ];
   for (const m of macro) {
     for (const d of m.dates) {
       if (d <= today) continue;
-      out.push({ date: d, time: m.time, label: m.label, kind: "macro", source: "catalyst_calendar.json — Fed/BLS schedules" });
+      out.push({ date: d, time: m.time, label: m.label, kind: "macro", source: "Fed/BLS schedules" });
     }
   }
   out.sort((a, b) => a.date.localeCompare(b.date) || timeRank(a.time) - timeRank(b.time) || a.label.localeCompare(b.label));
@@ -370,7 +370,7 @@ export function buildActionQueue(args: {
   for (const t of args.riskDoc?.transfers ?? []) {
     const gate = destinationGate(t.dest, args.destinationQuotes?.get(t.dest), args.zonesFile?.tickers.get(t.dest), today);
     if (gate.extended) {
-      const wait = gate.pullback != null ? ` · wait ≤$${gate.pullback.toFixed(2)}` : " · wait pullback";
+      const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : " · wait for a pullback";
       rows.push({ kind: "transfer", verb: "WAIT", ticker: t.source, detail: `→ ${t.dest} ${t.pct}% · ${gate.reason}${wait}` });
     } else {
       rows.push({ kind: "transfer", verb: "TRIM", ticker: t.source, detail: `→ ${t.dest} ${t.pct}%` });
@@ -381,16 +381,16 @@ export function buildActionQueue(args: {
   for (const dest of args.destinationFires) {
     const gate = destinationGate(dest, args.destinationQuotes?.get(dest), args.zonesFile?.tickers.get(dest), today);
     if (gate.extended) {
-      const wait = gate.pullback != null ? ` · wait ≤$${gate.pullback.toFixed(2)}` : " · wait pullback";
+      const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : " · wait for a pullback";
       rows.push({ kind: "destination", verb: "WAIT", ticker: dest, detail: `· ${gate.reason}${wait}` });
     } else {
-      rows.push({ kind: "destination", verb: "ENTER", ticker: dest, detail: "· at support" });
+      rows.push({ kind: "destination", verb: "BUY", ticker: dest, detail: "· at a price floor" });
     }
   }
   // VWAP extension fired today — the hook's ticker is IREN by
   // construction (iren-vwap-fade-alerts).
   if (args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0) {
-    rows.push({ kind: "vwap", verb: "TAKE PROFIT", ticker: "IREN", detail: "· VWAP ext" });
+    rows.push({ kind: "vwap", verb: "TAKE PROFIT", ticker: "IREN", detail: "· stretched above today's average price" });
   }
   // Earnings eve: verified date IS the next trading day, held, and
   // not excluded under the checker's own rules.
@@ -407,7 +407,7 @@ export function buildActionQueue(args: {
         const lastClose = args.zonesFile?.tickers.get(ticker)?.last_close ?? null;
         if (lastClose != null && details.shares * lastClose < 1000) continue;
       }
-      rows.push({ kind: "earnings", verb: "DECIDE", ticker, detail: `· earnings ${weekdayShort(eve)}` });
+      rows.push({ kind: "earnings", verb: "DECIDE", ticker, detail: `· earnings ${weekdayShort(eve)} — decide before the report` });
     }
   }
   rows.sort((a, b) => prio[a.kind] - prio[b.kind] || a.ticker.localeCompare(b.ticker));

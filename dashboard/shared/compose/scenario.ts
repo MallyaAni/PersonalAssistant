@@ -63,32 +63,32 @@ export function buildScenarioSim(args: {
   let anchor: number | null = null;
   let basis: ScenarioSim["basis"] = "close";
   let basisDate: string | null = args.zonesAsOf;
-  let basisLabel = basisDate ? `as of close ${fmtMonDay(basisDate)}` : "as of close";
+  let basisLabel = basisDate ? `from the ${fmtMonDay(basisDate)} close` : "from the last close";
   const decisionStrip = args.decisionStrip;
   if (decisionStrip) {
     if (decisionStrip.priceSession === "Overnight") {
-      anchor = decisionStrip.price; basis = "overnight"; basisDate = null; basisLabel = "as of overnight";
+      anchor = decisionStrip.price; basis = "overnight"; basisDate = null; basisLabel = "from the overnight price";
     } else if (decisionStrip.priceSession === "Close") {
       anchor = close; basis = "close"; basisDate = args.zonesAsOf;
-      basisLabel = basisDate ? `as of close ${fmtMonDay(basisDate)}` : "as of close";
+      basisLabel = basisDate ? `from the ${fmtMonDay(basisDate)} close` : "from the last close";
     } else if (decisionStrip.priceSession === "Live") {
-      anchor = decisionStrip.price; basis = "live"; basisDate = null; basisLabel = "as of live price";
+      anchor = decisionStrip.price; basis = "live"; basisDate = null; basisLabel = "from the live price";
     } else if (decisionStrip.priceSession === "Pre-market") {
-      anchor = decisionStrip.price; basis = "pre-market"; basisDate = null; basisLabel = "as of pre-market";
+      anchor = decisionStrip.price; basis = "pre-market"; basisDate = null; basisLabel = "from the pre-market price";
     } else {
-      anchor = decisionStrip.price; basis = "after-hours"; basisDate = null; basisLabel = "as of after-hours";
+      anchor = decisionStrip.price; basis = "after-hours"; basisDate = null; basisLabel = "from the after-hours price";
     }
   } else {
     const session = extSessionOf(now);
     const snap = args.snap;
     if (session === "overnight" && snap.extPrice != null && snap.extSession === "Overnight") {
-      anchor = snap.extPrice; basis = "overnight"; basisDate = null; basisLabel = "as of overnight";
+      anchor = snap.extPrice; basis = "overnight"; basisDate = null; basisLabel = "from the overnight price";
     } else if (session === "pre" && snap.extPrice != null && snap.extSession === "Pre-market") {
-      anchor = snap.extPrice; basis = "pre-market"; basisDate = null; basisLabel = "as of pre-market";
+      anchor = snap.extPrice; basis = "pre-market"; basisDate = null; basisLabel = "from the pre-market price";
     } else if (session === "post" && snap.extPrice != null && snap.extSession === "After-hours") {
-      anchor = snap.extPrice; basis = "after-hours"; basisDate = null; basisLabel = "as of after-hours";
+      anchor = snap.extPrice; basis = "after-hours"; basisDate = null; basisLabel = "from the after-hours price";
     } else if (session === "regular" && snap.price != null) {
-      anchor = snap.price; basis = "live"; basisDate = null; basisLabel = "as of live price";
+      anchor = snap.price; basis = "live"; basisDate = null; basisLabel = "from the live price";
     } else {
       anchor = close;
     }
@@ -100,13 +100,13 @@ export function buildScenarioSim(args: {
   let tokensLive = logged;
   const callAsOf = call?.asOf ?? null;
   if (logged && callAsOf) {
-    const refFomc = args.majorRows.filter((m) => m.label.startsWith("FOMC") && m.eventDate >= callAsOf).map((m) => m.eventDate).sort()[0] ?? null;
+    const refFomc = args.majorRows.filter((m) => m.label.startsWith("Fed rate decision") && m.eventDate >= callAsOf).map((m) => m.eventDate).sort()[0] ?? null;
     tokensLive = refFomc != null && refFomc > todayET(now);
   }
   return {
     beta, close, anchor, basis, basisLabel, basisDate,
     paths: [-2, -1, -0.5, 0.5, 1, 2, 3].map((m) => ({ qqqMove: m, price: Math.round(anchor * (1 + (beta * m) / 100) * 100) / 100 })),
-    driver: tokensLive ? "QQQ/Fed" : null,
+    driver: tokensLive ? "If QQQ moves" : null,
     overridePrices: tokensLive && call?.overridePrices ? [call.overridePrices[0], call.overridePrices[1]] : null,
     checkpointLevel: tokensLive ? (call?.checkpointLevel ?? null) : null,
   };

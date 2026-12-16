@@ -48,61 +48,61 @@ const SOFTWARE = ["PLTR", "ORCL"];
 
 export const PEER_GROUPS: PeerGroupDef[] = [
   {
-    id: "neoclouds", label: "Neoclouds", metric: "evSalesForward", metricLabel: "EV/Fwd Sales",
+    id: "neoclouds", label: "AI data centers", metric: "evSalesForward", metricLabel: "Price vs expected sales",
     tickers: ["IREN", "CRWV", "NBIS", "APLD", "CIFR", "WULF", "CORZ"],
-    note: "EV counts debt — equity can still be wiped",
+    note: "Includes debt — shareholders can still lose everything",
   },
   {
-    id: "memory", label: "Memory", metric: "peForward", metricLabel: "Fwd P/E",
+    id: "memory", label: "Memory", metric: "peForward", metricLabel: "Price vs expected earnings",
     tickers: ["MU", "WDC", "STX", "SNDK"],
-    note: "Cyclical: cycle-peak earnings flatter fwd P/E — read with EV/EBITDA",
+    note: "Earnings are near a cycle peak, so this can look cheaper than it is — also check price vs operating profit",
   },
   {
-    id: "semis", label: "Semis & equipment", metric: "peForward", metricLabel: "Fwd P/E",
+    id: "semis", label: "Chips & equipment", metric: "peForward", metricLabel: "Price vs expected earnings",
     tickers: ["NVDA", "AMD", "AVGO", "ARM", "TSM", "ASML", "AMAT", "KLAC", "LRCX", "COHR", "CRDO"],
   },
   {
-    id: "eda", label: "EDA", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: ["SNPS", "CDNS"], anchorTickers: SOFTWARE, anchorLabel: "Software median (anchor)",
-    note: "Two-name group — median anchored to software",
+    id: "eda", label: "Chip design software", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: ["SNPS", "CDNS"], anchorTickers: SOFTWARE, anchorLabel: "Software middle value",
+    note: "Only two companies here — compared with software instead",
   },
   {
-    id: "networking", label: "Networking", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: ["ANET"], noPeers: true, note: "No in-universe networking peers",
+    id: "networking", label: "Networking", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: ["ANET"], noPeers: true, note: "No similar companies on this board to compare — treated as neutral",
   },
   {
-    id: "ems", label: "EMS", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: ["CLS"], noPeers: true, note: "No in-universe EMS peers",
+    id: "ems", label: "Electronics manufacturing", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: ["CLS"], noPeers: true, note: "No similar companies on this board to compare — treated as neutral",
   },
   {
-    id: "electrical", label: "Electrical", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: ["ETN"], noPeers: true, note: "No in-universe electrical peers",
+    id: "electrical", label: "Electrical", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: ["ETN"], noPeers: true, note: "No similar companies on this board to compare — treated as neutral",
   },
-  { id: "big-tech", label: "Big tech & platforms", metric: "peForward", metricLabel: "Fwd P/E", tickers: BIG_TECH },
+  { id: "big-tech", label: "Big tech & platforms", metric: "peForward", metricLabel: "Price vs expected earnings", tickers: BIG_TECH },
   {
-    id: "software", label: "Software", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: SOFTWARE, anchorTickers: BIG_TECH, anchorLabel: "Big-tech median (anchor)",
-    note: "Two-name group — median anchored to big tech",
-  },
-  {
-    id: "energy", label: "Energy", metric: "evEbitda", metricLabel: "EV/EBITDA",
-    tickers: ["XOM", "CVX", "COP", "EOG", "SLB"], note: "SLB is oilfield services, not an E&P",
-  },
-  { id: "pharma", label: "Pharma", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["JNJ", "LLY"] },
-  {
-    id: "payer", label: "Health payer", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: ["UNH"], noPeers: true, note: "No in-universe payer peers",
-  },
-  { id: "staples", label: "Staples", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["PG", "KO"] },
-  { id: "retail", label: "Retail", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["WMT", "COST", "HD"] },
-  { id: "industrials", label: "Industrials", metric: "peForward", metricLabel: "Fwd P/E", tickers: ["GE", "CAT", "LIN"] },
-  {
-    id: "bank", label: "Bank", metric: "bank", metricLabel: "Fwd P/E + P/B",
-    tickers: ["JPM"], noPeers: true, note: "No in-universe bank peers — neutral",
+    id: "software", label: "Software", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: SOFTWARE, anchorTickers: BIG_TECH, anchorLabel: "Big-tech middle value",
+    note: "Only two companies here — compared with big tech instead",
   },
   {
-    id: "utility", label: "Utility", metric: "peForward", metricLabel: "Fwd P/E",
-    tickers: ["NEE"], noPeers: true, note: "No in-universe utility peers — neutral",
+    id: "energy", label: "Energy", metric: "evEbitda", metricLabel: "Price vs operating profit",
+    tickers: ["XOM", "CVX", "COP", "EOG", "SLB"], note: "SLB provides oilfield services; it does not produce oil",
+  },
+  { id: "pharma", label: "Pharma", metric: "peForward", metricLabel: "Price vs expected earnings", tickers: ["JNJ", "LLY"] },
+  {
+    id: "payer", label: "Health insurance", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: ["UNH"], noPeers: true, note: "No similar companies on this board to compare — treated as neutral",
+  },
+  { id: "staples", label: "Consumer staples", metric: "peForward", metricLabel: "Price vs expected earnings", tickers: ["PG", "KO"] },
+  { id: "retail", label: "Retail", metric: "peForward", metricLabel: "Price vs expected earnings", tickers: ["WMT", "COST", "HD"] },
+  { id: "industrials", label: "Industrials", metric: "peForward", metricLabel: "Price vs expected earnings", tickers: ["GE", "CAT", "LIN"] },
+  {
+    id: "bank", label: "Bank", metric: "bank", metricLabel: "Price vs expected earnings + book value",
+    tickers: ["JPM"], noPeers: true, note: "No similar companies on this board to compare — treated as neutral",
+  },
+  {
+    id: "utility", label: "Utility", metric: "peForward", metricLabel: "Price vs expected earnings",
+    tickers: ["NEE"], noPeers: true, note: "No similar companies on this board to compare — treated as neutral",
   },
 ];
 
@@ -138,7 +138,7 @@ export const peerGroupSchema = z.object({
   primary: z.string(),
   tickers: z.array(z.string()),
   metric: valuationMetricSchema.default("peForward"),
-  metricLabel: z.string().default("Fwd P/E"),
+  metricLabel: z.string().default("Price vs expected earnings"),
   // Median of the group's metric (anchor pool when anchored; null
   // for no-peer singletons — a name is never its own peer median).
   median: z.number().nullable().default(null),

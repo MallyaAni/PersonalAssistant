@@ -9,6 +9,7 @@ import {
   buildRotation,
   buildRotationDonut,
   rankBuyCandidates,
+  buildBuyCandidates,
   buildStatusPill,
   buildActionQueue,
   destinationGate,
@@ -90,7 +91,7 @@ describe("status pill", () => {
       buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, now).kind,
     ).toBe("vwap");
     expect(buildStatusPill({ ...risk, transfers: [] }, null, now).kind).toBe("wait");
-    expect(buildStatusPill(null, null, now)).toEqual({ kind: "wait", label: "Wait", stale: false, asOf: null });
+    expect(buildStatusPill(null, null, now)).toEqual({ kind: "wait", label: "Wait — no action", stale: false, asOf: null });
   });
 });
 
@@ -105,7 +106,7 @@ describe("catalyst timeline", () => {
       { fomc: ["2027-01-27"], cpi: ["2027-01-13"], jobs: ["2027-01-08"], ppi: ["2026-12-15"] },
       now,
     );
-    expect(timeline.map((c) => c.label)).toEqual(["ORCL earnings", "PPI", "Jobs", "CPI", "FOMC"]);
+    expect(timeline.map((c) => c.label)).toEqual(["ORCL earnings", "Producer prices (PPI)", "Jobs", "Inflation (CPI)", "Fed rate decision"]);
   });
 });
 
@@ -145,8 +146,8 @@ describe("today + desk doc + strategy", () => {
       irenSettings: { shares: 8514, note: null, noteUntil: null },
       now: new Date("2026-12-12T15:00:00Z"),
     });
-    expect(today.regimeLine).toContain("RISK-OFF");
-    expect(today.positionShares).toBe("IREN 8,514 sh");
+    expect(today.regimeLine).toBe("Market weak — rotation paused · 100% QQQ");
+    expect(today.positionShares).toBe("IREN 8,514 shares");
     expect(today.ruleChanges.length).toBeGreaterThan(0);
   });
   test("desk doc completes grades from daily run", () => {
@@ -545,7 +546,7 @@ describe("per-ticker valuation metric + peer groups (2026-12-15 audit)", () => {
     expect(meta.median).toBe(23.5);
     expect(meta.peers.map((x) => x.ticker)).not.toContain("PLTR");
     const snps = peerGroupFor("SNPS", groups)!;
-    expect(snps.anchorLabel).toContain("anchor");
+    expect(snps.anchorLabel).toBe("Software middle value");
     expect(snps.median).toBe(40); // software anchor median of 70/10
     const pltr = peerGroupFor("PLTR", groups)!;
     expect(pltr.median).toBe(23.5); // big-tech anchor
@@ -559,19 +560,19 @@ describe("per-ticker valuation metric + peer groups (2026-12-15 audit)", () => {
 
   test("value reason cites display metric; JPM/NEE neutral; memory caveat; n/a honest", () => {
     const metaSnap = all.find((x) => (x as { ticker: string }).ticker === "META") as never;
-    expect(valueReason(metaSnap, peerGroupFor("META", groups))).toContain("forward P/E");
-    expect(valueReason(metaSnap, peerGroupFor("META", groups))).not.toContain("forward sales");
+    expect(valueReason(metaSnap, peerGroupFor("META", groups))).toContain("price vs expected earnings");
+    expect(valueReason(metaSnap, peerGroupFor("META", groups))).not.toContain("expected sales");
     const jpmSnap = all.find((x) => (x as { ticker: string }).ticker === "JPM") as never;
     const jpmReason = valueReason(jpmSnap, peerGroupFor("JPM", groups));
     expect(jpmReason).toContain("book");
-    expect(jpmReason).toContain("no in-universe bank peers");
+    expect(jpmReason).toContain("no similar banks");
     const muSnap = all.find((x) => (x as { ticker: string }).ticker === "MU") as never;
-    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("EV/EBITDA");
-    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("cycle-peak");
+    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("price vs operating profit");
+    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("peak earnings");
     const copSnap = all.find((x) => (x as { ticker: string }).ticker === "COP") as never;
-    expect(valueReason(copSnap, peerGroupFor("COP", groups))).toContain("EV/EBITDA");
+    expect(valueReason(copSnap, peerGroupFor("COP", groups))).toContain("price vs operating profit");
     const missing = snap("NVDA", { peForward: null }) as never;
-    expect(valueReason(missing, peerGroupFor("NVDA", groups))).toContain("n/a");
+    expect(valueReason(missing, peerGroupFor("NVDA", groups))).toContain("not available");
     expect(valueReason(snap("QQQ") as never, null)).toContain("ETF");
   });
 });
@@ -602,18 +603,18 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
     const rows = queue({ price: 46.09, prevClose: 41.24, vwap: 44.4 }, new Date("2026-12-16T19:20:00Z"));
     expect(rows[0]?.verb).toBe("WAIT");
     expect(rows[0]?.detail).toContain("→ CRWV 15%");
-    expect(rows[0]?.detail).toContain("wait ≤$41.75");
+    expect(rows[0]?.detail).toContain("wait for $41.75 or lower");
     const pill = buildStatusPill(risk, null, new Date("2026-12-16T19:20:00Z"), {
       destinationQuotes: new Map([["CRWV", { price: 46.09, prevClose: 41.24, vwap: 44.4 }]]),
       zonesFile: zones,
     });
-    expect(pill.label).toBe("Wait → CRWV ≤$41.75");
+    expect(pill.label).toBe("Wait for CRWV at $41.75 or lower");
   });
 
   test("index-removal window alone gates; after it, calm destination trims", () => {
     const calm = { price: 42.5, prevClose: 41.24, vwap: 42.2 };
     expect(destinationGate("CRWV", calm, entry, "2026-12-16").extended).toBe(true);
-    expect(destinationGate("CRWV", calm, entry, "2026-12-16").reason).toContain("NDX removal");
+    expect(destinationGate("CRWV", calm, entry, "2026-12-16").reason).toContain("leaves the Nasdaq-100");
     const rows = queue(calm, new Date("2026-12-22T19:20:00Z"));
     expect(rows[0]?.verb).toBe("TRIM");
     expect(rows[0]?.detail).toBe("→ CRWV 15%");
@@ -622,7 +623,7 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
   test("near resistance gates even on a calm day", () => {
     const gate = destinationGate("CRWV", { price: 54.5, prevClose: 54.0, vwap: 54.2 }, entry, "2027-01-05");
     expect(gate.extended).toBe(true);
-    expect(gate.reason).toBe("at resistance");
+    expect(gate.reason).toBe("at a price ceiling");
   });
 });
 
@@ -685,5 +686,24 @@ describe("resolveRegularPrice (2026-12-16 CLS parity failure)", () => {
     });
     expect(r.price).toBe(203.42);
     expect(r.source).toBe("zones-close");
+  });
+});
+
+describe("plain-language labels (Ani, 2026-12-16)", () => {
+  test("buy blockers say what to wait for, no regime/trigger jargon", () => {
+    const bars = [{ date: "2026-12-15", open: 90, high: 100, low: 80, close: 85, volume: 1 }] as never[];
+    const snap = { ticker: "NVDA", price: 90, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null } as never;
+    const out = buildBuyCandidates({
+      deskGrades: { NVDA: "A+" },
+      byTicker: new Map([["NVDA", snap]]),
+      pointsByTicker: new Map([["NVDA", bars]]),
+      regimeOn: false,
+      guard: { active: true, eventActive: true },
+    });
+    expect(out[0]?.triggerLabel).toBe("Middle price line");
+    expect(out[0]?.blockers).toContain("Market weak — rotation paused");
+    expect(out[0]?.blockers).toContain("Big event soon — wait to buy");
+    expect(out[0]?.blockers[0]).toMatch(/^Wait — buy only if it closes above \$/);
+    expect(out[0]?.blockers.join(" ")).not.toMatch(/regime|trigger|guard on|needs close/i);
   });
 });

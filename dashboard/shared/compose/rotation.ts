@@ -213,12 +213,12 @@ export function buildRotation(args: {
   let basketLabel: string | null = null;
   const track = args.track;
   if (track && track.lastRegime != null) {
-    if (track.lastRegime === "INDEX" || track.lastRegime === "RISK-OFF") basketLabel = "QQQ (risk-off)";
-    else if (track.lastRegime === "RISK-ON") basketLabel = track.nextLeader ? `${track.nextLeader.group} (risk-on)` : null;
+    if (track.lastRegime === "INDEX" || track.lastRegime === "RISK-OFF") basketLabel = "QQQ (safer holding)";
+    else if (track.lastRegime === "RISK-ON") basketLabel = track.nextLeader ? `${track.nextLeader.group} (leading group)` : null;
   }
   if (basketLabel == null && args.riskDoc) {
-    if (args.riskDoc.gateOn === false) basketLabel = "QQQ (risk-off)";
-    else if (args.riskDoc.leader) basketLabel = `${args.riskDoc.leader} (risk-on)`;
+    if (args.riskDoc.gateOn === false) basketLabel = "QQQ (safer holding)";
+    else if (args.riskDoc.leader) basketLabel = `${args.riskDoc.leader} (leading group)`;
   }
   return {
     scope: "individual" as const,

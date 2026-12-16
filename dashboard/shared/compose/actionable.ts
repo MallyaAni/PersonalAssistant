@@ -14,7 +14,7 @@ import type { ZonesTrendlinesPayload } from "./zones";
 export function buildChartLevels(levels: Level[]): Level[] {
   const out: Level[] = [];
   for (const l of levels) {
-    if (l.kind === "reference" && l.label === "21 EMA") continue;
+    if (l.kind === "reference" && l.label === "21-day average price") continue;
     if (!(l.price > 0)) continue;
     if (out.some((o) => Math.abs(o.price - l.price) / l.price < 0.0015)) continue;
     out.push(l);
@@ -31,13 +31,13 @@ export function calculatedLevels(snap: Snapshot, points: Bar[]): Level[] {
   const levels: Level[] = [];
   if (last && last.high != null && last.low != null && last.close != null) {
     const pivot = (last.high + last.low + last.close) / 3;
-    levels.push({ label: "Pivot (calc)", price: Math.round(pivot * 100) / 100, kind: "pivot" });
-    levels.push({ label: "Resistance R1 (calc)", price: Math.round((2 * pivot - last.low) * 100) / 100, kind: "resistance" });
-    levels.push({ label: "Support S1 (calc)", price: Math.round((2 * pivot - last.high) * 100) / 100, kind: "support" });
+    levels.push({ label: "Middle price line (calculated)", price: Math.round(pivot * 100) / 100, kind: "pivot" });
+    levels.push({ label: "First price ceiling (calculated)", price: Math.round((2 * pivot - last.low) * 100) / 100, kind: "resistance" });
+    levels.push({ label: "First price floor (calculated)", price: Math.round((2 * pivot - last.high) * 100) / 100, kind: "support" });
   }
   if (snap.swingHigh20 != null) levels.push({ label: "20-day high", price: snap.swingHigh20, kind: "resistance" });
   if (snap.swingLow20 != null) levels.push({ label: "20-day low", price: snap.swingLow20, kind: "support" });
-  if (snap.ema21 != null) levels.push({ label: "21 EMA", price: Math.round(snap.ema21 * 100) / 100, kind: "reference" });
+  if (snap.ema21 != null) levels.push({ label: "21-day average price", price: Math.round(snap.ema21 * 100) / 100, kind: "reference" });
   return levels;
 }
 
@@ -54,8 +54,8 @@ export function calculatedLevels(snap: Snapshot, points: Bar[]): Level[] {
 // hold only what must not roll: zones with provenance, dated
 // extremes, her cost basis.
 export function mergeRollingLevels(saved: Level[], snap: Snapshot, points: Bar[]): Level[] {
-  const rolling = calculatedLevels(snap, points).filter((l) => l.label.includes("(calc)"));
-  if (snap.sma200 != null) rolling.push({ label: "200-day SMA (rolling)", price: Math.round(snap.sma200 * 100) / 100, kind: "reference" });
+  const rolling = calculatedLevels(snap, points).filter((l) => l.label.includes("(calculated)"));
+  if (snap.sma200 != null) rolling.push({ label: "200-day average price", price: Math.round(snap.sma200 * 100) / 100, kind: "reference" });
   const out = [...saved];
   for (const r of rolling) {
     if (out.some((l) => Math.abs(l.price - r.price) / r.price < 0.005)) continue;
@@ -109,7 +109,7 @@ export function buildActionable(
   // below-support read never fired there. The 20-day swing low (a
   // grounded extreme, no "(calc)" tag) still counts for names whose
   // levels are all calculated.
-  const lowestSupport = levels.filter((l) => l.kind === "support" && !l.label.includes("(calc)")).map((l) => l.price).sort((a, b) => a - b)[0] ?? null;
+  const lowestSupport = levels.filter((l) => l.kind === "support" && !l.label.includes("(calculated)")).map((l) => l.price).sort((a, b) => a - b)[0] ?? null;
   const breakeven = levels.find((l) => l.kind === "breakeven")?.price ?? null;
   const qqqUp = qqq != null && (qqq.changePercent ?? 0) > 0;
   let signals = 0;
@@ -118,9 +118,9 @@ export function buildActionable(
   if (snap.ema9 != null && snap.ema21 != null && snap.ema9 > snap.ema21) signals++;
   if ((snap.ret5d ?? 0) > 0) signals++;
   if ((snap.volRatio ?? 0) > 1.2) signals++;
-  let strength = signals >= 2 ? `STRONG — ${signals} signals agree` : signals === 1 ? "WEAK — single signal" : "WEAK — no confirming signals";
-  if (guardLabel) strength = `WEAK — guard on (${guardLabel}) · STRONG → WAIT`;
-  else if (downgradeLabel) strength = `WEAK — downgraded (${downgradeLabel}) · STRONG → WAIT`;
+  let strength = signals >= 2 ? `Strong setup — ${signals} signs agree` : signals === 1 ? "Weak setup — only one sign" : "Weak setup — no confirming signs";
+  if (guardLabel) strength = `Wait — big event ahead (${guardLabel})`;
+  else if (downgradeLabel) strength = `Wait — downgraded (${downgradeLabel})`;
 
   // Verdict-first lines (Ani, 2026-11-13: clear, concise, confident —
   // one decisive verb, the levels, the trigger; uncertainty lives in
@@ -137,33 +137,33 @@ export function buildActionable(
   // word on the same row (IREN at $12.85 vs the $14.95 zone low,
   // 2026-11-26). The zone state is the decision fact; it leads.
   else if (lowestSupport != null && price < lowestSupport)
-    headline = `${isHolding ? "HOLD" : "WAIT"} — below support ${fmt(lowestSupport)} · under all support`;
+    headline = `${isHolding ? "HOLD" : "WAIT"} — below its lowest price floor ${fmt(lowestSupport)}`;
   else if (pivot != null && price >= pivot)
-    headline = `HOLD — above pivot ${fmt(pivot)} · ${breakeven != null ? `next break-even ${fmt(breakeven)}` : resistance != null ? `next resistance ${fmt(resistance)}` : "above all levels"}`;
+    headline = `HOLD — above the middle price line ${fmt(pivot)} · ${breakeven != null ? `next break-even ${fmt(breakeven)}` : resistance != null ? `next price ceiling ${fmt(resistance)}` : "above all levels"}`;
   // A held name below its pivot is a HOLD with an exit trigger, not a
   // WAIT — WAIT is the non-holder's verb, and the action panel's chip
   // for the same position already says HOLD; the two must never
   // contradict (2026-11-13 trader's pass).
-  else if (pivot != null) headline = `${isHolding ? "HOLD" : "WAIT"} — below pivot ${fmt(pivot)}`;
-  else headline = `${isHolding ? "HOLD" : "WAIT"} — no pivot on file${support != null ? ` · nearest support ${fmt(support)}` : ""}`;
+  else if (pivot != null) headline = `${isHolding ? "HOLD" : "WAIT"} — below the middle price line ${fmt(pivot)}`;
+  else headline = `${isHolding ? "HOLD" : "WAIT"} — no middle price line on file${support != null ? ` · nearest price floor ${fmt(support)}` : ""}`;
 
   const lines: string[] = [headline];
   if (pivot != null && resistance != null)
-    lines.push(`Holds ${fmt(pivot)} (15–30m) + QQQ ${qqqUp ? "up" : "firm"} → ${fmt(resistance)}`);
+    lines.push(`If it holds above ${fmt(pivot)} for 15–30 minutes and QQQ stays ${qqqUp ? "up" : "firm"}, next ceiling is ${fmt(resistance)}`);
   if (breakeven != null && resistance != null && resistance > breakeven)
-    lines.push(`Close >${fmt(breakeven)} + QQQ up → trim ${fmt(breakeven)}–${fmt(resistance)}`);
+    lines.push(`Close above ${fmt(breakeven)} with QQQ up — trim between ${fmt(breakeven)} and ${fmt(resistance)}`);
   else if (resistance != null)
-    lines.push(`Close >${fmt(resistance)} → confirmed (${isHolding ? "trim zone above" : "hold, not touch"})`);
+    lines.push(`Close above ${fmt(resistance)} confirms the move (${isHolding ? "trim into strength above there" : "hold; do not chase a touch"})`);
   else if (breakeven != null)
-    lines.push(`Close >${fmt(breakeven)} → trim zone`);
+    lines.push(`Close above ${fmt(breakeven)} — trim into strength`);
   if (support != null)
-    lines.push(`Loses ${fmt(support)} → weak${support2 != null ? ` · next ${fmt(support2)}` : ""}`);
+    lines.push(`Falls below ${fmt(support)} — weak${support2 != null ? ` · next floor ${fmt(support2)}` : ""}`);
   if (lowestSupport != null && price != null && price < lowestSupport)
-    lines.push(`Below ${fmt(lowestSupport)} — under all support`);
+    lines.push(`Below ${fmt(lowestSupport)} — under every price floor`);
   if (guardLabel)
-    lines.push(`Guard on (${guardLabel}) — no new entries until clear, even on a reclaim`);
+    lines.push(`Big event ahead (${guardLabel}) — wait to buy until it passes, even if price recovers`);
   else if (downgradeLabel)
-    lines.push(`Downgraded (${downgradeLabel}) — STRONG reads WEAK / Wait until it clears`);
+    lines.push(`Downgraded (${downgradeLabel}) — wait until this clears`);
   return { headline, strength, lines };
 }
 
@@ -174,7 +174,7 @@ export function buildActionable(
 export function levelsForTicker(settings: { levels: Level[] } | null, snap: Snapshot, points: Bar[]): { levels: Level[]; levelsSource: string } {
   const userLevels = settings?.levels ?? [];
   return userLevels.length > 0
-    ? { levels: mergeRollingLevels(userLevels, snap, points), levelsSource: "Your saved levels + rolling calculated pivots" }
+    ? { levels: mergeRollingLevels(userLevels, snap, points), levelsSource: "Your saved levels + calculated price lines" }
     : { levels: calculatedLevels(snap, points), levelsSource: "Calculated from its own recent price data" };
 }
 export function actionableLevelsFor(levels: Level[], zonesTrendlines: ZonesTrendlinesPayload | null): Level[] {
@@ -182,10 +182,10 @@ export function actionableLevelsFor(levels: Level[], zonesTrendlines: ZonesTrend
     ? [
         ...levels.filter((l) => l.kind !== "support" && l.kind !== "resistance"),
         ...(zonesTrendlines.insideZone
-          ? [{ label: `Support zone ${fmt(zonesTrendlines.insideZone.lo)}–${fmt(zonesTrendlines.insideZone.hi)} (zones file)`, price: zonesTrendlines.insideZone.lo, kind: "support" }]
+          ? [{ label: `Price floor ${fmt(zonesTrendlines.insideZone.lo)}–${fmt(zonesTrendlines.insideZone.hi)}`, price: zonesTrendlines.insideZone.lo, kind: "support" }]
           : []),
-        ...zonesTrendlines.supportZones.map((z) => ({ label: `Support zone ${fmt(z.lo)}–${fmt(z.hi)} (zones file)`, price: z.lo, kind: "support" })),
-        ...zonesTrendlines.resistanceZones.map((z) => ({ label: `Resistance zone ${fmt(z.lo)}–${fmt(z.hi)} (zones file)`, price: z.hi, kind: "resistance" })),
+        ...zonesTrendlines.supportZones.map((z) => ({ label: `Price floor ${fmt(z.lo)}–${fmt(z.hi)}`, price: z.lo, kind: "support" })),
+        ...zonesTrendlines.resistanceZones.map((z) => ({ label: `Price ceiling ${fmt(z.lo)}–${fmt(z.hi)}`, price: z.hi, kind: "resistance" })),
       ]
     : levels;
 }

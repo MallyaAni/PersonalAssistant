@@ -17,14 +17,14 @@ export interface MajorEventRow {
 // + FOMC context rows Dec 2026 and 2027 rate-setting decisions).
 export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
   { eventDate: "2026-11-03", endDate: "2026-11-05", label: "Midterm elections — results Nov 4; Texas data-center policy risk", scope: "all" },
-  { eventDate: "2026-12-09", endDate: null, label: "FOMC rate decision — Dec 8–9 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-01-27", endDate: null, label: "FOMC rate decision — Jan 26–27 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-03-17", endDate: null, label: "FOMC rate decision — Mar 16–17 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-04-28", endDate: null, label: "FOMC rate decision — Apr 27–28 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-06-09", endDate: null, label: "FOMC rate decision — Jun 8–9 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-07-28", endDate: null, label: "FOMC rate decision — Jul 27–28 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-09-15", endDate: null, label: "FOMC rate decision — Sep 14–15 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
-  { eventDate: "2027-10-27", endDate: null, label: "FOMC rate decision — Oct 26–27 meeting, Chair Warsh, no forward guidance; high-uncertainty catalyst, no assumed direction", scope: "context" },
+  { eventDate: "2026-12-09", endDate: null, label: "Fed rate decision — Dec 8–9 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-01-27", endDate: null, label: "Fed rate decision — Jan 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-03-17", endDate: null, label: "Fed rate decision — Mar 16–17 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-04-28", endDate: null, label: "Fed rate decision — Apr 27–28 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-06-09", endDate: null, label: "Fed rate decision — Jun 8–9 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-07-28", endDate: null, label: "Fed rate decision — Jul 27–28 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-09-15", endDate: null, label: "Fed rate decision — Sep 14–15 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  { eventDate: "2027-10-27", endDate: null, label: "Fed rate decision — Oct 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
 ];
 
 export function buildMajorEvents(rows: MajorEventRow[], now: Date = new Date()) {
@@ -48,7 +48,7 @@ export function buildGuard(args: {
     if (!isGuardEvent(m)) continue;
     if (guardWindowArmed(m.eventDate, m.endDate ?? m.eventDate, now)) {
       guardEventActive = true;
-      guardReasons.push(`${m.label} — guard open, entries Wait`);
+      guardReasons.push(`${m.label} — wait to buy until this passes`);
     }
   }
   // Drawdown brake removed by Ani 2026-12-14: QQQ-vs-200-day and
@@ -96,7 +96,7 @@ export function buildEarningsBlock(args: {
     for (const e of args.earnRows) {
       if (e.ticker !== args.ticker) continue;
       const d = daysUntil(e.eventDate, now);
-      if (d >= 1 && d <= 5) parts.push(e.label ?? `in ${d}d · entries WAIT`);
+      if (d >= 1 && d <= 5) parts.push(e.label ?? `in ${d} days · wait to buy`);
     }
   }
   return parts.length ? parts.join(" · ") : null;

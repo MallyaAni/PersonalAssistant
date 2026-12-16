@@ -73,8 +73,8 @@ export function ownEarningsGuardText(blocks: NameBlock[]): string {
       const earnFull = fmtDateFull(b.earningsDate);
       const windowEndShort = fmtDateShort(b.windowEnd);
       const clearsShort = b.clears ? fmtDateShort(b.clears) : null;
-      let s = `${earnFull} · no entries through ${windowEndShort}`;
-      if (clearsShort) s += ` (clears ${clearsShort})`;
+      let s = `reports ${earnFull} · wait to buy through ${windowEndShort}`;
+      if (clearsShort) s += ` (buying can resume ${clearsShort})`;
       return s;
     })
     .join(" · ");
