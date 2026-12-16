@@ -193,13 +193,14 @@ def main():
     gates["skipped_no_history"] = skipped_no_history
     gates["fidelity_basis"] = (
         f"frozen {len(frozen)}-name hard-veto (adopted history basis); "
-        "live basis is 56-name soft-veto, technical analyst removed "
+        "live basis is 56-name soft-veto, per-ticker valuation metric "
+        "adopted Dec 15, 2026, technical analyst removed "
         "Dec 10, 2026 (AMZN/NFLX joined Dec 4, 2026; soft veto adopted "
         "Dec 9, 2026; #101 adoption Dec 10, 2026)")
     saved_universe = h.UNIVERSE
     try:
         h.UNIVERSE = tuple(frozen)
-        cal_f, g_ns_f, _c_f, _uix_f = h.build_panels(latest)
+        cal_f, g_ns_f, _c_f, _uix_f = h.build_panels(latest, value_basis="frozen_legacy")
         records_f, _cov_f = cg.load_tone_records(list(h.UNIVERSE))
         comp_f = cg.completed_from_panels(
             cal_f, list(h.UNIVERSE), h.LAST_ANALYST_PANELS, records_f,

@@ -557,7 +557,12 @@ def build_net_debt(t):
         out.append((filed, float(debt - c)))
     return out
 
-def build_panels(upto):
+def build_panels(upto, value_basis="live"):
+    # value_basis="frozen_legacy": pre-Dec-15 value analyst (log TTM P/S
+    # vs AI/software sides + size buckets, shares filled only for names
+    # with parsed EDGAR quarters) — used ONLY by build_daily_actions'
+    # fidelity gate against the adopted history built on that basis.
+    # Live grading always uses the per-ticker metric adopted Dec 15.
     """Build all analyst score panels through `upto` (a trading day) and
     return (cal, grades, conviction) for the H2 weights (equal, value 1,
     veto on, no sentiment). Scores at each date depend only on data up to
@@ -640,7 +645,7 @@ def build_panels(upto):
         # gain finite market caps and shift the value analyst's size
         # buckets (41/2,808 reset-grade cells flipped vs the adopted
         # history). See files/daily-grading-build-2026-11-10.md.
-        sh = build_shares(t)
+        sh = build_shares(t) if (qs or value_basis != "frozen_legacy") else None
         for _panel, _series in ((TTM_EBITDA, build_ttm_ebitda(t)), (NET_DEBT, build_net_debt(t))):
             if _series:
                 _dates = [d for d, _ in _series]; _vals = [v for _, v in _series]
@@ -764,31 +769,68 @@ def build_panels(upto):
     # and ETFs: no score (neutral, flagged in snapshot reasons). Missing
     # or non-USD fundamentals: no score, never invented.
     CAP = SH_OUT * CLOSE
-    EV = CAP + NET_DEBT
-    MULT = np.full((T, N), np.nan)
-    for j, t in enumerate(UNIVERSE):
-        metric = VALUE_METRIC.get(t)
-        if metric == "ev_sales":
-            with np.errstate(all="ignore"):
-                MULT[:, j] = np.where((TTM_REV[:, j] > 0) & (EV[:, j] > 0), EV[:, j] / np.where(TTM_REV[:, j] > 0, TTM_REV[:, j], np.nan), np.nan)
-        elif metric == "ev_ebitda":
-            with np.errstate(all="ignore"):
-                MULT[:, j] = np.where((TTM_EBITDA[:, j] > 0) & (EV[:, j] > 0), EV[:, j] / np.where(TTM_EBITDA[:, j] > 0, TTM_EBITDA[:, j], np.nan), np.nan)
-        elif metric == "pe":
-            with np.errstate(all="ignore"):
-                MULT[:, j] = np.where((TTM_NI[:, j] > 0) & (CAP[:, j] > 0), CAP[:, j] / np.where(TTM_NI[:, j] > 0, TTM_NI[:, j], np.nan), np.nan)
-    VALUE_SCORE = np.full((T, N), np.nan)
-    for g, members in VALUE_GROUPS.items():
-        anchor = VALUE_ANCHOR.get(g, members)
-        if len(anchor) < 2:
-            continue
-        aidx = [uix[t] for t in anchor]
-        for t in members:
-            j = uix[t]
-            peers = np.delete(MULT[:, aidx], aidx.index(j), axis=1) if j in aidx else MULT[:, aidx]
-            with np.errstate(all="ignore"):
-                med = np.nanmedian(np.where(np.isfinite(peers), peers, np.nan), axis=1)
-                VALUE_SCORE[:, j] = np.where((MULT[:, j] > 0) & (med > 0), -np.log(MULT[:, j] / med), np.nan)
+    if value_basis == "frozen_legacy":
+        with np.errstate(all="ignore"):
+            PS = np.log(np.where(TTM_REV > 0, CAP / np.where(TTM_REV > 0, TTM_REV, np.nan), np.nan))
+        ELIGIBLE = np.array([t in SIDES for t in UNIVERSE])
+        GROUP_IDS = np.array([0 if SIDES.get(t) == "ai" else (1 if SIDES.get(t) == "software" else -1) for t in UNIVERSE])
+        def relative_to_group(values, groups, min_peers=3):
+            out = np.full(values.shape, np.nan, dtype=float)
+            for t_ in range(values.shape[0]):
+                row, ids = values[t_], groups[t_]
+                for label in np.unique(ids[ids >= 0]):
+                    members = (ids == label) & np.isfinite(row)
+                    if members.sum() >= min_peers:
+                        out[t_, members] = row[members] - np.median(row[members])
+            return out
+        def size_groups(cap, eligible, buckets=3, min_peers=3):
+            ids = np.full(cap.shape, -1, dtype=int)
+            for t_ in range(cap.shape[0]):
+                known = np.flatnonzero(np.isfinite(cap[t_]) & eligible)
+                if len(known) < buckets * min_peers:
+                    continue
+                order = known[np.argsort(cap[t_, known])]
+                for i_, column in enumerate(order):
+                    ids[t_, column] = min(buckets - 1, i_ * buckets // len(order))
+            return ids
+        def cheapness(multiple, peer_groups, cap, eligible):
+            against_peers = -relative_to_group(multiple, peer_groups)
+            against_size = -relative_to_group(multiple, size_groups(cap, eligible))
+            blended = rank_blend(against_peers, against_size)
+            return np.where(np.isfinite(blended), blended, against_peers)
+        GROUPS_T = np.broadcast_to(GROUP_IDS[None, :], (T, N))
+        VALUE_SCORE = cheapness(PS, GROUPS_T, CAP, ELIGIBLE)
+        VALUE_SCORE = np.where(ELIGIBLE[None, :], VALUE_SCORE, np.nan)
+    else:
+        EV = CAP + NET_DEBT
+        MULT = np.full((T, N), np.nan)
+        for j, t in enumerate(UNIVERSE):
+            metric = VALUE_METRIC.get(t)
+            if metric == "ev_sales":
+                with np.errstate(all="ignore"):
+                    MULT[:, j] = np.where((TTM_REV[:, j] > 0) & (EV[:, j] > 0), EV[:, j] / np.where(TTM_REV[:, j] > 0, TTM_REV[:, j], np.nan), np.nan)
+            elif metric == "ev_ebitda":
+                with np.errstate(all="ignore"):
+                    MULT[:, j] = np.where((TTM_EBITDA[:, j] > 0) & (EV[:, j] > 0), EV[:, j] / np.where(TTM_EBITDA[:, j] > 0, TTM_EBITDA[:, j], np.nan), np.nan)
+            elif metric == "pe":
+                with np.errstate(all="ignore"):
+                    MULT[:, j] = np.where((TTM_NI[:, j] > 0) & (CAP[:, j] > 0), CAP[:, j] / np.where(TTM_NI[:, j] > 0, TTM_NI[:, j], np.nan), np.nan)
+        VALUE_SCORE = np.full((T, N), np.nan)
+        for g, members in VALUE_GROUPS.items():
+            # UNIVERSE may be a frozen subset (fidelity gate drops names
+            # without recorded history, e.g. AMZN/NFLX): intersect groups
+            # and anchors with the active universe instead of KeyError.
+            members = [t for t in members if t in uix]
+            anchor = [t for t in VALUE_ANCHOR.get(g, members) if t in uix]
+            if len(anchor) < 2 or not members:
+                continue
+            aidx = [uix[t] for t in anchor]
+            for t in members:
+                j = uix[t]
+                peers = np.delete(MULT[:, aidx], aidx.index(j), axis=1) if j in aidx else MULT[:, aidx]
+                with np.errstate(all="ignore"):
+                    med = np.nanmedian(np.where(np.isfinite(peers), peers, np.nan), axis=1)
+                    VALUE_SCORE[:, j] = np.where((MULT[:, j] > 0) & (med > 0), -np.log(MULT[:, j] / med), np.nan)
 
     # --- rotation analyst ---
     with np.errstate(all="ignore"):
