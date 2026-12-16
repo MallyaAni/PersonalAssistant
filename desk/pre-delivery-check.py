@@ -771,6 +771,16 @@ def main():
     as_of = parse_date(args.as_of) if args.as_of else parse_date(
         gdata.get("latest_close"))
 
+    # PARITY RULE (Ani, Dec 12 2026): desk snapshot must 100% match sources.
+    import subprocess as _sp
+    _pc = os.path.expanduser("~/workspace/stock-system/scripts/parity-check.py")
+    if os.path.exists(_pc):
+        _r = _sp.run([sys.executable, _pc], capture_output=True, text=True)
+        if _r.returncode != 0:
+            note("desk-parity", "desk.deep-matter.com snapshot",
+                 (_r.stdout or _r.stderr).strip()[:500],
+                 "Rebuild desk (build-desk-site.py), re-run parity-check.py; "
+                 "mismatch blocks delivery/publish until fixed.")
     check_freshness(zdata, gdata, as_of)
     check_overnight_implied_close(zdata)
 
@@ -789,6 +799,19 @@ def main():
     if args.catalysts:
         display = load_json(args.catalysts)
     allowed = check_catalysts(display, as_of)
+
+    # Two-sided catalyst framing (Ani, Dec 16, 2026): a verdict on a
+    # name with a catalyst inside 7 days must state event+date,
+    # upside case, downside case, what outcome changes the call, and
+    # sizing — before the verdict. One-sided framing blocks delivery
+    # (Dec 15 SNDK/MU failure). See files/catalyst_call_guard.py.
+    if note_text:
+        sys.path.insert(0, FILES)
+        from catalyst_call_guard import (check_call_text,
+                                         load_catalysts)
+        for f in check_call_text(note_text, load_catalysts(display),
+                                 as_of):
+            note(f["kind"], f["where"], f["detail"], f["fix"])
     check_grade_actions(gdata, as_of)
 
     averages = None
