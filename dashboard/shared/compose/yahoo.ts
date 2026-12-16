@@ -107,9 +107,28 @@ export async function fetchYahoo(ticker: string, interval: "1d" | "1wk" | "1mo",
       const stamps = Array.isArray(result.timestamp) ? result.timestamp : [];
       const points: Bar[] = [];
       for (let i = 0; i < stamps.length; i++) {
-        const close = quote.close?.[i];
-        if (close == null || !Number.isFinite(close)) continue;
+        let close = quote.close?.[i];
         let date = ET_DATE_FMT.format(new Date(stamps[i]! * 1000));
+        if (close == null || !Number.isFinite(close)) {
+          // Yahoo leaves the final daily bar's close null after the
+          // session ends (OHLV present, close only in meta.
+          // regularMarketPrice) — 2026-12-15: dropping it made desk
+          // EMA21/ATR14 one session stale vs zones_trendlines.json,
+          // which builds that bar from meta, and parity blocked the
+          // publish (23 findings). Synthesize ONLY for a completed
+          // session: a past ET date, or today at/after 16:00 ET.
+          // Intraday the bar stays dropped, so technicals never read
+          // an in-progress bar as a close.
+          const etHour = Number(new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/New_York", hour: "2-digit", hour12: false,
+          }).format(new Date()));
+          const completed = date < ET_DATE_FMT.format(new Date())
+            || (date === ET_DATE_FMT.format(new Date()) && etHour >= 16);
+          if (interval === "1d" && i === stamps.length - 1 && completed
+            && quote.open?.[i] != null && quote.high?.[i] != null && quote.low?.[i] != null) {
+            close = meta.regularMarketPrice;
+          } else continue;
+        }
         // Match the managed provider's bar keys: weekly bars keyed by
         // their Monday, monthly bars by their month start.
         if (interval === "1wk") date = mondayOf(date);
