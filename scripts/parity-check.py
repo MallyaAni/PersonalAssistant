@@ -112,10 +112,11 @@ chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
 dash = snap.get("dashboard") or {}
 chk(snap.get("schemaVersion") == 3, "snapshot schemaVersion != 3")
 snaps = {x["ticker"]: x for x in dash.get("snapshots", [])}
-# 58 graded names + SPY/VIXY macro context (AMZN/NFLX joined the
+# 64 graded names + SPY/VIXY macro context (AMZN/NFLX joined the
 # watchlist universe 2026-12-15; DRAM held + SMH watchlist joined
-# 2026-12-17 with look-through grading).
-chk(len(snaps) == 60, f"dashboard snapshots {len(snaps)} != 60")
+# 2026-12-17 with look-through grading, then VOO/SCHG/QUAL/MOAT/
+# DGRO/AVUV quality/long-term ETFs the same day).
+chk(len(snaps) == 66, f"dashboard snapshots {len(snaps)} != 66")
 import zoneinfo
 # Session at snapshot generation, not at check time: a post-close
 # snapshot checked the next morning must still assert its completed
@@ -231,7 +232,7 @@ chk("deep-matter.com/#desk" in worker, "worker missing canonical #desk redirect"
 chk("SNAPSHOT_KV" in wrangler, "snapshot KV binding missing")
 
 # --- Extended parity (Ani Dec 13): every snapshot field populated-or-
-# honest-null with reason, all 60 tickers; main-page sections; detail
+# honest-null with reason, all 66 tickers; main-page sections; detail
 # composition via scripts/parity-detail.ts; marker bundle checks. ---
 null_reasons = snap.get("nullReasons") or {}
 filled = null_with_reason = 0
@@ -327,7 +328,7 @@ chk(len({(e["ticker"], e["eventDate"]) for e in earn}) == len(earn), "earnings d
 for _sec in ("strategyTrack", "hybrid33Track", "c5v3Track", "desk", "today", "rotation", "statusPill"):
     chk(dash.get(_sec) is not None, f"dashboard.{_sec} missing")
 chk(isinstance(dash.get("actionQueue"), list), "actionQueue not a list")
-# Detail composition for all 60 via shared builders.
+# Detail composition for all 66 via shared builders.
 import subprocess as _sp
 _detail = _sp.run(["bun", f"{ROOT}/scripts/parity-detail.ts"], capture_output=True, text=True, timeout=120)
 chk(_detail.returncode == 0, f"parity-detail failed: {_detail.stdout.strip()[:600]} {_detail.stderr.strip()[:200]}")
@@ -449,9 +450,9 @@ chk(_got_pos == _exp_pos, f"positions {_got_pos} != holdings {_exp_pos}")
 chk(not ({"CRWV", "TSLL", "RKLB", "NXT"} & set(_got_pos)), "stale names in positions")
 chk("IRE {" in _app_src and "shares</span>" in _app_src, "IRE tag label missing")
 chk("futureCount" in _app_src, "chart future cap missing")
-# Bar coverage: 3M daily window continuous for all 60 (no data gap).
+# Bar coverage: 3M daily window continuous for all 66 (no data gap).
 _cov = snap.get("barCoverage") or {}
-chk(len(_cov) == 60, f"barCoverage tickers {len(_cov)} != 60")
+chk(len(_cov) == 66, f"barCoverage tickers {len(_cov)} != 66")
 for _t, _c in _cov.items():
     chk(_c.get("bars60", 0) >= 55, f"{_t} 3M bars {_c.get('bars60')} < 55")
     chk(_c.get("maxGapDays", 99) <= 5, f"{_t} 3M max gap {_c.get('maxGapDays')}d > 5")

@@ -17,6 +17,13 @@ export const TIERS: { tier: number; label: string; tickers: string[] }[] = [
     label: "Safer / defensive",
     tickers: ["SCHD", "XOM", "CVX", "COP", "EOG", "SLB", "XLE", "JNJ", "UNH", "LLY", "PG", "KO", "WMT", "COST", "HD", "JPM", "GE", "CAT", "NEE", "LIN"],
   },
+  {
+    tier: 6,
+    label: "Quality / long-term ETFs",
+    // Added 2026-12-17 (Ani: "add any other quality long term
+    // etfs"); look-through graded in files/lookthrough_grades.py.
+    tickers: ["VOO", "SCHG", "QUAL", "MOAT", "DGRO", "AVUV"],
+  },
 ];
 export const ALL_TICKERS = TIERS.flatMap((t) => t.tickers);
 export const TIER_OF = new Map(ALL_TICKERS.map((tk) => [tk, TIERS.find((t) => t.tickers.includes(tk))!.tier]));

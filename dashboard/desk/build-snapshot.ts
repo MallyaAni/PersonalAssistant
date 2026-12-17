@@ -518,7 +518,7 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
 
   // Honest-null reasons for everything still empty.
   const reasons: Record<string, string> = {};
-  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH"].includes(ticker);
+  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH", "VOO", "SCHG", "QUAL", "MOAT", "DGRO", "AVUV"].includes(ticker);
   for (const [field, value] of Object.entries(live)) {
     const empty = value == null || (Array.isArray(value) && value.length === 0) || value === "";
     if (!empty) continue;

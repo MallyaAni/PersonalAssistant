@@ -1,7 +1,7 @@
 // Parity detail composition check: compose every ticker's detail
 // payload from the published desk snapshot inputs with the SAME
 // shared builders desk-api runs, asserting populated-or-honest-null
-// for every field, all 60 tickers. Daily bars come from the builder
+// for every field, all 66 tickers. Daily bars come from the builder
 // cache (real Yahoo bars); weekly/monthly bars are aggregated from
 // them for marker-containment assertions. Run by parity-check.py;
 // also runnable directly: bun scripts/parity-detail.ts
@@ -133,7 +133,7 @@ for (const row of allSnaps) {
   const actionable = buildActionable(row, actionableLevelsFor(levels, zt), byTicker.get("QQQ") ?? null, (settings?.shares ?? 0) > 0, liveGuard, liveDowngrade);
   chk(actionable && actionable.headline, `${ticker} actionable missing/headline empty`);
   const peer = peerGroupFor(ticker, peerGroups);
-  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH"].includes(ticker);
+  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH", "VOO", "SCHG", "QUAL", "MOAT", "DGRO", "AVUV"].includes(ticker);
   if (etf) chk(peer == null, `${ticker} ETF must have honest-null peer group`);
   else { chk(peer != null, `${ticker} valuationPeerGroup missing`); if (peer) peerCount++; }
   const analyst = buildAnalyst({

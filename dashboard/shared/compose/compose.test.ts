@@ -270,6 +270,8 @@ describe("grade markers every timeframe", () => {
     expect(ALL_TICKERS).toContain("NFLX");
     expect(ALL_TICKERS).toContain("DRAM");
     expect(ALL_TICKERS).toContain("SMH");
+    for (const t of ["VOO", "SCHG", "QUAL", "MOAT", "DGRO", "AVUV"])
+      expect(ALL_TICKERS).toContain(t);
     expect(new Set(ALL_TICKERS).size).toBe(ALL_TICKERS.length);
   });
   test("15m placement: first bar of ET date, absent outside window", () => {

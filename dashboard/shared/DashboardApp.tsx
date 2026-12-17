@@ -2743,7 +2743,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // repeat them here are gone. A missing forward is never papered
   // over with a different-basis number.
   const valGroup = detail.valuationPeerGroup;
-  const isEtf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH"].includes(snap.ticker);
+  const isEtf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH", "VOO", "SCHG", "QUAL", "MOAT", "DGRO", "AVUV"].includes(snap.ticker);
   // Per-ticker display metric (2026-12-15 audit): EV/Fwd Sales only
   // for loss-making neoclouds, Fwd P/E for profitable names,
   // EV/EBITDA for energy, P/E + P/B for JPM, none for ETFs — against
@@ -4334,6 +4334,7 @@ const TIER_LABELS: Record<number, string> = {
   3: "Big tech · AI · chips · memory",
   4: "Market-wide",
   5: "Safer / defensive",
+  6: "Quality / long-term ETFs",
 };
 
 // ---------------------------------------------------------------------------
@@ -4778,7 +4779,7 @@ function DashboardBoard() {
               </select>
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {[0, 2, 3, 4, 5].map((t) => (
+              {[0, 2, 3, 4, 5, 6].map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -4792,7 +4793,7 @@ function DashboardBoard() {
                 </button>
               ))}
             </div>
-            {[2, 3, 4, 5]
+            {[2, 3, 4, 5, 6]
               .filter((t) => tierFilter === 0 || tierFilter === t)
               .map((t) => {
                 const rows = filtered.filter((s) => s.tier === t);
