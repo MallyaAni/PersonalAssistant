@@ -407,6 +407,7 @@ export const deskApi: DashboardApi = {
         desk: deskInfo,
         analyst: null,
         scenarioSim: null,
+      positionHeader: null,
       } satisfies TickerDetail;
     }
     const now = new Date();

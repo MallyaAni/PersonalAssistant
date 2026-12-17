@@ -160,6 +160,7 @@ import {
   buildMajorEvents,
   buildNextCatalyst,
   buildPeerGroups,
+  buildPositionHeaders,
   buildPositionsList,
   buildScenarioSim,
   buildTechnicals,
@@ -1794,6 +1795,30 @@ export const Actions = {
       // account share holding (live holdings gate, see
       // scenarioSimSchema); null for every other name.
       scenarioSim: scenarioSimSchema.nullable(),
+      // Position header for a held name — shares/contracts + recorded
+      // cost basis from current-holdings.json position_details, the
+      // SAME buildPositionHeaders the desk snapshot carries
+      // (positionHeaders), so the artifact detail's "You hold …"
+      // line matches the desk for every held name, including one
+      // with no seeded settings row (DRAM, 2026-12-17: without this
+      // the artifact showed no share count while the desk did).
+      // Null when the holdings file carries no position for the name.
+      positionHeader: z
+        .object({
+          ticker: z.string(),
+          kind: z.string(),
+          shares: z.number().nullable(),
+          contracts: z.number().nullable(),
+          strike: z.number().nullable(),
+          expiry: z.string().nullable(),
+          avgCost: z.number().nullable(),
+          close: z.number().nullable(),
+          pctVsCost: z.number().nullable(),
+          value: z.number().nullable(),
+          bookValue: z.number(),
+          pctBook: z.number().nullable(),
+        })
+        .nullable(),
     }),
     async handler(ctx, args) {
       await ensureSeeds(ctx);
@@ -1927,6 +1952,7 @@ export const Actions = {
           chartLevels: [],
           analyst: null,
           scenarioSim: null,
+          positionHeader: null,
         };
       }
       const { points } = raw;
@@ -2375,9 +2401,12 @@ export const Actions = {
       // gains the paths from its snapshot beta + the displayed
       // price (see the re-anchor below). No beta → no simulation.
       let scenarioSim: ScenarioSim | null = null;
+      let positionHeader: ReturnType<typeof buildPositionHeaders>[string] | null = null;
       try {
         const hres = await ctx.executePrivileged(privileged.readCurrentHoldings, {});
         if (hres.found && hres.content) {
+          positionHeader =
+            buildPositionHeaders(hres.content, new Map(allSnaps.map((x) => [x.ticker, x.price])))[ticker] ?? null;
           if (ticker === "IREN") ireShares = parseHoldingsPositions(hres.content).shares.get("IRE") ?? null;
           if (parseHeldTickers(hres.content).has(ticker)) {
             decisionStrip = buildDecisionStrip(zonesTrendlines, snap);
@@ -2457,6 +2486,7 @@ export const Actions = {
         chartLevels: buildChartLevels(levels),
         analyst,
         scenarioSim,
+        positionHeader,
       };
     },
   }),
