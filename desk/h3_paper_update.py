@@ -55,7 +55,7 @@ COST = 0.00075                               # 7.5 bps/side, as in the backtests
 RESET_EVERY = 20
 UA = {"User-Agent": "Buddy Research contact animallya96@gmail.com"}
 
-TICKERS = ["IREN", "QQQ", "WULF", "CIFR", "CORZ", "APLD", "NBIS", "CRWV", "MSFT", "AAPL", "ANET", "SNPS", "CDNS", "GOOGL", "META", "TSM", "ETN", "COHR", "AMD", "AVGO", "NVDA", "MU", "STX", "WDC", "SNDK", "LRCX", "ASML", "PLTR", "ORCL", "AMAT", "KLAC", "CRDO", "CLS", "VIXY", "SPY", "KO", "PG", "JNJ", "NEE", "HD", "WMT", "GE", "COST", "LIN", "LLY", "SCHD", "JPM", "UNH", "SLB", "COP", "EOG", "CVX", "XOM", "CAT", "XLE", "ARM", "AMZN", "NFLX"]
+TICKERS = ["IREN", "QQQ", "WULF", "CIFR", "CORZ", "APLD", "NBIS", "CRWV", "MSFT", "AAPL", "ANET", "SNPS", "CDNS", "GOOGL", "META", "TSM", "ETN", "COHR", "AMD", "AVGO", "NVDA", "MU", "STX", "WDC", "SNDK", "LRCX", "ASML", "PLTR", "ORCL", "AMAT", "KLAC", "CRDO", "CLS", "VIXY", "SPY", "KO", "PG", "JNJ", "NEE", "HD", "WMT", "GE", "COST", "LIN", "LLY", "SCHD", "JPM", "UNH", "SLB", "COP", "EOG", "CVX", "XOM", "CAT", "XLE", "ARM", "AMZN", "NFLX", "DRAM"]
 UNIVERSE = [t for t in TICKERS if t not in ("SPY", "VIXY")]
 AI_SIDE = ["IREN", "CRWV", "NBIS", "APLD", "CIFR", "WULF", "CORZ", "NVDA", "AMD", "AVGO", "MU", "WDC", "STX", "SNDK", "TSM", "ASML", "LRCX", "AMAT", "KLAC", "ARM", "PLTR", "ORCL"]
 SW_SIDE = ["MSFT", "GOOGL", "META", "AAPL", "SNPS", "CDNS", "ANET", "CLS", "ETN", "CRDO", "COHR"]

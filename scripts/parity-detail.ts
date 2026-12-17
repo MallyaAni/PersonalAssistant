@@ -1,7 +1,7 @@
 // Parity detail composition check: compose every ticker's detail
 // payload from the published desk snapshot inputs with the SAME
 // shared builders desk-api runs, asserting populated-or-honest-null
-// for every field, all 56 tickers. Daily bars come from the builder
+// for every field, all 59 tickers. Daily bars come from the builder
 // cache (real Yahoo bars); weekly/monthly bars are aggregated from
 // them for marker-containment assertions. Run by parity-check.py;
 // also runnable directly: bun scripts/parity-detail.ts
@@ -85,7 +85,17 @@ for (const row of allSnaps) {
   chk(input, `${ticker} detailInputs missing`);
   if (!input) continue;
   const points: Bar[] = cache.charts[ticker]?.data?.points ?? [];
-  chk(points.length >= 260, `${ticker} cached bars ${points.length} < 260`);
+  // Young listings cannot have 260 bars: DRAM (Roundhill Memory ETF)
+  // first traded 2026-04-02, so its full history through the Dec 16
+  // close is 179 bars. Assert it carries essentially that full
+  // history from listing, never a truncated series; every other
+  // name keeps the 260-bar rule.
+  if (ticker === "DRAM") {
+    chk(points.length >= 170 && (points[0]?.date ?? "") <= "2026-04-03",
+      `${ticker} young-listing bars ${points.length} from ${points[0]?.date} (listed 2026-04-02)`);
+  } else {
+    chk(points.length >= 260, `${ticker} cached bars ${points.length} < 260`);
+  }
   const bars = points.slice(-260);
   const weekly = aggregate(points, mondayOf);
   const monthly = aggregate(points, (d) => `${d.slice(0, 7)}-01`);
@@ -123,7 +133,7 @@ for (const row of allSnaps) {
   const actionable = buildActionable(row, actionableLevelsFor(levels, zt), byTicker.get("QQQ") ?? null, (settings?.shares ?? 0) > 0, liveGuard, liveDowngrade);
   chk(actionable && actionable.headline, `${ticker} actionable missing/headline empty`);
   const peer = peerGroupFor(ticker, peerGroups);
-  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY"].includes(ticker);
+  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM"].includes(ticker);
   if (etf) chk(peer == null, `${ticker} ETF must have honest-null peer group`);
   else { chk(peer != null, `${ticker} valuationPeerGroup missing`); if (peer) peerCount++; }
   const analyst = buildAnalyst({

@@ -56,7 +56,7 @@ FUNDAMENTALS_DIR = os.path.join(FILES, "data", "fundamentals")
 
 # Index funds in the grading universe: no company financials, no EV,
 # no tone file. They get honest no-data sentences, never invented figures.
-ETF_NO_DATA = {"QQQ", "SCHD", "XLE"}
+ETF_NO_DATA = {"QQQ", "SCHD", "XLE", "DRAM"}
 
 
 def _x1(v):
@@ -104,7 +104,7 @@ def _fund_reason(ticker, recs, fundamentals):
                 break
     if rev_m is None and ni_m is None:
         if ticker in ETF_NO_DATA:
-            return ("An index fund, not a single company — there are no "
+            return ("A fund, not a single company — there are no "
                     "earnings or financials behind it.")
         return ("No reported revenue or profit figures on file — the "
                 "fundamental read comes from its rank among peers.")
@@ -183,7 +183,7 @@ def _value_multiples(universe, latest, load_history):
 
 def _value_reason(ticker, multiple, peer_median):
     if ticker in ETF_NO_DATA:
-        return "An index fund, not a company — no valuation multiple applies."
+        return "A fund, not a company — no valuation multiple applies."
     if ticker in ("JPM", "NEE"):
         return ("No in-universe peers for its sector — value analyst "
                 "stays neutral rather than inventing a comparison.")

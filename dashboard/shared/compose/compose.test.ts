@@ -266,6 +266,7 @@ describe("grade markers every timeframe", () => {
   test("graded universe is in the watchlist universe (AMZN/NFLX)", () => {
     expect(ALL_TICKERS).toContain("AMZN");
     expect(ALL_TICKERS).toContain("NFLX");
+    expect(ALL_TICKERS).toContain("DRAM");
     expect(new Set(ALL_TICKERS).size).toBe(ALL_TICKERS.length);
   });
   test("15m placement: first bar of ET date, absent outside window", () => {

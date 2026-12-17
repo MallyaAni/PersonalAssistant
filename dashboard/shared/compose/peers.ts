@@ -107,7 +107,7 @@ export const PEER_GROUPS: PeerGroupDef[] = [
 ];
 
 // ETFs carry no valuation multiple and no peer group.
-export const ETF_TICKERS = new Set(["QQQ", "SPY", "XLE", "SCHD", "VIXY"]);
+export const ETF_TICKERS = new Set(["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM"]);
 
 export function medianOf(vals: number[]): number | null {
   if (vals.length === 0) return null;

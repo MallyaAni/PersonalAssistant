@@ -10,7 +10,7 @@
 //
 // Source honesty: every snapshot field is filled from a real source
 // or left null with a recorded reason in nullReasons (parity asserts
-// populated-or-honest-null for all 56 tickers, no sampling). The
+// populated-or-honest-null for all 59 tickers, no sampling). The
 // data/prices CSVs are stale (last bar 2026-11-06 vs zones as_of
 // 2026-12-11) and are deliberately NOT used; Yahoo chart bars are
 // the builder's bar source, same fallback the artifact uses, with a
@@ -518,7 +518,7 @@ const snapshots: Snap[] = ALL_TICKERS.map((ticker) => {
 
   // Honest-null reasons for everything still empty.
   const reasons: Record<string, string> = {};
-  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY"].includes(ticker);
+  const etf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM"].includes(ticker);
   for (const [field, value] of Object.entries(live)) {
     const empty = value == null || (Array.isArray(value) && value.length === 0) || value === "";
     if (!empty) continue;
