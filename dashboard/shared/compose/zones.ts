@@ -53,6 +53,18 @@ export const zonesTrendlinesSchema = z.object({
   // slope) — Ani's entry discipline checks the weekly trend, so the
   // weekly view states it at a glance. Null for computed fallbacks.
   weeklyTrend: z.object({ direction: z.string(), ema21: z.number().nullable(), slope4wPct: z.number().nullable() }).nullable(),
+  // The file's daily pivot levels (pivots_day: middle line + first /
+  // second price floors below it), read verbatim. They exist for the
+  // congestion-support gap (2026-12-17): when the first daily support
+  // zone sits far below the close, these nearer levels — not the far
+  // zone — are the first downside references (downsideReferences).
+  // Null for computed fallbacks and names the file carries no pivots
+  // for; defaulted so a payload stored before this field existed
+  // still parses.
+  pivotsDay: z
+    .object({ p: z.number(), s1: z.number(), s2: z.number(), date: z.string().nullable() })
+    .nullable()
+    .default(null),
   trendlines: z.object({ descending: trendlineSchema.nullable(), ascending: trendlineSchema.nullable() }),
 });
 export type ZonesTrendlinesPayload = z.infer<typeof zonesTrendlinesSchema>;
@@ -94,6 +106,18 @@ export const zonesFileEntrySchema = z.object({
   inside_zone: z.array(zonesFileBandSchema).default([]),
   zones_weekly: zonesFileTfSchema.optional(),
   zones_monthly: zonesFileTfSchema.optional(),
+  // Daily pivot levels. Tolerant: a malformed pivots block degrades
+  // to "no pivots" for that name, never to the whole file unread.
+  pivots_day: z
+    .object({
+      p: z.number(),
+      s1: z.number(),
+      s2: z.number(),
+      date: z.string().nullable().optional(),
+    })
+    .nullable()
+    .optional()
+    .catch(undefined),
   trendlines: z.object({ descending: zonesFileTrendlineSchema.optional(), ascending: zonesFileTrendlineSchema.optional() }).optional(),
   weekly: z
     .object({ direction: z.string(), weekly_ema21: z.number().nullable().optional(), slope_4w_pct: z.number().nullable().optional() })
@@ -202,6 +226,9 @@ export function buildZonesTrendlinesPayload(
       weeklyTrend: entry.weekly
         ? { direction: entry.weekly.direction, ema21: entry.weekly.weekly_ema21 ?? null, slope4wPct: entry.weekly.slope_4w_pct ?? null }
         : null,
+      pivotsDay: entry.pivots_day
+        ? { p: entry.pivots_day.p, s1: entry.pivots_day.s1, s2: entry.pivots_day.s2, date: entry.pivots_day.date ?? null }
+        : null,
       trendlines: {
         descending: fileTrendline(entry.trendlines?.descending ?? null),
         ascending: fileTrendline(entry.trendlines?.ascending ?? null),
@@ -228,10 +255,88 @@ export function buildZonesTrendlinesPayload(
     weeklyZones: daily,
     monthlyZones: daily,
     weeklyTrend: null,
+    pivotsDay: null,
     trendlines: computed.trendlines,
   };
 }
 
+
+// ---------------------------------------------------------------------------
+// Congestion-support gap (Ani, 2026-12-17: SNDK "isnt there a lot of
+// daily support at 90?"). Daily support zones come only from confirmed
+// swing lows, so a name that chopped sideways for weeks can show its
+// first daily support far below the close (SNDK: close $92.01, first
+// daily support $64.62–$69.82 — 24% below) while the same zones file
+// carries nearer references: the daily pivot levels and the low edge
+// of the weekly zone the close sits inside ($90.48 / $88.38 / $83.79).
+// Citing the far zone as the first/only downside overstates the air
+// pocket. When the first daily support zone's top is more than 10%
+// below the last close and nearer references exist between the close
+// and that zone, downside framing must name the nearer levels first
+// and the far zone only as the deeper floor. This helper is the one
+// place that decides it — chart bands, the detail downside line and
+// the actionable box's rungs all read it, on both surfaces.
+// ---------------------------------------------------------------------------
+export interface DownsideReferences {
+  /** Nearer downside levels below the close, nearest first. */
+  near: number[];
+  /** The far first daily support zone — the deeper floor. */
+  deeper: ZoneBand;
+}
+
+export function downsideReferences(zt: ZonesTrendlinesPayload | null | undefined): DownsideReferences | null {
+  if (!zt || !(zt.lastClose > 0)) return null;
+  const close = zt.lastClose;
+  // Price already inside a daily zone: that zone is the floor being
+  // tested — there is no air pocket to reframe.
+  if (zt.insideZone && close >= zt.insideZone.lo && close <= zt.insideZone.hi) return null;
+  const deeper = zt.supportZones
+    .filter((z) => z.hi < close)
+    .sort((a, b) => b.hi - a.hi)[0];
+  if (!deeper) return null;
+  // The gap condition: first daily support top more than 10% below
+  // the last close. A normal name (IREN: $11.34 top vs $12.29 close,
+  // ~8%) never triggers and renders exactly as before.
+  if ((close - deeper.hi) / close <= 0.1) return null;
+  // Nearer references from the same payload, in priority order: the
+  // daily middle line and first floor, then the weekly inside zone's
+  // low edge (the congestion band's floor — a traded level, so it
+  // outranks the calculated second floor), then that second floor.
+  // Only levels strictly between the deeper zone and the close count.
+  const candidates = [
+    zt.pivotsDay?.p,
+    zt.pivotsDay?.s1,
+    zt.weeklyZones?.insideZone?.lo,
+    zt.pivotsDay?.s2,
+  ].filter((v): v is number => v != null && Number.isFinite(v) && v < close && v > deeper.hi);
+  // Levels within 1.5% of an already-kept one are the same shelf
+  // stated twice (SNDK's calculated $84.76 vs the weekly low $83.79)
+  // — keep the higher-priority statement of it, once.
+  const kept: number[] = [];
+  for (const v of candidates) {
+    if (kept.some((k) => Math.abs(k - v) / v <= 0.015)) continue;
+    kept.push(v);
+  }
+  if (kept.length === 0) return null;
+  return { near: kept.sort((a, b) => b - a), deeper };
+}
+
+function money(n: number): string {
+  return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+/** The plain-language downside line for the gap condition, or null
+ *  when the condition does not hold (normal names show nothing new).
+ *  SNDK: "First downside: $90.48, then $88.38, then $83.79. Deeper
+ *  floor $64.62–$69.82." */
+export function downsideLine(zt: ZonesTrendlinesPayload | null | undefined): string | null {
+  const refs = downsideReferences(zt);
+  if (!refs) return null;
+  const [first, ...rest] = refs.near;
+  if (first == null) return null;
+  const near = [`First downside: ${money(first)}`, ...rest.map((v) => `then ${money(v)}`)].join(", ");
+  return `${near}. Deeper floor ${money(refs.deeper.lo)}–${money(refs.deeper.hi)}.`;
+}
 
 export function lastCompletedDailyBar(points: BarLike[], now: Date): { date: string; close: number } | null {
   const bars = points.filter((p) => p.close != null && p.close > 0);

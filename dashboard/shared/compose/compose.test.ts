@@ -15,6 +15,10 @@ import {
   destinationGate,
   buildToday,
   buildZonesTrendlinesPayload,
+  downsideReferences,
+  downsideLine,
+  actionableLevelsFor,
+  buildActionable,
   parseDailyGrades,
   parseStrategyTrack,
   parseZonesFile,
@@ -81,6 +85,83 @@ describe("decision strip", () => {
     expect(buildDecisionStrip(ztAbove, inStrength, new Date("2026-12-12T15:00:00Z"))?.classification).toBe(
       "TRIM_INTO_STRENGTH",
     );
+  });
+});
+
+describe("congestion-support gap downside framing (2026-12-17 SNDK)", () => {
+  // Real zones-file values as of the Dec 16, 2026 close.
+  const gapZones = parseZonesFile(JSON.stringify({
+    generated_at: "2026-12-17T14:09:42Z",
+    tickers: {
+      SNDK: {
+        as_of: "2026-12-16", targets: [], last_close: 92.01, atr14: 9.41,
+        support_zones: [
+          { lo: 64.62, hi: 69.82, touches: 3, last_touch: "2026-11-25" },
+          { lo: 22.88, hi: 24.94, touches: 1, last_touch: "2025-12-18" },
+        ],
+        resistance_zones: [{ lo: 94.85, hi: 99.55, touches: 3, last_touch: "2026-12-16" }],
+        inside_zone: [],
+        zones_weekly: {
+          support: [{ lo: 57.79, hi: 71.46, touches: 3, last_touch: "2026-11-25" }],
+          resistance: [],
+          inside: [{ lo: 83.79, hi: 97.46, touches: 2, last_touch: "2026-12-16" }],
+        },
+        pivots_day: { p: 90.48, r1: 94.1, s1: 88.38, r2: 96.2, s2: 84.76, date: "2026-12-16" },
+      },
+      IREN: {
+        as_of: "2026-12-16", targets: [21], last_close: 12.29, atr14: 1.46,
+        support_zones: [{ lo: 11.21, hi: 11.34, touches: 8, last_touch: "2026-12-16" }],
+        resistance_zones: [{ lo: 12.4, hi: 13.62, touches: 8, last_touch: "2026-12-16" }],
+        inside_zone: [],
+        zones_weekly: { support: [], resistance: [], inside: [] },
+        pivots_day: { p: 12.09, r1: 12.93, s1: 11.46, r2: 13.56, s2: 10.62, date: "2026-12-16" },
+      },
+    },
+  }));
+  const now = new Date("2026-12-17T20:00:00Z");
+  const sndk = buildZonesTrendlinesPayload("SNDK", [], gapZones, { now })!;
+  const iren = buildZonesTrendlinesPayload("IREN", [], gapZones, { now })!;
+
+  test("SNDK: nearer levels first, far zone is the deeper floor only", () => {
+    expect(sndk.pivotsDay).toEqual({ p: 90.48, s1: 88.38, s2: 84.76, date: "2026-12-16" });
+    const refs = downsideReferences(sndk);
+    // $84.76 (calculated second floor) is the same shelf as the
+    // $83.79 weekly low — stated once, as the traded level.
+    expect(refs?.near).toEqual([90.48, 88.38, 83.79]);
+    expect(refs?.deeper).toMatchObject({ lo: 64.62, hi: 69.82 });
+    expect(downsideLine(sndk)).toBe(
+      "First downside: $90.48, then $88.38, then $83.79. Deeper floor $64.62–$69.82.",
+    );
+  });
+
+  test("SNDK actionable rungs lead with the nearer downside, never $64.62", () => {
+    const levels = actionableLevelsFor([], sndk);
+    const supports = levels.filter((l) => l.kind === "support");
+    expect(supports.map((l) => l.price)).toEqual([90.48, 88.38, 83.79, 64.62, 22.88]);
+    expect(supports[0]?.label).toContain("First downside");
+    expect(supports[3]?.label).toContain("Deeper floor");
+    const snap = { price: 92.01, swingLow20: null, ema9: null, ema21: null, ret5d: null, volRatio: null } as never;
+    const box = buildActionable(snap, levels, null, false);
+    expect(box.lines.join("\n")).toContain("Falls below 90.48 — weak · next floor 88.38");
+    expect(box.lines.join("\n")).not.toContain("Falls below 64.62");
+  });
+
+  test("IREN (normal name, floor ~8% below close) is unchanged", () => {
+    expect(downsideReferences(iren)).toBeNull();
+    expect(downsideLine(iren)).toBeNull();
+    const supports = actionableLevelsFor([], iren).filter((l) => l.kind === "support");
+    expect(supports.map((l) => l.price)).toEqual([11.21]);
+    expect(supports[0]?.label).toContain("Price floor");
+  });
+
+  test("boundaries: exactly 10% below, no nearer refs, inside a daily zone", () => {
+    const at10 = { ...sndk, lastClose: 69.82 / 0.9 };
+    expect(downsideReferences(at10)).toBeNull();
+    const noNear = { ...sndk, pivotsDay: null, weeklyZones: null };
+    expect(downsideReferences(noNear)).toBeNull();
+    const inside = { ...sndk, insideZone: { lo: 88, hi: 95, touches: 2, lastTouch: "2026-12-16", kind: "inside" as const } };
+    expect(downsideReferences(inside)).toBeNull();
+    expect(downsideReferences(null)).toBeNull();
   });
 });
 

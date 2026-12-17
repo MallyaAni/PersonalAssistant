@@ -28,6 +28,7 @@ import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place"
 import { buildRotationDonut } from "./compose/rotation";
 import { rankBuyCandidates } from "./compose/buy-candidates";
 import { chartDomain, niceTicks } from "./compose/chart";
+import { downsideLine, downsideReferences } from "./compose/zones";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -41,9 +42,9 @@ type TF = "15m" | "1d" | "1w" | "1mo";
 
 // Deep link: ?ticker=<SYMBOL> opens that ticker's chart detail, as if
 // tapped through to it. A tf param (older alert links carry tf=15m) is
-// accepted but deliberately NOT applied: every chart opens on the Daily
-// timeframe by default (Ani, 2026-12-07) and the timeframe is switched
-// manually from there. Without a ticker param this returns null and the
+// accepted but deliberately NOT applied: every chart opens on the
+// 15-minute timeframe by default (Ani, 2026-12-17) and the timeframe
+// is switched manually from there. Without a ticker param this returns null and the
 // board opens normally. Ticker existence on the board is checked by the
 // caller once the dashboard data has loaded.
 function parseDeepLink(): { ticker: string } | null {
@@ -69,7 +70,7 @@ const EMA21C = "#e8a33d";
 // only, and only where 200 weekly bars of history exist.
 const EMA200C = "#9b8ec4";
 // Live price line — a pink no other chart element uses (zones are
-// green/red/amber, EMAs sky/amber/violet, trendline foreground, VWAP
+// green/red/amber, EMAs sky/amber/violet, VWAP
 // grey). Drawn THIN and dashed at reduced opacity (2026-12-07: the
 // solid full-weight line overwhelmed the candles) — it is a
 // reference marker for the current trade, not chart data, so it
@@ -447,20 +448,16 @@ function GradeMarkersLayer(rawProps: unknown) {
 // Plot-rect projection helpers — shared by every Customized overlay
 // layer. THE invariant (Ani, 2026-11-18: "make sure everything stays
 // scaled"): an overlay is a function of DATA coordinates only — a
-// price, a date, a pair of trendline anchors — projected through the
-// axis scales Recharts hands the layer for THIS render, and clipped
-// to the plot rectangle Recharts reports in `offset`. No layer keeps
-// a position in pixels across renders, and no layer clamps a data
-// value into the domain before projecting it: the pre-fix trendline
-// layer clamped each point's price into the domain, so whenever the
-// domain moved (a pan/zoom refit, a right-axis drag) the clamped
-// points slid along a phantom edge while the unclamped points moved
-// with the scale, and the line visibly bent, stretched and detached
-// from its anchors. Both charts' YAxis carries allowDataOverflow, so
-// the scale's domain IS the `domain` prop every layer receives, under
-// every transform — pan, zoom, brush, right-axis drag rescaling and
-// timeframe switches re-project every overlay from data on the same
-// render, in registration with the candles and EMA lines.
+// price, a date — projected through the axis scales Recharts hands
+// the layer for THIS render, and clipped to the plot rectangle
+// Recharts reports in `offset`. No layer keeps a position in pixels
+// across renders, and no layer clamps a data value into the domain
+// before projecting it. Both charts' YAxis carries
+// allowDataOverflow, so the scale's domain IS the `domain` prop
+// every layer receives, under every transform — pan, zoom, brush,
+// right-axis drag rescaling and timeframe switches re-project every
+// overlay from data on the same render, in registration with the
+// candles and EMA lines.
 // ---------------------------------------------------------------------------
 type PlotRect = { left: number; top: number; right: number; bottom: number };
 type LayerScaleProps = {
@@ -496,16 +493,19 @@ function plotRectOf(
 // ---------------------------------------------------------------------------
 // Support/resistance zones — drawn from the zonesTrendlines payload,
 // which the server reads verbatim from the live system's
-// zones_trendlines.json. Zones are translucent bands BEHIND the
-// candles spanning the full plot width. Trendlines are NOT drawn
-// (Ani, 2026-12-17: "your trendline looks wrong so remove
-// trendlines"); the trendline computation stays internal-only for
-// buy-line / buy-candidate trigger math and never reaches the chart.
+// zones_trendlines.json (the file's own construction: fractal swing
+// pivots clustered within 0.5×ATR(14) on full history for the daily
+// zones, on each timeframe's own bars for weekly/monthly). Zones are
+// translucent bands BEHIND the candles spanning the full plot width.
+// Trendlines no longer draw on any chart (Ani, 2026-12-17: "your
+// trendline looks wrong so remove trendlines") — the zones carry the
+// decision levels on the chart. The payload still carries the file's
+// trendline data for the server-side buy-line trigger; nothing in
+// this component reads it.
 // ---------------------------------------------------------------------------
 type ZT = NonNullable<Detail["zonesTrendlines"]>;
 type DecisionStripData = NonNullable<Detail["decisionStrip"]>;
 type ZoneBandDraw = { kind: "support" | "resistance" | "inside" | "target"; lo: number; hi: number; label: string };
-
 // ---------------------------------------------------------------------------
 // Which zones draw — the rebuilt nightly chart standard (2026-12-06,
 // build_charts.py in the stock-analysis goal, after Ani called the old
@@ -547,7 +547,28 @@ function drawnZoneBands(zt: ZT, tf: TF): ZoneBandDraw[] {
     .sort((a, b) => b.hi - a.hi)
     .slice(0, 2);
   for (const z of res) bands.push({ kind: "resistance", lo: z.lo, hi: z.hi, label: `${zoneRangeLabel(z)} price ceiling · ${zoneTouchLabel(z)}` });
-  for (const z of sup) bands.push({ kind: "support", lo: z.lo, hi: z.hi, label: `${zoneRangeLabel(z)} price floor · ${zoneTouchLabel(z)}` });
+  // Congestion-support gap (2026-12-17, downsideReferences in
+  // compose/zones): on the daily set (the 15m chart draws it too)
+  // when the first daily support sits >10% below the close, the
+  // nearer downside levels draw as labelled lines FIRST and the far
+  // zone is labelled the deeper floor — never the only/first
+  // downside on the chart. Weekly/monthly views keep their own
+  // zones (the weekly inside band already shows the congestion).
+  const downside = tf === "1d" ? downsideReferences(zt) : null;
+  if (downside) {
+    downside.near.forEach((v, i) => {
+      bands.push({ kind: "support", lo: v, hi: v, label: i === 0 ? `First downside $${fmt(v)}` : `Downside $${fmt(v)}` });
+    });
+  }
+  for (const z of sup) {
+    const isDeeper = downside != null && z.lo === downside.deeper.lo && z.hi === downside.deeper.hi;
+    bands.push({
+      kind: "support",
+      lo: z.lo,
+      hi: z.hi,
+      label: `${zoneRangeLabel(z)} ${isDeeper ? "deeper floor" : "price floor"} · ${zoneTouchLabel(z)}`,
+    });
+  }
   if (set.insideZone) {
     const z = set.insideZone;
     bands.push({ kind: "inside", lo: z.lo, hi: z.hi, label: `${zoneRangeLabel(z)} · price is inside · ${zoneTouchLabel(z)}` });
@@ -594,7 +615,7 @@ function decisionEdges(zt: ZT): {
 }
 
 // Nudge a label's y at least 16px from every price-label y (close /
-// live tag), staying inside the plot — trendline/zone labels must
+// live tag), staying inside the plot — zone labels must
 // never print over the price label.
 function avoidPriceLabels(labelY: number, priceYs: number[], top: number, bottom: number): number {
   let y = labelY;
@@ -679,6 +700,20 @@ function ZonesBandsLayer(rawProps: unknown) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Press-and-hold scrub (TradingView-style), shared by both charts. A
+// press held ~280ms without moving engages it (a drag that moves first
+// pans instead — see each chart's gesture state machine): a crosshair
+// snapped to the nearest bar, the finger's price as a tag ON the price
+// axis, and the bar's date as a tag on the time axis. Price + date
+// ONLY — per Ani's 2026-11-08 rule there is no floating readout box
+// and no EMA values are ever displayed.
+// ---------------------------------------------------------------------------
+// The scrub state is DATA coordinates — the bar's key and the PRICE
+// under the finger (converted from pixels at gesture time, through
+// the domain in effect then). The pre-fix state stored a pixel y
+// offset, which silently became a different price the moment the
+// domain or the plot height changed under it.
 type ScrubState = { key: string; label: string; price: number };
 
 function ScrubLayer(rawProps: unknown) {
@@ -969,9 +1004,8 @@ function clampChartWindow(len: number, future: number, s: number, e: number): { 
 
 // Future slot dates for the daily-family chart, stepping forward on
 // the timeframe's own cadence from the last real bar: trading days
-// (weekends skipped) for daily, +7d weekly, +1 month monthly. The
-// trendline layer evaluates its calendar slope on these dates, so
-// the drawn line crosses the future whitespace at its true angle.
+// (weekends skipped) for daily, +7d weekly, +1 month monthly, so
+// the future whitespace sits on the timeframe's own time axis.
 function futureBarDates(lastDate: string, tf: TF, count: number): string[] {
   const out: string[] = [];
   const d = new Date(`${lastDate}T12:00:00Z`);
@@ -998,7 +1032,7 @@ function futureBarDates(lastDate: string, tf: TF, count: number): string[] {
 // nightly chart standard): candles, the 21 EMA only (weekly adds the
 // 200W EMA200 where it honestly exists), the nearest two support +
 // two resistance zones from the zones file labelled with range +
-// touches, active trendlines, confirmed swing pivots, grade markers,
+// touches, confirmed swing pivots, grade markers,
 // and the latest close marked. The default window is the recent ~60
 // sessions and the price domain is cropped to the drawn zones — no
 // saved level lines, no calculated pivots, no full-history axis crush.
@@ -1076,7 +1110,7 @@ function PriceChart({
   // again — the window clamp never lets more than half the WINDOW be
   // future, so this tail always covers the reachable overshoot).
   // Their dates step forward on the timeframe's own cadence so the
-  // time axis and the trendline slope read correctly across the gap.
+  // time axis reads correctly across the gap.
   // Future whitespace capped ~10% of the default window (2026-12-13:
   // half-series tail projected x-axis to 2026-06, 35% empty).
   const futureCount = Math.max(4, Math.ceil((defCount ?? 60) * 0.12));
@@ -1101,7 +1135,7 @@ function PriceChart({
     }));
     // Future slots ride along as null-OHLC categories: candles, the
     // EMA line, pivots and markers draw nothing there, while zones
-    // and trendlines extend across them.
+    // extend across them.
     for (const fd of futureDates) {
       enriched.push({
         date: fd,
@@ -1649,10 +1683,8 @@ function PriceChart({
 // Intraday chart — the 15-minute view, loaded lazily per ticker via
 // getIntraday (real 15m bars; the server falls back to real 30m bars and
 // says so when 15m can't be fetched). Same visual language as the daily
-// chart: candles, zone bands, the daily trendline drawn as ONE straight
-// segment across the window (its value moves by calendar day, so within
-// a few sessions it is near-flat — the straight segment is the honest
-// rendering), plus the per-session VWAP computed server-side from
+// chart: candles, zone bands, plus the per-session VWAP computed
+// server-side from
 // these bars. The intraday 9/21 EMAs were removed 2026-12-07 (Ani's
 // call: they lag and whipsaw on the 15m chart and no decision uses
 // them); Daily/Weekly EMAs are untouched. Grade markers draw here
@@ -1749,7 +1781,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
   const { domain: autoDomain, data } = useMemo(() => {
     const enriched = bars.map((b) => ({ ...b, date: b.ts, range: [b.low ?? b.close ?? 0, b.high ?? b.close ?? 0] as [number, number] }));
     // Future slots as null-OHLC categories: candles and VWAP
-    // draw nothing there; zones and the trendline extend across.
+    // draw nothing there; zones extend across.
     const lastBar = bars[bars.length - 1];
     if (lastBar) {
       const t0 = Date.parse(lastBar.ts);
@@ -1759,8 +1791,8 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
       }
     }
     // Domain from visible 15m candles + NEAR zones only (same rule
-    // as daily chartDomain): a distant support/resistance or the
-    // daily trendline's far value must not compress the session.
+    // as daily chartDomain): a distant support/resistance must not
+    // compress the session.
     const visible = bars.slice(start, endReal + 1);
     const bands = zonesTrendlines ? drawnZoneBands(zonesTrendlines, "1d") : [];
     return {
@@ -2115,15 +2147,14 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
     };
   }, [chartReady]);
 
-  const ztDraw = useMemo((): { bands: ZoneBandDraw[] } => {
-    if (!zonesTrendlines || len === 0) return { bands: [] };
-    // The same drawn bands as the daily chart (nearest two zones per
-    // side from the zones file, labelled with range + touches, plus
-    // any recorded sell-target line) — the intraday path reads
-    // against the same decision levels.
-    const bands = [...drawnZoneBands(zonesTrendlines, "1d"), ...drawnTargetLines(zonesTrendlines)];
-    return { bands };
-  }, [zonesTrendlines, data, start, end]);
+  // The same drawn bands as the daily chart (nearest two zones per
+  // side from the zones file, labelled with range + touches, plus
+  // any recorded sell-target line) — the intraday path reads
+  // against the same decision levels.
+  const bands = useMemo(
+    () => (zonesTrendlines ? [...drawnZoneBands(zonesTrendlines, "1d"), ...drawnTargetLines(zonesTrendlines)] : []),
+    [zonesTrendlines],
+  );
 
   if (q.isPending) return <p className="px-2 py-10 text-center text-sm text-[var(--dim)]">Loading intraday bars for {ticker}…</p>;
   if (!q.data?.available || len === 0) {
@@ -2168,7 +2199,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
                 domain (see PriceChart) — axis and overlays agree
                 under every transform. */}
             <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(decimals))} tickLine={false} axisLine={false} />
-            <Customized component={ZonesBandsLayer} bands={ztDraw.bands} domain={domain} avoidPrices={[live?.price]} firstDate={firstTs} lastDate={lastKey} />
+            <Customized component={ZonesBandsLayer} bands={bands} domain={domain} avoidPrices={[live?.price]} firstDate={firstTs} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="vwap" stroke={VWAPC} strokeWidth={1.1} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} name="Today's average price" />
             <Customized component={GradeMarkersLayer} markers={intraMarkers.filter((m) => m.barDate >= firstTs && m.barDate <= lastTs)} barsByDate={intraByKey} domain={domain} onTap={onGradeTap} />
@@ -2197,7 +2228,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
 
 // ---------------------------------------------------------------------------
 // Ticker detail: price + Desk grade + position, the decision chip,
-// the chart (EMAs, zones, trendline, grade markers), one valuation
+// the chart (EMAs, zones, grade markers), one valuation
 // line, the decision levels, and the position & levels editor. Cut
 // 2026-11-26: the marker-count panel, the 12-tile indicator stats
 // grid, the valuation tiles / peer table — repeated numbers and
@@ -2206,7 +2237,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
 // box, the distance-to-zones strip, the decision strip's zone prose
 // and the closing-window verdict sentence — every statement of
 // price-vs-zone / price-vs-level in words. What the chart shows
-// (zones, trend, price against them) lives only on the chart; the
+// (zones, price against them) lives only on the chart; the
 // text that remains is what the chart cannot say: the decision
 // chip, the position, the valuation line, the levels as data, and
 // the editor. No data or level was removed — only restatement.
@@ -2750,6 +2781,14 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
               </>
             )}
           </p>
+        )}
+        {/* Congestion-support gap (2026-12-17): when the first daily
+            price floor sits far below the close, the nearer downside
+            levels are stated first, in words, under the chart — the
+            far zone is the deeper floor only. Null (nothing renders)
+            for a normal name whose floor is near the close. */}
+        {zt && downsideLine(zt) && (
+          <p className="mono px-2 pt-1.5 text-[13px] font-semibold leading-snug">{downsideLine(zt)}</p>
         )}
         <div className="mono flex flex-wrap gap-x-4 gap-y-1 px-2 pt-2 text-[11px] text-[var(--dim)]">
           {tf !== "15m" && <span style={{ color: EMA21C }}>— 21-day average</span>}

@@ -2,7 +2,7 @@
 import type { Bar, Level, Snapshot, actionableSchema } from "./snapshot";
 import type { z } from "zod";
 import { fmt } from "./technicals";
-import type { ZonesTrendlinesPayload } from "./zones";
+import { downsideReferences, type ZonesTrendlinesPayload } from "./zones";
 
 // The levels drawn on a ticker's chart: the SAME level rows the NEXT
 // box and the levels list use (user-saved zones/extremes merged with
@@ -178,14 +178,35 @@ export function levelsForTicker(settings: { levels: Level[] } | null, snap: Snap
     : { levels: calculatedLevels(snap, points), levelsSource: "Calculated from its own recent price data" };
 }
 export function actionableLevelsFor(levels: Level[], zonesTrendlines: ZonesTrendlinesPayload | null): Level[] {
-  return zonesTrendlines && zonesTrendlines.source === "file"
-    ? [
-        ...levels.filter((l) => l.kind !== "support" && l.kind !== "resistance"),
-        ...(zonesTrendlines.insideZone
-          ? [{ label: `Price floor ${fmt(zonesTrendlines.insideZone.lo)}–${fmt(zonesTrendlines.insideZone.hi)}`, price: zonesTrendlines.insideZone.lo, kind: "support" }]
-          : []),
-        ...zonesTrendlines.supportZones.map((z) => ({ label: `Price floor ${fmt(z.lo)}–${fmt(z.hi)}`, price: z.lo, kind: "support" })),
-        ...zonesTrendlines.resistanceZones.map((z) => ({ label: `Price ceiling ${fmt(z.lo)}–${fmt(z.hi)}`, price: z.hi, kind: "resistance" })),
-      ]
-    : levels;
+  if (!zonesTrendlines || zonesTrendlines.source !== "file") return levels;
+  // Congestion-support gap (2026-12-17, see downsideReferences): when
+  // the first daily support zone sits >10% below the close, its low
+  // edge must not be the box's first/only downside rung — the nearer
+  // references (daily pivot levels, weekly inside-zone low) enter as
+  // the first support rungs and the far zone is labelled the deeper
+  // floor. Its price is unchanged, so the lowest-support read still
+  // rests on the same zone; only the ladder order/framing changes.
+  const downside = downsideReferences(zonesTrendlines);
+  return [
+    ...levels.filter((l) => l.kind !== "support" && l.kind !== "resistance"),
+    ...(zonesTrendlines.insideZone
+      ? [{ label: `Price floor ${fmt(zonesTrendlines.insideZone.lo)}–${fmt(zonesTrendlines.insideZone.hi)}`, price: zonesTrendlines.insideZone.lo, kind: "support" }]
+      : []),
+    ...(downside
+      ? downside.near.map((v, i) => ({
+          label: i === 0 ? `First downside ${fmt(v)}` : `Next downside ${fmt(v)}`,
+          price: v,
+          kind: "support",
+        }))
+      : []),
+    ...zonesTrendlines.supportZones.map((z) => ({
+      label:
+        downside && z.lo === downside.deeper.lo && z.hi === downside.deeper.hi
+          ? `Deeper floor ${fmt(z.lo)}–${fmt(z.hi)}`
+          : `Price floor ${fmt(z.lo)}–${fmt(z.hi)}`,
+      price: z.lo,
+      kind: "support",
+    })),
+    ...zonesTrendlines.resistanceZones.map((z) => ({ label: `Price ceiling ${fmt(z.lo)}–${fmt(z.hi)}`, price: z.hi, kind: "resistance" })),
+  ];
 }

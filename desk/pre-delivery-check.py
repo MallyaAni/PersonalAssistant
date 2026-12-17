@@ -812,6 +812,21 @@ def main():
         for f in check_call_text(note_text, load_catalysts(display),
                                  as_of):
             note(f["kind"], f["where"], f["detail"], f["fix"])
+
+    # Downside-support framing (Ani-authorized, Dec 17, 2026): when
+    # first daily support sits >10% below the close but nearer
+    # references exist in the zones file (daily pivot/S1/S2, weekly
+    # inside-zone low, nearer weekly support), downside/support
+    # framing must cite a nearer reference first and label the far
+    # daily zone deeper. Citing only the daily zone overstates the
+    # air pocket (Dec 17 SNDK: $64.62-$69.82 cited, $90.48/$88.38/
+    # $83.79 skipped). See files/downside_support_guard.py.
+    if note_text:
+        sys.path.insert(0, FILES)
+        from downside_support_guard import (
+            check_downside_support_text)
+        for f in check_downside_support_text(note_text, zdata):
+            note(f["kind"], f["where"], f["detail"], f["fix"])
     check_grade_actions(gdata, as_of)
 
     averages = None
