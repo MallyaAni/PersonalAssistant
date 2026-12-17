@@ -2743,7 +2743,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // repeat them here are gone. A missing forward is never papered
   // over with a different-basis number.
   const valGroup = detail.valuationPeerGroup;
-  const isEtf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM"].includes(snap.ticker);
+  const isEtf = ["QQQ", "SPY", "XLE", "SCHD", "VIXY", "DRAM", "SMH"].includes(snap.ticker);
   // Per-ticker display metric (2026-12-15 audit): EV/Fwd Sales only
   // for loss-making neoclouds, Fwd P/E for profitable names,
   // EV/EBITDA for energy, P/E + P/B for JPM, none for ETFs — against

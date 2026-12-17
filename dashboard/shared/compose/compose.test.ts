@@ -267,6 +267,7 @@ describe("grade markers every timeframe", () => {
     expect(ALL_TICKERS).toContain("AMZN");
     expect(ALL_TICKERS).toContain("NFLX");
     expect(ALL_TICKERS).toContain("DRAM");
+    expect(ALL_TICKERS).toContain("SMH");
     expect(new Set(ALL_TICKERS).size).toBe(ALL_TICKERS.length);
   });
   test("15m placement: first bar of ET date, absent outside window", () => {
