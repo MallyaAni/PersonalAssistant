@@ -270,6 +270,7 @@ describe("grade markers every timeframe", () => {
     expect(ALL_TICKERS).toContain("NFLX");
     expect(ALL_TICKERS).toContain("DRAM");
     expect(ALL_TICKERS).toContain("SMH");
+    expect(ALL_TICKERS).toContain("GLW");
     for (const t of ["VOO", "SCHG", "QUAL", "MOAT", "DGRO", "AVUV"])
       expect(ALL_TICKERS).toContain(t);
     expect(new Set(ALL_TICKERS).size).toBe(ALL_TICKERS.length);

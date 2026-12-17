@@ -59,7 +59,7 @@ export const PEER_GROUPS: PeerGroupDef[] = [
   },
   {
     id: "semis", label: "Chips & equipment", metric: "peForward", metricLabel: "Price vs expected earnings",
-    tickers: ["NVDA", "AMD", "AVGO", "ARM", "TSM", "ASML", "AMAT", "KLAC", "LRCX", "COHR", "CRDO"],
+    tickers: ["NVDA", "AMD", "AVGO", "ARM", "TSM", "ASML", "AMAT", "KLAC", "LRCX", "COHR", "GLW", "CRDO"],
   },
   {
     id: "eda", label: "Chip design software", metric: "peForward", metricLabel: "Price vs expected earnings",

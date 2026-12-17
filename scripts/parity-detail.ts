@@ -1,7 +1,7 @@
 // Parity detail composition check: compose every ticker's detail
 // payload from the published desk snapshot inputs with the SAME
 // shared builders desk-api runs, asserting populated-or-honest-null
-// for every field, all 66 tickers. Daily bars come from the builder
+// for every field, all 67 tickers. Daily bars come from the builder
 // cache (real Yahoo bars); weekly/monthly bars are aggregated from
 // them for marker-containment assertions. Run by parity-check.py;
 // also runnable directly: bun scripts/parity-detail.ts

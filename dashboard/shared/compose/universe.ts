@@ -9,7 +9,7 @@ export const TIERS: { tier: number; label: string; tickers: string[] }[] = [
     // names) but were missing here, so they showed a grade chip with
     // no snapshot, watchlist row or detail view behind it
     // (2026-12-15 fix).
-    tickers: ["NVDA", "MSFT", "GOOGL", "META", "AMD", "AVGO", "ORCL", "PLTR", "MU", "WDC", "STX", "SNDK", "DRAM", "SMH", "TSM", "ASML", "LRCX", "AMAT", "KLAC", "SNPS", "CDNS", "ARM", "AAPL", "AMZN", "NFLX", "ETN", "CRDO", "COHR", "ANET", "CLS"],
+    tickers: ["NVDA", "MSFT", "GOOGL", "META", "AMD", "AVGO", "ORCL", "PLTR", "MU", "WDC", "STX", "SNDK", "DRAM", "SMH", "TSM", "ASML", "LRCX", "AMAT", "KLAC", "SNPS", "CDNS", "ARM", "AAPL", "AMZN", "NFLX", "ETN", "CRDO", "COHR", "GLW", "ANET", "CLS"],
   },
   { tier: 4, label: "Market-wide", tickers: ["SPY", "VIXY"] },
   {

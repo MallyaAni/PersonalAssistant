@@ -35,7 +35,7 @@ INP = OUT + "/inputs"
 os.makedirs(INP, exist_ok=True)
 
 UNIVERSE = ['IREN', 'QQQ', 'WULF', 'CIFR', 'CORZ', 'APLD', 'NBIS', 'CRWV', 'MSFT',
-            'AAPL', 'ANET', 'SNPS', 'CDNS', 'GOOGL', 'META', 'TSM', 'ETN', 'COHR',
+            'AAPL', 'ANET', 'SNPS', 'CDNS', 'GOOGL', 'META', 'TSM', 'ETN', 'COHR', 'GLW',
             'AMD', 'AVGO', 'NVDA', 'MU', 'STX', 'WDC', 'SNDK', 'LRCX', 'ASML',
             'PLTR', 'ORCL', 'AMAT', 'KLAC', 'CRDO', 'CLS', 'KO', 'PG', 'JNJ',
             'NEE', 'HD', 'WMT', 'GE', 'COST', 'LIN', 'LLY', 'SCHD', 'JPM', 'UNH',
