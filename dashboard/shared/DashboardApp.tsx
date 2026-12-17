@@ -493,147 +493,18 @@ function plotRectOf(
   return { left: x0, top: yScale(props.domain[1]), right: x1 + bw, bottom: yScale(props.domain[0]) };
 }
 
-// Liang–Barsky clipping of one segment to the plot rectangle, in
-// PIXEL space (after projection): the clipped segment lies on the
-// SAME line as the data segment, so a trendline exits the plot at
-// exactly the angle its anchors define, at any domain. Returns null
-// when the segment misses the rectangle entirely.
-function clipSegmentToRect(x1: number, y1: number, x2: number, y2: number, r: PlotRect): [number, number, number, number] | null {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  let t0 = 0;
-  let t1 = 1;
-  const p = [-dx, dx, -dy, dy];
-  const q = [x1 - r.left, r.right - x1, y1 - r.top, r.bottom - y1];
-  for (let i = 0; i < 4; i++) {
-    const pi = p[i]!;
-    const qi = q[i]!;
-    if (pi === 0) {
-      if (qi < 0) return null;
-      continue;
-    }
-    const t = qi / pi;
-    if (pi < 0) {
-      if (t > t1) return null;
-      if (t > t0) t0 = t;
-    } else {
-      if (t < t0) return null;
-      if (t < t1) t1 = t;
-    }
-  }
-  return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
-}
-
-// X pixel for a date that may NOT be a category itself (a trendline
-// anchor inside a weekly/monthly period bar): interpolate between
-// the bracketing category centres by calendar time, extrapolate
-// from the nearest step outside the ends. Category keys parse with
-// Date.parse in both families (YYYY-MM-DD daily keys, ISO timestamps
-// intraday), and the interpolation is by elapsed time either way.
-function xForDateKey(
-  xScale: ((v: string) => number | undefined) & { bandwidth?: () => number },
-  categories: string[],
-  key: string,
-): number | null {
-  const bw = xScale.bandwidth ? xScale.bandwidth() : 0;
-  const exact = xScale(key);
-  if (exact != null) return exact + bw / 2;
-  if (categories.length === 0) return null;
-  const t = Date.parse(key);
-  if (!Number.isFinite(t)) return null;
-  const centres: (number | null)[] = categories.map((c) => {
-    const x = xScale(c);
-    return x == null ? null : x + bw / 2;
-  });
-  let prevIdx = -1;
-  let nextIdx = -1;
-  for (let i = 0; i < categories.length; i++) {
-    const ct = Date.parse(categories[i]!);
-    if (ct <= t) prevIdx = i;
-    if (ct >= t && nextIdx === -1) nextIdx = i;
-  }
-  if (prevIdx >= 0 && nextIdx >= 0 && prevIdx !== nextIdx) {
-    const a = centres[prevIdx] ?? null;
-    const b = centres[nextIdx] ?? null;
-    const ta = Date.parse(categories[prevIdx]!);
-    const tb = Date.parse(categories[nextIdx]!);
-    if (a != null && b != null && tb > ta) return a + ((t - ta) / (tb - ta)) * (b - a);
-  }
-  // Outside the ends (or a bracket centre missing): extrapolate from
-  // the nearest pair of usable centres.
-  const usable: { x: number; t: number }[] = [];
-  for (let i = 0; i < categories.length; i++) {
-    const x = centres[i];
-    if (x != null) usable.push({ x, t: Date.parse(categories[i]!) });
-  }
-  if (usable.length === 0) return null;
-  if (usable.length === 1) return usable[0]!.x;
-  const pair = t <= usable[0]!.t ? [usable[0]!, usable[1]!] : [usable[usable.length - 2]!, usable[usable.length - 1]!];
-  if (pair[1]!.t === pair[0]!.t) return pair[0]!.x;
-  return pair[0]!.x + ((t - pair[0]!.t) / (pair[1]!.t - pair[0]!.t)) * (pair[1]!.x - pair[0]!.x);
-}
-
 // ---------------------------------------------------------------------------
-// Support/resistance zones + trendlines — drawn from the zonesTrendlines
-// payload, which the server reads verbatim from the live system's
-// zones_trendlines.json (the file's own construction: fractal swing
-// pivots clustered within 0.5×ATR(14) on full history for the daily
-// zones, on each timeframe's own bars for weekly/monthly; trendlines
-// through the last two major swing points). Zones are translucent bands BEHIND the candles
-// spanning the full plot width.
-// A trendline is a STRAIGHT line through its two anchor swing points —
-// it is never fitted to the bars in between. It is sampled at EVERY
-// visible bar on the server's per-calendar-day slope (the same
-// evaluation the alerts use, so the right-edge label matches the alert
-// levels), plus each anchor at its exact price. Per-bar samples are
-// fixed in data coordinates, so the polyline through them is the same
-// curve on every window: the pre-fix key-points-only set (window
-// edges + whichever anchors happened to be visible) re-chorded the
-// line on every pan/zoom — the x axis is bar-index space while the
-// slope is per calendar day, so a chord spanning a scrolled-off anchor
-// lands somewhere else — and the line visibly shifted off its swing
-// points as the chart moved. With per-bar samples, the segment between
-// neighbouring bars passes through the anchor's position whether or
-// not the anchor's own bar is in view (see xForDateKey for how an
-// anchor inside a weekly/monthly period is placed).
-// Only ACTIVE trendlines draw (2026-12-06 declutter, superseding the
-// 2026-11-23 draw-broken-lines rule): the rebuilt nightly chart
-// standard draws non-broken lines only — a broken line is history,
-// and the zones now carry the decision (the zones file's own rule is
-// the same: "Triggers and Buy conditions use ACTIVE trendlines
-// only"). An active line is BOLD (2.6px dashed in the foreground text
-// colour, so it cannot blend into the candles or the thin EMA line),
-// labelled at its right edge with direction and price at the last
-// visible bar — the same line the alerts and notes refer to. The
-// price axis owns the far right edge and is never overlapped. The
-// line is re-projected from its anchors through the current scales on
-// EVERY render, so it scales under pan, zoom, brush and axis drag;
-// the auto-fit domain is cropped to the drawn zones (see PriceChart),
-// so a line may exit the frame at its true angle rather than stretch
-// the axis back out to its anchors.
-// EDGE TAG (2026-12-06 — Ani flagged ORCL's line as sitting wrong and,
-// offered an edge tag vs widening the frame, said "take your best
-// call"): the crop stays exactly as it is. When any part of a line's
-// segment falls outside the cropped frame, its right-edge label gains
-// ↑ (the line runs above the frame) or ↓ (below it) beside the line's
-// value at the last visible bar; when NO segment is inside the frame,
-// the segment still draws nothing — no ghost along the edge — but the
-// tag renders alone, pinned to the right edge at the frame edge the
-// line sits beyond, so a clipped line is never silently absent. A
-// line wholly inside the frame renders exactly as before, arrow-free.
+// Support/resistance zones — drawn from the zonesTrendlines payload,
+// which the server reads verbatim from the live system's
+// zones_trendlines.json. Zones are translucent bands BEHIND the
+// candles spanning the full plot width. Trendlines are NOT drawn
+// (Ani, 2026-12-17: "your trendline looks wrong so remove
+// trendlines"); the trendline computation stays internal-only for
+// buy-line / buy-candidate trigger math and never reaches the chart.
 // ---------------------------------------------------------------------------
 type ZT = NonNullable<Detail["zonesTrendlines"]>;
 type DecisionStripData = NonNullable<Detail["decisionStrip"]>;
 type ZoneBandDraw = { kind: "support" | "resistance" | "inside" | "target"; lo: number; hi: number; label: string };
-type TrendlineDraw = { kind: "desc" | "asc"; pts: { date: string; value: number }[]; broken: boolean; breakDate: string | null };
-// A trendline's value on a given date, evaluated exactly as the chart
-// draws it (anchor price + per-day slope × calendar days). NOTE: the
-// payload's `valueAsof` is the SECOND ANCHOR's price, not the line's
-// current value — never display it as the trendline's price.
-function trendlineValueAt(tl: { p1: [string, number]; slopePerDay: number }, date: string): number {
-  const days = Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${tl.p1[0]}T12:00:00Z`)) / 86400000);
-  return tl.p1[1] + tl.slopePerDay * days;
-}
 
 // ---------------------------------------------------------------------------
 // Which zones draw — the rebuilt nightly chart standard (2026-12-06,
@@ -808,170 +679,6 @@ function ZonesBandsLayer(rawProps: unknown) {
   );
 }
 
-function TrendlinesLayer(rawProps: unknown) {
-  const props = rawProps as LayerScaleProps & {
-    lines?: TrendlineDraw[];
-    avoidPrices?: (number | null | undefined)[];
-    // The visible window's category keys, in order — the projection
-    // table xForDateKey interpolates anchor dates against.
-    categories?: string[];
-  };
-  const xScale = props.xAxisMap ? Object.values(props.xAxisMap)[0]?.scale : undefined;
-  const yScale = props.yAxisMap ? Object.values(props.yAxisMap)[0]?.scale : undefined;
-  if (!xScale || !yScale || !props.lines || !props.domain) return null;
-  const categories = props.categories ?? [];
-  const rect = plotRectOf(props, xScale, yScale, categories[0], categories[categories.length - 1]);
-  if (!rect) return null;
-  const [dLo, dHi] = props.domain;
-  // First pass: project + clip every line and decide its rendering —
-  // the clipped path (null when no segment is inside the frame), the
-  // label's position and text, and the edge-tag side. Frame-edge tags
-  // are stacked in a second pass below, once every line's side is
-  // known.
-  type LineRender = {
-    ln: TrendlineDraw;
-    d: string | null;
-    labelX: number;
-    labelY: number;
-    edgeSide: "above" | "below" | null;
-    tagOnly: boolean;
-    text: string;
-  };
-  const items: LineRender[] = [];
-  for (const ln of props.lines) {
-    // Project every sample from DATA coordinates through the
-    // current scales — no value is clamped into the domain first
-    // (the pre-fix clamp bent the line at a phantom edge that
-    // moved with every pan/zoom refit and axis drag). Segments
-    // are then clipped to the plot rectangle in pixel space,
-    // which keeps each segment on the anchors' exact line at any
-    // transform: the line exits the plot at its true angle, and
-    // a line wholly outside the price range draws no segment
-    // rather than a ghost flattened along the edge.
-    const raw: { x: number; y: number }[] = [];
-    for (const p of ln.pts) {
-      const x = xForDateKey(xScale, categories, p.date);
-      if (x == null) continue;
-      raw.push({ x, y: yScale(p.value) });
-    }
-    if (raw.length < 2) continue;
-    const lastPt = ln.pts[ln.pts.length - 1]!;
-    // The edge tag's input: whether ANY of the line's segment falls
-    // outside the cropped frame, and on which side. The right-edge
-    // value decides first (it is the value the label prints); when
-    // that value is inside the frame but an earlier stretch of the
-    // segment runs outside it — ORCL's descending line enters the
-    // daily frame only for its last ~20 bars — the arrow takes the
-    // side of the out-of-frame stretch (a straight line's samples
-    // can exceed only one boundary when its right edge is inside).
-    // A line wholly inside the frame gets no arrow and renders
-    // exactly as before.
-    const edgeSide: "above" | "below" | null = lastPt.value > dHi ? "above" : lastPt.value < dLo ? "below" : null;
-    let arrowSide = edgeSide;
-    if (!arrowSide) {
-      if (ln.pts.some((p) => p.value > dHi)) arrowSide = "above";
-      else if (ln.pts.some((p) => p.value < dLo)) arrowSide = "below";
-    }
-    const arrow = arrowSide === "above" ? " ↑" : arrowSide === "below" ? " ↓" : "";
-    const text = `${ln.kind === "desc" ? "Falling" : "Rising"} trend line $${fmt(lastPt.value)}${arrow}${ln.broken ? " · crossed" : ""}`;
-    const runs: { x: number; y: number }[][] = [];
-    let rightMost: { x: number; y: number } | null = null;
-    const track = (pt: { x: number; y: number }) => {
-      if (!rightMost || pt.x > rightMost.x) rightMost = pt;
-    };
-    for (let i = 0; i + 1 < raw.length; i++) {
-      const a = raw[i]!;
-      const b = raw[i + 1]!;
-      const seg = clipSegmentToRect(a.x, a.y, b.x, b.y, rect);
-      if (!seg) continue;
-      const s = { x: seg[0], y: seg[1] };
-      const e = { x: seg[2], y: seg[3] };
-      track(s);
-      track(e);
-      const lastRun = runs[runs.length - 1];
-      const tail = lastRun?.[lastRun.length - 1];
-      if (tail && Math.abs(tail.x - s.x) < 0.01 && Math.abs(tail.y - s.y) < 0.01) lastRun!.push(e);
-      else runs.push([s, e]);
-    }
-    if (runs.length === 0 || !rightMost) {
-      // Wholly outside the frame: no segment, as before — but the
-      // edge tag still renders (its labelY is assigned in the
-      // stacking pass below). A line with no visible segment AND
-      // its right-edge value inside the domain cannot occur for a
-      // straight line; if it ever did, it stays undrawn, as before.
-      if (edgeSide) items.push({ ln, d: null, labelX: rect.right - 6, labelY: 0, edgeSide, tagOnly: true, text });
-      continue;
-    }
-    const rm: { x: number; y: number } = rightMost;
-    const d = runs.map((run) => run.map((p, j) => `${j === 0 ? "M" : "L"}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ")).join(" ");
-    const labelY = Math.max(rect.top + 10, Math.min(rect.bottom - 2, ln.kind === "desc" ? rm.y - 7 : rm.y + 15));
-    const labelW = text.length * 6.2;
-    items.push({ ln, d, labelX: Math.max(rect.left + labelW, Math.min(rect.right - 6, rm.x - 6)), labelY, edgeSide, tagOnly: false, text });
-  }
-  // Stack the frame-edge tags that share a side so two clipped lines
-  // never print over each other: the first tag sits at the frame
-  // edge, each further one steps 13px further into the plot.
-  for (const side of ["above", "below"] as const) {
-    let n = 0;
-    for (const it of items) {
-      if (!it.tagOnly || it.edgeSide !== side) continue;
-      it.labelY = side === "above" ? Math.min(rect.bottom - 2, rect.top + 12 + n * 13) : Math.max(rect.top + 10, rect.bottom - 4 - n * 13);
-      n++;
-    }
-  }
-  const priceYs = (props.avoidPrices ?? []).filter((v): v is number => v != null && v >= dLo && v <= dHi).map((v) => yScale(v));
-  for (const it of items) it.labelY = avoidPriceLabels(it.labelY, priceYs, rect.top, rect.bottom);
-  if (items.length === 0) return null;
-  return (
-    <g>
-      {items.map((it, i) => {
-        const lineColor = it.ln.broken ? "var(--dim)" : "var(--text)";
-        return (
-          <g key={i}>
-            {it.d != null && (
-              <path
-                d={it.d}
-                fill="none"
-                stroke={lineColor}
-                strokeWidth={it.ln.broken ? 1.8 : 2.6}
-                strokeDasharray={it.ln.broken ? "3 5" : "8 5"}
-                strokeOpacity={it.ln.broken ? 0.85 : 0.95}
-              />
-            )}
-            <text
-              x={it.labelX}
-              y={it.labelY}
-              textAnchor="end"
-              fontSize={10.5}
-              fontWeight={700}
-              fill={lineColor}
-              stroke="var(--bg)"
-              strokeWidth={3.5}
-              style={{ paintOrder: "stroke" }}
-            >
-              {it.text}
-            </text>
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Press-and-hold scrub (TradingView-style), shared by both charts. A
-// press held ~280ms without moving engages it (a drag that moves first
-// pans instead — see each chart's gesture state machine): a crosshair
-// snapped to the nearest bar, the finger's price as a tag ON the price
-// axis, and the bar's date as a tag on the time axis. Price + date
-// ONLY — per Ani's 2026-11-08 rule there is no floating readout box
-// and no EMA values are ever displayed.
-// ---------------------------------------------------------------------------
-// The scrub state is DATA coordinates — the bar's key and the PRICE
-// under the finger (converted from pixels at gesture time, through
-// the domain in effect then). The pre-fix state stored a pixel y
-// offset, which silently became a different price the moment the
-// domain or the plot height changed under it.
 type ScrubState = { key: string; label: string; price: number };
 
 function ScrubLayer(rawProps: unknown) {
@@ -1459,81 +1166,6 @@ function PriceChart({
     [allPivots, firstDate, lastDate],
   );
 
-  // Trendline points for the visible window (the zone bands are the
-  // `bands` memo above — each timeframe draws its OWN zones from the
-  // file: daily zones on daily, weekly on weekly, monthly on
-  // monthly). Each trendline is
-  // sampled at every visible bar on its calendar slope plus its two
-  // anchors at their exact prices, starting with the first bar whose
-  // period contains the line's first anchor (weekly/monthly bars are
-  // keyed by period start) — see mkLine for why per-bar sampling is
-  // what keeps the line intact under pan/zoom.
-  const ztDraw = useMemo((): { lines: TrendlineDraw[] } => {
-    if (!zonesTrendlines) return { lines: [] };
-    const periodEnd = (date: string): string => {
-      if (tf === "1d") return date;
-      const d = new Date(`${date}T12:00:00Z`);
-      if (tf === "1w") d.setUTCDate(d.getUTCDate() + 6);
-      else {
-        d.setUTCDate(1);
-        d.setUTCMonth(d.getUTCMonth() + 1);
-        d.setUTCDate(0);
-      }
-      return d.toISOString().slice(0, 10);
-    };
-    const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
-    const mkLine = (tl: ZT["trendlines"]["descending"], kind: "desc" | "asc"): TrendlineDraw | null => {
-      // Broken lines do NOT draw (2026-12-06 declutter — the nightly
-      // standard draws active lines only; a broken line is history
-      // and the zones carry the decision now).
-      if (!tl || tl.broken) return null;
-      // EVERY visible bar whose period reaches the line's first
-      // anchor, sampled at the bar's own date on the line's calendar
-      // slope, plus each anchor at its EXACT anchor price (keyed by
-      // the anchor's own date — the layer interpolates its x inside
-      // the period bar), plus every visible future slot on the same
-      // slope. Per-bar samples are fixed in data coordinates, so the
-      // polyline is the same curve on every window: the pre-fix
-      // key-points-only set (window edges + visible anchors)
-      // re-chorded the line whenever a pan/zoom changed which points
-      // were in view, and the line shifted off its swing points.
-      const evalAt = (date: string) => tl.p1[1] + tl.slopePerDay * daysBetween(tl.p1[0], date);
-      const byDate = new Map<string, number>();
-      const included: number[] = [];
-      for (let i = start; i <= end && i < bars.length; i++) {
-        if (periodEnd(bars[i]!.date) < tl.p1[0]) continue;
-        included.push(i);
-        byDate.set(bars[i]!.date, evalAt(bars[i]!.date));
-      }
-      if (included.length === 0) return null;
-      for (const anchor of [tl.p1, tl.p2]) {
-        for (const i of included) {
-          const b = bars[i]!;
-          if (b.date <= anchor[0] && anchor[0] <= periodEnd(b.date)) {
-            byDate.set(anchor[0], anchor[1]);
-            break;
-          }
-        }
-      }
-      // Into the future whitespace: every visible future slot at the
-      // line's calendar-slope value, so the drawn line crosses the
-      // empty space at its true angle instead of stopping at the
-      // last bar.
-      for (let fi = 0; fi < futureDates.length; fi++) {
-        const idx = bars.length + fi;
-        if (idx < start || idx > end) continue;
-        const fk = futureDates[fi]!;
-        if (!byDate.has(fk)) byDate.set(fk, evalAt(fk));
-      }
-      const pts = [...byDate.entries()].map(([date, value]) => ({ date, value })).sort((a, b) => (a.date < b.date ? -1 : 1));
-      return pts.length >= 2 ? { kind, pts, broken: tl.broken, breakDate: tl.breakDate } : null;
-    };
-    const lines = [mkLine(zonesTrendlines.trendlines.descending, "desc"), mkLine(zonesTrendlines.trendlines.ascending, "asc")].filter(
-      (l): l is TrendlineDraw => l != null,
-    );
-    return { lines };
-  }, [zonesTrendlines, bars, start, end, tf, futureDates]);
-
   const decimals = (bars[bars.length - 1]?.close ?? 0) >= 200 ? 0 : 2;
   // The latest close marker draws only while the last real bar is in
   // the visible window (panned back into history it scrolls off with
@@ -1968,7 +1600,7 @@ function PriceChart({
           {firstDate} → {lastDate}
         </span>
       </div>
-      <div ref={chartWrapRef} className="h-80 w-full cursor-grab select-none" style={{ touchAction: "none" }} role="img" aria-label={`Price chart for ${ticker} with candles, the 21-day average price, the nearest price floors and ceilings labelled with price ranges and how often each was tested${zonesTrendlines && zonesTrendlines.targets.length > 0 ? ", recorded sell target lines" : ""}, trend lines, grade markers, higher/lower high and low labels and the latest close marked${live ? ", plus a live price line at the current trading price" : ""}`}>
+      <div ref={chartWrapRef} className="h-80 w-full cursor-grab select-none" style={{ touchAction: "none" }} role="img" aria-label={`Price chart for ${ticker} with candles, the 21-day average price, the nearest price floors and ceilings labelled with price ranges and how often each was tested${zonesTrendlines && zonesTrendlines.targets.length > 0 ? ", recorded sell target lines" : ""}, grade markers, higher/lower high and low labels and the latest close marked${live ? ", plus a live price line at the current trading price" : ""}`}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} barCategoryGap="18%">
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 6" vertical={false} />
@@ -1988,7 +1620,6 @@ function PriceChart({
             {hasEma200 && (
               <Line type="monotone" dataKey="ema200" stroke={EMA200C} strokeWidth={1.1} strokeOpacity={0.85} dot={false} connectNulls isAnimationActive={false} name="200-week average price" />
             )}
-            <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} avoidPrices={[closeInfo?.close, live?.price]} categories={data.slice(start, end + 1).map((d) => d.date)} />
             <Customized component={GradeMarkersLayer} markers={visibleGradeMarkers} barsByDate={byDate} domain={domain} onTap={onGradeTap} />
             <Customized component={PivotLabelsLayer} pivots={visiblePivots} domain={domain} />
             <Customized component={CloseMarkerLayer} closeInfo={closeInfo} domain={domain} />
@@ -2484,33 +2115,14 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
     };
   }, [chartReady]);
 
-  const ztDraw = useMemo((): { bands: ZoneBandDraw[]; lines: TrendlineDraw[] } => {
-    if (!zonesTrendlines || len === 0) return { bands: [], lines: [] };
+  const ztDraw = useMemo((): { bands: ZoneBandDraw[] } => {
+    if (!zonesTrendlines || len === 0) return { bands: [] };
     // The same drawn bands as the daily chart (nearest two zones per
     // side from the zones file, labelled with range + touches, plus
     // any recorded sell-target line) — the intraday path reads
     // against the same decision levels.
     const bands = [...drawnZoneBands(zonesTrendlines, "1d"), ...drawnTargetLines(zonesTrendlines)];
-    const mkLine = (tl: ZT["trendlines"]["descending"], kind: "desc" | "asc"): TrendlineDraw | null => {
-      if (!tl || tl.broken) return null;
-      // EVERY visible bar (and future slot) sampled at the daily
-      // line's value on that bar's ET date — the same per-bar
-      // sampling as PriceChart. The pre-fix single segment from the
-      // window's first bar to its last drew one straight chord in
-      // bar-index space across day boundaries (the line's value is
-      // per calendar day, so within the window it steps at each new
-      // ET date), and the chord's shape changed with the window.
-      const pts: { date: string; value: number }[] = [];
-      for (let i = start; i <= end && i < data.length; i++) {
-        const d = data[i]!;
-        pts.push({ date: d.date, value: trendlineValueAt(tl, etDateKey(d.date)) });
-      }
-      return pts.length >= 2 ? { kind, pts, broken: tl.broken, breakDate: tl.breakDate } : null;
-    };
-    const lines = [mkLine(zonesTrendlines.trendlines.descending, "desc"), mkLine(zonesTrendlines.trendlines.ascending, "asc")].filter(
-      (l): l is TrendlineDraw => l != null,
-    );
-    return { bands, lines };
+    return { bands };
   }, [zonesTrendlines, data, start, end]);
 
   if (q.isPending) return <p className="px-2 py-10 text-center text-sm text-[var(--dim)]">Loading intraday bars for {ticker}…</p>;
@@ -2547,7 +2159,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
           {firstTs ? ET_DAY_FMT.format(new Date(firstTs)) : ""} → {lastTs ? ET_DAY_FMT.format(new Date(lastTs)) : ""} ET
         </span>
       </div>
-      <div ref={chartWrapRef} className="h-80 w-full cursor-grab select-none" style={{ touchAction: "none" }} role="img" aria-label={`Intraday price chart for ${ticker} with candles, today's average price, price floors and ceilings and the daily trend line${live ? ", plus a live price line at the current trading price" : ""}`}>
+      <div ref={chartWrapRef} className="h-80 w-full cursor-grab select-none" style={{ touchAction: "none" }} role="img" aria-label={`Intraday price chart for ${ticker} with candles, today's average price, price floors and ceilings${live ? ", plus a live price line at the current trading price" : ""}`}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }} barCategoryGap="18%">
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 6" vertical={false} />
@@ -2559,7 +2171,6 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
             <Customized component={ZonesBandsLayer} bands={ztDraw.bands} domain={domain} avoidPrices={[live?.price]} firstDate={firstTs} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="vwap" stroke={VWAPC} strokeWidth={1.1} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} name="Today's average price" />
-            <Customized component={TrendlinesLayer} lines={ztDraw.lines} domain={domain} avoidPrices={[live?.price]} categories={data.slice(start, end + 1).map((d) => d.date)} />
             <Customized component={GradeMarkersLayer} markers={intraMarkers.filter((m) => m.barDate >= firstTs && m.barDate <= lastTs)} barsByDate={intraByKey} domain={domain} onTap={onGradeTap} />
             <Customized component={LivePriceLayer} live={live ?? null} domain={domain} firstKey={firstTs} lastKey={lastKey} />
             <Brush
@@ -2631,9 +2242,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     // board's price-refresh mutation invalidating this query.
     refetchInterval: () => (marketState() === "Closed" ? 120_000 : 30_000),
   });
-  // Every chart opens on Daily (Ani, 2026-12-07); 15m / Weekly /
-  // Monthly are manual switches from the timeframe buttons only.
-  const [tf, setTf] = useState<TF>("1d");
+  // Every chart opens on 15 min (Ani, 2026-12-17, superseding the
+  // 2026-12-07 Daily default); Daily / Weekly / Monthly are manual
+  // switches from the timeframe buttons only.
+  const [tf, setTf] = useState<TF>("15m");
   const [tappedMarker, setTappedMarker] = useState<PlacedMarker | null>(null);
   // Levels editing lives behind the "Edit levels" button (2026-12-09:
   // the permanent Levels list + editor card are gone — the chart
@@ -2674,7 +2286,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     setEntryText(null);
     setLevelRows(null);
     setEditOpen(false);
-    setTf("1d");
+    setTf("15m");
   }, [ticker]);
 
   if (detailQ.isPending) {
