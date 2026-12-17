@@ -148,19 +148,44 @@ export function sentReason(rec: ToneRecord | null): { text: string; date: string
 // one reason sentence per analyst from served facts + tone record.
 export function buildAnalyst(args: {
   ticker: string;
-  entry: { grade: string; vetoCap: string | null } | null;
+  entry: {
+    grade: string;
+    vetoCap: string | null;
+    action?: string | null;
+    lookthroughReasons?: { fund: string; value: string; rot: string; sent: string } | null;
+  } | null;
   snap: Snapshot;
   allSnaps: Snapshot[];
   valuationPeerGroup: PeerGroup | null;
   toneRec: ToneRecord | null;
   toneStale: boolean;
-}): { grade: string; vetoCap: string | null; toneStale: boolean; reasons: AnalystReasons } | null {
+}): {
+  grade: string;
+  vetoCap: string | null;
+  toneStale: boolean;
+  action: string | null;
+  reasons: AnalystReasons;
+} | null {
   if (!args.entry) return null;
+  // Look-through fund (DRAM / SMH): the grading run's reasons are
+  // the explanation — graded by what it holds, coverage disclosed.
+  // The generic composed fund wording ("no filing figures",
+  // "treated as neutral") would contradict the grade.
+  if (args.entry.lookthroughReasons) {
+    return {
+      grade: args.entry.grade,
+      vetoCap: args.entry.vetoCap,
+      toneStale: args.toneStale,
+      action: args.entry.action ?? null,
+      reasons: { ...args.entry.lookthroughReasons, sentDate: null },
+    };
+  }
   const sent = sentReason(args.toneRec);
   return {
     grade: args.entry.grade,
     vetoCap: args.entry.vetoCap,
     toneStale: args.toneStale,
+    action: null,
     reasons: {
       fund: fundReason(args.snap, args.toneRec),
       value: valueReason(args.snap, args.valuationPeerGroup),

@@ -685,7 +685,7 @@ for (const ticker of ALL_TICKERS) {
     grade: !gradesCompleted
       ? ((prevDetailGrades?.[ticker] as { grade?: unknown } | undefined)?.grade ?? null)
       : grade
-        ? { grade: grade["grade"] ?? null, priorGrade: grade["prior_grade"] ?? null, conviction: grade["conviction"] ?? null, vetoCap: grade["veto_cap"] ?? null, reasons: grade["reasons"] ?? null }
+        ? { grade: grade["grade"] ?? null, priorGrade: grade["prior_grade"] ?? null, conviction: grade["conviction"] ?? null, vetoCap: grade["veto_cap"] ?? null, reasons: grade["reasons"] ?? null, action: grade["action"] ?? null, lookthrough: grade["lookthrough"] != null }
         : null,
     toneRec,
     sleeveMarkers: enrichSleeveMarkers(markerDoc?.markersByTicker[ticker] ?? [], historyDoc?.actionsByTicker[ticker] ?? []),

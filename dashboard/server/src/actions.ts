@@ -1788,6 +1788,9 @@ export const Actions = {
           grade: z.string(),
           vetoCap: z.string().nullable(),
           toneStale: z.boolean(),
+          // Grade action for look-through funds only (DRAM Hold /
+          // SMH Wait); null for every other name.
+          action: z.string().nullable(),
           reasons: analystReasonsSchema,
         })
         .nullable(),

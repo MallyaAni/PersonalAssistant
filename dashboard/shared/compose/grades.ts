@@ -97,12 +97,27 @@ export const analystStancesSchema = z.object({
   rot: z.number(),
   sent: z.number(),
 });
+export const lookthroughReasonsSchema = z.object({
+  fund: z.string(),
+  value: z.string(),
+  rot: z.string(),
+  sent: z.string(),
+});
 export const dailyGradeEntrySchema = z.object({
   ticker: z.string(),
   grade: z.string(),
   conviction: z.number(),
   stances: analystStancesSchema.nullable().default(null),
   vetoCap: z.string().nullable().default(null),
+  // Look-through funds only (DRAM / SMH, 2026-12-17 — Ani: "Grade
+  // DRAM by its holdings (look-through)", "same for smh"): the
+  // grading run's own plain-language reasons and grade action,
+  // carried verbatim so the detail strip explains the grade by
+  // what the fund holds (with the graded coverage) instead of the
+  // generic fund wording. Null for every other name — their strip
+  // reasons stay composed from served facts as before.
+  action: gradeActionSchema.nullable().default(null),
+  lookthroughReasons: lookthroughReasonsSchema.nullable().default(null),
 });
 
 // ---------------------------------------------------------------------------
@@ -231,6 +246,11 @@ export const gradesFileSchema = z.object({
         conviction: z.number(),
         stances: analystStancesSchema.nullable().optional(),
         veto_cap: z.string().nullable().optional(),
+        action: gradeActionSchema.nullable().optional(),
+        reasons: lookthroughReasonsSchema.nullable().optional(),
+        // Presence only: a lookthrough block marks a fund graded by
+        // its holdings; its reasons/action are then carried through.
+        lookthrough: z.record(z.string(), z.unknown()).nullable().optional(),
       }),
     )
     .optional(),
@@ -355,6 +375,8 @@ export function parseGradesFile(content: string): GradesSnapshot | null {
         conviction: n.conviction,
         stances: n.stances ?? null,
         vetoCap: n.veto_cap ?? null,
+        action: n.lookthrough ? (n.action ?? null) : null,
+        lookthroughReasons: n.lookthrough ? (n.reasons ?? null) : null,
       })),
       riskNote: raw.risk_note ?? null,
       riskAsOf: raw.risk_as_of ?? null,

@@ -88,6 +88,9 @@ interface DetailInput {
     conviction: number | null;
     vetoCap: string | null;
     reasons: { fund: string; value: string; rot: string; sent: string } | null;
+    // Look-through funds only; optional so an older snapshot renders.
+    action?: string | null;
+    lookthrough?: boolean;
   } | null;
   toneRec: ToneRecord | null;
   sleeveMarkers: ChartMarker[];
@@ -463,7 +466,14 @@ export const deskApi: DashboardApi = {
     const valuationPeerGroup = peerGroupFor(ticker, buildPeerGroups(allSnaps as Snapshot[]));
     const analyst = buildAnalyst({
       ticker,
-      entry: input?.grade?.grade ? { grade: input.grade.grade, vetoCap: input.grade.vetoCap } : null,
+      entry: input?.grade?.grade
+        ? {
+            grade: input.grade.grade,
+            vetoCap: input.grade.vetoCap,
+            action: input.grade.lookthrough ? (input.grade.action ?? null) : null,
+            lookthroughReasons: input.grade.lookthrough ? input.grade.reasons : null,
+          }
+        : null,
       snap: snapshotRow as Snapshot,
       allSnaps: allSnaps as Snapshot[],
       valuationPeerGroup,

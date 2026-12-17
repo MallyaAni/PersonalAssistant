@@ -3171,6 +3171,12 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           header; never a second grade display. */}
       {detail.analyst && (
         <div className="mx-4 mt-3 space-y-1" aria-label={`Why ${snap.ticker} has this grade`}>
+          {detail.analyst.action && (
+            <p className="mono text-[13px] leading-snug">
+              <span className="font-bold">Grade action</span> <span className="text-[var(--dim)]">—</span>{" "}
+              {detail.analyst.action}, graded by what it holds.
+            </p>
+          )}
           {(
             [
               ["Business", detail.analyst.reasons.fund],

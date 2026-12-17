@@ -37,6 +37,8 @@ import {
   niceTicks,
   repairPeriodTail,
   resolveRegularPrice,
+  parseGradesFile,
+  buildAnalyst,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -707,5 +709,48 @@ describe("plain-language labels (Ani, 2026-12-16)", () => {
     expect(out[0]?.blockers).toContain("Big event soon — wait to buy");
     expect(out[0]?.blockers[0]).toMatch(/^Wait — buy only if it closes above \$/);
     expect(out[0]?.blockers.join(" ")).not.toMatch(/regime|trigger|guard on|needs close/i);
+  });
+});
+
+describe("look-through fund grading display (DRAM / SMH, 2026-12-17)", () => {
+  const reasons = {
+    fund: "Graded by what it holds: Micron 30% (A). 88% of the fund is graded.",
+    value: "No single valuation multiple for a fund.",
+    rot: "Rotation read comes from its graded holdings.",
+    sent: "Earnings read is the weighted earnings stance of its graded holdings.",
+  };
+  const file = JSON.stringify({
+    daily_grades: [
+      { ticker: "DRAM", grade: "A", conviction: 0.884, action: "Hold", reasons, lookthrough: { coverage_pct: 88.2 } },
+      { ticker: "QQQ", grade: "C", conviction: 0, action: "Wait", reasons },
+    ],
+    names_at_last_reset: [],
+    a_list_at_last_reset: [],
+  });
+
+  test("parseGradesFile carries reasons/action only for look-through funds", () => {
+    const snap = parseGradesFile(file);
+    const dram = snap?.dailyGrades.find((g) => g.ticker === "DRAM");
+    const qqq = snap?.dailyGrades.find((g) => g.ticker === "QQQ");
+    expect(dram?.action).toBe("Hold");
+    expect(dram?.lookthroughReasons?.fund).toContain("88% of the fund is graded");
+    expect(qqq?.action).toBeNull();
+    expect(qqq?.lookthroughReasons).toBeNull();
+  });
+
+  test("buildAnalyst shows the look-through reasons verbatim, not neutral fund wording", () => {
+    const entry = parseGradesFile(file)?.dailyGrades.find((g) => g.ticker === "DRAM") ?? null;
+    const out = buildAnalyst({
+      ticker: "DRAM",
+      entry,
+      snap: { ticker: "DRAM" } as never,
+      allSnaps: [],
+      valuationPeerGroup: null,
+      toneRec: null,
+      toneStale: false,
+    });
+    expect(out?.action).toBe("Hold");
+    expect(out?.reasons.fund).toContain("Graded by what it holds");
+    expect(out?.reasons.fund).not.toContain("neutral");
   });
 });
