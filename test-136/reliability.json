@@ -1,0 +1,199 @@
+{
+ "walk_forward": {
+  "test_2024": {
+   "n": 118,
+   "mean_pp": -0.211,
+   "median_pp": 0.177,
+   "win": 58.5,
+   "worst_decile_pp": -2.91,
+   "worst_pp": -12.688
+  },
+  "test_2024_close": {
+   "n": 118,
+   "mean_pp": 0.013,
+   "median_pp": -0.006,
+   "win": 46.6,
+   "worst_decile_pp": -0.377,
+   "worst_pp": -1.045
+  },
+  "test_2025": {
+   "n": 82,
+   "mean_pp": 0.073,
+   "median_pp": 0.311,
+   "win": 63.4,
+   "worst_decile_pp": -2.065,
+   "worst_pp": -4.825
+  },
+  "test_2025_close": {
+   "n": 82,
+   "mean_pp": -0.011,
+   "median_pp": -0.006,
+   "win": 39.0,
+   "worst_decile_pp": -0.329,
+   "worst_pp": -1.059
+  },
+  "test_2026": {
+   "n": 116,
+   "mean_pp": 0.204,
+   "median_pp": 0.243,
+   "win": 61.2,
+   "worst_decile_pp": -2.309,
+   "worst_pp": -4.609
+  },
+  "test_2026_close": {
+   "n": 137,
+   "mean_pp": 0.021,
+   "median_pp": -0.006,
+   "win": 46.7,
+   "worst_decile_pp": -0.276,
+   "worst_pp": -0.471
+  },
+  "2024H1": {
+   "n": 58,
+   "mean_pp": -0.566,
+   "median_pp": 0.164,
+   "win": 53.4,
+   "worst_decile_pp": -5.489,
+   "worst_pp": -12.688
+  },
+  "2024H2": {
+   "n": 60,
+   "mean_pp": 0.132,
+   "median_pp": 0.244,
+   "win": 63.3,
+   "worst_decile_pp": -2.31,
+   "worst_pp": -6.947
+  },
+  "2025H1": {
+   "n": 33,
+   "mean_pp": 0.644,
+   "median_pp": 0.696,
+   "win": 87.9,
+   "worst_decile_pp": -1.811,
+   "worst_pp": -4.825
+  },
+  "2025H2": {
+   "n": 49,
+   "mean_pp": -0.311,
+   "median_pp": -0.118,
+   "win": 46.9,
+   "worst_decile_pp": -2.47,
+   "worst_pp": -3.817
+  },
+  "2026H1": {
+   "n": 61,
+   "mean_pp": -0.343,
+   "median_pp": -0.27,
+   "win": 44.3,
+   "worst_decile_pp": -3.278,
+   "worst_pp": -4.609
+  },
+  "2026H2": {
+   "n": 55,
+   "mean_pp": 0.81,
+   "median_pp": 1.048,
+   "win": 80.0,
+   "worst_decile_pp": -1.347,
+   "worst_pp": -2.873
+  }
+ },
+ "haircuts_plus5": {
+  "extra_0.00pct_per_leg": {
+   "n": 316,
+   "mean_pp": 0.015,
+   "win": 60.8
+  },
+  "extra_0.10pct_per_leg": {
+   "n": 316,
+   "mean_pp": 0.001,
+   "win": 60.4
+  },
+  "extra_0.25pct_per_leg": {
+   "n": 316,
+   "mean_pp": -0.02,
+   "win": 59.8
+  },
+  "extra_0.50pct_per_leg": {
+   "n": 316,
+   "mean_pp": -0.054,
+   "win": 59.5
+  },
+  "extra_1.00pct_per_leg": {
+   "n": 316,
+   "mean_pp": -0.124,
+   "win": 52.8
+  }
+ },
+ "sleeve_plus5": {
+  "events": 316,
+  "cum_pp": 4.77,
+  "max_drawdown_pp": -57.48,
+  "worst_event_pp": -12.688,
+  "best_event_pp": 3.93
+ },
+ "regime_grades": {
+  "BEAR": {
+   "grade": "UNRELIABLE small/clustered",
+   "n": 22,
+   "days": 5,
+   "plus5": {
+    "n": 1,
+    "mean_pp": -4.825,
+    "win": 0.0
+   },
+   "fade_ge1": 27.8
+  },
+  "BULL": {
+   "grade": "WEAK/NEGATIVE",
+   "n": 165,
+   "days": 98,
+   "plus5": {
+    "n": 165,
+    "mean_pp": -0.277,
+    "win": 55.2
+   },
+   "fade_ge1": 72.3
+  },
+  "CORRECTION": {
+   "grade": "MODERATE",
+   "n": 66,
+   "days": 17,
+   "plus5": {
+    "n": 66,
+    "mean_pp": 0.19,
+    "win": 62.1
+   },
+   "fade_ge1": 64.2
+  },
+  "HIGHVIX_BACKWARDATION": {
+   "grade": "NO LIVE EVENTS (gate blocks)",
+   "n": 0,
+   "days": 0,
+   "plus5": null,
+   "fade_ge1": null
+  },
+  "RECOVERY": {
+   "grade": "BEST",
+   "n": 31,
+   "days": 10,
+   "plus5": {
+    "n": 31,
+    "mean_pp": 0.702,
+    "win": 80.6
+   },
+   "fade_ge1": 77.3
+  },
+  "SIDEWAYS": {
+   "grade": "BEST",
+   "n": 53,
+   "days": 22,
+   "plus5": {
+    "n": 53,
+    "mean_pp": 0.396,
+    "win": 66.0
+   },
+   "fade_ge1": 50.0
+  }
+ },
+ "backwardation_ungated_grade": "DO NOT TRADE: close mean -0.302pp win27.6 FP49.4"
+}
