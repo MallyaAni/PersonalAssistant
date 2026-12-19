@@ -17,6 +17,8 @@ to ~/hooks/state/main-cell-trim-alerts.jsonl on every fire.
 Alerts only; never trades. --replay TICKER DATE, --self-test, --dry-run.
 """
 import argparse, json, math, os, statistics, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vwap_stretch_dedupe as dedupe
 from datetime import datetime, time as dtime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -180,6 +182,7 @@ def evaluate(ticker, shares, day, cont, vix_vals, cache):
             pace = b["cumvol"] / (ctx["avgvol"] * max(mins, 15) / 390) if ctx["avgvol"] else None
             fires.append(dict(
                 kind="main_cell_trim", ticker=ticker, shares=shares,
+                episode=dedupe.episode_index([x["ext"] for x in bars], i),
                 date=str(day), time_et=b["dt"].strftime("%H:%M"),
                 price=round(b["c"], 2), vwap=round(b["vwap"], 2),
                 trim_pct="10-15", who_prompted="system",
@@ -254,6 +257,12 @@ def main():
         for f in fires:
             key = f["time_et"]
             if key in sent or len(sent) >= 2:
+                continue
+            if not a.dry_run and not dedupe.claim(
+                    ticker, str(day), f["episode"], "main_cell", key):
+                # Legacy IREN VWAP hook already pinged this stretch
+                # episode; one ping per episode (Ani Dec 19 dedupe).
+                sent.append(key)
                 continue
             out.append(f)
             if not a.dry_run:

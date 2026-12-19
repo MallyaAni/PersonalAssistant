@@ -46,3 +46,15 @@ first trigger per ticker-day cell. n=149 events, 50 tickers.
   trim+rebuy win 60.0%, +5 win 100% (n4), missed run 40%.
 Small per-name n, one regime, date-clustered: in-sample rates,
 not a promise. Forward log scores prompt origin + outcomes.
+
+## Dedupe vs legacy IREN VWAP hook (Ani Dec 19, 2026)
+One ping per ticker/day/stretch episode across main-cell-trim-alerts
+and iren-vwap-fade-alerts upside extension. Shared flock-guarded
+registry ~/hooks/state/vwap-stretch-dedupe.json
+(scripts/vwap_stretch_dedupe.py); episode = ext >=+3% run separated
+by compression to <=+1% (re-arm). Main-cell takes precedence: legacy
+hook checks main-cell eligibility before waking and defers; otherwise
+it claims the episode and main-cell stays silent for it. Downside
+stretch/reclaim untouched. Replay Dec 18: legacy 09:48 fire
+suppressed_main_cell_precedence, single main-cell ping 09:48
+$13.66 +3.1%; afternoon main-cell episode 1 (15:17) still allowed.
