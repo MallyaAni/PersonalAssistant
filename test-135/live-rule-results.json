@@ -1,0 +1,1247 @@
+{
+ "rule": "held-only live gates; backtest all names: daily DOWN + intraday up + basket up + ext>=3% + contango prior close + support>=1ATR; 12.5% sleeve; 5m bars (live 1m)",
+ "universe_loaded": 129,
+ "failures": [],
+ "all_names": {
+  "n": 149,
+  "tickers": 50,
+  "fade_ge1": {
+   "n": 143,
+   "rate_pct": 72.0
+  },
+  "fade_ge2": {
+   "n": 143,
+   "rate_pct": 52.4
+  },
+  "median_fade_pct": -2.02,
+  "rebuy_fired": {
+   "n": 149,
+   "rate_pct": 53.7
+  },
+  "roundtrip_win": {
+   "n": 80,
+   "rate_pct": 92.5,
+   "median_gain_pct": 1.79
+  },
+  "missed_run": {
+   "n": 149,
+   "rate_pct": 26.2
+  },
+  "run_plus1atr_5d": {
+   "n": 149,
+   "rate_pct": 24.2
+  },
+  "false_positive_no_fade1_close_up": {
+   "n": 143,
+   "rate_pct": 21.7
+  },
+  "close": {
+   "n": 149,
+   "trim_cash_win_pct": 63.1,
+   "trim_cash_mean_pp": 0.095,
+   "trim_rebuy_win_pct": 65.8,
+   "trim_rebuy_mean_pp": 0.07
+  },
+  "plus1": {
+   "n": 143,
+   "trim_cash_win_pct": 61.5,
+   "trim_cash_mean_pp": 0.102,
+   "trim_rebuy_win_pct": 74.8,
+   "trim_rebuy_mean_pp": 0.037
+  },
+  "plus5": {
+   "n": 120,
+   "trim_cash_win_pct": 89.2,
+   "trim_cash_mean_pp": 1.328,
+   "trim_rebuy_win_pct": 88.3,
+   "trim_rebuy_mean_pp": 0.392
+  }
+ },
+ "iren": {
+  "n": 7,
+  "tickers": 1,
+  "fade_ge1": {
+   "n": 6,
+   "rate_pct": 83.3
+  },
+  "fade_ge2": {
+   "n": 6,
+   "rate_pct": 83.3
+  },
+  "median_fade_pct": -3.34,
+  "rebuy_fired": {
+   "n": 7,
+   "rate_pct": 71.4
+  },
+  "roundtrip_win": {
+   "n": 5,
+   "rate_pct": 80.0,
+   "median_gain_pct": 1.87
+  },
+  "missed_run": {
+   "n": 7,
+   "rate_pct": 14.3
+  },
+  "run_plus1atr_5d": {
+   "n": 7,
+   "rate_pct": 0.0
+  },
+  "false_positive_no_fade1_close_up": {
+   "n": 6,
+   "rate_pct": 16.7
+  },
+  "close": {
+   "n": 7,
+   "trim_cash_win_pct": 42.9,
+   "trim_cash_mean_pp": 0.22,
+   "trim_rebuy_win_pct": 57.1,
+   "trim_rebuy_mean_pp": 0.104
+  },
+  "plus1": {
+   "n": 6,
+   "trim_cash_win_pct": 50.0,
+   "trim_cash_mean_pp": 0.287,
+   "trim_rebuy_win_pct": 83.3,
+   "trim_rebuy_mean_pp": 0.224
+  },
+  "plus5": {
+   "n": 6,
+   "trim_cash_win_pct": 100.0,
+   "trim_cash_mean_pp": 2.06,
+   "trim_rebuy_win_pct": 83.3,
+   "trim_rebuy_mean_pp": 0.41
+  }
+ },
+ "crwv": {
+  "n": 5,
+  "tickers": 1,
+  "fade_ge1": {
+   "n": 5,
+   "rate_pct": 80.0
+  },
+  "fade_ge2": {
+   "n": 5,
+   "rate_pct": 60.0
+  },
+  "median_fade_pct": -2.02,
+  "rebuy_fired": {
+   "n": 5,
+   "rate_pct": 60.0
+  },
+  "roundtrip_win": {
+   "n": 3,
+   "rate_pct": 100.0,
+   "median_gain_pct": 2.06
+  },
+  "missed_run": {
+   "n": 5,
+   "rate_pct": 40.0
+  },
+  "run_plus1atr_5d": {
+   "n": 5,
+   "rate_pct": 60.0
+  },
+  "false_positive_no_fade1_close_up": {
+   "n": 5,
+   "rate_pct": 20.0
+  },
+  "close": {
+   "n": 5,
+   "trim_cash_win_pct": 60.0,
+   "trim_cash_mean_pp": -0.054,
+   "trim_rebuy_win_pct": 60.0,
+   "trim_rebuy_mean_pp": -0.057
+  },
+  "plus1": {
+   "n": 5,
+   "trim_cash_win_pct": 20.0,
+   "trim_cash_mean_pp": -0.922,
+   "trim_rebuy_win_pct": 80.0,
+   "trim_rebuy_mean_pp": -0.105
+  },
+  "plus5": {
+   "n": 4,
+   "trim_cash_win_pct": 100.0,
+   "trim_cash_mean_pp": 1.217,
+   "trim_rebuy_win_pct": 100.0,
+   "trim_rebuy_mean_pp": 0.725
+  }
+ },
+ "iren_events": [
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-11-10",
+   "time": "09:55",
+   "price": 21.51,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 1.5,
+   "basket_ext_pct": 2.62,
+   "ext_pct": 3.2,
+   "ext_atr": 0.241,
+   "ext_rv": 0.454,
+   "atr_pct": 13.26,
+   "dist_support_atr": 1.46,
+   "dist_ceiling_pct": -38.19,
+   "pace": 3.13,
+   "gap_atr": -0.21,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "10:10",
+   "rebuy_price": 20.96,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": -11.53,
+   "fade_atr": -0.87,
+   "fade_mins": 165,
+   "trough_time": "12:40",
+   "trough_ext_pct": -6.35,
+   "comp_mins": 15,
+   "roundtrip_gain_pct": 2.62,
+   "horizons": {
+    "close": {
+     "hold_ret": -8.322,
+     "trim_cash_pp": 1.034,
+     "trim_rebuy_pp": 0.2882
+    },
+    "plus1": {
+     "hold_ret": -3.115,
+     "trim_cash_pp": 0.3831,
+     "trim_rebuy_pp": 0.3053
+    },
+    "plus5": {
+     "hold_ret": -26.523,
+     "trim_cash_pp": 3.3091,
+     "trim_rebuy_pp": 0.2285
+    }
+   },
+   "regime": {
+    "qqq_vs21": -2.97,
+    "qqq_vs50": -4.63,
+    "qqq_recovery_from60low_pct": 4.99,
+    "days_since60low": 4,
+    "qqq_ret5_pct": -0.26,
+    "qqq_ret20_pct": -8.94,
+    "vix": 19.92,
+    "vix9d": 19.88,
+    "vix3m": 20.85,
+    "vix_vs_vix9d": 1.002,
+    "vix_vs_vix3m": 0.955,
+    "vix9d_vs_vix3m": 0.953,
+    "contango": true,
+    "vix_vs_ema9_pct": -6.0,
+    "vix_vs_ema21_pct": 2.5,
+    "vix_ema9_slope5_pct": 14.1,
+    "vix_roc1_pct": -22.3,
+    "vix_roc5_pct": -5.8,
+    "breadth_pct": 31.8,
+    "regime": "STILL_FALLING"
+   },
+   "weekly": {
+    "week_open": 21.39,
+    "week_low": 20.05,
+    "week_high": 22.31,
+    "dist_week_low_pct": 7.28,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-09"
+    ],
+    "weekly_hammer": true,
+    "prior_week_ret_pct": -10.28,
+    "week_low_day": "2026-11-09",
+    "dow": "Tue",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-11-30",
+   "time": "09:35",
+   "price": 14.86,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 5.37,
+   "basket_ext_pct": 1.4,
+   "ext_pct": 3.12,
+   "ext_atr": 0.193,
+   "ext_rv": 0.486,
+   "atr_pct": 16.15,
+   "dist_support_atr": 1.59,
+   "dist_ceiling_pct": -39.25,
+   "pace": 3.7,
+   "gap_atr": 0.01,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "10:05",
+   "rebuy_price": 14.93,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": -2.68,
+   "fade_atr": -0.166,
+   "fade_mins": 55,
+   "trough_time": "10:30",
+   "trough_ext_pct": -1.83,
+   "comp_mins": 30,
+   "roundtrip_gain_pct": -0.48,
+   "horizons": {
+    "close": {
+     "hold_ret": 0.21,
+     "trim_cash_pp": -0.0325,
+     "trim_rebuy_pp": -0.0722
+    },
+    "plus1": {
+     "hold_ret": 6.2,
+     "trim_cash_pp": -0.7812,
+     "trim_rebuy_pp": -0.0758
+    },
+    "plus5": {
+     "hold_ret": -10.693,
+     "trim_cash_pp": 1.3303,
+     "trim_rebuy_pp": -0.0657
+    }
+   },
+   "regime": {
+    "qqq_vs21": -2.17,
+    "qqq_vs50": -5.49,
+    "qqq_recovery_from60low_pct": 6.99,
+    "days_since60low": 7,
+    "qqq_ret5_pct": 0.92,
+    "qqq_ret20_pct": -9.0,
+    "vix": 23.81,
+    "vix9d": 24.1,
+    "vix3m": 23.82,
+    "vix_vs_vix9d": 0.988,
+    "vix_vs_vix3m": 1.0,
+    "vix9d_vs_vix3m": 1.012,
+    "contango": true,
+    "vix_vs_ema9_pct": -8.5,
+    "vix_vs_ema21_pct": -0.6,
+    "vix_ema9_slope5_pct": 0.7,
+    "vix_roc1_pct": -11.2,
+    "vix_roc5_pct": -33.7,
+    "breadth_pct": 27.9,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 14.66,
+    "week_low": 14.61,
+    "week_high": 14.9,
+    "dist_week_low_pct": 1.7,
+    "double_bottom": false,
+    "double_bottom_days": [],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -8.16,
+    "week_low_day": "2026-11-30",
+    "dow": "Mon",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-01",
+   "time": "09:45",
+   "price": 16.25,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 7.9,
+   "basket_ext_pct": 2.49,
+   "ext_pct": 3.54,
+   "ext_atr": 0.241,
+   "ext_rv": 0.552,
+   "atr_pct": 14.69,
+   "dist_support_atr": 2.55,
+   "dist_ceiling_pct": -33.54,
+   "pace": 4.97,
+   "gap_atr": 0.28,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "10:05",
+   "rebuy_price": 15.93,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": -3.57,
+   "fade_atr": -0.243,
+   "fade_mins": 370,
+   "trough_time": "15:55",
+   "trough_ext_pct": -2.49,
+   "comp_mins": 20,
+   "roundtrip_gain_pct": 2.04,
+   "horizons": {
+    "close": {
+     "hold_ret": -2.83,
+     "trim_cash_pp": 0.3475,
+     "trim_rebuy_pp": 0.2353
+    },
+    "plus1": {
+     "hold_ret": 0.031,
+     "trim_cash_pp": -0.0101,
+     "trim_rebuy_pp": 0.2426
+    },
+    "plus5": {
+     "hold_ret": -17.871,
+     "trim_cash_pp": 2.2277,
+     "trim_rebuy_pp": 0.1969
+    }
+   },
+   "regime": {
+    "qqq_vs21": -0.99,
+    "qqq_vs50": -4.29,
+    "qqq_recovery_from60low_pct": 8.17,
+    "days_since60low": 10,
+    "qqq_ret5_pct": 8.17,
+    "qqq_ret20_pct": -4.68,
+    "vix": 21.96,
+    "vix9d": 22.89,
+    "vix3m": 22.63,
+    "vix_vs_vix9d": 0.959,
+    "vix_vs_vix3m": 0.97,
+    "vix9d_vs_vix3m": 1.011,
+    "contango": true,
+    "vix_vs_ema9_pct": -12.9,
+    "vix_vs_ema21_pct": -7.6,
+    "vix_ema9_slope5_pct": -3.0,
+    "vix_roc1_pct": -7.8,
+    "vix_roc5_pct": -17.5,
+    "breadth_pct": 36.4,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 13.64,
+    "week_low": 13.53,
+    "week_high": 16.28,
+    "dist_week_low_pct": 20.14,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-30"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -8.16,
+    "week_low_day": "2026-11-30",
+    "dow": "Tue",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-02",
+   "time": "09:45",
+   "price": 16.23,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 1.2,
+   "basket_ext_pct": 2.28,
+   "ext_pct": 4.1,
+   "ext_atr": 0.303,
+   "ext_rv": 0.637,
+   "atr_pct": 13.54,
+   "dist_support_atr": 2.75,
+   "dist_ceiling_pct": -33.67,
+   "pace": 3.29,
+   "gap_atr": -0.28,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "10:10",
+   "rebuy_price": 15.93,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": -3.11,
+   "fade_atr": -0.23,
+   "fade_mins": 40,
+   "trough_time": "10:25",
+   "trough_ext_pct": -0.14,
+   "comp_mins": 25,
+   "roundtrip_gain_pct": 1.87,
+   "horizons": {
+    "close": {
+     "hold_ret": 0.185,
+     "trim_cash_pp": -0.0294,
+     "trim_rebuy_pp": 0.2219
+    },
+    "plus1": {
+     "hold_ret": 0.462,
+     "trim_cash_pp": -0.064,
+     "trim_rebuy_pp": 0.2225
+    },
+    "plus5": {
+     "hold_ret": -11.926,
+     "trim_cash_pp": 1.4845,
+     "trim_rebuy_pp": 0.1936
+    }
+   },
+   "regime": {
+    "qqq_vs21": 0.72,
+    "qqq_vs50": -2.47,
+    "qqq_recovery_from60low_pct": 10.12,
+    "days_since60low": 11,
+    "qqq_ret5_pct": 2.92,
+    "qqq_ret20_pct": -1.63,
+    "vix": 19.26,
+    "vix9d": 19.41,
+    "vix3m": 20.78,
+    "vix_vs_vix9d": 0.992,
+    "vix_vs_vix3m": 0.927,
+    "vix9d_vs_vix3m": 0.934,
+    "contango": true,
+    "vix_vs_ema9_pct": -19.8,
+    "vix_vs_ema21_pct": -17.6,
+    "vix_ema9_slope5_pct": -7.9,
+    "vix_roc1_pct": -12.3,
+    "vix_roc5_pct": -26.9,
+    "breadth_pct": 62.8,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 13.64,
+    "week_low": 13.53,
+    "week_high": 16.82,
+    "dist_week_low_pct": 19.92,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-30"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -8.16,
+    "week_low_day": "2026-11-30",
+    "dow": "Wed",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-03",
+   "time": "10:55",
+   "price": 16.77,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 4.37,
+   "basket_ext_pct": 3.81,
+   "ext_pct": 3.97,
+   "ext_atr": 0.307,
+   "ext_rv": 0.612,
+   "atr_pct": 12.91,
+   "dist_support_atr": 3.25,
+   "dist_ceiling_pct": -22.73,
+   "pace": 1.64,
+   "gap_atr": -0.11,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "13:30",
+   "rebuy_price": 16.5,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": -3.9,
+   "fade_atr": -0.302,
+   "fade_mins": 240,
+   "trough_time": "14:55",
+   "trough_ext_pct": -1.94,
+   "comp_mins": 155,
+   "roundtrip_gain_pct": 1.64,
+   "horizons": {
+    "close": {
+     "hold_ret": -2.861,
+     "trim_cash_pp": 0.3514,
+     "trim_rebuy_pp": 0.1861
+    },
+    "plus1": {
+     "hold_ret": -13.681,
+     "trim_cash_pp": 1.7039,
+     "trim_rebuy_pp": 0.164
+    },
+    "plus5": {
+     "hold_ret": -18.092,
+     "trim_cash_pp": 2.2553,
+     "trim_rebuy_pp": 0.155
+    }
+   },
+   "regime": {
+    "qqq_vs21": 0.14,
+    "qqq_vs50": -2.9,
+    "qqq_recovery_from60low_pct": 9.5,
+    "days_since60low": 12,
+    "qqq_ret5_pct": 4.41,
+    "qqq_ret20_pct": -2.78,
+    "vix": 18.38,
+    "vix9d": 17.76,
+    "vix3m": 20.25,
+    "vix_vs_vix9d": 1.035,
+    "vix_vs_vix3m": 0.908,
+    "vix9d_vs_vix3m": 0.877,
+    "contango": true,
+    "vix_vs_ema9_pct": -19.7,
+    "vix_vs_ema21_pct": -19.8,
+    "vix_ema9_slope5_pct": -13.7,
+    "vix_roc1_pct": -4.6,
+    "vix_roc5_pct": -35.0,
+    "breadth_pct": 51.9,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 13.64,
+    "week_low": 13.53,
+    "week_high": 16.82,
+    "dist_week_low_pct": 23.98,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-30"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -8.16,
+    "week_low_day": "2026-11-30",
+    "dow": "Thu",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-09",
+   "time": "15:55",
+   "price": 14.31,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 6.93,
+   "basket_ext_pct": 2.88,
+   "ext_pct": 3.18,
+   "ext_atr": 0.217,
+   "ext_rv": 0.53,
+   "atr_pct": 14.65,
+   "dist_support_atr": 1.44,
+   "dist_ceiling_pct": -31.36,
+   "pace": 0.67,
+   "gap_atr": -0.01,
+   "catalyst_proxy": false,
+   "rebuy_fired": false,
+   "rebuy_time": null,
+   "rebuy_price": null,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": null,
+   "fade_atr": null,
+   "fade_mins": null,
+   "trough_time": null,
+   "trough_ext_pct": null,
+   "comp_mins": null,
+   "roundtrip_gain_pct": null,
+   "horizons": {
+    "close": {
+     "hold_ret": 0.0,
+     "trim_cash_pp": -0.0063,
+     "trim_rebuy_pp": -0.0063
+    },
+    "plus1": {
+     "hold_ret": -3.95,
+     "trim_cash_pp": 0.4875,
+     "trim_rebuy_pp": 0.4875
+    },
+    "plus5": {
+     "hold_ret": -14.086,
+     "trim_cash_pp": 1.7545,
+     "trim_rebuy_pp": 1.7545
+    }
+   },
+   "regime": {
+    "qqq_vs21": -1.82,
+    "qqq_vs50": -4.66,
+    "qqq_recovery_from60low_pct": 6.78,
+    "days_since60low": 18,
+    "qqq_ret5_pct": -3.03,
+    "qqq_ret20_pct": -4.36,
+    "vix": 21.83,
+    "vix9d": 23.37,
+    "vix3m": 22.82,
+    "vix_vs_vix9d": 0.934,
+    "vix_vs_vix3m": 0.957,
+    "vix9d_vs_vix3m": 1.024,
+    "contango": true,
+    "vix_vs_ema9_pct": -1.3,
+    "vix_vs_ema21_pct": -2.7,
+    "vix_ema9_slope5_pct": -7.9,
+    "vix_roc1_pct": -6.1,
+    "vix_roc5_pct": 13.3,
+    "breadth_pct": 26.4,
+    "regime": "STILL_FALLING"
+   },
+   "weekly": {
+    "week_open": 14.0,
+    "week_low": 12.68,
+    "week_high": 14.34,
+    "dist_week_low_pct": 12.82,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-12-08"
+    ],
+    "weekly_hammer": true,
+    "prior_week_ret_pct": 6.2,
+    "week_low_day": "2026-12-08",
+    "dow": "Wed",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "IREN",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-18",
+   "time": "15:50",
+   "price": 14.06,
+   "grade": "B",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 6.21,
+   "basket_ext_pct": 1.98,
+   "ext_pct": 3.54,
+   "ext_atr": 0.31,
+   "ext_rv": 0.59,
+   "atr_pct": 11.42,
+   "dist_support_atr": 1.91,
+   "dist_ceiling_pct": -13.77,
+   "pace": 0.84,
+   "gap_atr": -0.18,
+   "catalyst_proxy": false,
+   "rebuy_fired": false,
+   "rebuy_time": null,
+   "rebuy_price": null,
+   "missed_run": true,
+   "run_plus1atr_5d": false,
+   "fade_pct": 0.0,
+   "fade_atr": 0.0,
+   "fade_mins": 5,
+   "trough_time": "15:55",
+   "trough_ext_pct": 4.25,
+   "comp_mins": null,
+   "roundtrip_gain_pct": null,
+   "horizons": {
+    "close": {
+     "hold_ret": 0.961,
+     "trim_cash_pp": -0.1263,
+     "trim_rebuy_pp": -0.1263
+    }
+   },
+   "regime": {
+    "qqq_vs21": 2.31,
+    "qqq_vs50": -0.66,
+    "qqq_recovery_from60low_pct": 9.69,
+    "days_since60low": 27,
+    "qqq_ret5_pct": 5.5,
+    "qqq_ret20_pct": 1.19,
+    "vix": 20.38,
+    "vix9d": 19.48,
+    "vix3m": 22.01,
+    "vix_vs_vix9d": 1.046,
+    "vix_vs_vix3m": 0.926,
+    "vix9d_vs_vix3m": 0.885,
+    "contango": true,
+    "vix_vs_ema9_pct": -11.4,
+    "vix_vs_ema21_pct": -11.1,
+    "vix_ema9_slope5_pct": 1.2,
+    "vix_roc1_pct": -14.3,
+    "vix_roc5_pct": -22.3,
+    "breadth_pct": 59.7,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 12.02,
+    "week_low": 11.07,
+    "week_high": 14.06,
+    "dist_week_low_pct": 26.96,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-12-14"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -13.87,
+    "week_low_day": "2026-12-14",
+    "dow": "Fri",
+    "friday_reversal": false
+   }
+  }
+ ],
+ "crwv_events": [
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "CRWV",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-11-10",
+   "time": "10:05",
+   "price": 50.76,
+   "grade": "A+",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 0.63,
+   "basket_ext_pct": 1.63,
+   "ext_pct": 3.01,
+   "ext_atr": 0.267,
+   "ext_rv": 0.524,
+   "atr_pct": 11.25,
+   "dist_support_atr": 1.44,
+   "dist_ceiling_pct": -34.76,
+   "pace": 1.96,
+   "gap_atr": -0.16,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "10:35",
+   "rebuy_price": 49.53,
+   "missed_run": false,
+   "run_plus1atr_5d": true,
+   "fade_pct": -7.29,
+   "fade_atr": -0.648,
+   "fade_mins": 155,
+   "trough_time": "12:40",
+   "trough_ext_pct": -3.37,
+   "comp_mins": 30,
+   "roundtrip_gain_pct": 2.48,
+   "horizons": {
+    "close": {
+     "hold_ret": -3.999,
+     "trim_cash_pp": 0.4937,
+     "trim_rebuy_pp": 0.2855
+    },
+    "plus1": {
+     "hold_ret": 19.72,
+     "trim_cash_pp": -2.4713,
+     "trim_rebuy_pp": 0.3591
+    },
+    "plus5": {
+     "hold_ret": -1.714,
+     "trim_cash_pp": 0.208,
+     "trim_rebuy_pp": 0.2926
+    }
+   },
+   "regime": {
+    "qqq_vs21": -2.97,
+    "qqq_vs50": -4.63,
+    "qqq_recovery_from60low_pct": 4.99,
+    "days_since60low": 4,
+    "qqq_ret5_pct": -0.26,
+    "qqq_ret20_pct": -8.94,
+    "vix": 19.92,
+    "vix9d": 19.88,
+    "vix3m": 20.85,
+    "vix_vs_vix9d": 1.002,
+    "vix_vs_vix3m": 0.955,
+    "vix9d_vs_vix3m": 0.953,
+    "contango": true,
+    "vix_vs_ema9_pct": -6.0,
+    "vix_vs_ema21_pct": 2.5,
+    "vix_ema9_slope5_pct": 14.1,
+    "vix_roc1_pct": -22.3,
+    "vix_roc5_pct": -5.8,
+    "breadth_pct": 31.8,
+    "regime": "STILL_FALLING"
+   },
+   "weekly": {
+    "week_open": 46.38,
+    "week_low": 45.15,
+    "week_high": 51.02,
+    "dist_week_low_pct": 12.43,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-09"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -16.53,
+    "week_low_day": "2026-11-09",
+    "dow": "Tue",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "CRWV",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-11-11",
+   "time": "10:00",
+   "price": 58.82,
+   "grade": "A+",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 8.27,
+   "basket_ext_pct": 0.69,
+   "ext_pct": 4.91,
+   "ext_atr": 0.442,
+   "ext_rv": 0.872,
+   "atr_pct": 11.12,
+   "dist_support_atr": 3.12,
+   "dist_ceiling_pct": -15.6,
+   "pace": 9.45,
+   "gap_atr": 1.45,
+   "catalyst_proxy": true,
+   "rebuy_fired": false,
+   "rebuy_time": null,
+   "rebuy_price": null,
+   "missed_run": true,
+   "run_plus1atr_5d": false,
+   "fade_pct": -2.02,
+   "fade_atr": -0.182,
+   "fade_mins": 10,
+   "trough_time": "10:10",
+   "trough_ext_pct": 2.94,
+   "comp_mins": null,
+   "roundtrip_gain_pct": null,
+   "horizons": {
+    "close": {
+     "hold_ret": 3.434,
+     "trim_cash_pp": -0.4355,
+     "trim_rebuy_pp": -0.4355
+    },
+    "plus1": {
+     "hold_ret": -3.774,
+     "trim_cash_pp": 0.4655,
+     "trim_rebuy_pp": 0.4655
+    },
+    "plus5": {
+     "hold_ret": -18.684,
+     "trim_cash_pp": 2.3293,
+     "trim_rebuy_pp": 2.3293
+    }
+   },
+   "regime": {
+    "qqq_vs21": -3.3,
+    "qqq_vs50": -5.08,
+    "qqq_recovery_from60low_pct": 4.28,
+    "days_since60low": 5,
+    "qqq_ret5_pct": -1.54,
+    "qqq_ret20_pct": -9.25,
+    "vix": 19.46,
+    "vix9d": 18.54,
+    "vix3m": 20.64,
+    "vix_vs_vix9d": 1.05,
+    "vix_vs_vix3m": 0.943,
+    "vix9d_vs_vix3m": 0.898,
+    "contango": true,
+    "vix_vs_ema9_pct": -6.6,
+    "vix_vs_ema21_pct": 0.2,
+    "vix_ema9_slope5_pct": 9.5,
+    "vix_roc1_pct": -2.3,
+    "vix_roc5_pct": -6.6,
+    "breadth_pct": 31.0,
+    "regime": "STILL_FALLING"
+   },
+   "weekly": {
+    "week_open": 46.38,
+    "week_low": 45.15,
+    "week_high": 58.83,
+    "dist_week_low_pct": 30.28,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-09"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -16.53,
+    "week_low_day": "2026-11-09",
+    "dow": "Wed",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "CRWV",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-11-30",
+   "time": "09:40",
+   "price": 48.11,
+   "grade": "A+",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 8.92,
+   "basket_ext_pct": 3.37,
+   "ext_pct": 4.72,
+   "ext_atr": 0.303,
+   "ext_rv": 0.771,
+   "atr_pct": 15.6,
+   "dist_support_atr": 1.4,
+   "dist_ceiling_pct": -20.83,
+   "pace": 3.83,
+   "gap_atr": -0.14,
+   "catalyst_proxy": true,
+   "rebuy_fired": true,
+   "rebuy_time": "10:10",
+   "rebuy_price": 47.14,
+   "missed_run": false,
+   "run_plus1atr_5d": true,
+   "fade_pct": -4.16,
+   "fade_atr": -0.267,
+   "fade_mins": 50,
+   "trough_time": "10:30",
+   "trough_ext_pct": -0.59,
+   "comp_mins": 30,
+   "roundtrip_gain_pct": 2.06,
+   "horizons": {
+    "close": {
+     "hold_ret": -0.177,
+     "trim_cash_pp": 0.0158,
+     "trim_rebuy_pp": 0.2443
+    },
+    "plus1": {
+     "hold_ret": 6.069,
+     "trim_cash_pp": -0.7649,
+     "trim_rebuy_pp": 0.2603
+    },
+    "plus5": {
+     "hold_ret": -5.986,
+     "trim_cash_pp": 0.742,
+     "trim_rebuy_pp": 0.2293
+    }
+   },
+   "regime": {
+    "qqq_vs21": -2.17,
+    "qqq_vs50": -5.49,
+    "qqq_recovery_from60low_pct": 6.99,
+    "days_since60low": 7,
+    "qqq_ret5_pct": 0.92,
+    "qqq_ret20_pct": -9.0,
+    "vix": 23.81,
+    "vix9d": 24.1,
+    "vix3m": 23.82,
+    "vix_vs_vix9d": 0.988,
+    "vix_vs_vix3m": 1.0,
+    "vix9d_vs_vix3m": 1.012,
+    "contango": true,
+    "vix_vs_ema9_pct": -8.5,
+    "vix_vs_ema21_pct": -0.6,
+    "vix_ema9_slope5_pct": 0.7,
+    "vix_roc1_pct": -11.2,
+    "vix_roc5_pct": -33.7,
+    "breadth_pct": 27.9,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 46.02,
+    "week_low": 45.92,
+    "week_high": 48.16,
+    "dist_week_low_pct": 4.77,
+    "double_bottom": false,
+    "double_bottom_days": [],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -13.38,
+    "week_low_day": "2026-11-30",
+    "dow": "Mon",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "CRWV",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-01",
+   "time": "10:40",
+   "price": 51.44,
+   "grade": "A+",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 10.64,
+   "basket_ext_pct": 2.91,
+   "ext_pct": 3.08,
+   "ext_atr": 0.213,
+   "ext_rv": 0.504,
+   "atr_pct": 14.49,
+   "dist_support_atr": 2.08,
+   "dist_ceiling_pct": -15.36,
+   "pace": 1.49,
+   "gap_atr": 0.06,
+   "catalyst_proxy": false,
+   "rebuy_fired": true,
+   "rebuy_time": "15:50",
+   "rebuy_price": 51.15,
+   "missed_run": false,
+   "run_plus1atr_5d": false,
+   "fade_pct": -1.08,
+   "fade_atr": -0.074,
+   "fade_mins": 315,
+   "trough_time": "15:55",
+   "trough_ext_pct": 0.15,
+   "comp_mins": 310,
+   "roundtrip_gain_pct": 0.56,
+   "horizons": {
+    "close": {
+     "hold_ret": -0.768,
+     "trim_cash_pp": 0.0897,
+     "trim_rebuy_pp": 0.0574
+    },
+    "plus1": {
+     "hold_ret": 1.312,
+     "trim_cash_pp": -0.1703,
+     "trim_rebuy_pp": 0.0589
+    },
+    "plus5": {
+     "hold_ret": -12.764,
+     "trim_cash_pp": 1.5892,
+     "trim_rebuy_pp": 0.049
+    }
+   },
+   "regime": {
+    "qqq_vs21": -0.99,
+    "qqq_vs50": -4.29,
+    "qqq_recovery_from60low_pct": 8.17,
+    "days_since60low": 10,
+    "qqq_ret5_pct": 8.17,
+    "qqq_ret20_pct": -4.68,
+    "vix": 21.96,
+    "vix9d": 22.89,
+    "vix3m": 22.63,
+    "vix_vs_vix9d": 0.959,
+    "vix_vs_vix3m": 0.97,
+    "vix9d_vs_vix3m": 1.011,
+    "contango": true,
+    "vix_vs_ema9_pct": -12.9,
+    "vix_vs_ema21_pct": -7.6,
+    "vix_ema9_slope5_pct": -3.0,
+    "vix_roc1_pct": -7.8,
+    "vix_roc5_pct": -17.5,
+    "breadth_pct": 36.4,
+    "regime": "RECOVERY"
+   },
+   "weekly": {
+    "week_open": 43.16,
+    "week_low": 43.16,
+    "week_high": 51.6,
+    "dist_week_low_pct": 19.17,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-11-30"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -13.38,
+    "week_low_day": "2026-11-30",
+    "dow": "Tue",
+    "friday_reversal": false
+   }
+  },
+  {
+   "variant": "raw3",
+   "cell": "DOWN|IU|Bup",
+   "ticker": "CRWV",
+   "board": true,
+   "basket_name": "builders",
+   "day": "2026-12-16",
+   "time": "13:45",
+   "price": 45.55,
+   "grade": "A+",
+   "daily": "DOWN",
+   "intra_up": true,
+   "basket_up": true,
+   "basket_ret_pct": 2.88,
+   "basket_ext_pct": 2.22,
+   "ext_pct": 3.14,
+   "ext_atr": 0.293,
+   "ext_rv": 0.56,
+   "atr_pct": 10.7,
+   "dist_support_atr": 1.43,
+   "dist_ceiling_pct": -16.61,
+   "pace": 1.06,
+   "gap_atr": 0.56,
+   "catalyst_proxy": true,
+   "rebuy_fired": false,
+   "rebuy_time": null,
+   "rebuy_price": null,
+   "missed_run": true,
+   "run_plus1atr_5d": true,
+   "fade_pct": -0.05,
+   "fade_atr": -0.005,
+   "fade_mins": 5,
+   "trough_time": "13:50",
+   "trough_ext_pct": 4.17,
+   "comp_mins": null,
+   "roundtrip_gain_pct": null,
+   "horizons": {
+    "close": {
+     "hold_ret": 3.434,
+     "trim_cash_pp": -0.4355,
+     "trim_rebuy_pp": -0.4355
+    },
+    "plus1": {
+     "hold_ret": 13.311,
+     "trim_cash_pp": -1.6701,
+     "trim_rebuy_pp": -1.6701
+    }
+   },
+   "regime": {
+    "qqq_vs21": -3.91,
+    "qqq_vs50": -6.95,
+    "qqq_recovery_from60low_pct": 2.97,
+    "days_since60low": 25,
+    "qqq_ret5_pct": -3.57,
+    "qqq_ret20_pct": -5.32,
+    "vix": 25.4,
+    "vix9d": 26.04,
+    "vix3m": 25.83,
+    "vix_vs_vix9d": 0.975,
+    "vix_vs_vix3m": 0.983,
+    "vix9d_vs_vix3m": 1.008,
+    "contango": true,
+    "vix_vs_ema9_pct": 7.5,
+    "vix_vs_ema21_pct": 9.9,
+    "vix_ema9_slope5_pct": 6.8,
+    "vix_roc1_pct": 3.2,
+    "vix_roc5_pct": 16.4,
+    "breadth_pct": 18.6,
+    "regime": "STILL_FALLING"
+   },
+   "weekly": {
+    "week_open": 40.24,
+    "week_low": 39.52,
+    "week_high": 45.57,
+    "dist_week_low_pct": 15.25,
+    "double_bottom": false,
+    "double_bottom_days": [
+     "2026-12-14"
+    ],
+    "weekly_hammer": false,
+    "prior_week_ret_pct": -11.53,
+    "week_low_day": "2026-12-14",
+    "dow": "Wed",
+    "friday_reversal": false
+   }
+  }
+ ]
+}
