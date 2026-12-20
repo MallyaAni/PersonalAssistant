@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "dram-level-alerts",
+  "enabled": true,
+  "script_path": "~/hooks/scripts/dram-level-alerts.sh",
+  "prompt": "DRAM level-cross alert for Ani — held position only, regular session only. Payload levels were derived at poll time from the current zones build; use ONLY payload levels, never remembered ones. Read the current DRAM position fresh from ~/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/current-holdings.json; if DRAM is no longer held as shares, report nothing. Before any lean, check for a catalyst inside the next 7 calendar days (memory read-through earnings per ~/workspace/goals/daily-end-of-day-stock-analysis/files/read-through-map.md, policy, or macro); if one exists, compress both upside and downside cases and what changes the call into the 2 lines. Verify price with one fresh read; if the cross no longer holds, say so in one line. Otherwise send the payload's 2 pre-formatted lines nearly verbatim: MAXIMUM 2 short telegraphic lines, action + ticker + price + level crossed, then lean + one next number. No options list, no provenance, no jargon, no trade; closes decide and execution is Ani's.",
+  "poll_interval_secs": 60,
+  "script_timeout_secs": 120,
+  "delivery": {
+    "surface": "main"
+  },
+  "presentation_locale": "en-US",
+  "created_at_ms": 1797736837494,
+  "updated_at_ms": 1797736841824
+}
