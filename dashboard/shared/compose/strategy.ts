@@ -55,7 +55,7 @@ export type StrategyTrack = z.infer<typeof strategyTrackSchema>;
 
 // One source of truth for the displayed #72 regime gate. The status
 // file's explicit INDEX / RISK-OFF / RISK-ON labels win. Other labels
-// (notably VOL, the challenger track's risk-on leg name) and a missing
+// (notably VOL, which alone says neither) and a missing
 // label defer to the last ledger row's recorded riskOn flag; only when
 // neither exists may a caller-supplied fallback (the risk-transfer
 // doc's gate) speak. Null means the stance is genuinely unknown:
@@ -118,16 +118,14 @@ export function csvNum(v: string | undefined): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-// The paper tracks record their risk-on leg as "VOL" (first seen
-// 2026-12-21; every prior session was INDEX) and risk-off as
-// "INDEX". Normalize to the board's RISK-ON / INDEX vocabulary at
-// parse time so every consumer (donut, Today line, regimeOn gates)
-// reads the same stance; without this a VOL day read as unknown /
-// market-weak everywhere except the donut's ledger fallback.
-export function normalizeRegime(v: string | null | undefined): string | null {
-  if (v == null || v === "") return null;
-  return v === "VOL" ? "RISK-ON" : v;
-}
+// Regime labels are preserved RAW at parse time — never rewritten.
+// The paper tracks record a leg as "VOL" (first seen 2026-12-21;
+// every prior session was INDEX), but VOL alone does not say risk-on:
+// regimeOnOf above is the one place that decides, from the last
+// ledger row's recorded riskOn flag (VOL + riskOn=true is risk-on,
+// VOL + riskOn=false is risk-off, VOL/unknown with no ledger row is
+// unknown and the buy gate stays off). An unconditional VOL →
+// RISK-ON rewrite here would override a risk-off ledger.
 
 export function parseStrategyTrack(
   statusContent: string,
@@ -178,7 +176,7 @@ export function parseStrategyTrack(
       series.push({
         date,
         session: csvNum(row["session"]) ?? series.length,
-        regime: normalizeRegime(row["regime"] ? row["regime"] : null),
+        regime: row["regime"] ? row["regime"] : null,
         w: csvNum(row["w"]),
         totalValue,
         cumReturnPct: (csvNum(row["cum_return"]) ?? 0) * 100,
@@ -205,7 +203,7 @@ export function parseStrategyTrack(
       cash: status.cash,
       peakValue: status.peak_value,
       drawdownPct: status.drawdown * 100,
-      lastRegime: normalizeRegime(status.last_regime),
+      lastRegime: status.last_regime || null,
       lastW: status.last_w ?? null,
       sessionsSinceStart: status.sessions_since_start,
       firstSession: status.first_session ?? null,
@@ -320,7 +318,7 @@ export function parseHybrid33Track(statusContent: string, ledgerContent: string)
       cumReturnPct,
       drawdownPct: status.drawdown * 100,
       sessionsSinceStart: status.sessions_since_start,
-      lastRegime: normalizeRegime(status.last_regime),
+      lastRegime: status.last_regime || null,
       lastProcessedDate: status.last_processed_date ?? null,
     };
   } catch {

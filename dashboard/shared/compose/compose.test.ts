@@ -451,6 +451,56 @@ describe("rotation donut (2026-12-13: #72 only, never holdings)", () => {
     expect(regimeOnOf({ lastRegime: "VOL", series: [{ riskOn: false }] }, true)).toBe(false);
     expect(buildRotationDonut({ track: track({ lastRegime: "VOL", series: [] }) })).toBeNull();
   });
+  // Parse level: VOL must survive parseStrategyTrack RAW. Rewriting
+  // it to RISK-ON at parse time would make regimeOnOf's explicit-
+  // label branch win over a risk-off ledger — the ledger row's
+  // riskon flag is the only thing that may decide a VOL day.
+  const volStatus = (w: number) => JSON.stringify({
+    total_value: 9463, cash: 0, peak_value: 10224.58, drawdown: -0.077,
+    last_regime: "VOL", last_w: w, sessions_since_start: 29,
+    last_processed_date: "2026-12-21",
+  });
+  const volLedger = (riskon: boolean, w: number) => [
+    "date,session,regime,w,total_value,cum_return,drawdown,spy_cum_return,qqq_cum_return,riskon,notes",
+    `2026-12-21,29,VOL,${w},9463,-0.054,-0.077,-0.028,0.001,${riskon},Rotation leader at prior close: Builders`,
+  ].join("\n");
+  test("parse: VOL stays VOL; ledger riskon=true reads risk-on everywhere", () => {
+    const parsed = parseStrategyTrack(volStatus(1), volLedger(true, 1), null)!;
+    expect(parsed.lastRegime).toBe("VOL");
+    expect(parsed.series[0]?.regime).toBe("VOL");
+    expect(parsed.series[0]?.riskOn).toBe(true);
+    expect(regimeOnOf(parsed)).toBe(true);
+    expect(buildRotationDonut({ track: parsed })).toEqual({
+      regime: "RISK-ON", basket: "Builders",
+      slices: [{ label: "Builders", pct: 100, ticker: null }], asOf: "2026-12-21",
+    });
+    expect(buildToday({ desk: null, strategyTrack: parsed, irenSettings: null }).regimeLine)
+      .toBe("Market strong — rotation on · 100% in the leading group");
+  });
+  test("parse: VOL stays VOL; ledger riskon=false reads risk-off everywhere", () => {
+    const parsed = parseStrategyTrack(volStatus(0), volLedger(false, 0), null)!;
+    expect(parsed.lastRegime).toBe("VOL");
+    expect(parsed.series[0]?.regime).toBe("VOL");
+    expect(parsed.series[0]?.riskOn).toBe(false);
+    expect(regimeOnOf(parsed)).toBe(false);
+    expect(buildRotationDonut({ track: parsed })).toEqual({
+      regime: "RISK-OFF", basket: "QQQ",
+      slices: [{ label: "QQQ", pct: 100, ticker: "QQQ" }], asOf: "2026-12-21",
+    });
+    expect(buildToday({ desk: null, strategyTrack: parsed, irenSettings: null }).regimeLine)
+      .toBe("Market weak — rotation paused · 100% QQQ");
+  });
+  test("parse: VOL with no ledger row is unknown, buy gate off", () => {
+    const parsed = parseStrategyTrack(volStatus(1), "date,regime,riskon", null)!;
+    expect(parsed.lastRegime).toBe("VOL");
+    expect(parsed.series).toEqual([]);
+    expect(regimeOnOf(parsed)).toBeNull();
+    // The buy gate's exact read in actions.ts / build-snapshot.ts.
+    expect(regimeOnOf(parsed) ?? false).toBe(false);
+    expect(buildRotationDonut({ track: parsed })).toBeNull();
+    expect(buildToday({ desk: null, strategyTrack: parsed, irenSettings: null }).regimeLine)
+      .toBe("Market state: VOL");
+  });
 });
 
 describe("best-buys ranking (grade, conviction, distance, catalyst)", () => {
