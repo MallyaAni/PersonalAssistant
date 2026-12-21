@@ -1,0 +1,5058 @@
+{
+ "universe_loaded": 129,
+ "failures": [],
+ "ticker_days": {
+  "m5_w15": 4352,
+  "m5_w5": 4352,
+  "m1_w1": 892,
+  "m1_w5": 892
+ },
+ "variants": {
+  "primary_5m_w15": {
+   "n_events": 2,
+   "n_days": 1,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.647,
+     "median_pp": 0.647,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.54,
+     "median_pp": 0.54,
+     "win": 50.0,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -4.361,
+     "median_pp": -4.361,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.24,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.804,
+    "median_pp": 0.804,
+    "win": 100.0,
+    "p10_pp": 0.358,
+    "worst_pp": 0.358
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.632,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.609,
+     "plus5": null
+    }
+   }
+  },
+  "w5_5m": {
+   "n_events": 4,
+   "n_days": 3,
+   "tickers": 4,
+   "close": {
+    "trim_cash": {
+     "n": 4,
+     "mean_pp": 0.031,
+     "median_pp": -0.186,
+     "win": 25.0,
+     "p10_pp": -0.266,
+     "worst_pp": -0.266
+    },
+    "trim_rebuy": {
+     "n": 4,
+     "mean_pp": 0.136,
+     "median_pp": -0.022,
+     "win": 25.0,
+     "p10_pp": -0.173,
+     "worst_pp": -0.173
+    },
+    "hold_ret": {
+     "n": 4,
+     "mean_pp": -0.259,
+     "median_pp": 1.19,
+     "win": 75.0,
+     "p10_pp": -5.134,
+     "worst_pp": -5.134
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": -0.14,
+     "median_pp": -0.108,
+     "win": 0.0,
+     "p10_pp": -0.212,
+     "worst_pp": -0.212
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.072,
+     "median_pp": -0.037,
+     "win": 0.0,
+     "p10_pp": -0.173,
+     "worst_pp": -0.173
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": 0.884,
+     "median_pp": 0.669,
+     "win": 100.0,
+     "p10_pp": 0.619,
+     "worst_pp": 0.619
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": 0.966,
+     "median_pp": 0.966,
+     "win": 100.0,
+     "p10_pp": 0.966,
+     "worst_pp": 0.966
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": -0.161,
+     "median_pp": -0.161,
+     "win": 0.0,
+     "p10_pp": -0.161,
+     "worst_pp": -0.161
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": -6.492,
+     "median_pp": -6.492,
+     "win": 0.0,
+     "p10_pp": -6.492,
+     "worst_pp": -6.492
+    }
+   },
+   "rebuy_rate": 75.0,
+   "false_positive_rate": 75.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -0.24,
+   "fade_median_mins": 75,
+   "mae_median_pct": 1.83,
+   "sell_open_close": {
+    "n": 4,
+    "mean_pp": 0.247,
+    "median_pp": 0.007,
+    "win": 50.0,
+    "p10_pp": -0.207,
+    "worst_pp": -0.207
+   },
+   "sell_open_plus5": {
+    "n": 1,
+    "mean_pp": 1.309,
+    "median_pp": 1.309,
+    "win": 100.0,
+    "p10_pp": 1.309,
+    "worst_pp": 1.309
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.016,
+     "plus5": 0.951
+    },
+    "0.0025": {
+     "close": -0.006,
+     "plus5": 0.929
+    }
+   }
+  },
+  "rej0.15": {
+   "n_events": 3,
+   "n_days": 2,
+   "tickers": 3,
+   "close": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": 0.489,
+     "median_pp": 0.174,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": 0.33,
+     "median_pp": -0.089,
+     "win": 33.3,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": -3.31,
+     "median_pp": -1.208,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": 0.163,
+     "median_pp": 0.163,
+     "win": 100.0,
+     "p10_pp": 0.163,
+     "worst_pp": 0.163
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": -0.089,
+     "median_pp": -0.089,
+     "win": 0.0,
+     "p10_pp": -0.089,
+     "worst_pp": -0.089
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": -1.136,
+     "median_pp": -1.136,
+     "win": 0.0,
+     "p10_pp": -1.136,
+     "worst_pp": -1.136
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": 1.275,
+     "median_pp": 1.275,
+     "win": 100.0,
+     "p10_pp": 1.275,
+     "worst_pp": 1.275
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": -0.084,
+     "median_pp": -0.084,
+     "win": 0.0,
+     "p10_pp": -0.084,
+     "worst_pp": -0.084
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": -8.551,
+     "median_pp": -8.551,
+     "win": 0.0,
+     "p10_pp": -8.551,
+     "worst_pp": -8.551
+    }
+   },
+   "rebuy_rate": 66.7,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.48,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.52,
+   "sell_open_close": {
+    "n": 3,
+    "mean_pp": 0.598,
+    "median_pp": 0.358,
+    "win": 100.0,
+    "p10_pp": 0.186,
+    "worst_pp": 0.186
+   },
+   "sell_open_plus5": {
+    "n": 1,
+    "mean_pp": 1.287,
+    "median_pp": 1.287,
+    "win": 100.0,
+    "p10_pp": 1.287,
+    "worst_pp": 1.287
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.474,
+     "plus5": 1.26
+    },
+    "0.0025": {
+     "close": 0.452,
+     "plus5": 1.238
+    }
+   }
+  },
+  "rej0.35": {
+   "n_events": 2,
+   "n_days": 1,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.647,
+     "median_pp": 0.647,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.54,
+     "median_pp": 0.54,
+     "win": 50.0,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -4.361,
+     "median_pp": -4.361,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.24,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.804,
+    "median_pp": 0.804,
+    "win": 100.0,
+    "p10_pp": 0.358,
+    "worst_pp": 0.358
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.632,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.609,
+     "plus5": null
+    }
+   }
+  },
+  "vol_none": {
+   "n_events": 41,
+   "n_days": 12,
+   "tickers": 35,
+   "close": {
+    "trim_cash": {
+     "n": 41,
+     "mean_pp": 0.111,
+     "median_pp": 0.043,
+     "win": 61.0,
+     "p10_pp": -0.172,
+     "worst_pp": -0.232
+    },
+    "trim_rebuy": {
+     "n": 41,
+     "mean_pp": 0.044,
+     "median_pp": -0.032,
+     "win": 39.0,
+     "p10_pp": -0.139,
+     "worst_pp": -0.213
+    },
+    "hold_ret": {
+     "n": 41,
+     "mean_pp": -0.79,
+     "median_pp": -0.338,
+     "win": 34.1,
+     "p10_pp": -3.278,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 33,
+     "mean_pp": 0.235,
+     "median_pp": 0.271,
+     "win": 81.8,
+     "p10_pp": -0.041,
+     "worst_pp": -2.377
+    },
+    "trim_rebuy": {
+     "n": 33,
+     "mean_pp": 0.018,
+     "median_pp": -0.032,
+     "win": 39.4,
+     "p10_pp": -0.122,
+     "worst_pp": -0.208
+    },
+    "hold_ret": {
+     "n": 33,
+     "mean_pp": -1.618,
+     "median_pp": -1.854,
+     "win": 15.2,
+     "p10_pp": -5.945,
+     "worst_pp": -8.096
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 33,
+     "mean_pp": 0.928,
+     "median_pp": 0.855,
+     "win": 87.9,
+     "p10_pp": -0.092,
+     "worst_pp": -1.438
+    },
+    "trim_rebuy": {
+     "n": 33,
+     "mean_pp": 0.039,
+     "median_pp": -0.031,
+     "win": 39.4,
+     "p10_pp": -0.124,
+     "worst_pp": -0.207
+    },
+    "hold_ret": {
+     "n": 33,
+     "mean_pp": -6.24,
+     "median_pp": -5.748,
+     "win": 12.1,
+     "p10_pp": -14.538,
+     "worst_pp": -19.022
+    }
+   },
+   "rebuy_rate": 92.7,
+   "false_positive_rate": 34.1,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.29,
+   "fade_median_mins": 90,
+   "mae_median_pct": 0.97,
+   "sell_open_close": {
+    "n": 41,
+    "mean_pp": 0.345,
+    "median_pp": 0.255,
+    "win": 87.8,
+    "p10_pp": -0.003,
+    "worst_pp": -0.136
+   },
+   "sell_open_plus5": {
+    "n": 33,
+    "mean_pp": 1.147,
+    "median_pp": 1.009,
+    "win": 93.9,
+    "p10_pp": 0.157,
+    "worst_pp": -1.35
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.096,
+     "plus5": 0.913
+    },
+    "0.0025": {
+     "close": 0.073,
+     "plus5": 0.891
+    }
+   }
+  },
+  "vol2.5": {
+   "n_events": 1,
+   "n_days": 1,
+   "tickers": 1,
+   "close": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": 1.25,
+     "median_pp": 1.25,
+     "win": 100.0,
+     "p10_pp": 1.25,
+     "worst_pp": 1.25
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": 1.25,
+     "median_pp": 1.25,
+     "win": 100.0,
+     "p10_pp": 1.25,
+     "worst_pp": 1.25
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": -8.384,
+     "median_pp": -8.384,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 0.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -9.76,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.52,
+   "sell_open_close": {
+    "n": 1,
+    "mean_pp": 1.25,
+    "median_pp": 1.25,
+    "win": 100.0,
+    "p10_pp": 1.25,
+    "worst_pp": 1.25
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 1.235,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 1.213,
+     "plus5": null
+    }
+   }
+  },
+  "basket_any": {
+   "n_events": 12,
+   "n_days": 6,
+   "tickers": 11,
+   "close": {
+    "trim_cash": {
+     "n": 12,
+     "mean_pp": -0.125,
+     "median_pp": -0.237,
+     "win": 25.0,
+     "p10_pp": -0.492,
+     "worst_pp": -0.798
+    },
+    "trim_rebuy": {
+     "n": 12,
+     "mean_pp": -0.017,
+     "median_pp": -0.111,
+     "win": 8.3,
+     "p10_pp": -0.244,
+     "worst_pp": -0.257
+    },
+    "hold_ret": {
+     "n": 12,
+     "mean_pp": 0.783,
+     "median_pp": 1.53,
+     "win": 75.0,
+     "p10_pp": -3.233,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 10,
+     "mean_pp": -0.893,
+     "median_pp": -0.823,
+     "win": 20.0,
+     "p10_pp": -2.175,
+     "worst_pp": -2.207
+    },
+    "trim_rebuy": {
+     "n": 10,
+     "mean_pp": -0.135,
+     "median_pp": -0.115,
+     "win": 0.0,
+     "p10_pp": -0.261,
+     "worst_pp": -0.267
+    },
+    "hold_ret": {
+     "n": 10,
+     "mean_pp": 5.903,
+     "median_pp": 5.435,
+     "win": 80.0,
+     "p10_pp": -0.155,
+     "worst_pp": -3.73
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": -0.033,
+     "median_pp": 0.071,
+     "win": 66.7,
+     "p10_pp": -0.281,
+     "worst_pp": -0.281
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.059,
+     "median_pp": -0.051,
+     "win": 0.0,
+     "p10_pp": -0.1,
+     "worst_pp": -0.1
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": 0.167,
+     "median_pp": -0.525,
+     "win": 33.3,
+     "p10_pp": -0.794,
+     "worst_pp": -0.794
+    }
+   },
+   "rebuy_rate": 91.7,
+   "false_positive_rate": 75.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.36,
+   "fade_median_mins": 100,
+   "mae_median_pct": 2.22,
+   "sell_open_close": {
+    "n": 12,
+    "mean_pp": 0.014,
+    "median_pp": -0.083,
+    "win": 41.7,
+    "p10_pp": -0.475,
+    "worst_pp": -0.722
+   },
+   "sell_open_plus5": {
+    "n": 3,
+    "mean_pp": 0.197,
+    "median_pp": 0.224,
+    "win": 66.7,
+    "p10_pp": -0.015,
+    "worst_pp": -0.015
+   },
+   "slippage": {
+    "0.001": {
+     "close": -0.14,
+     "plus5": -0.048
+    },
+    "0.0025": {
+     "close": -0.162,
+     "plus5": -0.07
+    }
+   }
+  },
+  "trend_any": {
+   "n_events": 16,
+   "n_days": 3,
+   "tickers": 15,
+   "close": {
+    "trim_cash": {
+     "n": 16,
+     "mean_pp": 0.174,
+     "median_pp": 0.124,
+     "win": 62.5,
+     "p10_pp": -0.323,
+     "worst_pp": -0.484
+    },
+    "trim_rebuy": {
+     "n": 16,
+     "mean_pp": 0.068,
+     "median_pp": -0.015,
+     "win": 43.8,
+     "p10_pp": -0.205,
+     "worst_pp": -0.36
+    },
+    "hold_ret": {
+     "n": 16,
+     "mean_pp": -1.207,
+     "median_pp": -0.877,
+     "win": 31.2,
+     "p10_pp": -5.911,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 10,
+     "mean_pp": 0.014,
+     "median_pp": -0.05,
+     "win": 50.0,
+     "p10_pp": -0.475,
+     "worst_pp": -0.595
+    },
+    "trim_rebuy": {
+     "n": 10,
+     "mean_pp": -0.01,
+     "median_pp": -0.025,
+     "win": 40.0,
+     "p10_pp": -0.202,
+     "worst_pp": -0.221
+    },
+    "hold_ret": {
+     "n": 10,
+     "mean_pp": -0.144,
+     "median_pp": 0.283,
+     "win": 50.0,
+     "p10_pp": -2.901,
+     "worst_pp": -8.665
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 10,
+     "mean_pp": 0.195,
+     "median_pp": 0.564,
+     "win": 80.0,
+     "p10_pp": -0.595,
+     "worst_pp": -4.281
+    },
+    "trim_rebuy": {
+     "n": 10,
+     "mean_pp": 0.091,
+     "median_pp": 0.007,
+     "win": 50.0,
+     "p10_pp": -0.182,
+     "worst_pp": -0.27
+    },
+    "hold_ret": {
+     "n": 10,
+     "mean_pp": -1.35,
+     "median_pp": -3.808,
+     "win": 20.0,
+     "p10_pp": -10.783,
+     "worst_pp": -13.958
+    }
+   },
+   "rebuy_rate": 81.2,
+   "false_positive_rate": 31.2,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.92,
+   "fade_median_mins": 245,
+   "mae_median_pct": 1.52,
+   "sell_open_close": {
+    "n": 16,
+    "mean_pp": 0.382,
+    "median_pp": 0.314,
+    "win": 75.0,
+    "p10_pp": -0.197,
+    "worst_pp": -0.243
+   },
+   "sell_open_plus5": {
+    "n": 10,
+    "mean_pp": 0.419,
+    "median_pp": 0.876,
+    "win": 80.0,
+    "p10_pp": -0.352,
+    "worst_pp": -3.698
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.159,
+     "plus5": 0.18
+    },
+    "0.0025": {
+     "close": 0.136,
+     "plus5": 0.157
+    }
+   }
+  },
+  "contango_any": {
+   "n_events": 5,
+   "n_days": 3,
+   "tickers": 5,
+   "close": {
+    "trim_cash": {
+     "n": 5,
+     "mean_pp": 0.404,
+     "median_pp": 0.414,
+     "win": 80.0,
+     "p10_pp": -0.463,
+     "worst_pp": -0.463
+    },
+    "trim_rebuy": {
+     "n": 5,
+     "mean_pp": 0.18,
+     "median_pp": -0.13,
+     "win": 40.0,
+     "p10_pp": -0.466,
+     "worst_pp": -0.466
+    },
+    "hold_ret": {
+     "n": 5,
+     "mean_pp": -2.741,
+     "median_pp": -2.813,
+     "win": 20.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": -0.491,
+     "median_pp": -0.485,
+     "win": 0.0,
+     "p10_pp": -0.859,
+     "worst_pp": -0.859
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.249,
+     "median_pp": -0.141,
+     "win": 0.0,
+     "p10_pp": -0.477,
+     "worst_pp": -0.477
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": 3.223,
+     "median_pp": 3.184,
+     "win": 100.0,
+     "p10_pp": 0.806,
+     "worst_pp": 0.806
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": -0.566,
+     "median_pp": -0.589,
+     "win": 0.0,
+     "p10_pp": -0.62,
+     "worst_pp": -0.62
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.409,
+     "median_pp": -0.466,
+     "win": 0.0,
+     "p10_pp": -0.62,
+     "worst_pp": -0.62
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": 3.723,
+     "median_pp": 3.877,
+     "win": 100.0,
+     "p10_pp": 3.209,
+     "worst_pp": 3.209
+    }
+   },
+   "rebuy_rate": 60.0,
+   "false_positive_rate": 20.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -3.55,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 5,
+    "mean_pp": 0.516,
+    "median_pp": 0.424,
+    "win": 80.0,
+    "p10_pp": -0.342,
+    "worst_pp": -0.342
+   },
+   "sell_open_plus5": {
+    "n": 3,
+    "mean_pp": -0.479,
+    "median_pp": -0.459,
+    "win": 0.0,
+    "p10_pp": -0.61,
+    "worst_pp": -0.61
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.389,
+     "plus5": -0.581
+    },
+    "0.0025": {
+     "close": 0.366,
+     "plus5": -0.603
+    }
+   }
+  },
+  "support_any": {
+   "n_events": 2,
+   "n_days": 1,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.647,
+     "median_pp": 0.647,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.54,
+     "median_pp": 0.54,
+     "win": 50.0,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -4.361,
+     "median_pp": -4.361,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.24,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.804,
+    "median_pp": 0.804,
+    "win": 100.0,
+    "p10_pp": 0.358,
+    "worst_pp": 0.358
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.632,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.609,
+     "plus5": null
+    }
+   }
+  },
+  "primary_1m_w1": {
+   "n_events": 0,
+   "n_days": 0,
+   "tickers": 0,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   }
+  },
+  "primary_1m_w5": {
+   "n_events": 3,
+   "n_days": 2,
+   "tickers": 3,
+   "close": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": 0.096,
+     "median_pp": -0.209,
+     "win": 33.3,
+     "p10_pp": -0.266,
+     "worst_pp": -0.266
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": 0.229,
+     "median_pp": -0.036,
+     "win": 33.3,
+     "p10_pp": -0.04,
+     "worst_pp": -0.04
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": -0.69,
+     "median_pp": 1.343,
+     "win": 66.7,
+     "p10_pp": -5.134,
+     "worst_pp": -5.134
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": -0.104,
+     "median_pp": -0.104,
+     "win": 0.0,
+     "p10_pp": -0.108,
+     "worst_pp": -0.108
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": -0.038,
+     "median_pp": -0.038,
+     "win": 0.0,
+     "p10_pp": -0.04,
+     "worst_pp": -0.04
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": 0.644,
+     "median_pp": 0.644,
+     "win": 100.0,
+     "p10_pp": 0.619,
+     "worst_pp": 0.619
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 66.7,
+   "false_positive_rate": 66.7,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -0.24,
+   "fade_median_mins": 0,
+   "mae_median_pct": 1.79,
+   "sell_open_close": {
+    "n": 3,
+    "mean_pp": 0.26,
+    "median_pp": -0.193,
+    "win": 33.3,
+    "p10_pp": -0.207,
+    "worst_pp": -0.207
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.081,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.058,
+     "plus5": null
+    }
+   }
+  }
+ },
+ "baselines": {
+  "simple_first15_fade_all": {
+   "n_events": 2128,
+   "n_days": 34,
+   "tickers": 128,
+   "close": {
+    "trim_cash": {
+     "n": 2128,
+     "mean_pp": 0.025,
+     "median_pp": 0.027,
+     "win": 53.4,
+     "p10_pp": -0.492,
+     "worst_pp": -2.381
+    },
+    "trim_rebuy": {
+     "n": 2128,
+     "mean_pp": -0.019,
+     "median_pp": -0.052,
+     "win": 29.0,
+     "p10_pp": -0.24,
+     "worst_pp": -0.935
+    },
+    "hold_ret": {
+     "n": 2128,
+     "mean_pp": -0.218,
+     "median_pp": -0.229,
+     "win": 45.5,
+     "p10_pp": -4.013,
+     "worst_pp": -12.185
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 2039,
+     "mean_pp": -0.062,
+     "median_pp": 0.025,
+     "win": 51.7,
+     "p10_pp": -1.149,
+     "worst_pp": -6.135
+    },
+    "trim_rebuy": {
+     "n": 2039,
+     "mean_pp": -0.022,
+     "median_pp": -0.057,
+     "win": 27.9,
+     "p10_pp": -0.254,
+     "worst_pp": -2.256
+    },
+    "hold_ret": {
+     "n": 2039,
+     "mean_pp": 0.361,
+     "median_pp": -0.214,
+     "win": 47.9,
+     "p10_pp": -6.045,
+     "worst_pp": -25.038
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 1839,
+     "mean_pp": -0.036,
+     "median_pp": 0.157,
+     "win": 55.2,
+     "p10_pp": -2.046,
+     "worst_pp": -11.65
+    },
+    "trim_rebuy": {
+     "n": 1839,
+     "mean_pp": -0.065,
+     "median_pp": -0.063,
+     "win": 25.5,
+     "p10_pp": -0.289,
+     "worst_pp": -3.184
+    },
+    "hold_ret": {
+     "n": 1839,
+     "mean_pp": 0.192,
+     "median_pp": -1.098,
+     "win": 44.5,
+     "p10_pp": -12.666,
+     "worst_pp": -34.9
+    }
+   },
+   "rebuy_rate": 93.2,
+   "false_positive_rate": 45.3,
+   "missed_run_rate": 0.2,
+   "fade_median_pct": -1.55,
+   "fade_median_mins": 80,
+   "mae_median_pct": 1.4,
+   "sell_open_close": {
+    "n": 2128,
+    "mean_pp": 0.238,
+    "median_pp": 0.17,
+    "win": 69.8,
+    "p10_pp": -0.306,
+    "worst_pp": -2.264
+   },
+   "sell_open_plus5": {
+    "n": 1839,
+    "mean_pp": 0.193,
+    "median_pp": 0.322,
+    "win": 60.1,
+    "p10_pp": -1.717,
+    "worst_pp": -11.477
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.01,
+     "plus5": -0.051
+    },
+    "0.0025": {
+     "close": -0.012,
+     "plus5": -0.074
+    }
+   }
+  },
+  "all_ticker_days_sell_w15": {
+   "n_events": 4352,
+   "n_days": 34,
+   "tickers": 128,
+   "close": {
+    "trim_cash": {
+     "n": 4352,
+     "mean_pp": 0.054,
+     "median_pp": 0.031,
+     "win": 54.5,
+     "p10_pp": -0.445,
+     "worst_pp": -3.437
+    },
+    "trim_rebuy": {
+     "n": 4352,
+     "mean_pp": -0.015,
+     "median_pp": -0.034,
+     "win": 32.7,
+     "p10_pp": -0.196,
+     "worst_pp": -0.935
+    },
+    "hold_ret": {
+     "n": 4352,
+     "mean_pp": -0.412,
+     "median_pp": -0.258,
+     "win": 44.2,
+     "p10_pp": -4.261,
+     "worst_pp": -14.418
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 4224,
+     "mean_pp": 0.061,
+     "median_pp": 0.051,
+     "win": 54.2,
+     "p10_pp": -0.921,
+     "worst_pp": -6.135
+    },
+    "trim_rebuy": {
+     "n": 4224,
+     "mean_pp": -0.014,
+     "median_pp": -0.035,
+     "win": 32.1,
+     "p10_pp": -0.204,
+     "worst_pp": -2.256
+    },
+    "hold_ret": {
+     "n": 4224,
+     "mean_pp": -0.454,
+     "median_pp": -0.389,
+     "win": 45.2,
+     "p10_pp": -6.95,
+     "worst_pp": -28.146
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 3712,
+     "mean_pp": 0.119,
+     "median_pp": 0.246,
+     "win": 58.8,
+     "p10_pp": -1.66,
+     "worst_pp": -11.65
+    },
+    "trim_rebuy": {
+     "n": 3712,
+     "mean_pp": -0.042,
+     "median_pp": -0.039,
+     "win": 30.2,
+     "p10_pp": -0.232,
+     "worst_pp": -3.184
+    },
+    "hold_ret": {
+     "n": 3712,
+     "mean_pp": -0.844,
+     "median_pp": -1.692,
+     "win": 40.9,
+     "p10_pp": -12.353,
+     "worst_pp": -34.9
+    }
+   },
+   "rebuy_rate": 95.7,
+   "false_positive_rate": 44.0,
+   "missed_run_rate": 0.1,
+   "fade_median_pct": -1.59,
+   "fade_median_mins": 80,
+   "mae_median_pct": 1.29,
+   "sell_open_close": {
+    "n": 4352,
+    "mean_pp": 0.047,
+    "median_pp": 0.031,
+    "win": 52.9,
+    "p10_pp": -0.584,
+    "worst_pp": -4.344
+   },
+   "sell_open_plus5": {
+    "n": 3712,
+    "mean_pp": 0.122,
+    "median_pp": 0.22,
+    "win": 57.8,
+    "p10_pp": -1.577,
+    "worst_pp": -11.477
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.039,
+     "plus5": 0.104
+    },
+    "0.0025": {
+     "close": 0.017,
+     "plus5": 0.082
+    }
+   }
+  },
+  "close_based_proxy": "see close_based_events",
+  "close_based_events": {
+   "n_events": 643,
+   "n_days": 33,
+   "tickers": 120,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 643,
+     "mean_pp": 0.203,
+     "median_pp": 0.13,
+     "win": 60.8,
+     "p10_pp": -0.418,
+     "worst_pp": -2.128
+    },
+    "trim_rebuy": {
+     "n": 643,
+     "mean_pp": 0.203,
+     "median_pp": 0.13,
+     "win": 60.8,
+     "p10_pp": -0.418,
+     "worst_pp": -2.128
+    },
+    "hold_ret": {
+     "n": 643,
+     "mean_pp": -1.4,
+     "median_pp": -0.918,
+     "win": 38.7,
+     "p10_pp": -6.509,
+     "worst_pp": -17.36
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 579,
+     "mean_pp": -0.345,
+     "median_pp": -0.278,
+     "win": 40.1,
+     "p10_pp": -2.127,
+     "worst_pp": -4.762
+    },
+    "trim_rebuy": {
+     "n": 579,
+     "mean_pp": -0.345,
+     "median_pp": -0.278,
+     "win": 40.1,
+     "p10_pp": -2.127,
+     "worst_pp": -4.762
+    },
+    "hold_ret": {
+     "n": 579,
+     "mean_pp": 2.25,
+     "median_pp": 1.806,
+     "win": 59.2,
+     "p10_pp": -9.301,
+     "worst_pp": -27.43
+    }
+   },
+   "rebuy_rate": 0.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": 0,
+   "fade_median_mins": 0,
+   "mae_median_pct": 0,
+   "sell_open_close": {
+    "n": 643,
+    "mean_pp": 0,
+    "median_pp": 0,
+    "win": 0.0,
+    "p10_pp": 0,
+    "worst_pp": 0
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": null,
+     "plus5": -0.36
+    },
+    "0.0025": {
+     "close": null,
+     "plus5": -0.382
+    }
+   }
+  },
+  "main_cell_stretch": {
+   "n_events": 263,
+   "n_days": 24,
+   "tickers": 61,
+   "close": {
+    "trim_cash": {
+     "n": 263,
+     "mean_pp": 0.068,
+     "median_pp": 0.072,
+     "win": 60.5,
+     "p10_pp": -0.557,
+     "worst_pp": -1.532
+    },
+    "trim_rebuy": {
+     "n": 263,
+     "mean_pp": -0.022,
+     "median_pp": -0.005,
+     "win": 48.3,
+     "p10_pp": -0.143,
+     "worst_pp": -0.564
+    },
+    "hold_ret": {
+     "n": 263,
+     "mean_pp": -0.505,
+     "median_pp": -0.533,
+     "win": 38.8,
+     "p10_pp": -4.075,
+     "worst_pp": -12.744
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 263,
+     "mean_pp": 0.096,
+     "median_pp": 0.153,
+     "win": 56.3,
+     "p10_pp": -1.456,
+     "worst_pp": -5.152
+    },
+    "trim_rebuy": {
+     "n": 263,
+     "mean_pp": -0.03,
+     "median_pp": -0.004,
+     "win": 48.7,
+     "p10_pp": -0.14,
+     "worst_pp": -2.97
+    },
+    "hold_ret": {
+     "n": 263,
+     "mean_pp": -0.691,
+     "median_pp": -1.073,
+     "win": 43.3,
+     "p10_pp": -11.303,
+     "worst_pp": -26.505
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 228,
+     "mean_pp": 0.877,
+     "median_pp": 1.228,
+     "win": 75.4,
+     "p10_pp": -1.962,
+     "worst_pp": -4.912
+    },
+    "trim_rebuy": {
+     "n": 228,
+     "mean_pp": -0.024,
+     "median_pp": -0.008,
+     "win": 46.9,
+     "p10_pp": -0.155,
+     "worst_pp": -0.574
+    },
+    "hold_ret": {
+     "n": 228,
+     "mean_pp": -5.898,
+     "median_pp": -8.233,
+     "win": 24.6,
+     "p10_pp": -19.197,
+     "worst_pp": -31.493
+    }
+   },
+   "rebuy_rate": 98.9,
+   "false_positive_rate": 38.0,
+   "missed_run_rate": 0.8,
+   "fade_median_pct": -2.02,
+   "fade_median_mins": 80,
+   "mae_median_pct": 1.58,
+   "sell_open_close": {
+    "n": 263,
+    "mean_pp": 0,
+    "median_pp": 0,
+    "win": 0.0,
+    "p10_pp": 0,
+    "worst_pp": 0
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.053,
+     "plus5": 0.862
+    },
+    "0.0025": {
+     "close": 0.031,
+     "plus5": 0.84
+    }
+   }
+  }
+ },
+ "slices": {
+  "iren": {
+   "n_events": 0,
+   "n_days": 0,
+   "tickers": 0,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   }
+  },
+  "builders": {
+   "n_events": 0,
+   "n_days": 0,
+   "tickers": 0,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   }
+  },
+  "gradeB_lookahead": {
+   "n_events": 0,
+   "n_days": 0,
+   "tickers": 0,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   }
+  },
+  "qqq_down": {
+   "n_events": 2,
+   "n_days": 1,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.647,
+     "median_pp": 0.647,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.54,
+     "median_pp": 0.54,
+     "win": 50.0,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -4.361,
+     "median_pp": -4.361,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.24,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.804,
+    "median_pp": 0.804,
+    "win": 100.0,
+    "p10_pp": 0.358,
+    "worst_pp": 0.358
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.632,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.609,
+     "plus5": null
+    }
+   }
+  },
+  "qqq_up": {
+   "n_events": 0,
+   "n_days": 0,
+   "tickers": 0,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   }
+  },
+  "first_half_days": {
+   "n_events": 0,
+   "n_days": 0,
+   "tickers": 0,
+   "close": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   }
+  },
+  "second_half_days": {
+   "n_events": 2,
+   "n_days": 1,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.647,
+     "median_pp": 0.647,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.54,
+     "median_pp": 0.54,
+     "win": 50.0,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -4.361,
+     "median_pp": -4.361,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.24,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.804,
+    "median_pp": 0.804,
+    "win": 100.0,
+    "p10_pp": 0.358,
+    "worst_pp": 0.358
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.632,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.609,
+     "plus5": null
+    }
+   }
+  },
+  "backwardation_counterpart": {
+   "n_events": 3,
+   "n_days": 2,
+   "tickers": 3,
+   "close": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": 0.242,
+     "median_pp": 0.414,
+     "win": 66.7,
+     "p10_pp": -0.463,
+     "worst_pp": -0.463
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.06,
+     "median_pp": -0.13,
+     "win": 33.3,
+     "p10_pp": -0.466,
+     "worst_pp": -0.466
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": -1.661,
+     "median_pp": -2.813,
+     "win": 33.3,
+     "p10_pp": -5.207,
+     "worst_pp": -5.207
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": -0.491,
+     "median_pp": -0.485,
+     "win": 0.0,
+     "p10_pp": -0.859,
+     "worst_pp": -0.859
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.249,
+     "median_pp": -0.141,
+     "win": 0.0,
+     "p10_pp": -0.477,
+     "worst_pp": -0.477
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": 3.223,
+     "median_pp": 3.184,
+     "win": 100.0,
+     "p10_pp": 0.806,
+     "worst_pp": 0.806
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 3,
+     "mean_pp": -0.566,
+     "median_pp": -0.589,
+     "win": 0.0,
+     "p10_pp": -0.62,
+     "worst_pp": -0.62
+    },
+    "trim_rebuy": {
+     "n": 3,
+     "mean_pp": -0.409,
+     "median_pp": -0.466,
+     "win": 0.0,
+     "p10_pp": -0.62,
+     "worst_pp": -0.62
+    },
+    "hold_ret": {
+     "n": 3,
+     "mean_pp": 3.723,
+     "median_pp": 3.877,
+     "win": 100.0,
+     "p10_pp": 3.209,
+     "worst_pp": 3.209
+    }
+   },
+   "rebuy_rate": 66.7,
+   "false_positive_rate": 33.3,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -3.55,
+   "fade_median_mins": 370,
+   "mae_median_pct": 2.33,
+   "sell_open_close": {
+    "n": 3,
+    "mean_pp": 0.325,
+    "median_pp": 0.424,
+    "win": 66.7,
+    "p10_pp": -0.342,
+    "worst_pp": -0.342
+   },
+   "sell_open_plus5": {
+    "n": 3,
+    "mean_pp": -0.479,
+    "median_pp": -0.459,
+    "win": 0.0,
+    "p10_pp": -0.61,
+    "worst_pp": -0.61
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.227,
+     "plus5": -0.581
+    },
+    "0.0025": {
+     "close": 0.204,
+     "plus5": -0.603
+    }
+   }
+  }
+ },
+ "iren_primary": [],
+ "dec21_iren": {
+  "ticker": "IREN",
+  "day": "2026-12-21",
+  "grade": "B",
+  "window_min": 15,
+  "open": 14.65,
+  "win_high": 14.77,
+  "win_close": 13.98,
+  "exec_price": 13.99,
+  "prior_close": 14.18,
+  "ema21": 14.62,
+  "atr_pct": 10.24,
+  "gap_atr": 0.324,
+  "strength_atr": 0.409,
+  "rejection_atr": 0.543,
+  "close_below_open": true,
+  "close_below_vwap": true,
+  "win_vwap": 14.28,
+  "vol_ratio": 1.41,
+  "basket_ret_pct": -2.66,
+  "qqq_ret_pct": -0.16,
+  "daily_down": true,
+  "contango": true,
+  "support_dist_atr": 2.07,
+  "touched_ema21": true,
+  "touched_ceiling": false,
+  "day_close": 13.49,
+  "horizons": {
+   "close": {
+    "trim_cash_pp": 0.5286,
+    "trim_rebuy_pp": 0.5286,
+    "hold_ret_pct": -3.574
+   }
+  },
+  "sell_open_close_pp": 1.1802,
+  "sell_open_plus5_pp": null,
+  "rebuy_fired": false,
+  "rebuy_price": null,
+  "rebuy_time": null,
+  "fade_pct": -4.07,
+  "fade_mins": 365,
+  "mae_pct": 1.13,
+  "false_positive": false,
+  "missed_run": false
+ },
+ "vol_none_events": [
+  {
+   "ticker": "ADBE",
+   "day": "2026-11-05",
+   "grade": "-",
+   "window_min": 15,
+   "open": 251.32,
+   "win_high": 251.32,
+   "win_close": 244.82,
+   "exec_price": 244.83,
+   "prior_close": 248.48,
+   "ema21": 249.7,
+   "atr_pct": 3.78,
+   "gap_atr": 0.303,
+   "strength_atr": 0.303,
+   "rejection_atr": 0.693,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 247.75,
+   "vol_ratio": null,
+   "basket_ret_pct": -3.01,
+   "qqq_ret_pct": -3.01,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.96,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 246.38,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.1025,
+     "trim_rebuy_pp": -0.2134,
+     "hold_ret_pct": 0.633
+    },
+    "plus1": {
+     "trim_cash_pp": 0.3313,
+     "trim_rebuy_pp": -0.2077,
+     "hold_ret_pct": -2.259
+    },
+    "plus5": {
+     "trim_cash_pp": 0.3779,
+     "trim_rebuy_pp": -0.207,
+     "hold_ret_pct": -2.569
+    }
+   },
+   "sell_open_close_pp": 0.2873,
+   "sell_open_plus5_pp": 0.7553,
+   "rebuy_fired": true,
+   "rebuy_price": 248.09,
+   "rebuy_time": "09:55",
+   "fade_pct": -0.63,
+   "fade_mins": 330,
+   "mae_pct": 2.97,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "ADBE",
+   "day": "2026-11-16",
+   "grade": "-",
+   "window_min": 15,
+   "open": 247.0,
+   "win_high": 249.5,
+   "win_close": 245.25,
+   "exec_price": 245.48,
+   "prior_close": 243.08,
+   "ema21": 244.86,
+   "atr_pct": 3.22,
+   "gap_atr": 0.5,
+   "strength_atr": 0.819,
+   "rejection_atr": 0.542,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 246.93,
+   "vol_ratio": 0.95,
+   "basket_ret_pct": -1.2,
+   "qqq_ret_pct": -1.2,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.12,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 246.12,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.0466,
+     "trim_rebuy_pp": -0.1069,
+     "hold_ret_pct": 0.261
+    },
+    "plus1": {
+     "trim_cash_pp": 0.5993,
+     "trim_rebuy_pp": -0.103,
+     "hold_ret_pct": -4.045
+    },
+    "plus5": {
+     "trim_cash_pp": 1.3063,
+     "trim_rebuy_pp": -0.0987,
+     "hold_ret_pct": -8.758
+    }
+   },
+   "sell_open_close_pp": 0.0459,
+   "sell_open_plus5_pp": 1.3905,
+   "rebuy_fired": true,
+   "rebuy_price": 246.99,
+   "rebuy_time": "09:50",
+   "fade_pct": -0.15,
+   "fade_mins": 0,
+   "mae_pct": 2.39,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "ADSK",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 225.05,
+   "win_high": 225.2,
+   "win_close": 222.78,
+   "exec_price": 222.63,
+   "prior_close": 222.76,
+   "ema21": 234.58,
+   "atr_pct": 3.91,
+   "gap_atr": 0.263,
+   "strength_atr": 0.279,
+   "rejection_atr": 0.277,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 223.9,
+   "vol_ratio": 0.98,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.7,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 215.89,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.4469,
+     "trim_rebuy_pp": -0.2128,
+     "hold_ret_pct": -3.03
+    }
+   },
+   "sell_open_close_pp": 0.603,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 225.71,
+   "rebuy_time": "10:15",
+   "fade_pct": -3.91,
+   "fade_mins": 310,
+   "mae_pct": 1.52,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "AMZN",
+   "day": "2026-11-03",
+   "grade": "C",
+   "window_min": 15,
+   "open": 248.62,
+   "win_high": 249.82,
+   "win_close": 247.33,
+   "exec_price": 247.28,
+   "prior_close": 245.63,
+   "ema21": 251.67,
+   "atr_pct": 3.4,
+   "gap_atr": 0.357,
+   "strength_atr": 0.501,
+   "rejection_atr": 0.298,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 247.61,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.01,
+   "qqq_ret_pct": 0.86,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.85,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 250.74,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.2174,
+     "trim_rebuy_pp": -0.0236,
+     "hold_ret_pct": 1.399
+    },
+    "plus1": {
+     "trim_cash_pp": -1.1449,
+     "trim_rebuy_pp": -0.0241,
+     "hold_ret_pct": 7.582
+    },
+    "plus5": {
+     "trim_cash_pp": -1.4385,
+     "trim_rebuy_pp": -0.0243,
+     "hold_ret_pct": 9.54
+    }
+   },
+   "sell_open_close_pp": -0.1357,
+   "sell_open_plus5_pp": -1.3502,
+   "rebuy_fired": true,
+   "rebuy_price": 247.42,
+   "rebuy_time": "11:00",
+   "fade_pct": -0.56,
+   "fade_mins": 5,
+   "mae_pct": 2.09,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "CIFR",
+   "day": "2026-12-08",
+   "grade": "C",
+   "window_min": 15,
+   "open": 6.77,
+   "win_high": 6.86,
+   "win_close": 6.52,
+   "exec_price": 6.52,
+   "prior_close": 6.8,
+   "ema21": 6.91,
+   "atr_pct": 12.5,
+   "gap_atr": -0.035,
+   "strength_atr": 0.076,
+   "rejection_atr": 0.408,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 6.63,
+   "vol_ratio": 0.6,
+   "basket_ret_pct": -2.06,
+   "qqq_ret_pct": 0.87,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.59,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 6.59,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.1685,
+     "trim_rebuy_pp": -0.1526,
+     "hold_ret_pct": 1.074
+    },
+    "plus1": {
+     "trim_cash_pp": -2.3771,
+     "trim_rebuy_pp": -0.1726,
+     "hold_ret_pct": 15.798
+    },
+    "plus5": {
+     "trim_cash_pp": 0.5446,
+     "trim_rebuy_pp": -0.1461,
+     "hold_ret_pct": -3.681
+    }
+   },
+   "sell_open_close_pp": 0.3913,
+   "sell_open_plus5_pp": 1.0782,
+   "rebuy_fired": true,
+   "rebuy_price": 6.58,
+   "rebuy_time": "10:20",
+   "fade_pct": -4.37,
+   "fade_mins": 95,
+   "mae_pct": 2.76,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "CLS",
+   "day": "2026-11-13",
+   "grade": "A+",
+   "window_min": 15,
+   "open": 259.25,
+   "win_high": 260.0,
+   "win_close": 247.3,
+   "exec_price": 247.29,
+   "prior_close": 254.03,
+   "ema21": 263.64,
+   "atr_pct": 10.13,
+   "gap_atr": 0.203,
+   "strength_atr": 0.232,
+   "rejection_atr": 0.494,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 253.65,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.0,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 240.19,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.4232,
+     "trim_rebuy_pp": 0.4445,
+     "hold_ret_pct": -2.871
+    },
+    "plus1": {
+     "trim_cash_pp": 0.5269,
+     "trim_rebuy_pp": 0.4412,
+     "hold_ret_pct": -3.563
+    },
+    "plus5": {
+     "trim_cash_pp": 2.7518,
+     "trim_rebuy_pp": 0.371,
+     "hold_ret_pct": -18.395
+    }
+   },
+   "sell_open_close_pp": 1.0953,
+   "sell_open_plus5_pp": 3.3165,
+   "rebuy_fired": true,
+   "rebuy_price": 239.73,
+   "rebuy_time": "14:10",
+   "fade_pct": -7.49,
+   "fade_mins": 90,
+   "mae_pct": 0.69,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "COP",
+   "day": "2026-11-13",
+   "grade": "C",
+   "window_min": 15,
+   "open": 141.6,
+   "win_high": 142.0,
+   "win_close": 140.59,
+   "exec_price": 140.56,
+   "prior_close": 140.06,
+   "ema21": 140.49,
+   "atr_pct": 3.08,
+   "gap_atr": 0.357,
+   "strength_atr": 0.45,
+   "rejection_atr": 0.327,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 141.4,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.48,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 142.35,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.1985,
+     "trim_rebuy_pp": -0.1393,
+     "hold_ret_pct": 1.273
+    },
+    "plus1": {
+     "trim_cash_pp": -0.0032,
+     "trim_rebuy_pp": -0.1377,
+     "hold_ret_pct": -0.028
+    },
+    "plus5": {
+     "trim_cash_pp": 0.4663,
+     "trim_rebuy_pp": -0.1339,
+     "hold_ret_pct": -3.159
+    }
+   },
+   "sell_open_close_pp": -0.0869,
+   "sell_open_plus5_pp": 0.573,
+   "rebuy_fired": true,
+   "rebuy_price": 141.72,
+   "rebuy_time": "09:55",
+   "fade_pct": -0.05,
+   "fade_mins": 0,
+   "mae_pct": 1.44,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "COP",
+   "day": "2026-12-04",
+   "grade": "C",
+   "window_min": 15,
+   "open": 138.01,
+   "win_high": 138.33,
+   "win_close": 137.25,
+   "exec_price": 137.33,
+   "prior_close": 137.51,
+   "ema21": 138.24,
+   "atr_pct": 2.59,
+   "gap_atr": 0.141,
+   "strength_atr": 0.23,
+   "rejection_atr": 0.304,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 137.36,
+   "vol_ratio": 0.75,
+   "basket_ret_pct": -1.7,
+   "qqq_ret_pct": -1.7,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.48,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 137.33,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.0075,
+     "trim_rebuy_pp": -0.0368,
+     "hold_ret_pct": 0.0
+    },
+    "plus1": {
+     "trim_cash_pp": 0.1367,
+     "trim_rebuy_pp": -0.0366,
+     "hold_ret_pct": -0.961
+    },
+    "plus5": {
+     "trim_cash_pp": 0.9712,
+     "trim_rebuy_pp": -0.0354,
+     "hold_ret_pct": -6.524
+    }
+   },
+   "sell_open_close_pp": 0.0664,
+   "sell_open_plus5_pp": 1.0403,
+   "rebuy_fired": true,
+   "rebuy_price": 137.53,
+   "rebuy_time": "09:50",
+   "fade_pct": -0.58,
+   "fade_mins": 20,
+   "mae_pct": 0.5,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "CRWD",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 235.5,
+   "win_high": 235.58,
+   "win_close": 224.11,
+   "exec_price": 224.15,
+   "prior_close": 229.87,
+   "ema21": 239.26,
+   "atr_pct": 6.26,
+   "gap_atr": 0.392,
+   "strength_atr": 0.397,
+   "rejection_atr": 0.798,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 228.06,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.53,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 226.61,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.1721,
+     "trim_rebuy_pp": -0.1228,
+     "hold_ret_pct": 1.097
+    },
+    "plus1": {
+     "trim_cash_pp": 0.0554,
+     "trim_rebuy_pp": -0.1212,
+     "hold_ret_pct": -0.419
+    },
+    "plus5": {
+     "trim_cash_pp": -0.3615,
+     "trim_rebuy_pp": -0.1242,
+     "hold_ret_pct": 2.36
+    }
+   },
+   "sell_open_close_pp": 0.5587,
+   "sell_open_plus5_pp": 0.3785,
+   "rebuy_fired": true,
+   "rebuy_price": 225.76,
+   "rebuy_time": "12:10",
+   "fade_pct": -2.14,
+   "fade_mins": 50,
+   "mae_pct": 1.81,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "CVX",
+   "day": "2026-11-13",
+   "grade": "C",
+   "window_min": 15,
+   "open": 218.27,
+   "win_high": 218.62,
+   "win_close": 216.69,
+   "exec_price": 216.65,
+   "prior_close": 216.35,
+   "ema21": 218.73,
+   "atr_pct": 2.45,
+   "gap_atr": 0.363,
+   "strength_atr": 0.428,
+   "rejection_atr": 0.364,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 217.82,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.14,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 219.9,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.2322,
+     "trim_rebuy_pp": -0.1006,
+     "hold_ret_pct": 1.498
+    },
+    "plus1": {
+     "trim_cash_pp": -0.0411,
+     "trim_rebuy_pp": -0.0995,
+     "hold_ret_pct": 0.224
+    },
+    "plus5": {
+     "trim_cash_pp": 0.5661,
+     "trim_rebuy_pp": -0.0961,
+     "hold_ret_pct": -3.824
+    }
+   },
+   "sell_open_close_pp": -0.1192,
+   "sell_open_plus5_pp": 0.6732,
+   "rebuy_fired": true,
+   "rebuy_price": 217.88,
+   "rebuy_time": "09:55",
+   "fade_pct": -0.04,
+   "fade_mins": 0,
+   "mae_pct": 1.5,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "CVX",
+   "day": "2026-12-04",
+   "grade": "C",
+   "window_min": 15,
+   "open": 213.3,
+   "win_high": 213.3,
+   "win_close": 211.71,
+   "exec_price": 211.71,
+   "prior_close": 212.33,
+   "ema21": 213.66,
+   "atr_pct": 2.11,
+   "gap_atr": 0.217,
+   "strength_atr": 0.217,
+   "rejection_atr": 0.354,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 211.91,
+   "vol_ratio": 0.67,
+   "basket_ret_pct": -1.7,
+   "qqq_ret_pct": -1.7,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.34,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 212.22,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.0433,
+     "trim_rebuy_pp": -0.0437,
+     "hold_ret_pct": 0.239
+    },
+    "plus1": {
+     "trim_cash_pp": -0.0291,
+     "trim_rebuy_pp": -0.0437,
+     "hold_ret_pct": 0.144
+    },
+    "plus5": {
+     "trim_cash_pp": 0.9309,
+     "trim_rebuy_pp": -0.0418,
+     "hold_ret_pct": -6.256
+    }
+   },
+   "sell_open_close_pp": 0.0688,
+   "sell_open_plus5_pp": 1.0357,
+   "rebuy_fired": true,
+   "rebuy_price": 212.12,
+   "rebuy_time": "09:55",
+   "fade_pct": -0.46,
+   "fade_mins": 50,
+   "mae_pct": 0.56,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "DDOG",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 188.24,
+   "win_high": 188.44,
+   "win_close": 183.7,
+   "exec_price": 184.14,
+   "prior_close": 184.46,
+   "ema21": 220.21,
+   "atr_pct": 8.55,
+   "gap_atr": 0.24,
+   "strength_atr": 0.252,
+   "rejection_atr": 0.301,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 185.04,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.61,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 184.13,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.0067,
+     "trim_rebuy_pp": 0.1589,
+     "hold_ret_pct": -0.005
+    },
+    "plus1": {
+     "trim_cash_pp": 0.9114,
+     "trim_rebuy_pp": 0.1482,
+     "hold_ret_pct": -6.126
+    },
+    "plus5": {
+     "trim_cash_pp": 2.1732,
+     "trim_rebuy_pp": 0.1336,
+     "hold_ret_pct": -14.538
+    }
+   },
+   "sell_open_close_pp": 0.32,
+   "sell_open_plus5_pp": 2.4524,
+   "rebuy_fired": true,
+   "rebuy_price": 182.03,
+   "rebuy_time": "12:30",
+   "fade_pct": -3.28,
+   "fade_mins": 70,
+   "mae_pct": 1.73,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "DRAM",
+   "day": "2026-11-02",
+   "grade": "A",
+   "window_min": 15,
+   "open": 49.06,
+   "win_high": 49.41,
+   "win_close": 48.53,
+   "exec_price": 48.54,
+   "prior_close": 48.01,
+   "ema21": 51.92,
+   "atr_pct": 6.15,
+   "gap_atr": 0.355,
+   "strength_atr": 0.474,
+   "rejection_atr": 0.298,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 48.93,
+   "vol_ratio": null,
+   "basket_ret_pct": -2.43,
+   "qqq_ret_pct": 0.67,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.01,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 46.36,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.6662,
+     "trim_rebuy_pp": -0.119,
+     "hold_ret_pct": -4.491
+    },
+    "plus1": {
+     "trim_cash_pp": 0.2706,
+     "trim_rebuy_pp": -0.1219,
+     "hold_ret_pct": -1.854
+    },
+    "plus5": {
+     "trim_cash_pp": 2.0815,
+     "trim_rebuy_pp": -0.1087,
+     "hold_ret_pct": -13.927
+    }
+   },
+   "sell_open_close_pp": 0.818,
+   "sell_open_plus5_pp": 2.2183,
+   "rebuy_fired": true,
+   "rebuy_price": 48.9,
+   "rebuy_time": "10:20",
+   "fade_pct": -4.65,
+   "fade_mins": 355,
+   "mae_pct": 1.52,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "FICO",
+   "day": "2026-11-12",
+   "grade": "-",
+   "window_min": 15,
+   "open": 735.0,
+   "win_high": 735.0,
+   "win_close": 721.53,
+   "exec_price": 722.99,
+   "prior_close": 728.85,
+   "ema21": 736.14,
+   "atr_pct": 6.03,
+   "gap_atr": 0.14,
+   "strength_atr": 0.14,
+   "rejection_atr": 0.306,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 725.18,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.53,
+   "qqq_ret_pct": -0.53,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.71,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 717.18,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.113,
+     "trim_rebuy_pp": -0.0318,
+     "hold_ret_pct": -0.804
+    },
+    "plus1": {
+     "trim_cash_pp": 0.0506,
+     "trim_rebuy_pp": -0.0318,
+     "hold_ret_pct": -0.387
+    },
+    "plus5": {
+     "trim_cash_pp": 0.9334,
+     "trim_rebuy_pp": -0.0308,
+     "hold_ret_pct": -6.273
+    }
+   },
+   "sell_open_close_pp": 0.3562,
+   "sell_open_plus5_pp": 1.1631,
+   "rebuy_fired": true,
+   "rebuy_price": 723.8,
+   "rebuy_time": "10:05",
+   "fade_pct": -1.44,
+   "fade_mins": 360,
+   "mae_pct": 1.0,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "FICO",
+   "day": "2026-11-16",
+   "grade": "-",
+   "window_min": 15,
+   "open": 730.28,
+   "win_high": 736.9,
+   "win_close": 715.04,
+   "exec_price": 719.28,
+   "prior_close": 720.19,
+   "ema21": 733.14,
+   "atr_pct": 4.93,
+   "gap_atr": 0.284,
+   "strength_atr": 0.471,
+   "rejection_atr": 0.616,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 719.89,
+   "vol_ratio": 1.05,
+   "basket_ret_pct": -1.2,
+   "qqq_ret_pct": -1.2,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.68,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 717.51,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0295,
+     "trim_rebuy_pp": -0.0819,
+     "hold_ret_pct": -0.247
+    },
+    "plus1": {
+     "trim_cash_pp": 0.8843,
+     "trim_rebuy_pp": -0.0781,
+     "hold_ret_pct": -5.945
+    },
+    "plus5": {
+     "trim_cash_pp": -0.0923,
+     "trim_rebuy_pp": -0.0824,
+     "hold_ret_pct": 0.565
+    }
+   },
+   "sell_open_close_pp": 0.2548,
+   "sell_open_plus5_pp": 0.1348,
+   "rebuy_fired": true,
+   "rebuy_price": 722.52,
+   "rebuy_time": "09:50",
+   "fade_pct": -1.29,
+   "fade_mins": 30,
+   "mae_pct": 1.0,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "FTNT",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 131.71,
+   "win_high": 131.71,
+   "win_close": 127.96,
+   "exec_price": 127.96,
+   "prior_close": 129.54,
+   "ema21": 145.01,
+   "atr_pct": 7.4,
+   "gap_atr": 0.227,
+   "strength_atr": 0.227,
+   "rejection_atr": 0.391,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 129.47,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.04,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 127.22,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0792,
+     "trim_rebuy_pp": 0.09,
+     "hold_ret_pct": -0.578
+    },
+    "plus1": {
+     "trim_cash_pp": 0.5423,
+     "trim_rebuy_pp": 0.0868,
+     "hold_ret_pct": -3.665
+    },
+    "plus5": {
+     "trim_cash_pp": 0.3911,
+     "trim_rebuy_pp": 0.0878,
+     "hold_ret_pct": -2.657
+    }
+   },
+   "sell_open_close_pp": 0.5041,
+   "sell_open_plus5_pp": 0.807,
+   "rebuy_fired": true,
+   "rebuy_price": 127.07,
+   "rebuy_time": "12:10",
+   "fade_pct": -2.2,
+   "fade_mins": 70,
+   "mae_pct": 1.07,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "GEV",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 831.62,
+   "win_high": 838.97,
+   "win_close": 810.47,
+   "exec_price": 810.47,
+   "prior_close": 818.49,
+   "ema21": 856.67,
+   "atr_pct": 7.62,
+   "gap_atr": 0.211,
+   "strength_atr": 0.328,
+   "rejection_atr": 0.457,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 823.68,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.68,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 802.91,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.1324,
+     "trim_rebuy_pp": 0.1844,
+     "hold_ret_pct": -0.933
+    },
+    "plus1": {
+     "trim_cash_pp": 0.8605,
+     "trim_rebuy_pp": 0.1746,
+     "hold_ret_pct": -5.787
+    },
+    "plus5": {
+     "trim_cash_pp": 2.0495,
+     "trim_rebuy_pp": 0.1587,
+     "hold_ret_pct": -13.713
+    }
+   },
+   "sell_open_close_pp": 0.5103,
+   "sell_open_plus5_pp": 2.3786,
+   "rebuy_fired": true,
+   "rebuy_price": 799.74,
+   "rebuy_time": "15:50",
+   "fade_pct": -2.86,
+   "fade_mins": 120,
+   "mae_pct": 0.36,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "GOOGL",
+   "day": "2026-11-05",
+   "grade": "A",
+   "window_min": 15,
+   "open": 293.97,
+   "win_high": 295.6,
+   "win_close": 288.23,
+   "exec_price": 288.17,
+   "prior_close": 288.93,
+   "ema21": 315.67,
+   "atr_pct": 3.69,
+   "gap_atr": 0.473,
+   "strength_atr": 0.626,
+   "rejection_atr": 0.692,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 292.78,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.74,
+   "qqq_ret_pct": -3.01,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.9,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 282.6,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.2827,
+     "trim_rebuy_pp": 0.1104,
+     "hold_ret_pct": -1.935
+    },
+    "plus1": {
+     "trim_cash_pp": 0.1692,
+     "trim_rebuy_pp": 0.1113,
+     "hold_ret_pct": -1.178
+    },
+    "plus5": {
+     "trim_cash_pp": -0.5553,
+     "trim_rebuy_pp": 0.1175,
+     "hold_ret_pct": 3.652
+    }
+   },
+   "sell_open_close_pp": 0.5727,
+   "sell_open_plus5_pp": -0.2489,
+   "rebuy_fired": true,
+   "rebuy_price": 285.74,
+   "rebuy_time": "12:10",
+   "fade_pct": -3.85,
+   "fade_mins": 65,
+   "mae_pct": 0.37,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "INTU",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 279.96,
+   "win_high": 281.55,
+   "win_close": 277.46,
+   "exec_price": 277.45,
+   "prior_close": 277.76,
+   "ema21": 283.99,
+   "atr_pct": 3.85,
+   "gap_atr": 0.206,
+   "strength_atr": 0.355,
+   "rejection_atr": 0.383,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 278.63,
+   "vol_ratio": 0.93,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.73,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 276.44,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0474,
+     "trim_rebuy_pp": -0.1113,
+     "hold_ret_pct": -0.366
+    }
+   },
+   "sell_open_close_pp": 0.1811,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 279.26,
+   "rebuy_time": "10:15",
+   "fade_pct": -0.68,
+   "fade_mins": 310,
+   "mae_pct": 1.39,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "IREN",
+   "day": "2026-12-21",
+   "grade": "B",
+   "window_min": 15,
+   "open": 14.65,
+   "win_high": 14.77,
+   "win_close": 13.98,
+   "exec_price": 13.99,
+   "prior_close": 14.18,
+   "ema21": 14.62,
+   "atr_pct": 10.24,
+   "gap_atr": 0.324,
+   "strength_atr": 0.409,
+   "rejection_atr": 0.543,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 14.28,
+   "vol_ratio": 1.41,
+   "basket_ret_pct": -2.66,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.07,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 13.49,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.5286,
+     "trim_rebuy_pp": 0.5286,
+     "hold_ret_pct": -3.574
+    }
+   },
+   "sell_open_close_pp": 1.1802,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": false,
+   "rebuy_price": null,
+   "rebuy_time": null,
+   "fade_pct": -4.07,
+   "fade_mins": 365,
+   "mae_pct": 1.13,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "JNJ",
+   "day": "2026-12-07",
+   "grade": "C",
+   "window_min": 15,
+   "open": 270.35,
+   "win_high": 270.93,
+   "win_close": 268.7,
+   "exec_price": 268.7,
+   "prior_close": 268.29,
+   "ema21": 271.24,
+   "atr_pct": 2.32,
+   "gap_atr": 0.331,
+   "strength_atr": 0.424,
+   "rejection_atr": 0.357,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 269.97,
+   "vol_ratio": 0.64,
+   "basket_ret_pct": -1.41,
+   "qqq_ret_pct": -1.41,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.7,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 267.89,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.038,
+     "trim_rebuy_pp": -0.0397,
+     "hold_ret_pct": -0.303
+    },
+    "plus1": {
+     "trim_cash_pp": 0.0408,
+     "trim_rebuy_pp": -0.0397,
+     "hold_ret_pct": -0.322
+    },
+    "plus5": {
+     "trim_cash_pp": 0.5041,
+     "trim_rebuy_pp": -0.039,
+     "hold_ret_pct": -3.411
+    }
+   },
+   "sell_open_close_pp": 0.129,
+   "sell_open_plus5_pp": 0.5923,
+   "rebuy_fired": true,
+   "rebuy_price": 269.15,
+   "rebuy_time": "10:50",
+   "fade_pct": -0.69,
+   "fade_mins": 365,
+   "mae_pct": 0.37,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "MOD",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 142.05,
+   "win_high": 146.5,
+   "win_close": 140.73,
+   "exec_price": 140.31,
+   "prior_close": 106.1,
+   "ema21": 125.65,
+   "atr_pct": 9.8,
+   "gap_atr": 3.457,
+   "strength_atr": 3.885,
+   "rejection_atr": 0.555,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 142.95,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 5.51,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 135.71,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.4843,
+     "trim_rebuy_pp": 0.1582,
+     "hold_ret_pct": -3.278
+    },
+    "plus1": {
+     "trim_cash_pp": 1.0359,
+     "trim_rebuy_pp": 0.1516,
+     "hold_ret_pct": -6.956
+    },
+    "plus5": {
+     "trim_cash_pp": 1.6645,
+     "trim_rebuy_pp": 0.1441,
+     "hold_ret_pct": -11.147
+    }
+   },
+   "sell_open_close_pp": 0.662,
+   "sell_open_plus5_pp": 1.8278,
+   "rebuy_fired": true,
+   "rebuy_price": 138.65,
+   "rebuy_time": "12:10",
+   "fade_pct": -6.28,
+   "fade_mins": 40,
+   "mae_pct": 0.59,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "MSFT",
+   "day": "2026-11-16",
+   "grade": "C",
+   "window_min": 15,
+   "open": 525.09,
+   "win_high": 527.95,
+   "win_close": 521.54,
+   "exec_price": 521.52,
+   "prior_close": 523.88,
+   "ema21": 528.1,
+   "atr_pct": 3.35,
+   "gap_atr": 0.069,
+   "strength_atr": 0.232,
+   "rejection_atr": 0.365,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 523.4,
+   "vol_ratio": 0.56,
+   "basket_ret_pct": -1.43,
+   "qqq_ret_pct": -1.2,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.85,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 518.07,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0917,
+     "trim_rebuy_pp": -0.0224,
+     "hold_ret_pct": -0.662
+    },
+    "plus1": {
+     "trim_cash_pp": 0.432,
+     "trim_rebuy_pp": -0.0223,
+     "hold_ret_pct": -2.93
+    },
+    "plus5": {
+     "trim_cash_pp": 0.8272,
+     "trim_rebuy_pp": -0.0221,
+     "hold_ret_pct": -5.565
+    }
+   },
+   "sell_open_close_pp": 0.193,
+   "sell_open_plus5_pp": 0.9235,
+   "rebuy_fired": true,
+   "rebuy_price": 521.78,
+   "rebuy_time": "10:50",
+   "fade_pct": -0.9,
+   "fade_mins": 370,
+   "mae_pct": 0.93,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "NOW",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 81.44,
+   "win_high": 81.72,
+   "win_close": 79.23,
+   "exec_price": 79.23,
+   "prior_close": 79.49,
+   "ema21": 86.23,
+   "atr_pct": 4.59,
+   "gap_atr": 0.534,
+   "strength_atr": 0.611,
+   "rejection_atr": 0.682,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 80.25,
+   "vol_ratio": 1.31,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.06,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 78.57,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.1184,
+     "trim_rebuy_pp": -0.0971,
+     "hold_ret_pct": -0.839
+    }
+   },
+   "sell_open_close_pp": 0.522,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 79.67,
+   "rebuy_time": "10:15",
+   "fade_pct": -1.01,
+   "fade_mins": 15,
+   "mae_pct": 0.77,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "NTAP",
+   "day": "2026-11-17",
+   "grade": "-",
+   "window_min": 15,
+   "open": 180.99,
+   "win_high": 181.05,
+   "win_close": 177.16,
+   "exec_price": 177.51,
+   "prior_close": 177.85,
+   "ema21": 192.52,
+   "atr_pct": 6.52,
+   "gap_atr": 0.271,
+   "strength_atr": 0.276,
+   "rejection_atr": 0.335,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 178.5,
+   "vol_ratio": 0.45,
+   "basket_ret_pct": -0.2,
+   "qqq_ret_pct": -0.2,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.72,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 173.06,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.3681,
+     "trim_rebuy_pp": 0.3681,
+     "hold_ret_pct": -2.504
+    },
+    "plus1": {
+     "trim_cash_pp": 0.4416,
+     "trim_rebuy_pp": 0.4416,
+     "hold_ret_pct": -2.994
+    },
+    "plus5": {
+     "trim_cash_pp": 1.2182,
+     "trim_rebuy_pp": 1.2182,
+     "hold_ret_pct": -8.172
+    }
+   },
+   "sell_open_close_pp": 0.6497,
+   "sell_open_plus5_pp": 1.4835,
+   "rebuy_fired": false,
+   "rebuy_price": null,
+   "rebuy_time": null,
+   "fade_pct": -3.63,
+   "fade_mins": 125,
+   "mae_pct": 0.34,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "NVDA",
+   "day": "2026-12-21",
+   "grade": "A+",
+   "window_min": 15,
+   "open": 145.01,
+   "win_high": 145.93,
+   "win_close": 141.96,
+   "exec_price": 141.96,
+   "prior_close": 141.22,
+   "ema21": 141.98,
+   "atr_pct": 5.53,
+   "gap_atr": 0.486,
+   "strength_atr": 0.604,
+   "rejection_atr": 0.509,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 144.22,
+   "vol_ratio": 1.81,
+   "basket_ret_pct": -1.6,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 3.45,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 141.48,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0432,
+     "trim_rebuy_pp": -0.1708,
+     "hold_ret_pct": -0.338
+    }
+   },
+   "sell_open_close_pp": 0.3582,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 143.45,
+   "rebuy_time": "10:35",
+   "fade_pct": -1.24,
+   "fade_mins": 295,
+   "mae_pct": 1.53,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "ORCL",
+   "day": "2026-11-13",
+   "grade": "A",
+   "window_min": 15,
+   "open": 127.5,
+   "win_high": 128.0,
+   "win_close": 124.64,
+   "exec_price": 124.69,
+   "prior_close": 127.11,
+   "ema21": 127.42,
+   "atr_pct": 7.33,
+   "gap_atr": 0.042,
+   "strength_atr": 0.096,
+   "rejection_atr": 0.361,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 125.72,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.12,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 125.39,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.0923,
+     "trim_rebuy_pp": 0.1408,
+     "hold_ret_pct": 0.565
+    },
+    "plus1": {
+     "trim_cash_pp": 0.6662,
+     "trim_rebuy_pp": 0.133,
+     "hold_ret_pct": -4.491
+    },
+    "plus5": {
+     "trim_cash_pp": 2.8195,
+     "trim_rebuy_pp": 0.1108,
+     "hold_ret_pct": -18.847
+    }
+   },
+   "sell_open_close_pp": 0.2401,
+   "sell_open_plus5_pp": 3.0878,
+   "rebuy_fired": true,
+   "rebuy_price": 123.42,
+   "rebuy_time": "10:30",
+   "fade_pct": -2.35,
+   "fade_mins": 25,
+   "mae_pct": 0.87,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "SCHG",
+   "day": "2026-11-13",
+   "grade": "C",
+   "window_min": 15,
+   "open": 34.48,
+   "win_high": 34.48,
+   "win_close": 34.2,
+   "exec_price": 34.18,
+   "prior_close": 34.32,
+   "ema21": 34.63,
+   "atr_pct": 2.31,
+   "gap_atr": 0.202,
+   "strength_atr": 0.202,
+   "rejection_atr": 0.354,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 34.33,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.84,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 34.03,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0583,
+     "trim_rebuy_pp": 0.0928,
+     "hold_ret_pct": -0.439
+    },
+    "plus1": {
+     "trim_cash_pp": 0.4357,
+     "trim_rebuy_pp": 0.0901,
+     "hold_ret_pct": -2.955
+    },
+    "plus5": {
+     "trim_cash_pp": 1.5943,
+     "trim_rebuy_pp": 0.0817,
+     "hold_ret_pct": -10.679
+    }
+   },
+   "sell_open_close_pp": 0.1883,
+   "sell_open_plus5_pp": 1.7109,
+   "rebuy_fired": true,
+   "rebuy_price": 33.94,
+   "rebuy_time": "12:10",
+   "fade_pct": -1.47,
+   "fade_mins": 95,
+   "mae_pct": 0.23,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "SLB",
+   "day": "2026-11-05",
+   "grade": "C",
+   "window_min": 15,
+   "open": 52.51,
+   "win_high": 52.51,
+   "win_close": 51.44,
+   "exec_price": 51.47,
+   "prior_close": 51.56,
+   "ema21": 51.69,
+   "atr_pct": 3.26,
+   "gap_atr": 0.565,
+   "strength_atr": 0.565,
+   "rejection_atr": 0.637,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 51.93,
+   "vol_ratio": null,
+   "basket_ret_pct": -3.01,
+   "qqq_ret_pct": -3.01,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.95,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 49.65,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.5229,
+     "trim_rebuy_pp": 0.2077,
+     "hold_ret_pct": -3.536
+    },
+    "plus1": {
+     "trim_cash_pp": 0.4442,
+     "trim_rebuy_pp": 0.2089,
+     "hold_ret_pct": -3.011
+    },
+    "plus5": {
+     "trim_cash_pp": 0.1557,
+     "trim_rebuy_pp": 0.2133,
+     "hold_ret_pct": -1.088
+    }
+   },
+   "sell_open_close_pp": 0.8095,
+   "sell_open_plus5_pp": 0.4496,
+   "rebuy_fired": true,
+   "rebuy_price": 50.69,
+   "rebuy_time": "14:45",
+   "fade_pct": -3.67,
+   "fade_mins": 370,
+   "mae_pct": 0.04,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "SMR",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 3.28,
+   "win_high": 3.47,
+   "win_close": 3.27,
+   "exec_price": 3.28,
+   "prior_close": 3.1,
+   "ema21": 3.37,
+   "atr_pct": 9.68,
+   "gap_atr": 0.6,
+   "strength_atr": 1.25,
+   "rejection_atr": 0.683,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 3.36,
+   "vol_ratio": 3.88,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.42,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 3.01,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 1.2501,
+     "trim_rebuy_pp": 1.2501,
+     "hold_ret_pct": -8.384
+    }
+   },
+   "sell_open_close_pp": 1.2501,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": false,
+   "rebuy_price": null,
+   "rebuy_time": null,
+   "fade_pct": -9.76,
+   "fade_mins": 300,
+   "mae_pct": 1.52,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "SPY",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 760.07,
+   "win_high": 760.12,
+   "win_close": 756.0,
+   "exec_price": 755.96,
+   "prior_close": 757.12,
+   "ema21": 758.46,
+   "atr_pct": 1.64,
+   "gap_atr": 0.237,
+   "strength_atr": 0.241,
+   "rejection_atr": 0.331,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 758.15,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.91,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 754.25,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0264,
+     "trim_rebuy_pp": 0.0532,
+     "hold_ret_pct": -0.226
+    },
+    "plus1": {
+     "trim_cash_pp": 0.3102,
+     "trim_rebuy_pp": 0.0519,
+     "hold_ret_pct": -2.118
+    },
+    "plus5": {
+     "trim_cash_pp": 1.3051,
+     "trim_rebuy_pp": 0.0474,
+     "hold_ret_pct": -8.75
+    }
+   },
+   "sell_open_close_pp": 0.1074,
+   "sell_open_plus5_pp": 1.3791,
+   "rebuy_fired": true,
+   "rebuy_price": 752.53,
+   "rebuy_time": "13:40",
+   "fade_pct": -1.42,
+   "fade_mins": 110,
+   "mae_pct": 0.14,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "TRMB",
+   "day": "2026-12-07",
+   "grade": "-",
+   "window_min": 15,
+   "open": 54.84,
+   "win_high": 54.99,
+   "win_close": 54.51,
+   "exec_price": 54.55,
+   "prior_close": 54.4,
+   "ema21": 55.52,
+   "atr_pct": 2.98,
+   "gap_atr": 0.272,
+   "strength_atr": 0.364,
+   "rejection_atr": 0.299,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 54.71,
+   "vol_ratio": 0.6,
+   "basket_ret_pct": -1.41,
+   "qqq_ret_pct": -1.41,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.58,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 54.81,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.079,
+     "trim_rebuy_pp": -0.1084,
+     "hold_ret_pct": 0.477
+    },
+    "plus1": {
+     "trim_cash_pp": -0.0652,
+     "trim_rebuy_pp": -0.1083,
+     "hold_ret_pct": 0.385
+    },
+    "plus5": {
+     "trim_cash_pp": 0.3362,
+     "trim_rebuy_pp": -0.1058,
+     "hold_ret_pct": -2.291
+    }
+   },
+   "sell_open_close_pp": 0.0007,
+   "sell_open_plus5_pp": 0.4137,
+   "rebuy_fired": true,
+   "rebuy_price": 54.89,
+   "rebuy_time": "09:55",
+   "fade_pct": 0.0,
+   "fade_mins": 0,
+   "mae_pct": 1.32,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "TYL",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 412.0,
+   "win_high": 414.77,
+   "win_close": 410.2,
+   "exec_price": 410.18,
+   "prior_close": 407.79,
+   "ema21": 410.74,
+   "atr_pct": 3.04,
+   "gap_atr": 0.339,
+   "strength_atr": 0.563,
+   "rejection_atr": 0.369,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 411.27,
+   "vol_ratio": 1.2,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.98,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 404.33,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.2064,
+     "trim_rebuy_pp": 0.0418,
+     "hold_ret_pct": -1.426
+    }
+   },
+   "sell_open_close_pp": 0.2717,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 408.61,
+   "rebuy_time": "10:30",
+   "fade_pct": -1.49,
+   "fade_mins": 370,
+   "mae_pct": 0.13,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "VOO",
+   "day": "2026-11-13",
+   "grade": "C",
+   "window_min": 15,
+   "open": 698.66,
+   "win_high": 698.81,
+   "win_close": 694.97,
+   "exec_price": 695.06,
+   "prior_close": 696.0,
+   "ema21": 697.25,
+   "atr_pct": 1.58,
+   "gap_atr": 0.243,
+   "strength_atr": 0.256,
+   "rejection_atr": 0.35,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 697.3,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.98,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 693.37,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.029,
+     "trim_rebuy_pp": 0.0158,
+     "hold_ret_pct": -0.243
+    },
+    "plus1": {
+     "trim_cash_pp": 0.3119,
+     "trim_rebuy_pp": 0.0153,
+     "hold_ret_pct": -2.129
+    },
+    "plus5": {
+     "trim_cash_pp": 1.277,
+     "trim_rebuy_pp": 0.0133,
+     "hold_ret_pct": -8.563
+    }
+   },
+   "sell_open_close_pp": 0.1061,
+   "sell_open_plus5_pp": 1.3477,
+   "rebuy_fired": true,
+   "rebuy_price": 693.63,
+   "rebuy_time": "15:55",
+   "fade_pct": -1.09,
+   "fade_mins": 35,
+   "mae_pct": 0.1,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "VRT",
+   "day": "2026-11-13",
+   "grade": "-",
+   "window_min": 15,
+   "open": 213.06,
+   "win_high": 214.49,
+   "win_close": 205.25,
+   "exec_price": 205.29,
+   "prior_close": 209.64,
+   "ema21": 212.73,
+   "atr_pct": 9.47,
+   "gap_atr": 0.172,
+   "strength_atr": 0.244,
+   "rejection_atr": 0.465,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 210.47,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.7,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 202.08,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.227,
+     "trim_rebuy_pp": 0.2262,
+     "hold_ret_pct": -1.564
+    },
+    "plus1": {
+     "trim_cash_pp": 1.2069,
+     "trim_rebuy_pp": 0.2102,
+     "hold_ret_pct": -8.096
+    },
+    "plus5": {
+     "trim_cash_pp": 2.8458,
+     "trim_rebuy_pp": 0.1834,
+     "hold_ret_pct": -19.022
+    }
+   },
+   "sell_open_close_pp": 0.7655,
+   "sell_open_plus5_pp": 3.2888,
+   "rebuy_fired": true,
+   "rebuy_price": 201.99,
+   "rebuy_time": "14:20",
+   "fade_pct": -4.53,
+   "fade_mins": 35,
+   "mae_pct": 0.68,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "WDAY",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 166.2,
+   "win_high": 167.0,
+   "win_close": 164.65,
+   "exec_price": 164.8,
+   "prior_close": 164.01,
+   "ema21": 171.48,
+   "atr_pct": 3.88,
+   "gap_atr": 0.344,
+   "strength_atr": 0.47,
+   "rejection_atr": 0.37,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 165.53,
+   "vol_ratio": 0.56,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.7,
+   "touched_ema21": false,
+   "touched_ceiling": false,
+   "day_close": 165.39,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.0612,
+     "trim_rebuy_pp": -0.0223,
+     "hold_ret_pct": 0.358
+    }
+   },
+   "sell_open_close_pp": 0.0652,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 164.88,
+   "rebuy_time": "10:10",
+   "fade_pct": -0.49,
+   "fade_mins": 10,
+   "mae_pct": 1.91,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "WMT",
+   "day": "2026-12-04",
+   "grade": "B",
+   "window_min": 15,
+   "open": 127.8,
+   "win_high": 128.13,
+   "win_close": 127.42,
+   "exec_price": 127.4,
+   "prior_close": 126.04,
+   "ema21": 127.0,
+   "atr_pct": 2.22,
+   "gap_atr": 0.628,
+   "strength_atr": 0.745,
+   "rejection_atr": 0.253,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 127.55,
+   "vol_ratio": 0.66,
+   "basket_ret_pct": -1.7,
+   "qqq_ret_pct": -1.7,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 0.68,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 126.73,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0714,
+     "trim_rebuy_pp": -0.0396,
+     "hold_ret_pct": -0.526
+    },
+    "plus1": {
+     "trim_cash_pp": 0.1903,
+     "trim_rebuy_pp": -0.0394,
+     "hold_ret_pct": -1.319
+    },
+    "plus5": {
+     "trim_cash_pp": 0.3728,
+     "trim_rebuy_pp": -0.0391,
+     "hold_ret_pct": -2.535
+    }
+   },
+   "sell_open_close_pp": 0.1181,
+   "sell_open_plus5_pp": 0.4186,
+   "rebuy_fired": true,
+   "rebuy_price": 127.61,
+   "rebuy_time": "10:00",
+   "fade_pct": -0.75,
+   "fade_mins": 255,
+   "mae_pct": 0.97,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "XLE",
+   "day": "2026-11-13",
+   "grade": "C",
+   "window_min": 15,
+   "open": 64.91,
+   "win_high": 64.96,
+   "win_close": 64.19,
+   "exec_price": 64.2,
+   "prior_close": 64.33,
+   "ema21": 65.03,
+   "atr_pct": 2.71,
+   "gap_atr": 0.333,
+   "strength_atr": 0.362,
+   "rejection_atr": 0.442,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 64.7,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.54,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 64.93,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.1781,
+     "trim_rebuy_pp": -0.0984,
+     "hold_ret_pct": 1.137
+    },
+    "plus1": {
+     "trim_cash_pp": 0.1117,
+     "trim_rebuy_pp": -0.0968,
+     "hold_ret_pct": -0.794
+    },
+    "plus5": {
+     "trim_cash_pp": 0.8546,
+     "trim_rebuy_pp": -0.0927,
+     "hold_ret_pct": -5.748
+    }
+   },
+   "sell_open_close_pp": -0.0121,
+   "sell_open_plus5_pp": 1.0093,
+   "rebuy_fired": true,
+   "rebuy_price": 64.56,
+   "rebuy_time": "10:25",
+   "fade_pct": -0.07,
+   "fade_mins": 0,
+   "mae_pct": 1.17,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "XLE",
+   "day": "2026-12-04",
+   "grade": "C",
+   "window_min": 15,
+   "open": 62.92,
+   "win_high": 62.98,
+   "win_close": 62.6,
+   "exec_price": 62.61,
+   "prior_close": 62.83,
+   "ema21": 62.88,
+   "atr_pct": 2.06,
+   "gap_atr": 0.069,
+   "strength_atr": 0.116,
+   "rejection_atr": 0.293,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 62.61,
+   "vol_ratio": 0.93,
+   "basket_ret_pct": -1.7,
+   "qqq_ret_pct": -1.7,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.21,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 62.9,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.077,
+     "trim_rebuy_pp": -0.027,
+     "hold_ret_pct": 0.463
+    },
+    "plus1": {
+     "trim_cash_pp": 0.0212,
+     "trim_rebuy_pp": -0.0269,
+     "hold_ret_pct": -0.192
+    },
+    "plus5": {
+     "trim_cash_pp": 0.9005,
+     "trim_rebuy_pp": -0.0262,
+     "hold_ret_pct": -6.053
+    }
+   },
+   "sell_open_close_pp": -0.0027,
+   "sell_open_plus5_pp": 0.9699,
+   "rebuy_fired": true,
+   "rebuy_price": 62.66,
+   "rebuy_time": "09:50",
+   "fade_pct": -0.51,
+   "fade_mins": 25,
+   "mae_pct": 0.63,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "XOM",
+   "day": "2026-11-13",
+   "grade": "C",
+   "window_min": 15,
+   "open": 171.43,
+   "win_high": 171.71,
+   "win_close": 169.49,
+   "exec_price": 169.46,
+   "prior_close": 169.78,
+   "ema21": 171.96,
+   "atr_pct": 2.84,
+   "gap_atr": 0.342,
+   "strength_atr": 0.4,
+   "rejection_atr": 0.461,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 170.47,
+   "vol_ratio": null,
+   "basket_ret_pct": -0.64,
+   "qqq_ret_pct": -0.64,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 1.07,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 170.62,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": -0.1102,
+     "trim_rebuy_pp": -0.1071,
+     "hold_ret_pct": 0.685
+    },
+    "plus1": {
+     "trim_cash_pp": 0.2218,
+     "trim_rebuy_pp": -0.1051,
+     "hold_ret_pct": -1.528
+    },
+    "plus5": {
+     "trim_cash_pp": 0.8308,
+     "trim_rebuy_pp": -0.1014,
+     "hold_ret_pct": -5.588
+    }
+   },
+   "sell_open_close_pp": 0.0634,
+   "sell_open_plus5_pp": 0.9935,
+   "rebuy_fired": true,
+   "rebuy_price": 170.5,
+   "rebuy_time": "09:55",
+   "fade_pct": -0.15,
+   "fade_mins": 130,
+   "mae_pct": 0.83,
+   "false_positive": true,
+   "missed_run": false
+  },
+  {
+   "ticker": "XOM",
+   "day": "2026-12-02",
+   "grade": "C",
+   "window_min": 15,
+   "open": 165.12,
+   "win_high": 165.6,
+   "win_close": 163.77,
+   "exec_price": 163.79,
+   "prior_close": 162.11,
+   "ema21": 164.56,
+   "atr_pct": 2.16,
+   "gap_atr": 0.858,
+   "strength_atr": 0.995,
+   "rejection_atr": 0.522,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 164.37,
+   "vol_ratio": 0.62,
+   "basket_ret_pct": -0.74,
+   "qqq_ret_pct": -0.74,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.02,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 163.07,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0584,
+     "trim_rebuy_pp": -0.0432,
+     "hold_ret_pct": -0.44
+    },
+    "plus1": {
+     "trim_cash_pp": 0.2141,
+     "trim_rebuy_pp": -0.0429,
+     "hold_ret_pct": -1.478
+    },
+    "plus5": {
+     "trim_cash_pp": 0.0365,
+     "trim_rebuy_pp": -0.0433,
+     "hold_ret_pct": -0.293
+    }
+   },
+   "sell_open_close_pp": 0.1787,
+   "sell_open_plus5_pp": 0.1569,
+   "rebuy_fired": true,
+   "rebuy_price": 164.1,
+   "rebuy_time": "10:00",
+   "fade_pct": -0.71,
+   "fade_mins": 355,
+   "mae_pct": 0.66,
+   "false_positive": false,
+   "missed_run": false
+  }
+ ],
+ "vol_none_slices": {
+  "iren": {
+   "n_events": 1,
+   "n_days": 1,
+   "tickers": 1,
+   "close": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": 0.529,
+     "median_pp": 0.529,
+     "win": 100.0,
+     "p10_pp": 0.529,
+     "worst_pp": 0.529
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": 0.529,
+     "median_pp": 0.529,
+     "win": 100.0,
+     "p10_pp": 0.529,
+     "worst_pp": 0.529
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": -3.574,
+     "median_pp": -3.574,
+     "win": 0.0,
+     "p10_pp": -3.574,
+     "worst_pp": -3.574
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 0.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -4.07,
+   "fade_median_mins": 365,
+   "mae_median_pct": 1.13,
+   "sell_open_close": {
+    "n": 1,
+    "mean_pp": 1.18,
+    "median_pp": 1.18,
+    "win": 100.0,
+    "p10_pp": 1.18,
+    "worst_pp": 1.18
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.514,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.491,
+     "plus5": null
+    }
+   }
+  },
+  "builders": {
+   "n_events": 2,
+   "n_days": 2,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.18,
+     "median_pp": 0.18,
+     "win": 50.0,
+     "p10_pp": -0.169,
+     "worst_pp": -0.169
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.188,
+     "median_pp": 0.188,
+     "win": 50.0,
+     "p10_pp": -0.153,
+     "worst_pp": -0.153
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -1.25,
+     "median_pp": -1.25,
+     "win": 50.0,
+     "p10_pp": -3.574,
+     "worst_pp": -3.574
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": -2.377,
+     "median_pp": -2.377,
+     "win": 0.0,
+     "p10_pp": -2.377,
+     "worst_pp": -2.377
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": -0.173,
+     "median_pp": -0.173,
+     "win": 0.0,
+     "p10_pp": -0.173,
+     "worst_pp": -0.173
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": 15.798,
+     "median_pp": 15.798,
+     "win": 100.0,
+     "p10_pp": 15.798,
+     "worst_pp": 15.798
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 1,
+     "mean_pp": 0.545,
+     "median_pp": 0.545,
+     "win": 100.0,
+     "p10_pp": 0.545,
+     "worst_pp": 0.545
+    },
+    "trim_rebuy": {
+     "n": 1,
+     "mean_pp": -0.146,
+     "median_pp": -0.146,
+     "win": 0.0,
+     "p10_pp": -0.146,
+     "worst_pp": -0.146
+    },
+    "hold_ret": {
+     "n": 1,
+     "mean_pp": -3.681,
+     "median_pp": -3.681,
+     "win": 0.0,
+     "p10_pp": -3.681,
+     "worst_pp": -3.681
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 50.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -4.07,
+   "fade_median_mins": 365,
+   "mae_median_pct": 2.76,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.786,
+    "median_pp": 0.786,
+    "win": 100.0,
+    "p10_pp": 0.391,
+    "worst_pp": 0.391
+   },
+   "sell_open_plus5": {
+    "n": 1,
+    "mean_pp": 1.078,
+    "median_pp": 1.078,
+    "win": 100.0,
+    "p10_pp": 1.078,
+    "worst_pp": 1.078
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.165,
+     "plus5": 0.53
+    },
+    "0.0025": {
+     "close": 0.143,
+     "plus5": 0.507
+    }
+   }
+  },
+  "first_half_days": {
+   "n_events": 24,
+   "n_days": 6,
+   "tickers": 22,
+   "close": {
+    "trim_cash": {
+     "n": 24,
+     "mean_pp": 0.075,
+     "median_pp": 0.029,
+     "win": 58.3,
+     "p10_pp": -0.199,
+     "worst_pp": -0.232
+    },
+    "trim_rebuy": {
+     "n": 24,
+     "mean_pp": 0.03,
+     "median_pp": -0.003,
+     "win": 50.0,
+     "p10_pp": -0.123,
+     "worst_pp": -0.213
+    },
+    "hold_ret": {
+     "n": 24,
+     "mean_pp": -0.553,
+     "median_pp": -0.245,
+     "win": 37.5,
+     "p10_pp": -3.278,
+     "worst_pp": -4.491
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 24,
+     "mean_pp": 0.383,
+     "median_pp": 0.382,
+     "win": 87.5,
+     "p10_pp": -0.003,
+     "worst_pp": -1.145
+    },
+    "trim_rebuy": {
+     "n": 24,
+     "mean_pp": 0.028,
+     "median_pp": -0.004,
+     "win": 50.0,
+     "p10_pp": -0.122,
+     "worst_pp": -0.208
+    },
+    "hold_ret": {
+     "n": 24,
+     "mean_pp": -2.602,
+     "median_pp": -2.595,
+     "win": 8.3,
+     "p10_pp": -6.126,
+     "worst_pp": -8.096
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 24,
+     "mean_pp": 1.034,
+     "median_pp": 0.894,
+     "win": 83.3,
+     "p10_pp": -0.361,
+     "worst_pp": -1.438
+    },
+    "trim_rebuy": {
+     "n": 24,
+     "mean_pp": 0.023,
+     "median_pp": -0.004,
+     "win": 50.0,
+     "p10_pp": -0.124,
+     "worst_pp": -0.207
+    },
+    "hold_ret": {
+     "n": 24,
+     "mean_pp": -6.946,
+     "median_pp": -6.011,
+     "win": 16.7,
+     "p10_pp": -18.395,
+     "worst_pp": -19.022
+    }
+   },
+   "rebuy_rate": 100.0,
+   "false_positive_rate": 37.5,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.44,
+   "fade_median_mins": 70,
+   "mae_median_pct": 1.0,
+   "sell_open_close": {
+    "n": 24,
+    "mean_pp": 0.338,
+    "median_pp": 0.271,
+    "win": 83.3,
+    "p10_pp": -0.087,
+    "worst_pp": -0.136
+   },
+   "sell_open_plus5": {
+    "n": 24,
+    "mean_pp": 1.278,
+    "median_pp": 1.086,
+    "win": 91.7,
+    "p10_pp": 0.135,
+    "worst_pp": -1.35
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.06,
+     "plus5": 1.019
+    },
+    "0.0025": {
+     "close": 0.038,
+     "plus5": 0.997
+    }
+   }
+  },
+  "second_half_days": {
+   "n_events": 17,
+   "n_days": 6,
+   "tickers": 17,
+   "close": {
+    "trim_cash": {
+     "n": 17,
+     "mean_pp": 0.161,
+     "median_pp": 0.047,
+     "win": 64.7,
+     "p10_pp": -0.079,
+     "worst_pp": -0.169
+    },
+    "trim_rebuy": {
+     "n": 17,
+     "mean_pp": 0.064,
+     "median_pp": -0.04,
+     "win": 23.5,
+     "p10_pp": -0.171,
+     "worst_pp": -0.213
+    },
+    "hold_ret": {
+     "n": 17,
+     "mean_pp": -1.125,
+     "median_pp": -0.366,
+     "win": 29.4,
+     "p10_pp": -3.574,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 9,
+     "mean_pp": -0.159,
+     "median_pp": 0.041,
+     "win": 66.7,
+     "p10_pp": -2.377,
+     "worst_pp": -2.377
+    },
+    "trim_rebuy": {
+     "n": 9,
+     "mean_pp": -0.008,
+     "median_pp": -0.04,
+     "win": 11.1,
+     "p10_pp": -0.173,
+     "worst_pp": -0.173
+    },
+    "hold_ret": {
+     "n": 9,
+     "mean_pp": 1.007,
+     "median_pp": -0.322,
+     "win": 33.3,
+     "p10_pp": -2.994,
+     "worst_pp": -2.994
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 9,
+     "mean_pp": 0.646,
+     "median_pp": 0.545,
+     "win": 100.0,
+     "p10_pp": 0.036,
+     "worst_pp": 0.036
+    },
+    "trim_rebuy": {
+     "n": 9,
+     "mean_pp": 0.082,
+     "median_pp": -0.039,
+     "win": 11.1,
+     "p10_pp": -0.146,
+     "worst_pp": -0.146
+    },
+    "hold_ret": {
+     "n": 9,
+     "mean_pp": -4.357,
+     "median_pp": -3.681,
+     "win": 0.0,
+     "p10_pp": -8.172,
+     "worst_pp": -8.172
+    }
+   },
+   "rebuy_rate": 82.4,
+   "false_positive_rate": 29.4,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -0.75,
+   "fade_median_mins": 255,
+   "mae_median_pct": 0.97,
+   "sell_open_close": {
+    "n": 17,
+    "mean_pp": 0.355,
+    "median_pp": 0.181,
+    "win": 94.1,
+    "p10_pp": 0.001,
+    "worst_pp": -0.003
+   },
+   "sell_open_plus5": {
+    "n": 9,
+    "mean_pp": 0.799,
+    "median_pp": 0.97,
+    "win": 100.0,
+    "p10_pp": 0.157,
+    "worst_pp": 0.157
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.146,
+     "plus5": 0.631
+    },
+    "0.0025": {
+     "close": 0.124,
+     "plus5": 0.609
+    }
+   }
+  },
+  "vol_ratio_ge1.5": {
+   "n_events": 2,
+   "n_days": 1,
+   "tickers": 2,
+   "close": {
+    "trim_cash": {
+     "n": 2,
+     "mean_pp": 0.647,
+     "median_pp": 0.647,
+     "win": 100.0,
+     "p10_pp": 0.043,
+     "worst_pp": 0.043
+    },
+    "trim_rebuy": {
+     "n": 2,
+     "mean_pp": 0.54,
+     "median_pp": 0.54,
+     "win": 50.0,
+     "p10_pp": -0.171,
+     "worst_pp": -0.171
+    },
+    "hold_ret": {
+     "n": 2,
+     "mean_pp": -4.361,
+     "median_pp": -4.361,
+     "win": 0.0,
+     "p10_pp": -8.384,
+     "worst_pp": -8.384
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 0
+    },
+    "trim_rebuy": {
+     "n": 0
+    },
+    "hold_ret": {
+     "n": 0
+    }
+   },
+   "rebuy_rate": 50.0,
+   "false_positive_rate": 0.0,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.24,
+   "fade_median_mins": 300,
+   "mae_median_pct": 1.53,
+   "sell_open_close": {
+    "n": 2,
+    "mean_pp": 0.804,
+    "median_pp": 0.804,
+    "win": 100.0,
+    "p10_pp": 0.358,
+    "worst_pp": 0.358
+   },
+   "sell_open_plus5": {
+    "n": 0
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.632,
+     "plus5": null
+    },
+    "0.0025": {
+     "close": 0.609,
+     "plus5": null
+    }
+   }
+  },
+  "vol_ratio_lt1.5": {
+   "n_events": 39,
+   "n_days": 12,
+   "tickers": 33,
+   "close": {
+    "trim_cash": {
+     "n": 39,
+     "mean_pp": 0.083,
+     "median_pp": 0.038,
+     "win": 59.0,
+     "p10_pp": -0.178,
+     "worst_pp": -0.232
+    },
+    "trim_rebuy": {
+     "n": 39,
+     "mean_pp": 0.018,
+     "median_pp": -0.032,
+     "win": 38.5,
+     "p10_pp": -0.139,
+     "worst_pp": -0.213
+    },
+    "hold_ret": {
+     "n": 39,
+     "mean_pp": -0.607,
+     "median_pp": -0.303,
+     "win": 35.9,
+     "p10_pp": -3.278,
+     "worst_pp": -4.491
+    }
+   },
+   "plus1": {
+    "trim_cash": {
+     "n": 33,
+     "mean_pp": 0.235,
+     "median_pp": 0.271,
+     "win": 81.8,
+     "p10_pp": -0.041,
+     "worst_pp": -2.377
+    },
+    "trim_rebuy": {
+     "n": 33,
+     "mean_pp": 0.018,
+     "median_pp": -0.032,
+     "win": 39.4,
+     "p10_pp": -0.122,
+     "worst_pp": -0.208
+    },
+    "hold_ret": {
+     "n": 33,
+     "mean_pp": -1.618,
+     "median_pp": -1.854,
+     "win": 15.2,
+     "p10_pp": -5.945,
+     "worst_pp": -8.096
+    }
+   },
+   "plus5": {
+    "trim_cash": {
+     "n": 33,
+     "mean_pp": 0.928,
+     "median_pp": 0.855,
+     "win": 87.9,
+     "p10_pp": -0.092,
+     "worst_pp": -1.438
+    },
+    "trim_rebuy": {
+     "n": 33,
+     "mean_pp": 0.039,
+     "median_pp": -0.031,
+     "win": 39.4,
+     "p10_pp": -0.124,
+     "worst_pp": -0.207
+    },
+    "hold_ret": {
+     "n": 33,
+     "mean_pp": -6.24,
+     "median_pp": -5.748,
+     "win": 12.1,
+     "p10_pp": -14.538,
+     "worst_pp": -19.022
+    }
+   },
+   "rebuy_rate": 94.9,
+   "false_positive_rate": 35.9,
+   "missed_run_rate": 0.0,
+   "fade_median_pct": -1.29,
+   "fade_median_mins": 70,
+   "mae_median_pct": 0.93,
+   "sell_open_close": {
+    "n": 39,
+    "mean_pp": 0.321,
+    "median_pp": 0.24,
+    "win": 87.2,
+    "p10_pp": -0.012,
+    "worst_pp": -0.136
+   },
+   "sell_open_plus5": {
+    "n": 33,
+    "mean_pp": 1.147,
+    "median_pp": 1.009,
+    "win": 93.9,
+    "p10_pp": 0.157,
+    "worst_pp": -1.35
+   },
+   "slippage": {
+    "0.001": {
+     "close": 0.068,
+     "plus5": 0.913
+    },
+    "0.0025": {
+     "close": 0.046,
+     "plus5": 0.891
+    }
+   }
+  }
+ },
+ "vol_none_by_day": {
+  "2026-11-02": 1,
+  "2026-11-03": 1,
+  "2026-11-05": 3,
+  "2026-11-12": 1,
+  "2026-11-13": 15,
+  "2026-11-16": 3,
+  "2026-11-17": 1,
+  "2026-12-02": 1,
+  "2026-12-04": 4,
+  "2026-12-07": 2,
+  "2026-12-08": 1,
+  "2026-12-21": 8
+ },
+ "primary_events": [
+  {
+   "ticker": "NVDA",
+   "day": "2026-12-21",
+   "grade": "A+",
+   "window_min": 15,
+   "open": 145.01,
+   "win_high": 145.93,
+   "win_close": 141.96,
+   "exec_price": 141.96,
+   "prior_close": 141.22,
+   "ema21": 141.98,
+   "atr_pct": 5.53,
+   "gap_atr": 0.486,
+   "strength_atr": 0.604,
+   "rejection_atr": 0.509,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 144.22,
+   "vol_ratio": 1.81,
+   "basket_ret_pct": -1.6,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 3.45,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 141.48,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.0432,
+     "trim_rebuy_pp": -0.1708,
+     "hold_ret_pct": -0.338
+    }
+   },
+   "sell_open_close_pp": 0.3582,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 143.45,
+   "rebuy_time": "10:35",
+   "fade_pct": -1.24,
+   "fade_mins": 295,
+   "mae_pct": 1.53,
+   "false_positive": false,
+   "missed_run": false
+  },
+  {
+   "ticker": "SMR",
+   "day": "2026-12-21",
+   "grade": "-",
+   "window_min": 15,
+   "open": 3.28,
+   "win_high": 3.47,
+   "win_close": 3.27,
+   "exec_price": 3.28,
+   "prior_close": 3.1,
+   "ema21": 3.37,
+   "atr_pct": 9.68,
+   "gap_atr": 0.6,
+   "strength_atr": 1.25,
+   "rejection_atr": 0.683,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 3.36,
+   "vol_ratio": 3.88,
+   "basket_ret_pct": -0.16,
+   "qqq_ret_pct": -0.16,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.42,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 3.01,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 1.2501,
+     "trim_rebuy_pp": 1.2501,
+     "hold_ret_pct": -8.384
+    }
+   },
+   "sell_open_close_pp": 1.2501,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": false,
+   "rebuy_price": null,
+   "rebuy_time": null,
+   "fade_pct": -9.76,
+   "fade_mins": 300,
+   "mae_pct": 1.52,
+   "false_positive": false,
+   "missed_run": false
+  }
+ ],
+ "dec21_iren_1m": [
+  {
+   "ticker": "IREN",
+   "day": "2026-12-21",
+   "grade": "B",
+   "window_min": 1,
+   "open": 14.65,
+   "win_high": 14.77,
+   "win_close": 14.26,
+   "exec_price": 14.26,
+   "prior_close": 14.18,
+   "ema21": 14.62,
+   "atr_pct": 10.24,
+   "gap_atr": 0.324,
+   "strength_atr": 0.409,
+   "rejection_atr": 0.354,
+   "close_below_open": true,
+   "close_below_vwap": true,
+   "win_vwap": 14.4,
+   "vol_ratio": 1.54,
+   "basket_ret_pct": 0.14,
+   "qqq_ret_pct": 0.36,
+   "daily_down": true,
+   "contango": true,
+   "support_dist_atr": 2.3,
+   "touched_ema21": true,
+   "touched_ceiling": false,
+   "day_close": 13.49,
+   "horizons": {
+    "close": {
+     "trim_cash_pp": 0.8052,
+     "trim_rebuy_pp": -0.1404,
+     "hold_ret_pct": -5.418
+    }
+   },
+   "sell_open_close_pp": 1.1802,
+   "sell_open_plus5_pp": null,
+   "rebuy_fired": true,
+   "rebuy_price": 14.39,
+   "rebuy_time": "09:32",
+   "fade_pct": -5.91,
+   "fade_mins": 383,
+   "mae_pct": 0.96,
+   "false_positive": false,
+   "missed_run": false
+  }
+ ]
+}
