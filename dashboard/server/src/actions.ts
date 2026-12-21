@@ -117,6 +117,7 @@ import {
   parseAnalystStates,
   parseScenarioLog,
   parseStrategyTrack,
+  regimeOnOf,
   parseVerifiedEarnings,
   parseVerifiedEarningsFull,
   parseVwapHookState,
@@ -1642,7 +1643,9 @@ export const Actions = {
       // held since the Nov 2026 rotation staging) stay listed — the
       // candidate row is the board's "add more?" surface for them,
       // and they have no dedicated row to duplicate.
-      const regimeOn = strategyTrack?.lastRegime === "RISK-ON";
+      // Shared regime derivation: VOL + ledger riskOn is risk-on,
+      // matching the rotation donut (strategy.ts regimeOnOf).
+      const regimeOn = regimeOnOf(strategyTrack) ?? false;
       const pointsByTicker = new Map<string, Bar[]>();
       if (desk) {
         await Promise.all(

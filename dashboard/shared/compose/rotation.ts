@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { extSessionOf } from "./time";
 import type { PriceSnapshot } from "./types";
-import type { StrategyTrack } from "./strategy";
+import { regimeOnOf, type StrategyTrack } from "./strategy";
 import type { ZonesFileEntry } from "./zones";
 
 export const rotationSegmentSchema = z.object({
@@ -207,14 +207,20 @@ export function buildRotation(args: {
   const total = slices.reduce((s, v) => s + v.value, 0);
   if (!(total > 0) || slices.length === 0) return null;
   const segments = slices.map((s) => ({ ticker: s.ticker, value: s.value, pct: Math.round((s.value / total) * 10000) / 100 }));
-  // The #72 active basket: the track's own stance first (INDEX /
-  // RISK-OFF holds QQQ; RISK-ON leads with its named next leader),
-  // the risk-transfer state file's regime block as the fallback.
+  // The #72 active basket: the track's own stance first, through the
+  // shared regimeOnOf derivation (VOL + ledger riskOn is risk-on, the
+  // same read the donut and buy gate use; the basket the ledger row
+  // actually held wins over the next-session leader note), the
+  // risk-transfer state file's regime block as the fallback.
   let basketLabel: string | null = null;
   const track = args.track;
-  if (track && track.lastRegime != null) {
-    if (track.lastRegime === "INDEX" || track.lastRegime === "RISK-OFF") basketLabel = "QQQ (safer holding)";
-    else if (track.lastRegime === "RISK-ON") basketLabel = track.nextLeader ? `${track.nextLeader.group} (leading group)` : null;
+  const regimeOn = regimeOnOf(track);
+  if (regimeOn === false) basketLabel = "QQQ (safer holding)";
+  else if (regimeOn === true && track) {
+    const lastRow = track.series[track.series.length - 1] ?? null;
+    const basket =
+      lastRow?.basket && lastRow.basket !== "QQQ" ? lastRow.basket : track.nextLeader?.group ?? null;
+    basketLabel = basket ? `${basket} (leading group)` : null;
   }
   if (basketLabel == null && args.riskDoc) {
     if (args.riskDoc.gateOn === false) basketLabel = "QQQ (safer holding)";
@@ -284,22 +290,13 @@ export function buildRotationDonut(args: {
 }): RotationDonut | null {
   const { track } = args;
   const lastRow = track?.series[track.series.length - 1] ?? null;
-  const regimeRaw = track?.lastRegime ?? null;
-  // The track's recorded regime is the stance; the last ledger row
-  // only fills in when the status file names no regime.
-  const riskOff =
-    regimeRaw === "INDEX" || regimeRaw === "RISK-OFF"
-      ? true
-      : regimeRaw === "RISK-ON"
-        ? false
-        : lastRow
-          ? !lastRow.riskOn
-          : args.riskDoc?.gateOn === false
-            ? true
-            : args.riskDoc?.gateOn === true
-              ? false
-              : null;
-  if (riskOff == null) return null;
+  // Shared regime derivation (strategy.ts regimeOnOf): explicit
+  // INDEX/RISK-OFF/RISK-ON labels win; VOL/unknown/missing labels
+  // defer to the last ledger row's riskOn, then the risk-transfer
+  // doc's gate. Unknown stance hides rather than inventing slices.
+  const regimeOn = regimeOnOf(track, args.riskDoc?.gateOn);
+  if (regimeOn == null) return null;
+  const riskOff = !regimeOn;
   const asOf = track?.lastProcessedDate ?? lastRow?.date ?? null;
   if (riskOff) {
     return { regime: "RISK-OFF", basket: "QQQ", slices: [{ label: "QQQ", pct: 100, ticker: "QQQ" }], asOf };

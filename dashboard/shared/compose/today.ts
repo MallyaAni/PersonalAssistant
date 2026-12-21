@@ -1,5 +1,6 @@
 // Today strip composition, shared verbatim.
 import { z } from "zod";
+import { regimeOnOf } from "./strategy";
 import { todayET } from "./time";
 
 export const RULE_CHANGE_ANNOTATIONS: { date: string; note: string; changes: { ticker: string; from: string; to: string }[] }[] = [
@@ -59,20 +60,25 @@ export const todaySchema = z.object({
 
 export interface TodayInputs {
   desk: { latestChanges: { ticker: string; from: string; to: string }[]; deskAsOf: string | null } | null;
-  strategyTrack: { lastRegime: string | null; lastW: number | null } | null;
+  strategyTrack: {
+    lastRegime: string | null;
+    lastW: number | null;
+    series?: readonly { riskOn: boolean }[] | null;
+  } | null;
   irenSettings: { shares: number | null; note: string | null; noteUntil: string | null } | null;
   now?: Date;
 }
 
 export function buildToday({ desk, strategyTrack, irenSettings, now = new Date() }: TodayInputs): z.infer<typeof todaySchema> {
   let regimeLine: string | null = null;
-  if (strategyTrack?.lastRegime) {
-    if (strategyTrack.lastRegime === "RISK-OFF" || strategyTrack.lastRegime === "INDEX")
-      regimeLine = "Market weak — rotation paused · 100% QQQ";
-    else if (strategyTrack.lastRegime === "RISK-ON")
-      regimeLine = strategyTrack.lastW != null ? `Market strong — rotation on · ${Math.round(strategyTrack.lastW * 100)}% in the leading group` : "Market strong — rotation on";
-    else regimeLine = `Market state: ${strategyTrack.lastRegime}`;
-  }
+  // Same shared derivation as the donut and buy gate: VOL with a
+  // risk-on ledger row reads "Market strong", never a raw label that
+  // contradicts the rotation donut beside it.
+  const regimeOn = regimeOnOf(strategyTrack);
+  if (regimeOn === false) regimeLine = "Market weak — rotation paused · 100% QQQ";
+  else if (regimeOn === true)
+    regimeLine = strategyTrack?.lastW != null ? `Market strong — rotation on · ${Math.round(strategyTrack.lastW * 100)}% in the leading group` : "Market strong — rotation on";
+  else if (strategyTrack?.lastRegime) regimeLine = `Market state: ${strategyTrack.lastRegime}`;
   let positionLine: string | null = null;
   let positionShares: string | null = null;
   if (irenSettings) {

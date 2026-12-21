@@ -74,6 +74,7 @@ import {
   parseAnalystStates,
   parseScenarioLog,
   parseStrategyTrack,
+  regimeOnOf,
   parseVerifiedEarnings,
   parseVerifiedEarningsFull,
   parseVwapHookState,
@@ -588,11 +589,14 @@ const guard = buildGuard({
 });
 const peerGroups = buildPeerGroups(snapshots as Snapshot[]);
 const pointsByTicker = new Map(ALL_TICKERS.map((t) => [t, charts.get(t)?.points ?? []]));
+// Shared regime derivation: VOL + ledger riskOn is risk-on,
+// matching the rotation donut (strategy.ts regimeOnOf).
+const regimeOn = regimeOnOf(strategyTrack) ?? false;
 const buyCandidates = buildBuyCandidates({
   deskGrades: desk?.grades ?? null,
   byTicker: byTicker as Map<string, Snapshot>,
   pointsByTicker,
-  regimeOn: strategyTrack?.lastRegime === "RISK-ON",
+  regimeOn,
   guard,
 });
 
@@ -778,7 +782,7 @@ const snapshot = {
       : null,
     individualShares: Object.fromEntries(positions),
     buyPoints,
-    regimeOn: strategyTrack?.lastRegime === "RISK-ON",
+    regimeOn,
     destinationQuotes: [...destinationQuotes.entries()],
   },
 };

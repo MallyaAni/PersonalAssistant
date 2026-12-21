@@ -21,6 +21,7 @@ import {
   buildActionable,
   parseDailyGrades,
   parseStrategyTrack,
+  regimeOnOf,
   parseZonesFile,
   dedupePeriodBars,
   deriveDeskTransitions,
@@ -410,6 +411,45 @@ describe("rotation donut (2026-12-13: #72 only, never holdings)", () => {
     expect(buildRotationDonut({ track: null })).toBeNull();
     const labels = buildRotationDonut({ track: track({}) })!.slices.map((x) => x.label);
     expect(labels).not.toContain("IREN");
+  });
+  // Dec 21 2026: challenger track's first risk-on day recorded
+  // lastRegime VOL with ledger riskOn=true. Donut read Builders
+  // 100% while label-only gates said market weak; regimeOnOf is
+  // now the one derivation every surface uses.
+  const volRow = (riskOn: boolean) => [{ date: "2026-12-21", session: 29, regime: "VOL", w: 1,
+    totalValue: 9463, cumReturnPct: -5.4, drawdownPct: -7.7,
+    spyCumReturnPct: -2.8, qqqCumReturnPct: 0.1, riskOn,
+    basket: riskOn ? "Builders" : "QQQ" }];
+  test("VOL + ledger riskOn=true is risk-on everywhere", () => {
+    const vol = track({ lastRegime: "VOL", lastW: 1, series: volRow(true) });
+    expect(regimeOnOf(vol)).toBe(true);
+    expect(buildRotationDonut({ track: vol })).toEqual({
+      regime: "RISK-ON", basket: "Builders",
+      slices: [{ label: "Builders", pct: 100, ticker: null }], asOf: "2026-12-11",
+    });
+    expect(buildToday({ desk: null, strategyTrack: vol, irenSettings: null }).regimeLine)
+      .toBe("Market strong — rotation on · 100% in the leading group");
+  });
+  test("VOL + ledger riskOn=false stays risk-off", () => {
+    const vol = track({ lastRegime: "VOL", lastW: 0, series: volRow(false) });
+    expect(regimeOnOf(vol)).toBe(false);
+    expect(buildRotationDonut({ track: vol })?.regime).toBe("RISK-OFF");
+    expect(buildToday({ desk: null, strategyTrack: vol, irenSettings: null }).regimeLine)
+      .toBe("Market weak — rotation paused · 100% QQQ");
+  });
+  test("unknown/missing label: ledger row wins, no row is unknown", () => {
+    expect(regimeOnOf({ lastRegime: "SOMETHING", series: [{ riskOn: true }] })).toBe(true);
+    expect(regimeOnOf({ lastRegime: null, series: [{ riskOn: false }] })).toBe(false);
+    expect(regimeOnOf({ lastRegime: "VOL", series: [] })).toBeNull();
+    expect(regimeOnOf({ lastRegime: "VOL" })).toBeNull();
+    expect(regimeOnOf(null)).toBeNull();
+    // Explicit labels always win over a stale ledger row.
+    expect(regimeOnOf({ lastRegime: "INDEX", series: [{ riskOn: true }] })).toBe(false);
+    expect(regimeOnOf({ lastRegime: "RISK-ON", series: [{ riskOn: false }] })).toBe(true);
+    // Caller fallback only when track stance is unknown.
+    expect(regimeOnOf({ lastRegime: "VOL", series: [] }, true)).toBe(true);
+    expect(regimeOnOf({ lastRegime: "VOL", series: [{ riskOn: false }] }, true)).toBe(false);
+    expect(buildRotationDonut({ track: track({ lastRegime: "VOL", series: [] }) })).toBeNull();
   });
 });
 

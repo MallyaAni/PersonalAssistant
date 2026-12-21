@@ -402,14 +402,47 @@ chk("fixed bottom-4 left-4" in _app_src, "back-to-board not fixed bottom-left")
 chk(bool(track.get("series")), "strategyTrack data must keep flowing (background)")
 # Donut expected from track stance; candidates/holdings never slices.
 _regime = track.get("lastRegime"); _w = track.get("lastW")
-if _regime in ("INDEX", "RISK-OFF"):
-    _exp_slices = [("QQQ", 100)]
-elif _regime == "RISK-ON":
-    _basket = (track["series"][-1].get("basket") if track.get("series") else None) or "Leader"
-    _exp_slices = [x for x in ((_basket, round((_w or 1) * 100, 2)),
-                               ("QQQ", round((1 - (_w or 1)) * 100, 2))) if x[1] >= 0.05]
-else:
+# Mirror buildRotationDonut: INDEX/RISK-OFF are risk-off, RISK-ON is
+# risk-on, and any other regime label (e.g. VOL, first seen 2026-12-21)
+# falls back to the last ledger row's riskOn flag.
+_last_row = track["series"][-1] if track.get("series") else {}
+_risk_off = (True if _regime in ("INDEX", "RISK-OFF")
+             else False if _regime == "RISK-ON"
+             else not _last_row.get("riskOn") if _last_row else None)
+if _risk_off is None:
     _exp_slices = []
+elif _risk_off:
+    _exp_slices = [("QQQ", 100)]
+else:
+    _basket = (_last_row.get("basket") if _last_row.get("basket") not in (None, "QQQ")
+               else None) or "Leader"
+    _w_eff = 1 if _w is None else min(1, max(0, _w))
+    _exp_slices = [x for x in ((_basket, round(_w_eff * 100, 2)),
+                               ("QQQ", round((1 - _w_eff) * 100, 2))) if x[1] >= 0.05]
+# Same derivation must drive buy gate, Today line, basket label:
+# a VOL/risk-on day must not read market-weak anywhere.
+_regime_on = None if _risk_off is None else not _risk_off
+chk((snap.get("composeInputs") or {}).get("regimeOn") == bool(_regime_on),
+    f"composeInputs.regimeOn {(snap.get('composeInputs') or {}).get('regimeOn')} != derived {bool(_regime_on)} (regime={_regime})")
+_guard_event = bool((dash.get("guard") or {}).get("eventActive"))
+for _c in buy:
+    _weak = "Market weak — rotation paused" in (_c.get("blockers") or [])
+    chk(_weak == (not _regime_on),
+        f"buy candidate {_c['ticker']} market-weak blocker={_weak} but regime_on={_regime_on}")
+    _exp_state = "buy" if (_c.get("confirmed") and _regime_on and not _guard_event) else "waiting"
+    chk(_c.get("state") == _exp_state,
+        f"buy candidate {_c['ticker']} state {_c.get('state')} != {_exp_state}")
+_today_line = (dash.get("today") or {}).get("regimeLine") or ""
+if _regime_on is True:
+    chk(_today_line.startswith("Market strong — rotation on"),
+        f"today regimeLine {_today_line!r} contradicts risk-on track")
+elif _regime_on is False:
+    chk(_today_line.startswith("Market weak — rotation paused"),
+        f"today regimeLine {_today_line!r} contradicts risk-off track")
+_basket_label = (dash.get("rotation") or {}).get("basketLabel")
+if _regime_on is True and _exp_slices and _exp_slices[0][0] != "Leader":
+    chk(_basket_label == f"{_exp_slices[0][0]} (leading group)",
+        f"rotation basketLabel {_basket_label!r} != donut basket {_exp_slices[0][0]}")
 chk(not ({x[0] for x in _exp_slices} & {c["ticker"] for c in buy}),
     "buy candidate leaked into donut slices")
 # Shared compose logic on snapshot data must match independent recompute:

@@ -23,6 +23,8 @@ import {
   buildNextCatalyst,
   buildPeerGroups,
   buildRotation,
+  buildToday,
+  regimeOnOf,
   buildScenarioSim,
   buildStatusPill,
   buildZonesTrendlinesPayload,
@@ -220,10 +222,22 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       deskGrades: dash.desk?.grades ?? null,
       byTicker: byTicker as Map<string, Snapshot>,
       pointsByTicker: new Map(Object.entries(inputs.buyPoints)),
-      regimeOn: inputs.regimeOn,
+      // Derive from the track itself so a snapshot composed before
+      // the VOL fix still renders consistently; stored input is the
+      // fallback only when the track stance is unknown.
+      regimeOn: regimeOnOf(dash.strategyTrack) ?? inputs.regimeOn,
       guard,
     }),
     decisionStrips,
+    // Regime line re-derived through shared buildToday so it can
+    // never contradict the donut/candidates (VOL fix); the rest of
+    // the stored Today strip (changes, position) stands.
+    today: {
+      ...dash.today,
+      regimeLine: buildToday({
+        desk: dash.desk, strategyTrack: dash.strategyTrack, irenSettings: null, now,
+      }).regimeLine,
+    },
     rotation: buildRotation({
       positions: new Map(inputs.rotationPositions),
       cash: inputs.cash,
