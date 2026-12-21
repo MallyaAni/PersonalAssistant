@@ -36,6 +36,12 @@ for _ms in BASKETS.values():
     for _m in _ms:
         PEERS[_m] = [x for x in _ms if x != _m]
 EXCLUDE = {"IRE"}  # leveraged, follows IREN, exit-only; no separate levels
+# Regular-session close (minutes after midnight ET) from the shared
+# market-calendar gate via the hook wrapper; 960 normal, 780 on
+# early-close days (e.g. Thu Dec 24, 2026). Never fire on after-hours
+# prints past the real close.
+CLOSE_MIN = int(os.environ.get("MC_CLOSE_MIN") or 960)
+CLOSE_T = dtime(CLOSE_MIN // 60, CLOSE_MIN % 60)
 
 
 def fetch(ticker, interval, rng):
@@ -106,7 +112,7 @@ def contango(day):
 def session_bars(ticker, day):
     rng = "1d" if day == datetime.now(ET).date() else "7d"
     bars = [b for b in fetch(ticker, "1m", rng)
-            if b["dt"].date() == day and dtime(9, 30) <= b["dt"].time() < dtime(16, 0)]
+            if b["dt"].date() == day and dtime(9, 30) <= b["dt"].time() < CLOSE_T]
     bars.sort(key=lambda b: b["dt"])
     cum = vol = 0.0; ema = None; k = 2 / 10
     for b in bars:
@@ -236,7 +242,7 @@ def main():
                                   cont, vals, {}), indent=1))
         return
     day = now.date()
-    if now.weekday() >= 5 or not (dtime(9, 30) <= now.time() < dtime(16, 0)):
+    if now.weekday() >= 5 or not (dtime(9, 30) <= now.time() < CLOSE_T):
         print("[]"); return
     try:
         state = json.load(open(a.state))

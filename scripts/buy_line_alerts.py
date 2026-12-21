@@ -28,6 +28,10 @@ from datetime import date, datetime, timedelta, timezone
 GOAL = "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
 ET = timezone(timedelta(hours=-5))
 CONFIRM_AFTER_MIN = 15
+# Regular-session close (minutes after midnight ET) from the shared
+# market-calendar gate via the hook wrapper; 960 normal, 780 on
+# early-close days. Holiday silence is the wrapper's gate.
+CLOSE_MIN = int(os.environ.get("MC_CLOSE_MIN") or 960)
 
 
 def fetch(ticker, interval, rng):
@@ -216,8 +220,9 @@ def live(state_path):
     today = now.date()
     now_min = now.hour * 60 + now.minute
     # New crosses only in market hours; a pending 15-min check from a
-    # late-day cross may still fire on closing bars until 16:20.
-    if today.weekday() >= 5 or not (9 * 60 + 30 <= now_min < 16 * 60 + 20):
+    # late-day cross may still fire on closing bars until close+20m
+    # (16:20 normal, 13:20 on early-close days).
+    if today.weekday() >= 5 or not (9 * 60 + 30 <= now_min < CLOSE_MIN + 20):
         return []
     grades = {r["ticker"]: r["grade"] for r in
               json.load(open(f"{GOAL}/h3-paper-trading/grades.json"))["daily_grades"]}
@@ -247,7 +252,7 @@ def live(state_path):
             if not intra_bars:
                 continue
             price = intra_bars[-1]["close"]
-            if now_min >= 16 * 60 and not entry:
+            if now_min >= CLOSE_MIN and not entry:
                 continue  # no new crosses after the close
             if entry:  # second ping due?
                 if now_min - entry["cross_minutes"] < CONFIRM_AFTER_MIN:
