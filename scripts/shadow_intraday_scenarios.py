@@ -10,6 +10,15 @@ Every record carries who_prompted (system|ani|manual) so the >=80%
 system-first bar can be scored. Outcomes (+1/+5 sessions vs hold/QQQ)
 are filled by --score after those sessions complete.
 
+Test #139 (Ani approved shadow-only Dec 21, 2026): broader opening-
+rejection variant (W15, all primary gates except volume) logged as
+scenario test139_opening_rejection_no_volume, prompt_origin=system,
+no pings. Forward sample starts 2026-12-22; Dec 21 is replay-only
+(prompting/backtest day, never counted forward). Objective is
+risk-adjusted (Ani Dec 21: best return includes minimizing losses):
+evaluation weighs mean/win with worst decile, MAE, false-positive
+cost and opportunity cost vs holding. Nothing live.
+
 ML feature logging (Ani approved Dec 19, 2026): each new record also
 carries ml_features schema_version=2 — intraday vol-normalized extension,
 time of day, VWAP slope, volume pace, support/ceiling distance in ATR,
@@ -18,7 +27,8 @@ states, grade, beta vs QQQ, bar-range spread proxy, prompt origin, and
 null outcome fields. Top-level fields unchanged: old JSONL records stay
 readable, missing data is null, never invented.
 """
-import argparse, collections, datetime, json, math, os, statistics, urllib.request
+import argparse, collections, datetime, json, math, os, statistics, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ET = datetime.timezone(datetime.timedelta(hours=-5))
 GOAL = "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
@@ -37,13 +47,15 @@ MANUAL_ONLY = {"K": "news/catalyst", "L": "index/forced flow/expiry/MOC",
                "Q": "extended + earnings within 5d"}
 
 def fetch(t, interval, rng):
-    u = f"https://query2.finance.yahoo.com/v8/finance/chart/{t}?interval={interval}&range={rng}&includePrePost=false"
+    u = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(t, safe='')}?interval={interval}&range={rng}&includePrePost=false"
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
     r = json.load(urllib.request.urlopen(req, timeout=20))["chart"]["result"][0]
     q = r["indicators"]["quote"][0]; bars = []
     for ts, o, h, l, c, v in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]):
-        if None in (o, h, l, c) or not v: continue
-        bars.append(dict(dt=datetime.datetime.fromtimestamp(ts, ET), o=o, h=h, l=l, c=c, v=v))
+        if None in (o, h, l, c): continue
+        # v or 1: index series (^VIX/^VIX3M) report zero volume; weight
+        # is unused for daily closes and negligible for a zero-vol bar.
+        bars.append(dict(dt=datetime.datetime.fromtimestamp(ts, ET), o=o, h=h, l=l, c=c, v=v or 1))
     return bars
 
 def load_log(path):
@@ -245,7 +257,224 @@ def ml_features(t, grade, bar, bs, ctx, peers_data, zones, qqq_closes, who):
                             max_run_atr_5d=None, max_fade_atr_5d=None))
 
 
+# --- Test #139 broader opening-rejection shadow logging (shadow only) ---
+TEST139_SCENARIO = "test139_opening_rejection_no_volume"
+TEST139_FORWARD_START = datetime.date(2026, 12, 22)
+TEST139_STATE = "/home/hatch/hooks/state/test139-shadow-state.json"
+TEST139_SLEEVE = 0.15
+TEST139_COST = 0.0005  # per leg, as registered
+_NYSE_HOLIDAYS = {datetime.date.fromisoformat(d) for d in
+    "2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 "
+    "2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 "
+    "2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 "
+    "2027-11-25 2027-12-24".split()}
+_NYSE_EARLY = {datetime.date.fromisoformat(d) for d in
+    "2026-07-02 2026-11-27 2026-12-24 2027-11-26 2027-12-23".split()}
+
+def market_status(day):
+    """Mirror ~/hooks/scripts/market-calendar.sh (extend table before 2028)."""
+    if day.weekday() >= 5 or day in _NYSE_HOLIDAYS: return "holiday"
+    return "early_close" if day in _NYSE_EARLY else "normal"
+
+def close_min(day):
+    return 780 if market_status(day) == "early_close" else 960
+
+def _group_days(bars, day_close_min=960):
+    days = collections.defaultdict(list)
+    for b in bars:
+        mins = b["dt"].hour*60 + b["dt"].minute
+        if 570 <= mins < day_close_min: days[b["dt"].date()].append(b)
+    out = {}
+    for d, bs in days.items():
+        bs = sorted(bs, key=lambda x: x["dt"]); cum = vol = 0
+        for b in bs:
+            cum += (b["h"]+b["l"]+b["c"])/3*b["v"]; vol += b["v"]
+            b["vwap"] = cum/vol; b["ext"] = b["c"]/b["vwap"]-1; b["cumvol"] = vol
+        out[d] = bs
+    return out
+
+def _prior_ctx(daily, day, days5):
+    prior = [b for b in daily if b["dt"].date() < day]
+    if len(prior) < 25: return None
+    def ema_of(n):
+        e = None; k = 2/(n+1)
+        for b in prior: e = b["c"] if e is None else b["c"]*k+e*(1-k)
+        return e
+    trs = [max(prior[i]["h"]-prior[i]["l"], abs(prior[i]["h"]-prior[i-1]["c"]),
+               abs(prior[i]["l"]-prior[i-1]["c"])) for i in range(1, len(prior))]
+    return dict(prev_close=prior[-1]["c"], prev_high=prior[-1]["h"],
+        prev_low=prior[-1]["l"], ema9=ema_of(9), ema21=ema_of(21),
+        hi20=max(b["c"] for b in prior[-20:]), lo20=min(b["c"] for b in prior[-20:]),
+        atr14=statistics.mean(trs[-14:]), avgvol=statistics.mean(b["v"] for b in prior[-20:]),
+        ret5=prior[-1]["c"]/prior[-6]["c"]-1, ret20=prior[-1]["c"]/prior[-21]["c"]-1,
+        daily_closes=[(str(b["dt"].date()), b["c"]) for b in prior[-90:]],
+        prior_sessions=[days5[d] for d in sorted(days5) if d < day][-20:])
+
+def test139_event(t, day, bs, ctx, basket_ret, contango, vol_ratio):
+    """Exact Test #139 predeclared no-volume variant (W15 = first 3x5m bars).
+    Returns feature dict if all gates pass, else None. Point-in-time:
+    prior-close daily context + completed opening window only."""
+    if not bs or len(bs) < 4 or ctx is None: return None
+    pc, atr = ctx["prev_close"], ctx["atr14"]/ctx["prev_close"]
+    if not atr: return None
+    w, wo = bs[:3], bs[0]["o"]
+    wh, wc = max(b["h"] for b in w), w[-1]["c"]
+    f = dict(open=round(wo, 2), win_high=round(wh, 2), win_close=round(wc, 2),
+        win_vwap=round(w[-1]["vwap"], 2), exec_price=round(bs[3]["o"], 2),
+        prior_close=round(pc, 2), ema21=round(ctx["ema21"], 2),
+        atr_pct=round(atr*100, 2), gap_atr=round((wo/pc-1)/atr, 3),
+        rejection_atr=round(((wh-wc)/pc)/atr, 3),
+        close_below_open=wc < wo, close_below_vwap=wc < w[-1]["vwap"],
+        vol_ratio=round(vol_ratio, 2) if vol_ratio is not None else None,
+        basket_ret_pct=round(basket_ret*100, 2) if basket_ret is not None else None,
+        daily_down=pc < ctx["ema21"], contango=contango,
+        support_dist_atr=round((wc/ctx["lo20"]-1)/atr, 2),
+        touched_ema21=wh >= ctx["ema21"]-0.10*atr*pc,
+        touched_ceiling=wh >= ctx["hi20"]-0.10*atr*pc)
+    f["primary_strict_match"] = bool(vol_ratio is not None and vol_ratio >= 1.5)
+    ok = ((f["gap_atr"] >= 0.20 or f["touched_ema21"] or f["touched_ceiling"])
+        and f["rejection_atr"] >= 0.25 and f["close_below_open"]
+        and f["close_below_vwap"]
+        and basket_ret is not None and basket_ret <= 0
+        and f["daily_down"] and contango is True
+        and f["support_dist_atr"] >= 0.5)
+    return f if ok else None
+
+def _test139_load(t, day):
+    intra, daily = fetch(t, "5m", "60d"), fetch(t, "1d", "1y")
+    days5 = _group_days(intra, close_min(day))
+    return t, days5, _prior_ctx(daily, day, days5)
+
+def scan_test139(log_path, day=None, who="system", replay=False,
+                 state_path=TEST139_STATE, max_attempts=4):
+    """Log broader-variant triggers for `day` (default today ET), deduped
+    one per ticker/day. Forward mode: only from TEST139_FORWARD_START,
+    once the opening window is complete, max_attempts scans/day (state
+    file) so fetch failures retry briefly without all-day refetching.
+    Replay mode bypasses forward-start/state for verification on a
+    caller-supplied (temp) log. Shadow only: appends JSONL, no pings."""
+    day = day or datetime.datetime.now(ET).date()
+    if market_status(day) == "holiday": return []
+    if not replay:
+        if day < TEST139_FORWARD_START: return []
+        now = datetime.datetime.now(ET)
+        if day == now.date() and now.hour*60+now.minute < 585: return []
+        state = {}
+        if state_path and os.path.exists(state_path):
+            try: state = json.load(open(state_path))
+            except Exception: state = {}
+        if state.get("completed_day") == str(day): return []
+        if state.get("attempt_day") == str(day) and state.get("attempts", 0) >= max_attempts:
+            return []
+    g = json.load(open(f"{GOAL}/h3-paper-trading/grades.json"))
+    grades = {r["ticker"]: r["grade"] for r in g["daily_grades"]}
+    try:
+        earnings = json.load(open(f"{GOAL}/data/earnings_dates.json"))
+    except Exception: earnings = {}
+    universe = sorted(set(grades) | set(earnings) | {"QQQ"})
+    try: zones_all = json.load(open(f"{GOAL}/zones_trendlines.json")).get("tickers", {})
+    except Exception: zones_all = {}
+    data, failures = {}, []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for fut in [ex.submit(_test139_load, t, day) for t in universe]:
+            try:
+                t, days5, ctx = fut.result(); data[t] = (days5, ctx)
+            except Exception as e: failures.append(str(e)[:120])
+    contango = None
+    try:
+        vix = {b["dt"].date(): b["c"] for b in fetch("^VIX", "1d", "1y")}
+        vix3 = {b["dt"].date(): b["c"] for b in fetch("^VIX3M", "1d", "1y")}
+        pr = [d for d in sorted(vix) if d < day]
+        if pr and vix.get(pr[-1]) and vix3.get(pr[-1]):
+            contango = vix[pr[-1]] < vix3[pr[-1]]
+    except Exception as e: failures.append(f"vix {e}"[:120])
+    def win_ret(t):
+        days5, ctx = data.get(t, ({}, None)); bs = days5.get(day, [])
+        return bs[2]["c"]/ctx["prev_close"]-1 if ctx and len(bs) >= 3 else None
+    seen = {(r["day"], r["ticker"], r["scenario"]) for r in load_log(log_path)}
+    qqq_closes = data.get("QQQ", ({}, {}))[1].get("daily_closes") if data.get("QQQ", (None, None))[1] else None
+    new = []
+    for t in universe:
+        if t == "QQQ" or t not in data: continue
+        days5, ctx = data[t]; bs = days5.get(day, [])
+        peers = PEERS.get(t, ["QQQ"])
+        prets = [win_ret(p) for p in peers]; prets = [x for x in prets if x is not None]
+        basket_ret = statistics.mean(prets) if prets else None
+        hist = [sum(b["v"] for b in days5[d][:3]) for d in sorted(days5)
+                if d < day and len(days5[d]) > 3][-20:]
+        vol_ratio = (sum(b["v"] for b in bs[:3])/statistics.median(hist)
+                     if len(bs) >= 3 and len(hist) >= 10 and statistics.median(hist) > 0 else None)
+        f = test139_event(t, day, bs, ctx, basket_ret, contango, vol_ratio)
+        if not f or (str(day), t, TEST139_SCENARIO) in seen: continue
+        peers_data = [(data[p][0].get(day, [])[:3], data[p][1]) for p in peers
+                      if p in data and data[p][1] and len(data[p][0].get(day, [])) >= 3]
+        bar = bs[2]
+        rec = dict(day=str(day), scenario=TEST139_SCENARIO, ticker=t,
+            grade=grades.get(t), trigger_time="09:45", window="09:30-09:45",
+            price=f["exec_price"], exec_price=f["exec_price"],
+            win_close=f["win_close"], vwap=f["win_vwap"],
+            ext_pct=round(bar["ext"]*100, 2), ema9=round(ctx["ema9"], 2),
+            basket_ext_pct=None, who_prompted=who, prompt_origin=who,
+            action=None, size=TEST139_SLEEVE, outcome=None,
+            test139=dict(f, variant="no_volume_gate", shadow=True,
+                sleeve=TEST139_SLEEVE, cost_per_leg=TEST139_COST,
+                risk_outcome=dict(trim_cash_pp_close=None, trim_cash_pp_plus1=None,
+                    trim_cash_pp_plus5=None, hold_ret_pct_close=None,
+                    hold_ret_pct_plus1=None, hold_ret_pct_plus5=None,
+                    opportunity_cost_pp_close=None, opportunity_cost_pp_plus5=None,
+                    mae_pct=None, fade_pct=None, false_positive=None)),
+            ml_features=ml_features(t, grades.get(t), bar, bs[:3], ctx,
+                                    peers_data, zones_all.get(t), qqq_closes, who),
+            logged_at=datetime.datetime.now(ET).isoformat())
+        append(log_path, rec); new.append(rec)
+    if not replay and state_path:
+        attempts = state.get("attempts", 0) + 1 if state.get("attempt_day") == str(day) else 1
+        done = not failures or attempts >= max_attempts
+        os.makedirs(os.path.dirname(state_path), exist_ok=True)
+        json.dump(dict(attempt_day=str(day), attempts=attempts,
+                       completed_day=str(day) if done else state.get("completed_day"),
+                       failures=failures[:5], logged=len(new),
+                       updated_at=datetime.datetime.now(ET).isoformat()),
+                  open(state_path, "w"), indent=1)
+    if failures: print(f"test139 fetch failures {len(failures)}: {failures[:3]}")
+    return new
+
+def test139_report(log_path):
+    """Risk-adjusted forward summary: mean/win WITH downside (p10/worst,
+    MAE, false-positive and opportunity cost) vs holding. No verdict
+    language below the registered bars."""
+    recs = [r for r in load_log(log_path) if r.get("scenario") == TEST139_SCENARIO
+            and r["day"] >= str(TEST139_FORWARD_START)]
+    def pct(xs, q):
+        if not xs: return None
+        s = sorted(xs); return round(s[min(len(s)-1, int(q*len(s)))], 3)
+    def agg(key):
+        xs = [r["test139"]["risk_outcome"][key] for r in recs
+              if r.get("test139", {}).get("risk_outcome", {}).get(key) is not None]
+        if not xs: return dict(n=0)
+        return dict(n=len(xs), mean_pp=round(statistics.mean(xs), 3),
+            median_pp=round(statistics.median(xs), 3),
+            win_pct=round(sum(x > 0 for x in xs)/len(xs)*100, 1),
+            p10_pp=pct(xs, .10), worst_pp=round(min(xs), 3))
+    mae = [r["test139"]["risk_outcome"]["mae_pct"] for r in recs
+           if r.get("test139", {}).get("risk_outcome", {}).get("mae_pct") is not None]
+    fp = [r for r in recs if r.get("test139", {}).get("risk_outcome", {}).get("false_positive")]
+    out = dict(n_triggers=len(recs), n_days=len(set(r["day"] for r in recs)),
+        close=agg("trim_cash_pp_close"), plus1=agg("trim_cash_pp_plus1"),
+        plus5=agg("trim_cash_pp_plus5"),
+        mae_median_pct=pct(mae, .5), mae_p90_pct=pct(mae, .9),
+        false_positive_rate_pct=round(len(fp)/len(recs)*100, 1) if recs else None,
+        opportunity_cost_close=agg("opportunity_cost_pp_close"),
+        bars="forward >=30 triggers or 60 trading days (later), mean>0 after "
+             "costs, win>=55%, worst decile no worse than holding, "
+             "system-first>=80%, downside/MAE/false-positive/opportunity "
+             "cost weighed; then Ani adoption. Not live.")
+    print(json.dumps(out, indent=1)); return out
+
+
 def scan(log_path, who="system"):
+    if market_status(datetime.datetime.now(ET).date()) == "holiday":
+        print("[]"); return []
     g = json.load(open(f"{GOAL}/h3-paper-trading/grades.json"))
     try: zones_all = json.load(open(f"{GOAL}/zones_trendlines.json")).get("tickers", {})
     except Exception: zones_all = {}
@@ -291,7 +520,55 @@ def scan(log_path, who="system"):
                 action=None, size=None, outcome=None,
                 logged_at=datetime.datetime.now(ET).isoformat())
             append(log_path, rec); new.append(rec); break
+    try: new += scan_test139(log_path, who=who)
+    except Exception as e: print(f"test139 scan failed: {e}")
     print(json.dumps(new, indent=1)); return new
+
+def _score_test139(r, closes, qcloses, now):
+    """Fill risk-adjusted outcomes incrementally as horizons mature.
+    Trim-cash pp vs hold for the 15% sleeve, costs included; opportunity
+    cost = benefit forgone when trim loses to holding; MAE/fade and
+    false-positive (VWAP reclaim + close above exec) from intraday bars."""
+    day = datetime.date.fromisoformat(r["day"]); ex = r["exec_price"]
+    ro = r["test139"]["risk_outcome"]; changed = False
+    def completed(d):
+        return d < now.date() or (d == now.date()
+                                  and now.hour*60+now.minute >= close_min(d))
+    cl = closes(r["ticker"]); fut = [d for d in sorted(cl) if d > day and completed(d)]
+    targets = {}
+    if day in cl and completed(day): targets["close"] = cl[day]
+    if len(fut) >= 1: targets["plus1"] = cl[fut[0]]
+    if len(fut) >= 5: targets["plus5"] = cl[fut[4]]
+    for name, tgt in targets.items():
+        if ro.get(f"trim_cash_pp_{name}") is None:
+            pp = (TEST139_SLEEVE*(1-tgt/ex)-TEST139_SLEEVE*TEST139_COST)*100
+            ro[f"trim_cash_pp_{name}"] = round(pp, 4)
+            ro[f"hold_ret_pct_{name}"] = round((tgt/ex-1)*100, 3)
+            if name in ("close", "plus5"):
+                ro[f"opportunity_cost_pp_{name}"] = round(max(0.0, -pp), 4)
+            changed = True
+    if ro.get("mae_pct") is None and completed(day):
+        try:
+            bs = _group_days(fetch(r["ticker"], "5m", "60d"), close_min(day)).get(day, [])
+            after = bs[3:]
+            if after:
+                ro["mae_pct"] = round((max(b["h"] for b in after)/ex-1)*100, 2)
+                ro["fade_pct"] = round((min(b["l"] for b in after)/ex-1)*100, 2)
+                ro["false_positive"] = bool(any(b["c"] > b["vwap"] for b in after)
+                                            and bs[-1]["c"] > ex)
+                changed = True
+        except Exception: pass
+    if r.get("ml_features"):
+        of = r["ml_features"]["outcome_fields"]
+        of["plus1"] = ro.get("trim_cash_pp_plus1"); of["plus5"] = ro.get("trim_cash_pp_plus5")
+        q = qcloses(); qfut = [d for d in sorted(q) if d > day and completed(d)]
+        if day in q and len(qfut) >= 5:
+            of["qqq_plus1"] = round(q[qfut[0]]/q[day]-1, 4)
+            of["qqq_plus5"] = round(q[qfut[4]]/q[day]-1, 4)
+    if ro.get("trim_cash_pp_plus5") is not None and not r.get("outcome"):
+        r["outcome"] = dict(ro); changed = True
+    return changed
+
 
 def score(log_path):
     """Fill +1/+5 session outcomes vs hold/QQQ for unscored records."""
@@ -301,7 +578,11 @@ def score(log_path):
         if t not in cache:
             cache[t] = {b["dt"].date(): b["c"] for b in fetch(t, "1d", "1y")}
         return cache[t]
+    now = datetime.datetime.now(ET)
     for r in recs:
+        if r.get("scenario") == TEST139_SCENARIO:
+            if _score_test139(r, closes, lambda: closes("QQQ"), now): changed += 1
+            continue
         if r.get("outcome") or "->" in r["ticker"]: continue
         day = datetime.date.fromisoformat(r["day"]); cl = closes(r["ticker"]); q = closes("QQQ")
         fut = [d for d in sorted(cl) if d > day]
@@ -344,7 +625,27 @@ def self_test():
         assert k in f, k
     assert f["schema_version"] == 2 and f["dist_support_atr"] == 1.5
     json.dumps(f)  # JSONL-safe
-    print("self-test PASS", got, "features", len(f))
+    # Test #139: broader variant fires without volume; primary separated
+    tbase = datetime.datetime(2026, 12, 22, 9, 30, tzinfo=ET)
+    tbs = []
+    for i, (o, h, l, c) in enumerate([(102, 103, 101, 102.5), (102.5, 102.6, 100.5, 101),
+                                      (101, 101.2, 99.8, 100), (99.9, 100.2, 99.5, 100)]):
+        tbs.append(dict(dt=tbase+datetime.timedelta(minutes=5*i), o=o, h=h, l=l, c=c, v=1000))
+    cum = vol = 0
+    for b in tbs:
+        cum += (b["h"]+b["l"]+b["c"])/3*b["v"]; vol += b["v"]
+        b["vwap"] = cum/vol; b["ext"] = b["c"]/b["vwap"]-1; b["cumvol"] = vol
+    tctx = dict(prev_close=101, ema21=102.5, hi20=104, lo20=90, atr14=4.04)
+    ev = test139_event("IREN", tbase.date(), tbs, tctx, -0.01, True, 1.41)
+    assert ev and ev["primary_strict_match"] is False, ev
+    ev2 = test139_event("IREN", tbase.date(), tbs, tctx, -0.01, True, 1.6)
+    assert ev2 and ev2["primary_strict_match"] is True
+    assert test139_event("IREN", tbase.date(), tbs, tctx, 0.01, True, 1.41) is None
+    assert test139_event("IREN", tbase.date(), tbs, tctx, -0.01, False, 1.41) is None
+    assert market_status(datetime.date(2026, 12, 25)) == "holiday"
+    assert market_status(datetime.date(2026, 12, 24)) == "early_close"
+    assert close_min(datetime.date(2026, 12, 24)) == 780
+    print("self-test PASS", got, "features", len(f), "test139 ok")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -353,6 +654,9 @@ if __name__ == "__main__":
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--manual", nargs=2, metavar=("SCENARIO", "TICKER"))
+    ap.add_argument("--replay-test139", metavar="YYYY-MM-DD",
+                    help="replay broader variant for a past date into --log (use a temp log)")
+    ap.add_argument("--test139-report", action="store_true")
     ap.add_argument("--note", default="")
     ap.add_argument("--who", default="system", choices=["system", "ani", "manual"])
     a = ap.parse_args()
@@ -376,5 +680,10 @@ if __name__ == "__main__":
             rec["feature_error"] = str(e)
         append(a.log, rec)
         print("logged", scen, t)
+    elif a.replay_test139:
+        recs = scan_test139(a.log, day=datetime.date.fromisoformat(a.replay_test139),
+                            who=a.who, replay=True)
+        print(json.dumps(recs, indent=1))
+    elif a.test139_report: test139_report(a.log)
     elif a.score: score(a.log)
     else: scan(a.log, a.who)

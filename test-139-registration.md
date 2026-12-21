@@ -67,3 +67,32 @@ cannot supply 10 prior same-window sessions, so 1m volume ratio uses
 Also store/slice the predeclared vol_none variant for clustering and
 walk-forward inspection; selecting it post hoc is exploratory and
 cannot be promoted to primary on this sample.
+
+## Shadow-logging amendment (2026-12-21, Ani approved shadow-only)
+
+Ani was offered shadow-log vs drop and chose the best-return path,
+clarifying best return includes minimizing losses. Approved:
+silent shadow logging of the broader no-volume-gate variant only
+(scenario `test139_opening_rejection_no_volume`, prompt_origin=
+system, no pings, no live alert/rule/grade/dashboard change, no
+trades). Primary strict variant is recorded only as a separated
+`primary_strict_match` flag on the same record, never double-counted.
+
+Forward sample starts 2026-12-22. Dec 21, 2026 is the prompting/
+backtest day: replay-verified (8 events incl. IREN, dedupe verified)
+but never counted forward. Logger: scripts/shadow_intraday_scenarios.py
+(existing 15m cron shadow-intraday-scenarios-scan; first scan at/after
+09:45 ET computes from completed 09:30-09:45 bars, point-in-time,
+holiday/early-close gated, one event per ticker/day, state-capped
+retries). Outcomes scored after close: trim-cash pp vs hold at
+close/+1/+5 (15% sleeve, 0.05%/leg), hold return, opportunity cost,
+MAE/fade, false-positive (VWAP reclaim + close above exec).
+
+Risk-adjusted objective (Ani, Dec 21): evaluation weighs downside,
+worst decile, drawdown/MAE, false-positive cost and opportunity cost
+alongside mean/win. Bars unchanged and not weakened: forward shadow
+>=30 triggers or 60 trading days (later), mean >0 after costs,
+win >=55%, worst decile no worse than holding, system-first >=80%,
+downside no worse than holding with clear overall risk-adjusted
+benefit, then Ani's adoption decision. No live recommendation on
+mean return alone.

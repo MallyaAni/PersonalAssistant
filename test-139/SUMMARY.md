@@ -83,12 +83,21 @@ Rejection 0.15/0.35 ATR barely changes n (volume gate binds).
 Ran: primary + grid + baselines above. Did not run: longer-history
 1m/5m (Yahoo limits), premarket-strength variant (no archived
 premarket bars), options/gamma, real spread/latency.
-Live status: NOT live, nothing implemented.
-Ani decision needed: approve shadow-logging the no-volume-gate
-variant (features + prompt origin, no pings) to accumulate the
-forward sample, or drop it. Live alert would require forward
-shadow >=30 triggers or 60 trading days, mean >0 after costs,
+Live status: NOT live. Shadow logging APPROVED by Ani Dec 21, 2026
+(best-return path, explicitly including minimizing losses) and
+implemented in scripts/shadow_intraday_scenarios.py under the
+existing 15m shadow cron: scenario
+test139_opening_rejection_no_volume, prompt_origin=system, no
+pings. Forward sample starts 2026-12-22; Dec 21 replay-verified
+(8 events incl. IREN once, rerun adds none) but excluded from the
+forward count. Primary strict match kept as a separated flag only.
+Outcomes record trim-vs-hold pp close/+1/+5, opportunity cost,
+MAE/fade and false positives; evaluation is risk-adjusted
+(downside/worst decile/MAE/false-positive/opportunity cost weighed
+with mean/win). Live alert would require forward shadow >=30
+triggers or 60 trading days (later), mean >0 after costs,
 win >=55%, worst decile no worse than holding, system-first
->=80%, then Ani adoption. A rebuy rule for this signal needs its
-own test — strict VWAP reclaim failed here.
+>=80%, downside no worse than holding, then Ani adoption.
+A rebuy rule for this signal needs its own test — strict VWAP
+reclaim failed here.
 Files: run.py, results.json, ../test-139-registration.md.
