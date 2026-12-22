@@ -1124,3 +1124,11 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 ### #110 — EMA-extension timing, delta risk analyst (registered 2026-12-13, Ani voice: "Are you not seeing the distance to the EMAs?")
 - **Question:** does EMA9/21 extension time conversion better than first trigger (dist>=10% + ret5>=5%), and differentiate weekly vs long-dated structure?
 - **RESULT: FAIL bars 1+3.** n=39/17 names. Causal arms EXTTHR/CONFIRM do not beat T0 (CI incl 0 / worse); MAXEXT5 lookahead headroom ~0pp DD — session timing not binding. Long beats weekly DD benefit in every ext9 tercile; differentiation wrong sign. ext9 predicts hold DD (high bucket -44.8% vs low -32.6%) = urgency context. Integrated ext9/ext21 into alert/log/state visibility only; trigger unchanged. Intraday timing untested (no episode intraday data). Detail: stock-system/test-110-registration.md Outcome.
+
+### #139 — Opening-rejection trim (registered + run 2026-12-21; shadow logging approved same day)
+
+- **Question:** does opening strength-then-rejection (W15) earn a 15% partial trim vs holding, after costs, without selling washouts? Ani: "No, first test it."
+- **Result:** primary (all gates incl. volume >=1.5x) REJECTED as live candidate — n=2, both Dec 21, zero IREN; would not have fired on IREN Dec 21. Predeclared no-volume sensitivity: n=41/12 days, close +0.111pp/61.0% win, +5 +0.928pp/87.9% (n=33), but 56% clustered on two selloff days and strict VWAP-reclaim rebuy destroys the benefit. Shadow hypothesis only.
+- **Status: SHADOW LOGGING (Ani approved Dec 21, 2026; best return includes minimizing losses).** Scenario `test139_opening_rejection_no_volume` in stock-system/scripts/shadow_intraday_scenarios.py under cron shadow-intraday-scenarios-scan (15m, holiday/early-close gated, deduped, prompt_origin=system, no pings). Forward from 2026-12-22; Dec 21 replay-only, excluded. Primary strict match = separated flag only.
+- **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
+- **Files:** stock-system/test-139-registration.md, stock-system/test-139/SUMMARY.md, stock-system/test-139/run.py, stock-system/test-139/results.json.
