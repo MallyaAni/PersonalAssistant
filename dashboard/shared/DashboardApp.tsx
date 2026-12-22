@@ -2882,6 +2882,12 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             {tappedMarker.anchored ? " · before daily bars" : ""}
             {tappedMarker.type !== "GradeChange" && tappedMarker.grade != null ? ` · grade ${tappedMarker.grade}` : ""}
           </div>
+          {tappedMarker.type === "GradeChange" && (
+            <p className="mono mt-2 text-sm">
+              <span className="font-bold">Why</span> <span className="text-[var(--dim)]">—</span>{" "}
+              {tappedMarker.why ?? GRADE_CHANGE_WHY_UNAVAILABLE}
+            </p>
+          )}
           {tappedMarker.type !== "GradeChange" && (
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               <li>{tappedMarker.reason}</li>

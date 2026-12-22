@@ -159,6 +159,11 @@ export type ChartMarker = GradeMarker & {
   fromGrade: string | null;
   conviction: number | null;
   gradeLabel: string | null;
+  // Plain-language factor(s) that changed (Ani, 2026-12-22) for a
+  // Desk grade change whose run recorded it; null for sleeve trades,
+  // historical chips and older changes — the tap panel then says
+  // why unavailable, never an invented reason.
+  why: string | null;
 };
 
 export type ResolvedMarker = ChartMarker & {
@@ -170,7 +175,7 @@ export type ResolvedMarker = ChartMarker & {
 // Desk grade-transition markers: priced at that session's close from
 // the daily bar series (last bar on/before the snapshot date).
 export function deriveDeskTransitions(
-  changes: { from: string; to: string; date: string }[],
+  changes: { from: string; to: string; date: string; why?: string | null }[],
   bars: { date: string; close: number | null }[],
 ): ChartMarker[] {
   const out: ChartMarker[] = [];
@@ -189,13 +194,14 @@ export function deriveDeskTransitions(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Grade changed ${c.from} → ${c.to} on ${c.date}`,
+      reason: `Grade changed ${c.from} → ${c.to} on ${c.date}${c.why ? ` — ${c.why}` : ""}`,
       source: "Grade history",
       origin: "desk",
       grade: c.to,
       fromGrade: c.from,
       conviction: null,
       gradeLabel: c.to,
+      why: c.why ?? null,
     });
   }
   return out;
@@ -237,6 +243,7 @@ export function deriveHistoryGradeChanges(
       fromGrade: prev.grade,
       conviction: cur.conviction,
       gradeLabel: cur.grade,
+      why: null,
     });
   }
   return out;
@@ -267,7 +274,7 @@ export function enrichSleeveMarkers(sleeve: GradeMarker[], entries: HistoryEntry
   return sleeve.map((m) => {
     const k = idxByDate.get(m.date);
     if (k == null)
-      return { ...m, origin: "sleeve" as const, grade: null, fromGrade: null, conviction: null, gradeLabel: null };
+      return { ...m, origin: "sleeve" as const, grade: null, fromGrade: null, conviction: null, gradeLabel: null, why: null };
     const cur = entries[k]!;
     const prev = k > 0 ? entries[k - 1]! : null;
     return {
@@ -277,6 +284,7 @@ export function enrichSleeveMarkers(sleeve: GradeMarker[], entries: HistoryEntry
       fromGrade: null,
       conviction: cur.conviction,
       gradeLabel: prev == null || prev.grade !== cur.grade ? cur.grade : null,
+      why: null,
     };
   });
 }

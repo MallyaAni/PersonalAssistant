@@ -341,6 +341,14 @@ describe("grade markers every timeframe", () => {
     expect(resolved.map((m) => m.weekBarDate)).toEqual(["2026-11-09", "2026-11-23", "2026-12-07"]);
     expect(resolved.map((m) => m.monthBarDate)).toEqual(["2026-11-01", "2026-11-01", "2026-12-01"]);
     expect(markers[0]!.price).toBe(12);
+    // The recorded why rides the marker (tap panel); absent = null.
+    const withWhy = deriveDeskTransitions(
+      [{ from: "A", to: "C", date: "2026-12-21", why: "value turned negative" }],
+      [],
+    );
+    expect(withWhy[0]!.why).toBe("value turned negative");
+    expect(withWhy[0]!.reason).toContain("value turned negative");
+    expect(markers[0]!.why).toBeNull();
   });
   test("history grade chips: pre-baseline for tracked, all dates for merged, dedupe vs desk", () => {
     const entry = (resetDate: string, grade: string) => ({
