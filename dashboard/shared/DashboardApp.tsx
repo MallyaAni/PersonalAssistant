@@ -29,6 +29,7 @@ import { buildRotationDonut } from "./compose/rotation";
 import { rankBuyCandidates } from "./compose/buy-candidates";
 import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
+import { GRADE_CHANGE_WHY_UNAVAILABLE } from "./compose/desk-doc";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -2614,7 +2615,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             {detail.desk.change ? (
               <span className="font-normal text-[var(--dim)]">
                 {" "}
-                · {detail.desk.change.from} → {detail.desk.change.to} {monDay(detail.desk.change.date)}
+                · {detail.desk.change.from} → {detail.desk.change.to} {monDay(detail.desk.change.date)} —{" "}
+                {detail.desk.change.why ?? GRADE_CHANGE_WHY_UNAVAILABLE}
               </span>
             ) : (
               // No recorded Desk change (merged names, unchanged
@@ -2627,7 +2629,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                 return last ? (
                   <span className="font-normal text-[var(--dim)]">
                     {" "}
-                    · {last.fromGrade} → {last.gradeLabel ?? last.grade} {shortDateMY(last.date)}
+                    · {last.fromGrade} → {last.gradeLabel ?? last.grade} {shortDateMY(last.date)} —{" "}
+                    {GRADE_CHANGE_WHY_UNAVAILABLE}
                   </span>
                 ) : null;
               })()
@@ -3806,14 +3809,23 @@ function TodayPanel({ today }: { today: Today }) {
   // labelled (never as bare market upgrades). Regime/position lines
   // are gone from here (2026-12-13 dedup): regime lives on the #72
   // donut, positions lead the board. No chips = no panel.
-  const chips: { ticker: string; from: string; to: string; rule: boolean; note: string | null }[] = [
+  const chips: { ticker: string; from: string; to: string; rule: boolean; note: string | null; why: string }[] = [
     ...today.deskChanges.map((c) => {
       const rc = today.ruleChanges.find((r) => r.ticker === c.ticker && r.from === c.from && r.to === c.to) ?? null;
-      return { ticker: c.ticker, from: c.from, to: c.to, rule: rc != null, note: rc?.note ?? null };
+      return {
+        ticker: c.ticker,
+        from: c.from,
+        to: c.to,
+        rule: rc != null,
+        note: rc?.note ?? null,
+        // Rule-change crossings explain themselves; market moves
+        // carry the factor(s) that changed (Ani, 2026-12-22).
+        why: rc != null ? "grading rule changed" : (c.why ?? GRADE_CHANGE_WHY_UNAVAILABLE),
+      };
     }),
     ...today.ruleChanges
       .filter((c) => !today.deskChanges.some((d) => d.ticker === c.ticker && d.from === c.from && d.to === c.to))
-      .map((c) => ({ ticker: c.ticker, from: c.from, to: c.to, rule: true, note: c.note })),
+      .map((c) => ({ ticker: c.ticker, from: c.from, to: c.to, rule: true, note: c.note, why: "grading rule changed" })),
   ];
   if (chips.length === 0) return null;
   return (
@@ -3829,9 +3841,13 @@ function TodayPanel({ today }: { today: Today }) {
           <span
             key={c.ticker}
             className="mono rounded-full bg-[var(--surface2)] px-2.5 py-1 text-[13px] font-semibold"
-            aria-label={c.rule ? `${c.ticker} ${c.from} to ${c.to} — rule change (${c.note ?? "grading rule change"}), not a market upgrade` : undefined}
+            aria-label={
+              c.rule
+                ? `${c.ticker} ${c.from} to ${c.to} — rule change (${c.note ?? "grading rule change"}), not a market upgrade`
+                : `${c.ticker} ${c.from} to ${c.to} — ${c.why}`
+            }
           >
-            {c.ticker} {c.from} → {c.to}
+            {c.ticker} {c.from} → {c.to} <span className="font-normal text-[var(--dim)]">— {c.why}</span>
             {c.rule && <span className="text-[var(--accent)]"> · rule change</span>}
           </span>
         ))}

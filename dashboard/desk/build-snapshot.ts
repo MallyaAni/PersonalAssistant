@@ -159,6 +159,7 @@ const rows = [...dailyGrades]
     const t = zonesRaw.tickers[ticker] ?? {};
     return {
       ticker, grade: d["grade"] ?? null, prior_grade: d["prior_grade"] ?? null,
+      grade_change_why: d["grade_change_why"] ?? null,
       conviction: d["conviction"] ?? null, action: d["action"] ?? null,
       stances: d["stances"] ?? null, veto_cap: d["veto_cap"] ?? null,
       reasons: d["reasons"] ?? null, close: t["last_close"] ?? null,
@@ -192,7 +193,17 @@ for (const [ticker, p] of Object.entries(holdingsRaw.position_details ?? {})) {
 }
 const heldSet = new Set(holdings.map((h) => String(h["ticker"])));
 const decisions = rows.filter((r) => heldSet.has(r.ticker) || (r.action != null && r.action !== "Wait")).map((r) => r.ticker);
-const gradeChanges = rows.filter((r) => r.prior_grade != null && r.prior_grade !== r.grade).map((r) => ({ ticker: r.ticker, from: r.prior_grade, to: r.grade }));
+const gradeChanges = rows
+  .filter((r) => r.prior_grade != null && r.prior_grade !== r.grade)
+  .map((r) => ({
+    ticker: r.ticker,
+    from: r.prior_grade,
+    to: r.grade,
+    // Same why the dashboard banner and the alert show (Ani,
+    // 2026-12-22); unavailable wording when the grades file
+    // predates stored prior factor data.
+    why: r.grade_change_why ?? "why unavailable — prior factor data wasn't stored",
+  }));
 
 // --- Shared composition inputs (same parsers as artifact server) ---
 const zonesFile = parseZonesFile(zonesContent);

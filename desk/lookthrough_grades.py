@@ -447,6 +447,9 @@ def apply_lookthrough(daily_grades):
         entry.update({
             "grade": r["grade"], "conviction": r["conviction"],
             "prior_grade": r["grade"],
+            # Prior grade is the same look-through letter by design
+            # (above), so there is no grade change to explain.
+            "grade_change_why": None,
             "action": "Hold" if ticker == "DRAM" else "Wait",
             "stances": r["stances"], "veto_cap": None,
             "reasons": r["reasons"],

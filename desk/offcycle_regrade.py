@@ -257,7 +257,17 @@ def main(argv=None):
                     bits.append(f"revenue ${rev:,.0f}M")
                 if bits:
                     facts = " Print: " + ", ".join(bits) + "."
-            print(f"{ticker} regrade — {base_g} → {grade} "
+            # Grade-change WHY (Ani approved 2026-12-22): the row's
+            # why compares prior completed session vs today, so it
+            # only explains this move when its prior grade is the
+            # baseline grade; otherwise say unavailable, never guess.
+            why = ""
+            if grade != base_g:
+                row_why = g.get("grade_change_why")
+                why = (" — " + row_why) if (
+                    row_why and g.get("prior_grade") == base_g) else (
+                    " — why unavailable — prior factor data wasn't stored")
+            print(f"{ticker} regrade — {base_g} → {grade}{why} "
                   f"(conviction {base_c} → {conv}).{facts}"
                   + (" Tone is stale — fresh sentiment not yet scored."
                      if tone_stale else ""))

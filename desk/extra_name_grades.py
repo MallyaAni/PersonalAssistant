@@ -103,23 +103,43 @@ def _grade_extra(ticker, latest):
             v = float(mat[r, j])
             return int(v) if np.isfinite(v) else 0
 
-        now_g = letter(row)
-        prev_g = letter(row - 1) if row >= 1 else now_g
-        sent = stance(comp["s_st"], row)
-        vv = float(votes[row, j])
-        vv = vv if np.isfinite(vv) else 0.0
-        # Pre-veto ordinal, same thresholds as grade_stances_gen
-        # (mirrors build_grades_snapshot._pre_veto_ord).
-        pre = 0
-        if vv >= 0.5:
-            pre = 1
-        if vv >= 2 or (sent == 1 and vv >= 1):
-            pre = 2
-        if sent == 1 and vv >= 2:
-            pre = 3
-        capped = int(grades[row, j])
-        veto_cap = {2: "A", 1: "B"}.get(capped) if capped < pre else None
-        conviction = round(float(conv[row, j]), 3)
+        def grade_row(r):
+            sent_r = stance(comp["s_st"], r)
+            vv = float(votes[r, j])
+            vv = vv if np.isfinite(vv) else 0.0
+            # Pre-veto ordinal, same thresholds as grade_stances_gen
+            # (mirrors build_grades_snapshot._pre_veto_ord).
+            pre = 0
+            if vv >= 0.5:
+                pre = 1
+            if vv >= 2 or (sent_r == 1 and vv >= 1):
+                pre = 2
+            if sent_r == 1 and vv >= 2:
+                pre = 3
+            capped = int(grades[r, j])
+            return {
+                "grade": letter(r),
+                "conviction": round(float(conv[r, j]), 3),
+                "stances": {
+                    "fund": stance(ap["fund_stance"], r),
+                    "value": stance(ap["value_stance"], r),
+                    "rot": stance(ap["rot_stance"], r),
+                    "sent": sent_r,
+                },
+                "veto_cap": {2: "A", 1: "B"}.get(capped)
+                if capped < pre else None,
+            }
+
+        now = grade_row(row)
+        prior = grade_row(row - 1) if row >= 1 else None
+        now_g = now["grade"]
+        prev_g = prior["grade"] if prior else now_g
+        veto_cap = now["veto_cap"]
+        conviction = now["conviction"]
+        # Grade-change WHY (Ani approved 2026-12-22): prior completed
+        # session vs today, explanation only.
+        from grade_change_why import grade_change_why
+        why = grade_change_why(prior, now)
         reasons, _date = gr.build_reasons(
             cal, list(h.UNIVERSE), records, h.load_history,
             {ticker: (now_g, conviction)})
@@ -128,14 +148,10 @@ def _grade_extra(ticker, latest):
             "grade": now_g,
             "conviction": conviction,
             "prior_grade": prev_g,
+            "grade_change_why": why,
             "action": cg._transition_action(
                 prev_g in ("A", "A+"), now_g in ("A", "A+")),
-            "stances": {
-                "fund": stance(ap["fund_stance"], row),
-                "value": stance(ap["value_stance"], row),
-                "rot": stance(ap["rot_stance"], row),
-                "sent": sent,
-            },
+            "stances": now["stances"],
             "veto_cap": veto_cap,
             "reasons": reasons.get(ticker, {}),
         }

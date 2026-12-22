@@ -2,14 +2,26 @@
 import { z } from "zod";
 import { etParts } from "./time";
 
-export const deskChangeSchema = z.object({ from: z.string(), to: z.string(), date: z.string() });
+// why: plain-language factor(s) that changed vs the prior completed
+// grade run (Ani approved 2026-12-22), computed at grade generation
+// and carried verbatim — never derived here from today's reasons.
+// Null/absent on older recorded changes whose prior factor data was
+// not stored; surfaces say "why unavailable" for those.
+export const deskChangeSchema = z.object({
+  from: z.string(),
+  to: z.string(),
+  date: z.string(),
+  why: z.string().nullable().optional(),
+});
 export const deskDocSchema = z.object({
   capturedAt: z.string().nullable(),
   deskAsOf: z.string().nullable(),
   deskDisplay: z.string().nullable(),
   grades: z.record(z.string(), z.string()),
   lastChanges: z.record(z.string(), deskChangeSchema),
-  latestChanges: z.array(z.object({ ticker: z.string(), from: z.string(), to: z.string() })),
+  latestChanges: z.array(
+    z.object({ ticker: z.string(), from: z.string(), to: z.string(), why: z.string().nullable().optional() }),
+  ),
   // Every recorded Desk grade change per ticker across the snapshot
   // history, oldest first. Optional so docs stored before this field
   // existed still parse — the read paths re-sync once when it is
@@ -32,6 +44,12 @@ export const deskDocSchema = z.object({
   tracked: z.array(z.string()).optional(),
 });
 export type DeskDoc = z.infer<typeof deskDocSchema>;
+
+// Shown when a recorded change's prior factor data was not stored
+// (older tracker-only changes, or a grades file from before the why
+// existed). Same wording as the grade generator's fallback.
+export const GRADE_CHANGE_WHY_UNAVAILABLE =
+  "why unavailable — prior factor data wasn't stored";
 
 export const deskFileSchema = z.object({
   captured_at: z.string(),
@@ -71,6 +89,7 @@ export const dailyGradesFileSchema = z.object({
         ticker: z.string(),
         grade: z.string(),
         prior_grade: z.string().nullable().optional(),
+        grade_change_why: z.string().nullable().optional(),
       }),
     )
     .optional(),
@@ -82,7 +101,7 @@ export type DailyGrades = {
   // isCompletedGradeRun). A provisional intraday run must never set
   // a current grade or record a transition.
   completed: boolean;
-  rows: { ticker: string; grade: string; prior: string | null }[];
+  rows: { ticker: string; grade: string; prior: string | null; why: string | null }[];
 };
 
 // ET wall-clock date + minutes for an ISO timestamp. Naive stamps
@@ -128,7 +147,12 @@ export function parseDailyGrades(content: string): DailyGrades | null {
       asOf: raw.latest_close,
       generatedAt: raw.generated_at ?? null,
       completed: isCompletedGradeRun(raw.generated_at, raw.latest_close),
-      rows: raw.daily_grades.map((r) => ({ ticker: r.ticker.toUpperCase(), grade: r.grade, prior: r.prior_grade ?? null })),
+      rows: raw.daily_grades.map((r) => ({
+        ticker: r.ticker.toUpperCase(),
+        grade: r.grade,
+        prior: r.prior_grade ?? null,
+        why: r.grade_change_why ?? null,
+      })),
     };
   } catch {
     return null;
@@ -257,12 +281,22 @@ export function buildDeskDoc(
       const shown = currentGrades[row.ticker];
       const changed = row.prior != null && row.prior !== row.grade;
       if (changed) {
-        dailyChanges.push({ ticker: row.ticker, from: row.prior!, to: row.grade });
-        const already = (transitions[row.ticker] ?? []).some(
+        const why = row.why ?? GRADE_CHANGE_WHY_UNAVAILABLE;
+        dailyChanges.push({ ticker: row.ticker, from: row.prior!, to: row.grade, why });
+        const recorded = (transitions[row.ticker] ?? []).find(
           (c) => c.date === daily.asOf && c.from === row.prior && c.to === row.grade,
         );
-        if (!already && (shown == null || shown === row.prior || shown === row.grade)) {
-          const change = { from: row.prior!, to: row.grade, date: daily.asOf };
+        if (recorded) {
+          // The tracker recorded the move without a why; the daily
+          // run's factor comparison is the same change's why.
+          if (!recorded.why || recorded.why === GRADE_CHANGE_WHY_UNAVAILABLE) recorded.why = why;
+          if (
+            lastChanges[row.ticker]?.date === daily.asOf &&
+            (!lastChanges[row.ticker]?.why || lastChanges[row.ticker]?.why === GRADE_CHANGE_WHY_UNAVAILABLE)
+          )
+            lastChanges[row.ticker] = recorded;
+        } else if (shown == null || shown === row.prior || shown === row.grade) {
+          const change = { from: row.prior!, to: row.grade, date: daily.asOf, why };
           lastChanges[row.ticker] = change;
           (transitions[row.ticker] ??= []).push(change);
           gradeSince[row.ticker] = daily.asOf;
@@ -280,7 +314,12 @@ export function buildDeskDoc(
       // Same-date tie: keep tracker changes the run does not name
       // (names outside the daily universe), daily rows win per name.
       const named = new Set(dailyChanges.map((c) => c.ticker));
-      latestChangesFinal = [...dailyChanges, ...latestChanges.filter((c) => !named.has(c.ticker))].sort((a, b) =>
+      latestChangesFinal = [
+        ...dailyChanges,
+        ...latestChanges
+          .filter((c) => !named.has(c.ticker))
+          .map((c) => ({ ...c, why: c.why ?? GRADE_CHANGE_WHY_UNAVAILABLE })),
+      ].sort((a, b) =>
         a.ticker.localeCompare(b.ticker),
       );
     }
@@ -309,12 +348,13 @@ export function buildDeskDoc(
       if (row.ticker in currentGrades) continue;
       currentGrades[row.ticker] = row.grade;
       if (row.prior != null && row.prior !== row.grade) {
-        const change = { from: row.prior, to: row.grade, date: daily.asOf };
+        const why = row.why ?? GRADE_CHANGE_WHY_UNAVAILABLE;
+        const change = { from: row.prior, to: row.grade, date: daily.asOf, why };
         lastChanges[row.ticker] = change;
         (transitions[row.ticker] ??= []).push(change);
         gradeSince[row.ticker] = daily.asOf;
         if (daily.asOf === captureDate && !latestChanges.some((c) => c.ticker === row.ticker)) {
-          latestChanges.push({ ticker: row.ticker, from: row.prior, to: row.grade });
+          latestChanges.push({ ticker: row.ticker, from: row.prior, to: row.grade, why });
         }
       }
     }
@@ -443,8 +483,8 @@ export function mergeDeskHistory(prev: DeskDoc | null, next: DeskDoc): DeskDoc {
     ...Object.keys(next.transitions ?? {}),
   ]);
   for (const ticker of tickers) {
-    const seen = new Set<string>();
-    const merged: { from: string; to: string; date: string }[] = [];
+    const seen = new Map<string, { from: string; to: string; date: string; why?: string | null }>();
+    const merged: { from: string; to: string; date: string; why?: string | null }[] = [];
     // A transition recorded on the previous doc's own as-of date
     // whose `to` the fresh completed grade contradicts, with no
     // later fresh transition explaining a move back, was a
@@ -465,9 +505,16 @@ export function mergeDeskHistory(prev: DeskDoc | null, next: DeskDoc): DeskDoc {
     });
     for (const c of [...prevList, ...nextList]) {
       const key = `${c.date}|${c.from}|${c.to}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      merged.push(c);
+      const existing = seen.get(key);
+      if (existing) {
+        // Same recorded change seen again with its why now known
+        // (tracker first, daily run second) — keep the why.
+        if ((!existing.why || existing.why === GRADE_CHANGE_WHY_UNAVAILABLE) && c.why) existing.why = c.why;
+        continue;
+      }
+      const copy = { ...c };
+      seen.set(key, copy);
+      merged.push(copy);
     }
     merged.sort((a, b) => a.date.localeCompare(b.date));
     if (merged.length > 0) transitions[ticker] = merged;

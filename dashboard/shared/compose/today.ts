@@ -38,7 +38,12 @@ export const RULE_CHANGE_ANNOTATIONS: { date: string; note: string; changes: { t
 ];
 
 export const todaySchema = z.object({
-  deskChanges: z.array(z.object({ ticker: z.string(), from: z.string(), to: z.string() })),
+  // why: plain-language factor(s) that changed (Ani approved
+  // 2026-12-22), carried from the grade run; null/absent only on
+  // older stored payloads.
+  deskChanges: z.array(
+    z.object({ ticker: z.string(), from: z.string(), to: z.string(), why: z.string().nullable().optional() }),
+  ),
   // Grade crossings caused by a grading-rule change on the current
   // Desk snapshot's date (see RULE_CHANGE_ANNOTATIONS) — served so
   // the Today strip can show them labelled as rule changes even
@@ -59,7 +64,10 @@ export const todaySchema = z.object({
 
 
 export interface TodayInputs {
-  desk: { latestChanges: { ticker: string; from: string; to: string }[]; deskAsOf: string | null } | null;
+  desk: {
+    latestChanges: { ticker: string; from: string; to: string; why?: string | null }[];
+    deskAsOf: string | null;
+  } | null;
   strategyTrack: {
     lastRegime: string | null;
     lastW: number | null;

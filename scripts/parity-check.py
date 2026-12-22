@@ -41,7 +41,7 @@ chk(len(rows) == len(g["daily_grades"]), f"row count {len(rows)} != {len(g['dail
 for d in g["daily_grades"]:
     r = rows.get(d["ticker"]); t = z["tickers"].get(d["ticker"], {})
     if not r: fails.append(f"{d['ticker']} missing from desk"); continue
-    for f in ("grade", "prior_grade", "conviction", "action", "stances", "veto_cap", "reasons"):
+    for f in ("grade", "prior_grade", "grade_change_why", "conviction", "action", "stances", "veto_cap", "reasons"):
         chk(r.get(f) == d.get(f), f"{d['ticker']}.{f} desk={r.get(f)!r} source={d.get(f)!r}")
     chk(r.get("close") == exp_close(d["ticker"]), f"{d['ticker']}.close {r.get('close')} != completed close {exp_close(d['ticker'])}")
     chk(r.get("support_zones") == (t.get("support_zones") or []), f"{d['ticker']}.support_zones mismatch")
@@ -102,7 +102,9 @@ chk(snap.get("catalysts") == exp_cats, "catalysts mismatch")
 exp_dec = [d["ticker"] for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0))
            if d["ticker"] in exp_hold or d.get("action") not in (None, "Wait")]
 chk(snap.get("decisions") == exp_dec, f"decisions {snap.get('decisions')} != {exp_dec}")
-exp_chg = [{"ticker": d["ticker"], "from": d["prior_grade"], "to": d["grade"]}
+_WHY_UNAVAILABLE = "why unavailable — prior factor data wasn't stored"
+exp_chg = [{"ticker": d["ticker"], "from": d["prior_grade"], "to": d["grade"],
+            "why": d.get("grade_change_why") or _WHY_UNAVAILABLE}
            for d in sorted(g["daily_grades"], key=lambda x: -x.get("conviction", 0))
            if d.get("prior_grade") and d["prior_grade"] != d["grade"]]
 chk(snap.get("grade_changes") == exp_chg, "grade_changes mismatch")
@@ -146,6 +148,33 @@ desk_doc = dash.get("desk") or {}
 for d in g["daily_grades"]:
     chk((desk_doc.get("grades") or {}).get(d["ticker"]) == d["grade"],
         f"desk doc grade {d['ticker']} mismatch")
+# Grade-change WHY parity (Ani approved 2026-12-22): every change the
+# banner/detail shows carries a why, and a change matching the daily
+# run's own prior->grade carries that run's exact why — the same text
+# the alert sends. Older tracker-only changes may carry the
+# unavailable wording, never an invented factor.
+_src_chg = {(d["ticker"], d.get("prior_grade"), d["grade"]):
+            (d.get("grade_change_why") or _WHY_UNAVAILABLE)
+            for d in g["daily_grades"]
+            if d.get("prior_grade") and d["prior_grade"] != d["grade"]}
+for c in (dash.get("today") or {}).get("deskChanges") or []:
+    chk(bool(c.get("why")), f"today deskChange {c.get('ticker')} missing why")
+    _exp = _src_chg.get((c.get("ticker"), c.get("from"), c.get("to")))
+    if _exp is not None:
+        chk(c.get("why") == _exp,
+            f"today deskChange {c['ticker']} why {c.get('why')!r} != source {_exp!r}")
+for c in desk_doc.get("latestChanges") or []:
+    chk(bool(c.get("why")), f"desk latestChange {c.get('ticker')} missing why")
+    _exp = _src_chg.get((c.get("ticker"), c.get("from"), c.get("to")))
+    if _exp is not None:
+        chk(c.get("why") == _exp,
+            f"desk latestChange {c['ticker']} why {c.get('why')!r} != source {_exp!r}")
+for _tick, c in (desk_doc.get("lastChanges") or {}).items():
+    if c.get("date") == g.get("latest_close"):
+        _exp = _src_chg.get((_tick, c.get("from"), c.get("to")))
+        if _exp is not None:
+            chk(c.get("why") == _exp,
+                f"desk lastChange {_tick} why {c.get('why')!r} != source {_exp!r}")
 chk((dash.get("today") or {}).get("positionShares") ==
     (f"IREN {exp_hold['IREN']['shares']:,} shares" if "IREN" in exp_hold else None),
     "today positionShares mismatch")
