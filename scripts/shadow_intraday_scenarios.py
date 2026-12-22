@@ -19,6 +19,17 @@ risk-adjusted (Ani Dec 21: best return includes minimizing losses):
 evaluation weighs mean/win with worst decile, MAE, false-positive
 cost and opportunity cost vs holding. Nothing live.
 
+Test #140 (Ani approved testing Dec 22, 2026): multi-timeframe
+conflict gate on trim triggers logged silently as scenario
+test140_mtf_conflict_gate, prompt_origin=system, no pings, nothing
+live. Decision bar 15:00 ET: price below prior-day low and below
+VWAP; conflict (v2 zone) = within 0.5 daily ATR of prior completed
+weekly (8wk) or monthly (6mo) support-zone top; v1 floor flag also
+logged. v1 missed Dec 22 IREN (1.04 ATR above floor, inside base). Forward from 2026-12-23;
+Dec 22 IREN is the prompting case, never counted forward. Outcomes
+score gate-vs-current trim pp at close/+1/+5. Bars: forward >=30
+triggers or 60 trading days (later) before any live decision.
+
 ML feature logging (Ani approved Dec 19, 2026): each new record also
 carries ml_features schema_version=2 — intraday vol-normalized extension,
 time of day, VWAP slope, volume pace, support/ceiling distance in ATR,
@@ -472,6 +483,235 @@ def test139_report(log_path):
     print(json.dumps(out, indent=1)); return out
 
 
+TEST140_SCENARIO = "test140_mtf_conflict_gate"
+TEST140_FORWARD_START = datetime.date(2026, 12, 23)
+TEST140_STATE = "/home/hatch/hooks/state/test140-shadow-state.json"
+
+def _tf_supports(daily, day):
+    """Weekly (prior 4 completed weeks) / monthly (prior 3 completed
+    months) support lows + EMA21/50 curve, point-in-time."""
+    def agg(keyfn):
+        groups = collections.OrderedDict()
+        for b in daily:
+            d = b["dt"].date()
+            if d >= day: continue
+            groups.setdefault(keyfn(d), []).append(b)
+        out = []
+        for k, items in groups.items():
+            out.append(dict(key=k, low=min(b["l"] for b in items),
+                            close=items[-1]["c"]))
+        return out
+    wk = agg(lambda d: d.isocalendar()[:2])
+    mo = agg(lambda d: (d.year, d.month))
+    if wk and wk[-1]["key"] == day.isocalendar()[:2]: wk = wk[:-1]
+    if mo and mo[-1]["key"] == (day.year, day.month): mo = mo[:-1]
+    def curve(tf):
+        if len(tf) < 50: return None
+        def ema(n):
+            e = None; k = 2/(n+1)
+            for x in tf: e = x["close"] if e is None else x["close"]*k+e*(1-k)
+            return e
+        return ema(21) > ema(50)
+    return (min(x["low"] for x in wk[-4:]) if len(wk) >= 4 else None,
+            min(x["low"] for x in mo[-3:]) if len(mo) >= 3 else None,
+            curve(wk), curve(mo), wk, mo)
+
+def test140_event(t, day, bs, ctx, daily, basket_ret, contango):
+    """15:00 decision: below prior-day low + below VWAP. Returns
+    feature dict (conflict flag included) or None. Shadow only."""
+    dec = [b for b in bs if b["dt"].hour*60+b["dt"].minute <= 895]
+    if len(dec) < 60 or ctx is None: return None
+    bar = dec[-1]; price, vwap = bar["c"], bar["vwap"]
+    if not (price < ctx["prev_low"] and price < vwap): return None
+    atr = ctx["atr14"]/ctx["prev_close"]
+    if not atr: return None
+    wsup, msup, wcurve, mcurve, wk, mo = _tf_supports(daily, day)
+    def prox(sup): return round((price/sup-1)/atr, 3) if sup else None
+    wp, mp = prox(wsup), prox(msup)
+    conflict_v1 = any(p is not None and -0.5 <= p <= 0.5 for p in (wp, mp))
+    def zone(tf, n):
+        if len(tf) < n: return (None, None)
+        lows = [x["low"] for x in tf[-n:]]; lo = min(lows)
+        hi = max([l for l in lows if (l/lo-1)/atr <= 1.0] or [lo])
+        return (lo, hi)
+    wz, mz = zone(wk, 8), zone(mo, 6)
+    conflict = False; sup_used = None; zone_hi = None
+    for lo, hi in (wz, mz):
+        if hi and -0.5 <= (price/hi-1)/atr <= 0.5:
+            conflict = True; sup_used = lo; zone_hi = hi; break
+    def trend(n):
+        seg = dec[-n:] if len(dec) >= n else dec
+        return seg[-1]["c"] > seg[0]["o"]
+    return dict(price=round(price, 2), vwap=round(vwap, 2),
+        vwap_ext_atr=round((price/vwap-1)/atr, 3),
+        prev_low=round(ctx["prev_low"], 2), prev_close=round(ctx["prev_close"], 2),
+        atr_pct=round(atr*100, 2), weekly_support=round(wsup, 2) if wsup else None,
+        monthly_support=round(msup, 2) if msup else None,
+        weekly_prox_atr=wp, monthly_prox_atr=mp,
+        weekly_curve_up=wcurve, monthly_curve_up=mcurve,
+        daily_down=ctx["prev_close"] < ctx["ema21"],
+        trend15m=trend(3), trend1h=trend(12), trend4h=trend(48),
+        basket_ret_pct=round(basket_ret*100, 2) if basket_ret is not None else None,
+        contango=contango, conflict=conflict, conflict_v1_floor=conflict_v1,
+        weekly_zone=[round(x, 2) if x else None for x in wz],
+        monthly_zone=[round(x, 2) if x else None for x in mz],
+        support_used=round(sup_used, 2) if sup_used else None,
+        decision="hold_trim_bounce" if conflict else "trim_now",
+        alert_wording=("Hold — {t} ${p:.2f} broke daily support, inside "
+            "weekly/monthly base ${s:.2f}-${h:.2f}.\nLean: trim ~15% on "
+            "bounce or on close below ${s:.2f}.").format(
+            t=t, p=price, s=sup_used, h=zone_hi) if conflict and sup_used else None)
+
+def _test140_load(t, day):
+    intra, daily = fetch(t, "5m", "60d"), fetch(t, "1d", "2y")
+    days5 = _group_days(intra, close_min(day))
+    return t, days5, _prior_ctx(daily, day, days5), daily
+
+def scan_test140(log_path, day=None, who="system", replay=False,
+                 state_path=TEST140_STATE, max_attempts=4):
+    """Silent shadow log of 15:00 trim triggers + MTF conflict flag.
+    One per ticker/day, deduped, state-capped attempts, no pings."""
+    day = day or datetime.datetime.now(ET).date()
+    if market_status(day) == "holiday": return []
+    if not replay:
+        if day < TEST140_FORWARD_START: return []
+        now = datetime.datetime.now(ET)
+        if day == now.date() and now.hour*60+now.minute < 900: return []
+        state = {}
+        if state_path and os.path.exists(state_path):
+            try: state = json.load(open(state_path))
+            except Exception: state = {}
+        if state.get("completed_day") == str(day): return []
+        if state.get("attempt_day") == str(day) and state.get("attempts", 0) >= max_attempts:
+            return []
+    g = json.load(open(f"{GOAL}/h3-paper-trading/grades.json"))
+    grades = {r["ticker"]: r["grade"] for r in g["daily_grades"]}
+    try: earnings = json.load(open(f"{GOAL}/data/earnings_dates.json"))
+    except Exception: earnings = {}
+    universe = sorted(set(grades) | set(earnings) | {"QQQ"})
+    data, failures = {}, []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for fut in [ex.submit(_test140_load, t, day) for t in universe]:
+            try:
+                t, days5, ctx, daily = fut.result(); data[t] = (days5, ctx, daily)
+            except Exception as e: failures.append(str(e)[:120])
+    contango = None
+    try:
+        vix = {b["dt"].date(): b["c"] for b in fetch("^VIX", "1d", "1y")}
+        vix3 = {b["dt"].date(): b["c"] for b in fetch("^VIX3M", "1d", "1y")}
+        pr = [d for d in sorted(vix) if d < day]
+        if pr and vix.get(pr[-1]) and vix3.get(pr[-1]):
+            contango = vix[pr[-1]] < vix3[pr[-1]]
+    except Exception as e: failures.append(f"vix {e}"[:120])
+    def ret15(t):
+        days5, ctx, _ = data.get(t, ({}, None, None)); bs = days5.get(day, [])
+        dec = [b for b in bs if b["dt"].hour*60+b["dt"].minute <= 895]
+        return dec[-1]["c"]/ctx["prev_close"]-1 if ctx and dec else None
+    seen = {(r["day"], r["ticker"], r["scenario"]) for r in load_log(log_path)}
+    new = []
+    for t in universe:
+        if t == "QQQ" or t not in data: continue
+        days5, ctx, daily = data[t]; bs = days5.get(day, [])
+        peers = PEERS.get(t, ["QQQ"])
+        prets = [ret15(p) for p in peers]; prets = [x for x in prets if x is not None]
+        basket_ret = statistics.mean(prets) if prets else None
+        f = test140_event(t, day, bs, ctx, daily, basket_ret, contango)
+        if not f or (str(day), t, TEST140_SCENARIO) in seen: continue
+        rec = dict(day=str(day), scenario=TEST140_SCENARIO, ticker=t,
+            grade=grades.get(t), trigger_time="15:00", price=f["price"],
+            vwap=f["vwap"], who_prompted=who, prompt_origin=who,
+            action=None, size=0.15, outcome=None,
+            test140=dict(f, shadow=True, sleeve=0.15, cost_per_leg=0.0005,
+                risk_outcome=dict(gate_minus_current_pp_close=None,
+                    gate_minus_current_pp_plus1=None,
+                    gate_minus_current_pp_plus5=None, gate_mode=None,
+                    current_pp_plus5=None, gate_pp_plus5=None)),
+            logged_at=datetime.datetime.now(ET).isoformat())
+        append(log_path, rec); new.append(rec)
+    if not replay and state_path:
+        attempts = state.get("attempts", 0) + 1 if state.get("attempt_day") == str(day) else 1
+        done = not failures or attempts >= max_attempts
+        os.makedirs(os.path.dirname(state_path), exist_ok=True)
+        json.dump(dict(attempt_day=str(day), attempts=attempts,
+                       completed_day=str(day) if done else state.get("completed_day"),
+                       failures=failures[:5], logged=len(new),
+                       updated_at=datetime.datetime.now(ET).isoformat()),
+                  open(state_path, "w"), indent=1)
+    if failures: print(f"test140 fetch failures {len(failures)}: {failures[:3]}")
+    return new
+
+def _score_test140(r, now):
+    """Gate vs current-trim pp at close/+1/+5 once mature. Shadow."""
+    day = datetime.date.fromisoformat(r["day"]); f = r["test140"]
+    ro = r["test140"]["risk_outcome"]
+    if ro.get("gate_minus_current_pp_plus5") is not None: return False
+    def completed(d):
+        return d < now.date() or (d == now.date()
+                                  and now.hour*60+now.minute >= close_min(d))
+    if not completed(day): return False
+    try:
+        daily = fetch(r["ticker"], "1d", "1y")
+        intra = fetch(r["ticker"], "5m", "60d")
+    except Exception:
+        return False
+    bars = {b["dt"].date(): b for b in daily}
+    fut = [d for d in sorted(bars) if d > day and completed(d)]
+    if len(fut) < 5 or day not in bars: return False
+    price, atr = f["price"], f["atr_pct"]/100
+    exec_bars = [b for b in _group_days(intra, close_min(day)).get(day, [])
+                 if b["dt"].hour*60+b["dt"].minute > 895]
+    exec_price = exec_bars[0]["o"] if exec_bars else price
+    targets = {"close": bars[day]["c"], "plus1": bars[fut[0]]["c"],
+               "plus5": bars[fut[4]]["c"]}
+    # gate trim: bounce/break within 5 sessions, else never
+    trim_price, trim_day, mode = exec_price, day, "immediate"
+    if f["conflict"]:
+        trim_price, mode = None, "never"
+        for b in exec_bars:
+            if b["c"] >= price*(1+0.5*atr):
+                trim_price, mode = b["c"], "bounce"; break
+        if trim_price is None:
+            for fd in fut[:5]:
+                fb = bars[fd]; nxt = [d for d in sorted(bars) if d > fd]
+                if fb["c"] >= price*(1+0.5*atr) and nxt:
+                    trim_price, trim_day, mode = bars[nxt[0]]["o"], nxt[0], "bounce"; break
+                if f.get("support_used") and fb["c"] < f["support_used"] and nxt:
+                    trim_price, trim_day, mode = bars[nxt[0]]["o"], nxt[0], "break"; break
+    for name, tgt in targets.items():
+        hday = day if name == "close" else fut[0] if name == "plus1" else fut[4]
+        cur = (0.15*(1-tgt/exec_price)-0.15*0.0005)*100
+        gate = 0.0 if (trim_price is None or trim_day > hday) else \
+            (0.15*(1-tgt/trim_price)-0.15*0.0005)*100
+        ro[f"gate_minus_current_pp_{name}"] = round(gate-cur, 4)
+        if name == "plus5":
+            ro["current_pp_plus5"] = round(cur, 4); ro["gate_pp_plus5"] = round(gate, 4)
+    ro["gate_mode"] = mode
+    r["outcome"] = dict(ro)
+    return True
+
+def test140_report(log_path):
+    recs = [r for r in load_log(log_path) if r.get("scenario") == TEST140_SCENARIO
+            and r["day"] >= str(TEST140_FORWARD_START)]
+    conf = [r for r in recs if r["test140"].get("conflict")]
+    def agg(rs, key):
+        xs = [r["test140"]["risk_outcome"][key] for r in rs
+              if r["test140"]["risk_outcome"].get(key) is not None]
+        if not xs: return dict(n=0)
+        sx = sorted(xs)
+        return dict(n=len(xs), mean_pp=round(statistics.mean(xs), 3),
+            win_pct=round(sum(x > 0 for x in xs)/len(xs)*100, 1),
+            p10_pp=round(sx[min(len(sx)-1, int(.10*len(sx)))], 3),
+            worst_pp=round(min(xs), 3))
+    out = dict(n_triggers=len(recs), n_conflict=len(conf),
+        n_days=len(set(r["day"] for r in recs)),
+        conflict_plus5=agg(conf, "gate_minus_current_pp_plus5"),
+        all_plus5=agg(recs, "gate_minus_current_pp_plus5"),
+        bars="forward >=30 triggers or 60 trading days (later), mean>0 "
+             "vs current after costs, win>=55%, worst decile no worse, "
+             "system-first>=80%; then Ani adoption. Not live.")
+    print(json.dumps(out, indent=1)); return out
+
+
 def scan(log_path, who="system"):
     if market_status(datetime.datetime.now(ET).date()) == "holiday":
         print("[]"); return []
@@ -522,6 +762,8 @@ def scan(log_path, who="system"):
             append(log_path, rec); new.append(rec); break
     try: new += scan_test139(log_path, who=who)
     except Exception as e: print(f"test139 scan failed: {e}")
+    try: new += scan_test140(log_path, who=who)
+    except Exception as e: print(f"test140 scan failed: {e}")
     print(json.dumps(new, indent=1)); return new
 
 def _score_test139(r, closes, qcloses, now):
@@ -580,6 +822,9 @@ def score(log_path):
         return cache[t]
     now = datetime.datetime.now(ET)
     for r in recs:
+        if r.get("scenario") == TEST140_SCENARIO:
+            if _score_test140(r, now): changed += 1
+            continue
         if r.get("scenario") == TEST139_SCENARIO:
             if _score_test139(r, closes, lambda: closes("QQQ"), now): changed += 1
             continue
@@ -642,10 +887,30 @@ def self_test():
     assert ev2 and ev2["primary_strict_match"] is True
     assert test139_event("IREN", tbase.date(), tbs, tctx, 0.01, True, 1.41) is None
     assert test139_event("IREN", tbase.date(), tbs, tctx, -0.01, False, 1.41) is None
+    # Test #140: conflict gate fires at weekly support, not far above it
+    dbase = datetime.date(2026, 12, 22)
+    daily140 = []
+    for i in range(400):
+        d = dbase - datetime.timedelta(days=400-i)
+        daily140.append(dict(dt=datetime.datetime(d.year, d.month, d.day, tzinfo=ET),
+                             o=100, h=101, l=95, c=100, v=1000))
+    bs140 = []
+    for i in range(66):
+        c = 100 - i*0.05
+        bs140.append(dict(dt=datetime.datetime(2026, 12, 22, 9, 30, tzinfo=ET)
+                          + datetime.timedelta(minutes=5*i),
+                          o=c, h=c+0.2, l=c-0.2, c=c, v=1000, vwap=c+0.5))
+    ctx140 = dict(prev_close=100, prev_low=98, ema21=102, atr14=4.0)
+    ev140 = test140_event("IREN", dbase, bs140, ctx140, daily140, -0.01, True)
+    assert ev140 and ev140["conflict"] is True, ev140
+    assert ev140["decision"] == "hold_trim_bounce" and "Hold" in ev140["alert_wording"]
+    daily_far = [dict(b, l=80) for b in daily140]
+    ev140b = test140_event("IREN", dbase, bs140, ctx140, daily_far, -0.01, True)
+    assert ev140b and ev140b["conflict"] is False and ev140b["decision"] == "trim_now"
     assert market_status(datetime.date(2026, 12, 25)) == "holiday"
     assert market_status(datetime.date(2026, 12, 24)) == "early_close"
     assert close_min(datetime.date(2026, 12, 24)) == 780
-    print("self-test PASS", got, "features", len(f), "test139 ok")
+    print("self-test PASS", got, "features", len(f), "test139+140 ok")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -657,6 +922,9 @@ if __name__ == "__main__":
     ap.add_argument("--replay-test139", metavar="YYYY-MM-DD",
                     help="replay broader variant for a past date into --log (use a temp log)")
     ap.add_argument("--test139-report", action="store_true")
+    ap.add_argument("--replay-test140", metavar="YYYY-MM-DD",
+                    help="replay MTF conflict gate for a past date into --log (temp log)")
+    ap.add_argument("--test140-report", action="store_true")
     ap.add_argument("--note", default="")
     ap.add_argument("--who", default="system", choices=["system", "ani", "manual"])
     a = ap.parse_args()
@@ -685,5 +953,10 @@ if __name__ == "__main__":
                             who=a.who, replay=True)
         print(json.dumps(recs, indent=1))
     elif a.test139_report: test139_report(a.log)
+    elif a.replay_test140:
+        recs = scan_test140(a.log, day=datetime.date.fromisoformat(a.replay_test140),
+                            who=a.who, replay=True)
+        print(json.dumps(recs, indent=1))
+    elif a.test140_report: test140_report(a.log)
     elif a.score: score(a.log)
     else: scan(a.log, a.who)
