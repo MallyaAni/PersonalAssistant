@@ -1132,3 +1132,11 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Status: SHADOW LOGGING (Ani approved Dec 21, 2026; best return includes minimizing losses).** Scenario `test139_opening_rejection_no_volume` in stock-system/scripts/shadow_intraday_scenarios.py under cron shadow-intraday-scenarios-scan (15m, holiday/early-close gated, deduped, prompt_origin=system, no pings). Forward from 2026-12-22; Dec 21 replay-only, excluded. Primary strict match = separated flag only.
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** stock-system/test-139-registration.md, stock-system/test-139/SUMMARY.md, stock-system/test-139/run.py, stock-system/test-139/results.json.
+
+### #140 — Multi-timeframe conflict gate on trim alerts (registered + run 2026-12-22; Ani approved testing)
+
+- **Question:** daily/intraday trim trigger vs higher-TF support conflict (IREN Dec 22: $12.24 below daily $12.50/VWAP, inside weekly base $11.07-$12.03) — defer trim to bounce/higher-TF break vs trim now? Ani: "why just weekly? would you not compare more timeframes?"
+- **Result:** v1 floor-proximity FAILED prompting case (IREN 1.04 ATR above floor) and was near-neutral (conflict n=3,261, gate-current +0.002pp +5). v2 zone formulation (disclosed amendment): Arm D zone-conflict n=2,618/746d gate-current +0.050pp +5, win 52.8%, policy p10 -0.991 vs current -1.354; Arm I zone-conflict n=316/28d +0.250pp +5, win 55.8%, close -0.024pp. Regime-dependent: backwardation +0.336pp/n=252, recovery -0.133pp/n=134 (gate hurts). Both policies lose vs hold; gate loses less.
+- **Status: SHADOW LOGGING silent from 2026-12-23** (`test140_mtf_conflict_gate`, existing shadow cron, no pings, Dec 22 replay-only). Nothing live; alert wording proposed in SUMMARY, adoption is Ani's.
+- **Bars:** forward >=30 conflict triggers or 60 trading days (later), mean>0 vs current after costs, win>=55%, worst decile no worse, system-first>=80%, then Ani adoption.
+- **Files:** stock-system/test-140-registration.md, stock-system/test-140/SUMMARY.md, run.py, results.json.
