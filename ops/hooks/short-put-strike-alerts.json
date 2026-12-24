@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "short-put-strike-alerts",
+  "enabled": true,
+  "script_path": "~/hooks/scripts/short-put-strike-alerts.sh",
+  "prompt": "Short-put strike-distance alert for Ani — held short-put positions only, regular session only. Payload levels were derived at poll time from the holdings strike and the current zones build; use ONLY payload levels and distances, never remembered ones. Read the current position fresh from ~/workspace/goals/daily-end-of-day-stock-analysis/hidden_files/current-holdings.json; if that short-put position is no longer held, report nothing. Before any lean, check for a catalyst inside the next 7 calendar days (read-through earnings per ~/workspace/goals/daily-end-of-day-stock-analysis/files/read-through-map.md, policy, or macro); if one exists, compress both upside and downside cases and what changes the call into the 2 lines. Verify price with one fresh read; if the cross no longer holds, say so in one line. Otherwise send each alert payload's 2 pre-formatted lines nearly verbatim: MAXIMUM 2 short telegraphic lines per ticker, action + ticker + price + level crossed, then lean + one next number. A cross alone is not a trade signal; closes decide and execution is Ani's. No options list, no provenance, no jargon, no trade.",
+  "poll_interval_secs": 60,
+  "script_timeout_secs": 120,
+  "delivery": {
+    "surface": "main"
+  },
+  "presentation_locale": "en-US",
+  "created_at_ms": 1798082543009,
+  "updated_at_ms": 1798082543009
+}
