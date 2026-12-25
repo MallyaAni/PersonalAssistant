@@ -6,7 +6,9 @@ import { etParts } from "./time";
 // grade run (Ani approved 2026-12-22), computed at grade generation
 // and carried verbatim — never derived here from today's reasons.
 // Null/absent on older recorded changes whose prior factor data was
-// not stored; surfaces say "why unavailable" for those.
+// not stored; those render as the grade change and date only, with
+// no why clause (Ani, 2026-12-24/25: unavailable-why wording is an
+// internal defect and must never reach a surface).
 export const deskChangeSchema = z.object({
   from: z.string(),
   to: z.string(),
@@ -45,11 +47,39 @@ export const deskDocSchema = z.object({
 });
 export type DeskDoc = z.infer<typeof deskDocSchema>;
 
-// Shown when a recorded change's prior factor data was not stored
-// (older tracker-only changes, or a grades file from before the why
-// existed). Same wording as the grade generator's fallback.
+// Legacy fallback wording older stored docs / source files may still
+// carry for a change whose prior factor data was not stored. It is
+// recognised only so it can be suppressed: it must never render.
+// A legacy letters-only change shows old → new grade and its date,
+// with no why clause, until factor data is recovered — never an
+// invented why, never unavailable wording (Ani, 2026-12-24/25).
 export const GRADE_CHANGE_WHY_UNAVAILABLE =
   "why unavailable — prior factor data wasn't stored";
+
+// The why a surface may show: the real recorded why, or null when
+// there is none (absent, blank, or the legacy unavailable fallback
+// in any of its spellings). Every render/compose path that touches
+// a grade-change why goes through this.
+export function displayGradeChangeWhy(why: string | null | undefined): string | null {
+  if (why == null) return null;
+  const trimmed = why.trim();
+  if (trimmed === "") return null;
+  if (/^why unavailable\b/i.test(trimmed)) return null;
+  if (/prior factor data wasn'?t stored/i.test(trimmed)) return null;
+  return why;
+}
+
+// Copy of a change record with any unavailable-why wording removed
+// (the why key is dropped, not nulled, so the record reads exactly
+// like a legacy letters-only change).
+export function stripUnavailableWhy<T extends { why?: string | null }>(change: T): T {
+  const why = displayGradeChangeWhy(change.why);
+  if (why != null) return why === change.why ? change : { ...change, why };
+  if (!("why" in change) || change.why == null) return change;
+  const copy = { ...change };
+  delete copy.why;
+  return copy;
+}
 
 export const deskFileSchema = z.object({
   captured_at: z.string(),
@@ -98,10 +128,11 @@ export function snapshotChangeWhy(
   const rec = (snap.changes ?? []).find(
     (c) => c.ticker.toUpperCase() === ticker && c.from === from && c.to === to,
   );
-  if (rec?.why) return rec.why;
+  const recWhy = displayGradeChangeWhy(rec?.why);
+  if (recWhy) return recWhy;
   const row = snap.rows?.[ticker] ?? snap.rows?.[ticker.toLowerCase()];
   if (row?.grade_change_why && row.prior_grade === from && row.grade === to) {
-    return row.grade_change_why;
+    return displayGradeChangeWhy(row.grade_change_why);
   }
   return null;
 }
@@ -198,7 +229,7 @@ export function parseDailyGrades(content: string): DailyGrades | null {
         ticker: r.ticker.toUpperCase(),
         grade: r.grade,
         prior: r.prior_grade ?? null,
-        why: r.grade_change_why ?? null,
+        why: displayGradeChangeWhy(r.grade_change_why),
       })),
     };
   } catch {
@@ -357,22 +388,31 @@ export function buildDeskDoc(
       const shown = currentGrades[row.ticker];
       const changed = row.prior != null && row.prior !== row.grade;
       if (changed) {
-        const why = row.why ?? GRADE_CHANGE_WHY_UNAVAILABLE;
-        dailyChanges.push({ ticker: row.ticker, from: row.prior!, to: row.grade, why });
+        // No real why (legacy letters-only change): the record
+        // carries no why at all — surfaces show the change and
+        // date only, never unavailable wording.
+        const why = displayGradeChangeWhy(row.why);
+        dailyChanges.push(
+          why
+            ? { ticker: row.ticker, from: row.prior!, to: row.grade, why }
+            : { ticker: row.ticker, from: row.prior!, to: row.grade },
+        );
         const recorded = (transitions[row.ticker] ?? []).find(
           (c) => c.date === daily.asOf && c.from === row.prior && c.to === row.grade,
         );
         if (recorded) {
           // The tracker recorded the move without a why; the daily
           // run's factor comparison is the same change's why.
-          if (!recorded.why || recorded.why === GRADE_CHANGE_WHY_UNAVAILABLE) recorded.why = why;
+          if (why && !displayGradeChangeWhy(recorded.why)) recorded.why = why;
           if (
             lastChanges[row.ticker]?.date === daily.asOf &&
-            (!lastChanges[row.ticker]?.why || lastChanges[row.ticker]?.why === GRADE_CHANGE_WHY_UNAVAILABLE)
+            !displayGradeChangeWhy(lastChanges[row.ticker]?.why)
           )
             lastChanges[row.ticker] = recorded;
         } else if (shown == null || shown === row.prior || shown === row.grade) {
-          const change = { from: row.prior!, to: row.grade, date: daily.asOf, why };
+          const change = why
+            ? { from: row.prior!, to: row.grade, date: daily.asOf, why }
+            : { from: row.prior!, to: row.grade, date: daily.asOf };
           lastChanges[row.ticker] = change;
           (transitions[row.ticker] ??= []).push(change);
           gradeSince[row.ticker] = daily.asOf;
@@ -392,9 +432,7 @@ export function buildDeskDoc(
       const named = new Set(dailyChanges.map((c) => c.ticker));
       latestChangesFinal = [
         ...dailyChanges,
-        ...latestChanges
-          .filter((c) => !named.has(c.ticker))
-          .map((c) => ({ ...c, why: c.why ?? GRADE_CHANGE_WHY_UNAVAILABLE })),
+        ...latestChanges.filter((c) => !named.has(c.ticker)).map((c) => stripUnavailableWhy(c)),
       ].sort((a, b) =>
         a.ticker.localeCompare(b.ticker),
       );
@@ -424,13 +462,19 @@ export function buildDeskDoc(
       if (row.ticker in currentGrades) continue;
       currentGrades[row.ticker] = row.grade;
       if (row.prior != null && row.prior !== row.grade) {
-        const why = row.why ?? GRADE_CHANGE_WHY_UNAVAILABLE;
-        const change = { from: row.prior, to: row.grade, date: daily.asOf, why };
+        const why = displayGradeChangeWhy(row.why);
+        const change = why
+          ? { from: row.prior, to: row.grade, date: daily.asOf, why }
+          : { from: row.prior, to: row.grade, date: daily.asOf };
         lastChanges[row.ticker] = change;
         (transitions[row.ticker] ??= []).push(change);
         gradeSince[row.ticker] = daily.asOf;
         if (daily.asOf === captureDate && !latestChanges.some((c) => c.ticker === row.ticker)) {
-          latestChanges.push({ ticker: row.ticker, from: row.prior, to: row.grade, why });
+          latestChanges.push(
+            why
+              ? { ticker: row.ticker, from: row.prior, to: row.grade, why }
+              : { ticker: row.ticker, from: row.prior, to: row.grade },
+          );
         }
       }
     }
@@ -490,7 +534,9 @@ export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
     transitions = {};
     for (const [ticker, list] of Object.entries(doc.transitions)) {
       const current = grades[ticker];
-      const kept = [...list].sort((a, b) => a.date.localeCompare(b.date));
+      // Stored legacy docs may carry unavailable-why wording;
+      // strip it here so no served doc ever contains it.
+      const kept = list.map((c) => stripUnavailableWhy(c)).sort((a, b) => a.date.localeCompare(b.date));
       while (kept.length > 0 && current != null) {
         const last = kept[kept.length - 1]!;
         if (last.to === current) break;
@@ -506,7 +552,7 @@ export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
   }
   const lastChanges: DeskDoc["lastChanges"] = {};
   for (const [ticker, change] of Object.entries(doc.lastChanges)) {
-    if (grades[ticker] != null && change.to === grades[ticker]) lastChanges[ticker] = change;
+    if (grades[ticker] != null && change.to === grades[ticker]) lastChanges[ticker] = stripUnavailableWhy(change);
   }
   if (transitions) {
     for (const [ticker, list] of Object.entries(transitions)) {
@@ -516,9 +562,9 @@ export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
       }
     }
   }
-  const latestChanges = doc.latestChanges.filter(
-    (c) => grades[c.ticker] == null || c.to === grades[c.ticker],
-  );
+  const latestChanges = doc.latestChanges
+    .filter((c) => grades[c.ticker] == null || c.to === grades[c.ticker])
+    .map((c) => stripUnavailableWhy(c));
   let gradeSince: DeskDoc["gradeSince"];
   if (doc.gradeSince !== undefined) {
     gradeSince = { ...doc.gradeSince };
@@ -585,10 +631,11 @@ export function mergeDeskHistory(prev: DeskDoc | null, next: DeskDoc): DeskDoc {
       if (existing) {
         // Same recorded change seen again with its why now known
         // (tracker first, daily run second) — keep the why.
-        if ((!existing.why || existing.why === GRADE_CHANGE_WHY_UNAVAILABLE) && c.why) existing.why = c.why;
+        const realWhy = displayGradeChangeWhy(c.why);
+        if (!displayGradeChangeWhy(existing.why) && realWhy) existing.why = realWhy;
         continue;
       }
-      const copy = { ...c };
+      const copy = stripUnavailableWhy({ ...c });
       seen.set(key, copy);
       merged.push(copy);
     }

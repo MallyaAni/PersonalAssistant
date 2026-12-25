@@ -31,6 +31,7 @@ import {
   buildCatalystTimeline,
   buildDecisionStrip,
   buildDeskDoc,
+  displayGradeChangeWhy,
   deriveHistoryGradeChanges,
   DESK_BASELINE_DATE,
   deskDocSchema,
@@ -159,7 +160,7 @@ const rows = [...dailyGrades]
     const t = zonesRaw.tickers[ticker] ?? {};
     return {
       ticker, grade: d["grade"] ?? null, prior_grade: d["prior_grade"] ?? null,
-      grade_change_why: d["grade_change_why"] ?? null,
+      grade_change_why: displayGradeChangeWhy(d["grade_change_why"] as string | null | undefined),
       conviction: d["conviction"] ?? null, action: d["action"] ?? null,
       stances: d["stances"] ?? null, veto_cap: d["veto_cap"] ?? null,
       reasons: d["reasons"] ?? null, close: t["last_close"] ?? null,
@@ -200,9 +201,10 @@ const gradeChanges = rows
     from: r.prior_grade,
     to: r.grade,
     // Same why the dashboard banner and the alert show (Ani,
-    // 2026-12-22); unavailable wording when the grades file
-    // predates stored prior factor data.
-    why: r.grade_change_why ?? "why unavailable — prior factor data wasn't stored",
+    // 2026-12-22); null when the grades file predates stored prior
+    // factor data — the change then shows with no why clause,
+    // never unavailable wording.
+    why: displayGradeChangeWhy(r.grade_change_why as string | null),
   }));
 
 // --- Shared composition inputs (same parsers as artifact server) ---

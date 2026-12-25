@@ -27,6 +27,7 @@ import {
   deriveDeskTransitions,
   deriveHistoryGradeChanges,
   mergeDeskHistory,
+  displayGradeChangeWhy,
   mergeGradeMarkers,
   reconcileDeskDoc,
   buildPeerGroups,
@@ -251,7 +252,7 @@ describe("today + desk doc + strategy", () => {
     );
     const doc = buildDeskDoc(latest, null, null, daily);
     expect(doc?.grades).toEqual({ IREN: "B", CLS: "A+" });
-    expect(doc?.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11", why: "why unavailable — prior factor data wasn't stored" });
+    expect(doc?.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11" });
   });
   test("grade-change why rides latest/last changes and Today (2026-12-22)", () => {
     const latest = JSON.stringify({
@@ -271,7 +272,7 @@ describe("today + desk doc + strategy", () => {
     );
     const doc = buildDeskDoc(latest, null, null, daily)!;
     expect(doc.latestChanges).toEqual([
-      { ticker: "CLS", from: "A", to: "A+", why: "why unavailable — prior factor data wasn't stored" },
+      { ticker: "CLS", from: "A", to: "A+" },
       { ticker: "WDC", from: "A", to: "C", why: "value turned negative" },
     ]);
     expect(doc.lastChanges["WDC"]).toEqual({
@@ -341,6 +342,58 @@ describe("today + desk doc + strategy", () => {
     expect(doc.transitions?.["MU"]).toEqual([
       { from: "A", to: "A+", date: "2026-12-24", why: "value turned positive" },
     ]);
+  });
+  test("legacy letters-only change renders with no why clause (2026-12-25 IREN)", () => {
+    // IREN's Dec 10 C -> B predates stored factor data. A stored doc
+    // still carrying the legacy unavailable wording (and a source
+    // file still emitting it) must compose to the change and date
+    // only — on lastChanges, latestChanges/Today, transitions and
+    // the chart marker — while a real why (MU) is untouched.
+    const legacy = "why unavailable \u2014 prior factor data wasn't stored";
+    expect(displayGradeChangeWhy(legacy)).toBeNull();
+    expect(displayGradeChangeWhy(null)).toBeNull();
+    expect(displayGradeChangeWhy("value turned positive")).toBe("value turned positive");
+    const stored = {
+      capturedAt: "2026-12-24T19:40:00-05:00",
+      deskAsOf: "2026-12-24",
+      deskDisplay: null,
+      grades: { IREN: "B", MU: "A+" },
+      lastChanges: {
+        IREN: { from: "C", to: "B", date: "2026-12-10", why: legacy },
+        MU: { from: "A", to: "A+", date: "2026-12-24", why: "value turned positive" },
+      },
+      latestChanges: [
+        { ticker: "IREN", from: "C", to: "B", why: legacy },
+        { ticker: "MU", from: "A", to: "A+", why: "value turned positive" },
+      ],
+      transitions: {
+        IREN: [{ from: "C", to: "B", date: "2026-12-10", why: legacy }],
+        MU: [{ from: "A", to: "A+", date: "2026-12-24", why: "value turned positive" }],
+      },
+      gradeSince: { IREN: "2026-12-10", MU: "2026-12-24" },
+      tracked: ["IREN", "MU"],
+    };
+    const doc = reconcileDeskDoc(stored);
+    expect(doc.lastChanges["IREN"]).toEqual({ from: "C", to: "B", date: "2026-12-10" });
+    expect(doc.transitions?.["IREN"]).toEqual([{ from: "C", to: "B", date: "2026-12-10" }]);
+    expect(doc.lastChanges["MU"]?.why).toBe("value turned positive");
+    const today = buildToday({ desk: doc, strategyTrack: null, irenSettings: null });
+    expect(today.deskChanges).toEqual([
+      { ticker: "IREN", from: "C", to: "B" },
+      { ticker: "MU", from: "A", to: "A+", why: "value turned positive" },
+    ]);
+    const markers = deriveDeskTransitions(doc.transitions?.["IREN"] ?? [], []);
+    expect(markers[0]!.why).toBeNull();
+    expect(markers[0]!.reason).toBe("Grade changed C \u2192 B on 2026-12-10");
+    // Even fed the legacy string directly, the marker suppresses it.
+    const direct = deriveDeskTransitions(
+      [{ from: "C", to: "B", date: "2026-12-10", why: legacy }],
+      [],
+    );
+    expect(direct[0]!.why).toBeNull();
+    expect(direct[0]!.reason).not.toContain("unavailable");
+    expect(JSON.stringify(doc)).not.toContain("unavailable");
+    expect(JSON.stringify(today)).not.toContain("unavailable");
   });
   test("strategy track parses ledger risk state", () => {
     const track = parseStrategyTrack(
@@ -430,7 +483,7 @@ describe("grade markers every timeframe", () => {
     // Day 1: CLS (merged) changes A -> A+ on the daily run.
     const day1 = buildDeskDoc(latest({ IREN: "B" }, "2026-12-11"), null, null,
       daily([["IREN", "B", "B"], ["CLS", "A+", "A"]], "2026-12-11"))!;
-    expect(day1.transitions?.["CLS"]).toEqual([{ from: "A", to: "A+", date: "2026-12-11", why: "why unavailable — prior factor data wasn't stored" }]);
+    expect(day1.transitions?.["CLS"]).toEqual([{ from: "A", to: "A+", date: "2026-12-11" }]);
     expect(day1.tracked).toEqual(["IREN"]);
     // Day 2: prior now equals grade — a stateless rebuild drops the
     // transition and tenure; the merge keeps both.
@@ -438,9 +491,9 @@ describe("grade markers every timeframe", () => {
       daily([["IREN", "B", "B"], ["CLS", "A+", "A+"]], "2026-12-14"))!;
     expect(day2.transitions?.["CLS"]).toBeUndefined();
     const merged = mergeDeskHistory(day1, day2);
-    expect(merged.transitions?.["CLS"]).toEqual([{ from: "A", to: "A+", date: "2026-12-11", why: "why unavailable — prior factor data wasn't stored" }]);
+    expect(merged.transitions?.["CLS"]).toEqual([{ from: "A", to: "A+", date: "2026-12-11" }]);
     expect(merged.gradeSince?.["CLS"]).toBe("2026-12-11");
-    expect(merged.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11", why: "why unavailable — prior factor data wasn't stored" });
+    expect(merged.lastChanges["CLS"]).toEqual({ from: "A", to: "A+", date: "2026-12-11" });
     expect(merged.grades["CLS"]).toBe("A+");
     expect(merged.deskAsOf).toBe("2026-12-14");
   });
@@ -765,8 +818,8 @@ describe("completed grades only; META provisional B never sticks (2026-12-15)", 
     const doc = buildDeskDoc(latest({ META: "A+" }, "2026-12-14"), null, null,
       daily([["META", "B", "A+"]], "2026-12-15", "2026-12-16T07:39:00-05:00"))!;
     expect(doc.grades["META"]).toBe("B");
-    expect(doc.transitions?.["META"]).toEqual([{ from: "A+", to: "B", date: "2026-12-15", why: "why unavailable — prior factor data wasn't stored" }]);
-    expect(doc.lastChanges["META"]).toEqual({ from: "A+", to: "B", date: "2026-12-15", why: "why unavailable — prior factor data wasn't stored" });
+    expect(doc.transitions?.["META"]).toEqual([{ from: "A+", to: "B", date: "2026-12-15" }]);
+    expect(doc.lastChanges["META"]).toEqual({ from: "A+", to: "B", date: "2026-12-15" });
     regression(doc);
   });
 });

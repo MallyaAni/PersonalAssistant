@@ -1,6 +1,7 @@
 // Today strip composition, shared verbatim.
 import { z } from "zod";
 import { regimeOnOf } from "./strategy";
+import { stripUnavailableWhy } from "./desk-doc";
 import { todayET } from "./time";
 
 export const RULE_CHANGE_ANNOTATIONS: { date: string; note: string; changes: { ticker: string; from: string; to: string }[] }[] = [
@@ -100,7 +101,9 @@ export function buildToday({ desk, strategyTrack, irenSettings, now = new Date()
     if (parts.length > 0) positionLine = parts.join(" · ");
   }
   return {
-    deskChanges: desk?.latestChanges ?? [],
+    // Legacy changes with no real why carry none — Today shows
+    // the change only, never unavailable wording.
+    deskChanges: (desk?.latestChanges ?? []).map((c) => stripUnavailableWhy(c)),
     ruleChanges: RULE_CHANGE_ANNOTATIONS.filter((a) => desk?.deskAsOf != null && a.date === desk.deskAsOf).flatMap((a) =>
       a.changes.map((c) => ({ ...c, note: a.note })),
     ),

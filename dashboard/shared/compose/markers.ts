@@ -31,6 +31,7 @@
 // daily (no duplicates) rendered.
 import { z } from "zod";
 import { gradeActionSchema } from "./grades";
+import { displayGradeChangeWhy } from "./desk-doc";
 
 export const gradeMarkerSchema = z.object({
   date: z.string(),
@@ -161,8 +162,9 @@ export type ChartMarker = GradeMarker & {
   gradeLabel: string | null;
   // Plain-language factor(s) that changed (Ani, 2026-12-22) for a
   // Desk grade change whose run recorded it; null for sleeve trades,
-  // historical chips and older changes — the tap panel then says
-  // why unavailable, never an invented reason.
+  // historical chips and older changes — the tap panel then shows
+  // the change and date only, never unavailable wording and never
+  // an invented reason.
   why: string | null;
 };
 
@@ -186,6 +188,7 @@ export function deriveDeskTransitions(
       if (b.close != null) price = b.close;
       if (b.date === c.date) break;
     }
+    const why = displayGradeChangeWhy(c.why);
     out.push({
       date: c.date,
       type: "GradeChange",
@@ -194,14 +197,14 @@ export function deriveDeskTransitions(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Grade changed ${c.from} → ${c.to} on ${c.date}${c.why ? ` — ${c.why}` : ""}`,
+      reason: `Grade changed ${c.from} → ${c.to} on ${c.date}${why ? ` — ${why}` : ""}`,
       source: "Grade history",
       origin: "desk",
       grade: c.to,
       fromGrade: c.from,
       conviction: null,
       gradeLabel: c.to,
-      why: c.why ?? null,
+      why,
     });
   }
   return out;

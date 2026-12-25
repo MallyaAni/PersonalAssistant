@@ -29,7 +29,7 @@ import { buildRotationDonut } from "./compose/rotation";
 import { rankBuyCandidates } from "./compose/buy-candidates";
 import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
-import { GRADE_CHANGE_WHY_UNAVAILABLE } from "./compose/desk-doc";
+import { displayGradeChangeWhy } from "./compose/desk-doc";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -2615,8 +2615,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             {detail.desk.change ? (
               <span className="font-normal text-[var(--dim)]">
                 {" "}
-                · {detail.desk.change.from} → {detail.desk.change.to} {monDay(detail.desk.change.date)} —{" "}
-                {detail.desk.change.why ?? GRADE_CHANGE_WHY_UNAVAILABLE}
+                · {detail.desk.change.from} → {detail.desk.change.to} {monDay(detail.desk.change.date)}
+                {displayGradeChangeWhy(detail.desk.change.why) && (
+                  <> — {displayGradeChangeWhy(detail.desk.change.why)}</>
+                )}
               </span>
             ) : (
               // No recorded Desk change (merged names, unchanged
@@ -2629,8 +2631,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                 return last ? (
                   <span className="font-normal text-[var(--dim)]">
                     {" "}
-                    · {last.fromGrade} → {last.gradeLabel ?? last.grade} {shortDateMY(last.date)} —{" "}
-                    {GRADE_CHANGE_WHY_UNAVAILABLE}
+                    · {last.fromGrade} → {last.gradeLabel ?? last.grade} {shortDateMY(last.date)}
+                    {displayGradeChangeWhy(last.why) && <> — {displayGradeChangeWhy(last.why)}</>}
                   </span>
                 ) : null;
               })()
@@ -2882,10 +2884,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             {tappedMarker.anchored ? " · before daily bars" : ""}
             {tappedMarker.type !== "GradeChange" && tappedMarker.grade != null ? ` · grade ${tappedMarker.grade}` : ""}
           </div>
-          {tappedMarker.type === "GradeChange" && (
+          {tappedMarker.type === "GradeChange" && displayGradeChangeWhy(tappedMarker.why) && (
             <p className="mono mt-2 text-sm">
               <span className="font-bold">Why</span> <span className="text-[var(--dim)]">—</span>{" "}
-              {tappedMarker.why ?? GRADE_CHANGE_WHY_UNAVAILABLE}
+              {displayGradeChangeWhy(tappedMarker.why)}
             </p>
           )}
           {tappedMarker.type !== "GradeChange" && (
@@ -3815,7 +3817,7 @@ function TodayPanel({ today }: { today: Today }) {
   // labelled (never as bare market upgrades). Regime/position lines
   // are gone from here (2026-12-13 dedup): regime lives on the #72
   // donut, positions lead the board. No chips = no panel.
-  const chips: { ticker: string; from: string; to: string; rule: boolean; note: string | null; why: string }[] = [
+  const chips: { ticker: string; from: string; to: string; rule: boolean; note: string | null; why: string | null }[] = [
     ...today.deskChanges.map((c) => {
       const rc = today.ruleChanges.find((r) => r.ticker === c.ticker && r.from === c.from && r.to === c.to) ?? null;
       return {
@@ -3826,7 +3828,7 @@ function TodayPanel({ today }: { today: Today }) {
         note: rc?.note ?? null,
         // Rule-change crossings explain themselves; market moves
         // carry the factor(s) that changed (Ani, 2026-12-22).
-        why: rc != null ? "grading rule changed" : (c.why ?? GRADE_CHANGE_WHY_UNAVAILABLE),
+        why: rc != null ? "grading rule changed" : displayGradeChangeWhy(c.why),
       };
     }),
     ...today.ruleChanges
@@ -3850,10 +3852,13 @@ function TodayPanel({ today }: { today: Today }) {
             aria-label={
               c.rule
                 ? `${c.ticker} ${c.from} to ${c.to} — rule change (${c.note ?? "grading rule change"}), not a market upgrade`
-                : `${c.ticker} ${c.from} to ${c.to} — ${c.why}`
+                : c.why
+                  ? `${c.ticker} ${c.from} to ${c.to} — ${c.why}`
+                  : `${c.ticker} ${c.from} to ${c.to}`
             }
           >
-            {c.ticker} {c.from} → {c.to} <span className="font-normal text-[var(--dim)]">— {c.why}</span>
+            {c.ticker} {c.from} → {c.to}
+            {c.why && <span className="font-normal text-[var(--dim)]"> — {c.why}</span>}
             {c.rule && <span className="text-[var(--accent)]"> · rule change</span>}
           </span>
         ))}
