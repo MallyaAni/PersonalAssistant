@@ -56,8 +56,55 @@ export const deskFileSchema = z.object({
   desk_as_of: z.string().nullable().optional(),
   desk_display: z.string().nullable().optional(),
   grades: z.record(z.string(), z.string()),
+  // Frozen factor rows + explained changes, written by
+  // grade_tracker_snapshot.py since the 2026-12-24 MU fix. The tracker
+  // used to store letters only, so a change whose builder prior_grade
+  // had been rewritten by an input revision (MU A captured Dec 23,
+  // recomputed A+ Dec 24) reached the board with no why. Rows/changes
+  // carry the why computed from the frozen prior capture; legacy
+  // letters-only snapshots simply omit them and still parse.
+  rows: z
+    .record(
+      z.string(),
+      z.object({
+        grade: z.string().nullable().optional(),
+        prior_grade: z.string().nullable().optional(),
+        grade_change_why: z.string().nullable().optional(),
+      }),
+    )
+    .optional(),
+  changes: z
+    .array(
+      z.object({
+        ticker: z.string(),
+        from: z.string(),
+        to: z.string(),
+        why: z.string().nullable().optional(),
+      }),
+    )
+    .optional(),
 });
 export type DeskFileSnapshot = z.infer<typeof deskFileSchema>;
+
+// The explained why a tracker snapshot recorded for one transition:
+// the changes list first, then the frozen current row when its
+// prior_grade anchors exactly this move. Null on legacy snapshots.
+export function snapshotChangeWhy(
+  snap: DeskFileSnapshot,
+  ticker: string,
+  from: string,
+  to: string,
+): string | null {
+  const rec = (snap.changes ?? []).find(
+    (c) => c.ticker.toUpperCase() === ticker && c.from === from && c.to === to,
+  );
+  if (rec?.why) return rec.why;
+  const row = snap.rows?.[ticker] ?? snap.rows?.[ticker.toLowerCase()];
+  if (row?.grade_change_why && row.prior_grade === from && row.grade === to) {
+    return row.grade_change_why;
+  }
+  return null;
+}
 
 export function parseDeskFileSnapshot(content: string): DeskFileSnapshot | null {
   try {
@@ -210,6 +257,23 @@ export function buildDeskDoc(
     for (const [t, v] of Object.entries(g)) out[t.toUpperCase()] = v;
     return out;
   };
+  // Why lookup for a transition recorded at snaps[i]: that snapshot's
+  // own frozen rows/changes first, then any same-desk_as_of re-capture
+  // (the 2026-12-24 rows-upgrade line appended after the letters-only
+  // capture carries MU's why for the transition the earlier line
+  // recorded without one).
+  const whyFor = (i: number, ticker: string, from: string, to: string): string | null => {
+    const direct = snapshotChangeWhy(snaps[i]!, ticker, from, to);
+    if (direct) return direct;
+    const asOf = snaps[i]!.desk_as_of;
+    if (!asOf) return null;
+    for (const s of snaps) {
+      if (s.desk_as_of !== asOf) continue;
+      const why = snapshotChangeWhy(s, ticker, from, to);
+      if (why) return why;
+    }
+    return null;
+  };
   const lastChanges: DeskDoc["lastChanges"] = {};
   const transitions: NonNullable<DeskDoc["transitions"]> = {};
   for (let i = 1; i < snaps.length; i++) {
@@ -220,19 +284,31 @@ export function buildDeskDoc(
       const from = prev[ticker];
       const to = cur[ticker];
       if (from != null && to != null && from !== to) {
-        lastChanges[ticker] = { from, to, date };
-        (transitions[ticker] ??= []).push({ from, to, date });
+        const why = whyFor(i, ticker, from, to);
+        const change = why ? { from, to, date, why } : { from, to, date };
+        lastChanges[ticker] = change;
+        (transitions[ticker] ??= []).push(change);
       }
     }
   }
   const latestChanges: DeskDoc["latestChanges"] = [];
   if (snaps.length >= 2) {
-    const prev = norm(snaps[snaps.length - 2]!.grades);
-    const cur = norm(snaps[snaps.length - 1]!.grades);
+    // Compare against the last snapshot of an EARLIER desk_as_of, so a
+    // same-date re-capture (rows upgrade) does not erase the day's
+    // changes from the latest set.
+    const curIdx = snaps.length - 1;
+    const curAsOf = snaps[curIdx]!.desk_as_of;
+    let prevIdx = curIdx - 1;
+    while (prevIdx > 0 && curAsOf && snaps[prevIdx]!.desk_as_of === curAsOf) prevIdx--;
+    const prev = norm(snaps[prevIdx]!.grades);
+    const cur = norm(snaps[curIdx]!.grades);
     for (const ticker of Object.keys(cur).sort()) {
       const from = prev[ticker];
       const to = cur[ticker];
-      if (from != null && to != null && from !== to) latestChanges.push({ ticker, from, to });
+      if (from != null && to != null && from !== to) {
+        const why = whyFor(curIdx, ticker, from, to);
+        latestChanges.push(why ? { ticker, from, to, why } : { ticker, from, to });
+      }
     }
   }
   // Grade tenure: walk the snapshot history backwards from the newest

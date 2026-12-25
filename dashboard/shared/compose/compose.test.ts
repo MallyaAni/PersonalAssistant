@@ -292,6 +292,56 @@ describe("today + desk doc + strategy", () => {
     const merged = mergeDeskHistory(doc, next);
     expect(merged.lastChanges["WDC"]?.why).toBe("value turned negative");
   });
+  test("tracker frozen rows carry why when builder prior was revised (2026-12-24 MU)", () => {
+    // MU captured A on Dec 23 (letters-only tracker), A+ on Dec 24.
+    // The Dec 24 builder row recomputed its prior as A+ with no why
+    // (EDGAR refresh backfilled the Dec 18 10-Q); the tracker
+    // rows-upgrade line recorded the frozen-prior why. The board must
+    // show "value turned positive", never why-unavailable.
+    const history = [
+      JSON.stringify({
+        captured_at: "2026-12-23T19:40:12-05:00", desk_as_of: "2026-12-23",
+        grades: { MU: "A" },
+      }),
+      JSON.stringify({
+        captured_at: "2026-12-24T19:40:12-05:00", desk_as_of: "2026-12-24",
+        grades: { MU: "A+" },
+      }),
+    ].join("\n");
+    const latest = JSON.stringify({
+      captured_at: "2026-12-24T21:33:44-05:00", desk_as_of: "2026-12-24",
+      grades: { MU: "A+" },
+      rows: {
+        MU: {
+          grade: "A+", prior_grade: "A",
+          grade_change_why: "value turned positive",
+        },
+      },
+      changes: [
+        { ticker: "MU", from: "A", to: "A+", why: "value turned positive" },
+      ],
+    });
+    const daily = parseDailyGrades(
+      JSON.stringify({
+        latest_close: "2026-12-24",
+        generated_at: "2026-12-24T16:12:21-05:00",
+        daily_grades: [
+          { ticker: "MU", grade: "A+", prior_grade: "A+", grade_change_why: null },
+        ],
+      }),
+    );
+    const doc = buildDeskDoc(latest, history, null, daily)!;
+    expect(doc.grades["MU"]).toBe("A+");
+    expect(doc.latestChanges).toEqual([
+      { ticker: "MU", from: "A", to: "A+", why: "value turned positive" },
+    ]);
+    expect(doc.lastChanges["MU"]).toEqual({
+      from: "A", to: "A+", date: "2026-12-24", why: "value turned positive",
+    });
+    expect(doc.transitions?.["MU"]).toEqual([
+      { from: "A", to: "A+", date: "2026-12-24", why: "value turned positive" },
+    ]);
+  });
   test("strategy track parses ledger risk state", () => {
     const track = parseStrategyTrack(
       JSON.stringify({
