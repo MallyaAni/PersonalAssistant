@@ -33,6 +33,10 @@ import {
   buildPeerGroups,
   peerGroupFor,
   valueReason,
+  fundReason,
+  rotReason,
+  sentReason,
+  compressLookthrough,
   PEER_GROUPS,
   isCompletedGradeRun,
   ALL_TICKERS,
@@ -343,12 +347,12 @@ describe("today + desk doc + strategy", () => {
       { from: "A", to: "A+", date: "2026-12-24", why: "value turned positive" },
     ]);
   });
-  test("legacy letters-only change renders with no why clause (2026-12-25 IREN)", () => {
-    // IREN's Dec 10 C -> B predates stored factor data. A stored doc
-    // still carrying the legacy unavailable wording (and a source
-    // file still emitting it) must compose to the change and date
-    // only — on lastChanges, latestChanges/Today, transitions and
-    // the chart marker — while a real why (MU) is untouched.
+  test("legacy change: unavailable wording suppressed, documented why annotated (2026-12-25)", () => {
+    // IREN's Dec 10 C -> B predates stored factor data, but it is a
+    // documented rule-change crossing (technical analyst removed,
+    // Dec 9 close), so compose annotates that why. The legacy
+    // unavailable wording itself must never survive anywhere, and
+    // a real why (MU) is untouched.
     const legacy = "why unavailable \u2014 prior factor data wasn't stored";
     expect(displayGradeChangeWhy(legacy)).toBeNull();
     expect(displayGradeChangeWhy(null)).toBeNull();
@@ -374,8 +378,8 @@ describe("today + desk doc + strategy", () => {
       tracked: ["IREN", "MU"],
     };
     const doc = reconcileDeskDoc(stored);
-    expect(doc.lastChanges["IREN"]).toEqual({ from: "C", to: "B", date: "2026-12-10" });
-    expect(doc.transitions?.["IREN"]).toEqual([{ from: "C", to: "B", date: "2026-12-10" }]);
+    expect(doc.lastChanges["IREN"]).toEqual({ from: "C", to: "B", date: "2026-12-10", why: "grading rule changed" });
+    expect(doc.transitions?.["IREN"]).toEqual([{ from: "C", to: "B", date: "2026-12-10", why: "grading rule changed" }]);
     expect(doc.lastChanges["MU"]?.why).toBe("value turned positive");
     const today = buildToday({ desk: doc, strategyTrack: null, irenSettings: null });
     expect(today.deskChanges).toEqual([
@@ -383,8 +387,8 @@ describe("today + desk doc + strategy", () => {
       { ticker: "MU", from: "A", to: "A+", why: "value turned positive" },
     ]);
     const markers = deriveDeskTransitions(doc.transitions?.["IREN"] ?? [], []);
-    expect(markers[0]!.why).toBeNull();
-    expect(markers[0]!.reason).toBe("Grade changed C \u2192 B on 2026-12-10");
+    expect(markers[0]!.why).toBe("grading rule changed");
+    expect(markers[0]!.reason).toBe("Grade changed C \u2192 B on 2026-12-10 — grading rule changed");
     // Even fed the legacy string directly, the marker suppresses it.
     const direct = deriveDeskTransitions(
       [{ from: "C", to: "B", date: "2026-12-10", why: legacy }],
@@ -394,6 +398,38 @@ describe("today + desk doc + strategy", () => {
     expect(direct[0]!.reason).not.toContain("unavailable");
     expect(JSON.stringify(doc)).not.toContain("unavailable");
     expect(JSON.stringify(today)).not.toContain("unavailable");
+  });
+  test("legacy why from documented evidence only (2026-12-25 NVDA)", () => {
+    const stored = {
+      capturedAt: "2026-12-24T19:40:00-05:00",
+      deskAsOf: "2026-12-24",
+      deskDisplay: null,
+      grades: { NVDA: "A+", META: "B", ASML: "C", DRAM: "A" },
+      lastChanges: {
+        NVDA: { from: "A", to: "A+", date: "2026-12-15" },
+        META: { from: "A+", to: "B", date: "2026-12-15" },
+        ASML: { from: "B", to: "C", date: "2026-11-24" },
+        DRAM: { from: "C", to: "A", date: "2026-12-16" },
+      },
+      latestChanges: [],
+      transitions: {
+        NVDA: [{ from: "A", to: "A+", date: "2026-12-15" }],
+        META: [{ from: "A+", to: "B", date: "2026-12-15" }],
+        ASML: [{ from: "B", to: "C", date: "2026-11-24" }],
+        DRAM: [{ from: "C", to: "A", date: "2026-12-16" }],
+      },
+      gradeSince: { NVDA: "2026-12-15", META: "2026-12-15", ASML: "2026-11-24", DRAM: "2026-12-16" },
+      tracked: ["NVDA", "META", "ASML", "DRAM"],
+    };
+    const doc = reconcileDeskDoc(stored);
+    // Dec 15 right-metric valuation went live: honest basis why.
+    expect(doc.lastChanges["NVDA"]?.why).toBe("valuation measure changed");
+    expect(doc.lastChanges["META"]?.why).toBe("valuation measure changed");
+    expect(doc.transitions?.["NVDA"]?.[0]?.why).toBe("valuation measure changed");
+    expect(doc.lastChanges["DRAM"]?.why).toBe("look-through grading adopted");
+    // No documented evidence: transition + date only, no invented why.
+    expect(doc.lastChanges["ASML"]).toEqual({ from: "B", to: "C", date: "2026-11-24" });
+    expect(JSON.stringify(doc)).not.toContain("unavailable");
   });
   test("strategy track parses ledger risk state", () => {
     const track = parseStrategyTrack(
@@ -818,8 +854,9 @@ describe("completed grades only; META provisional B never sticks (2026-12-15)", 
     const doc = buildDeskDoc(latest({ META: "A+" }, "2026-12-14"), null, null,
       daily([["META", "B", "A+"]], "2026-12-15", "2026-12-16T07:39:00-05:00"))!;
     expect(doc.grades["META"]).toBe("B");
-    expect(doc.transitions?.["META"]).toEqual([{ from: "A+", to: "B", date: "2026-12-15" }]);
-    expect(doc.lastChanges["META"]).toEqual({ from: "A+", to: "B", date: "2026-12-15" });
+    // Dec 15 flip carries the documented basis-change why.
+    expect(doc.transitions?.["META"]).toEqual([{ from: "A+", to: "B", date: "2026-12-15", why: "valuation measure changed" }]);
+    expect(doc.lastChanges["META"]).toEqual({ from: "A+", to: "B", date: "2026-12-15", why: "valuation measure changed" });
     regression(doc);
   });
 });
@@ -886,22 +923,20 @@ describe("per-ticker valuation metric + peer groups (2026-12-15 audit)", () => {
     expect(peerGroupFor("QQQ", groups)).toBeNull();
   });
 
-  test("value reason cites display metric; JPM/NEE neutral; memory caveat; n/a honest", () => {
+  test("value reason is verdict only (multiples live in the strip); JPM neutral; memory caveat; n/a honest", () => {
     const metaSnap = all.find((x) => (x as { ticker: string }).ticker === "META") as never;
-    expect(valueReason(metaSnap, peerGroupFor("META", groups))).toContain("price vs expected earnings");
-    expect(valueReason(metaSnap, peerGroupFor("META", groups))).not.toContain("expected sales");
+    const metaReason = valueReason(metaSnap, peerGroupFor("META", groups));
+    expect(metaReason).toMatch(/cheaper|in line|pricier/i);
+    expect(metaReason).not.toContain("×"); // no duplicated multiple
     const jpmSnap = all.find((x) => (x as { ticker: string }).ticker === "JPM") as never;
-    const jpmReason = valueReason(jpmSnap, peerGroupFor("JPM", groups));
-    expect(jpmReason).toContain("book");
-    expect(jpmReason).toContain("no similar banks");
+    expect(valueReason(jpmSnap, peerGroupFor("JPM", groups))).toContain("No peer banks");
     const muSnap = all.find((x) => (x as { ticker: string }).ticker === "MU") as never;
-    expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("price vs operating profit");
     expect(valueReason(muSnap, peerGroupFor("MU", groups))).toContain("peak earnings");
     const copSnap = all.find((x) => (x as { ticker: string }).ticker === "COP") as never;
-    expect(valueReason(copSnap, peerGroupFor("COP", groups))).toContain("price vs operating profit");
+    expect(valueReason(copSnap, peerGroupFor("COP", groups))).toMatch(/cheaper|in line|pricier/i);
     const missing = snap("NVDA", { peForward: null }) as never;
-    expect(valueReason(missing, peerGroupFor("NVDA", groups))).toContain("not available");
-    expect(valueReason(snap("QQQ") as never, null)).toContain("ETF");
+    expect(valueReason(missing, peerGroupFor("NVDA", groups))).toContain("unavailable");
+    expect(valueReason(snap("QQQ") as never, null)).toContain("Fund");
   });
 });
 
@@ -1062,7 +1097,7 @@ describe("look-through fund grading display (DRAM / SMH, 2026-12-17)", () => {
     expect(qqq?.lookthroughReasons).toBeNull();
   });
 
-  test("buildAnalyst shows the look-through reasons verbatim, not neutral fund wording", () => {
+  test("buildAnalyst shows compressed look-through reasons, not neutral fund wording", () => {
     const entry = parseGradesFile(file)?.dailyGrades.find((g) => g.ticker === "DRAM") ?? null;
     const out = buildAnalyst({
       ticker: "DRAM",
@@ -1074,7 +1109,36 @@ describe("look-through fund grading display (DRAM / SMH, 2026-12-17)", () => {
       toneStale: false,
     });
     expect(out?.action).toBe("Hold");
-    expect(out?.reasons.fund).toContain("Graded by what it holds");
-    expect(out?.reasons.fund).not.toContain("neutral");
+    expect(out?.reasons.fund).toContain("Holdings: Micron 30% (A)");
+    expect(out?.reasons.fund).toContain("88% of the fund is graded");
+  });
+
+  test("compressed detail lines (Ani 2026-12-25): short clauses, no duplication", () => {
+    const rec = {
+      revenue_usd_m: 228, net_income_usd_m: -263, gross_margin_pct: null,
+      summary: "Outlook positive: >$4B ARR target fully contracted and funded, now targeted for January 2027 (slipped from year-end on a customer design change and supplier timing); backlog up 22% to $20.3B and contracted pricing power across the book.",
+      reaction_date: "2026-11-06",
+    } as never;
+    expect(fundReason({} as never, rec)).toBe("$228M revenue, $263M loss last quarter");
+    const sent = sentReason(rec);
+    expect(sent.text).toContain("Outlook positive");
+    expect(sent.text).toContain("backlog up 22% to $20.3B");
+    expect(sent.text).not.toContain("customer design change");
+    expect(sent.text.length).toBeLessThanOrEqual(176);
+    expect(sentReason(null).text).toBe("No release scored yet");
+    const snaps = [
+      { ticker: "IREN", ret1m: 6 }, { ticker: "CRWV", ret1m: 7 },
+      { ticker: "NBIS", ret1m: 8 }, { ticker: "APLD", ret1m: 7 },
+    ] as never[];
+    expect(rotReason("IREN", snaps[0] as never, snaps)).toBe("+6% past month vs +7% peers — moving with peers");
+    const lt = compressLookthrough({
+      fund: "Graded by what it holds (Roundhill daily holdings file, 2026-12-17): Micron 30% (A+), Samsung Electronics 24%, SK hynix 23%, CXMT 6%. 88% of the fund is graded; the other 12% counts as neutral, not assumed good or bad.",
+      value: "No single valuation multiple for a fund — the value read is the weighted value stance of its graded holdings.",
+      rot: "Rotation read comes from its graded holdings, weighted by fund weight.",
+      sent: "Earnings read is the weighted earnings stance of its graded holdings; Samsung and SK hynix count positive on record Q3 2026 results (Oct 28-29).",
+    });
+    expect(lt.fund).toBe("Holdings: Micron 30% (A+), Samsung Electronics 24%, SK hynix 23%, CXMT 6%. 88% graded, rest neutral");
+    expect(lt.value).toBe("From graded holdings, by weight");
+    expect(lt.sent).toContain("Samsung and SK hynix count positive");
   });
 });

@@ -69,6 +69,81 @@ export function displayGradeChangeWhy(why: string | null | undefined): string | 
   return why;
 }
 
+// Pre-2026-12-22 changes carry no stored factor why (the why system
+// started Dec 22). Where documented evidence explains a legacy
+// change, annotate it here in compose — provenance below, frozen
+// records untouched, never an invented factor why (Ani, 2026-12-25:
+// "nvda doesnt show why it upgraded last"):
+//  - 2026-12-09 close: soft-veto adoption, then technical-analyst
+//    removal (test #101, adopted Dec 10) — crossings recorded in
+//    rule_change_crossings.json; tracker snapshots first show them
+//    dated Dec 10, so both dates match.
+//  - 2026-12-15: per-ticker right-metric valuation went live in
+//    grades at Ani's direction; 16 grades changed that day
+//    (NVDA A → A+, META A+ → B, MU A+ → A among them). Factor-level
+//    stances for that day were not stored, so the honest why is
+//    the basis change itself.
+//  - 2026-12-16/17: look-through fund grading adopted (DRAM/SMH).
+// Anything else legacy keeps transition + date only.
+export const LEGACY_RULE_CHANGE_ANNOTATIONS: {
+  dates: string[];
+  why: string;
+  changes: { ticker: string; from: string; to: string }[];
+}[] = [
+  {
+    dates: ["2026-12-09", "2026-12-10"],
+    why: "grading rule changed",
+    changes: [
+      { ticker: "SNDK", from: "B", to: "A" },
+      { ticker: "MU", from: "B", to: "A" },
+      { ticker: "CRWV", from: "B", to: "A" },
+      { ticker: "APLD", from: "C", to: "B" },
+      { ticker: "COHR", from: "C", to: "B" },
+      { ticker: "CORZ", from: "C", to: "B" },
+      { ticker: "GOOGL", from: "B", to: "A" },
+      { ticker: "IREN", from: "C", to: "B" },
+      { ticker: "STX", from: "B", to: "A" },
+      { ticker: "WDC", from: "B", to: "A" },
+      { ticker: "CRWV", from: "A", to: "A+" },
+      { ticker: "MU", from: "A", to: "A+" },
+      { ticker: "SNDK", from: "A", to: "A+" },
+    ],
+  },
+  {
+    dates: ["2026-12-16", "2026-12-17"],
+    why: "look-through grading adopted",
+    changes: [
+      { ticker: "DRAM", from: "C", to: "A" },
+      { ticker: "SMH", from: "C", to: "B" },
+    ],
+  },
+];
+
+export function legacyChangeWhy(
+  ticker: string,
+  change: { from: string; to: string; date: string },
+): string | null {
+  if (change.date === "2026-12-15") return "valuation measure changed";
+  for (const a of LEGACY_RULE_CHANGE_ANNOTATIONS) {
+    if (!a.dates.includes(change.date)) continue;
+    if (a.changes.some((c) => c.ticker === ticker && c.from === change.from && c.to === change.to))
+      return a.why;
+  }
+  return null;
+}
+
+// Fill a missing why from documented legacy evidence only; a real
+// recorded why always wins.
+export function annotateLegacyWhy<T extends { from: string; to: string; date: string; why?: string | null }>(
+  ticker: string,
+  change: T,
+): T {
+  const stripped = stripUnavailableWhy(change);
+  if (displayGradeChangeWhy(stripped.why)) return stripped;
+  const why = legacyChangeWhy(ticker, stripped);
+  return why ? { ...stripped, why } : stripped;
+}
+
 // Copy of a change record with any unavailable-why wording removed
 // (the why key is dropped, not nulled, so the record reads exactly
 // like a legacy letters-only change).
@@ -536,7 +611,7 @@ export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
       const current = grades[ticker];
       // Stored legacy docs may carry unavailable-why wording;
       // strip it here so no served doc ever contains it.
-      const kept = list.map((c) => stripUnavailableWhy(c)).sort((a, b) => a.date.localeCompare(b.date));
+      const kept = list.map((c) => annotateLegacyWhy(ticker, c)).sort((a, b) => a.date.localeCompare(b.date));
       while (kept.length > 0 && current != null) {
         const last = kept[kept.length - 1]!;
         if (last.to === current) break;
@@ -552,7 +627,7 @@ export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
   }
   const lastChanges: DeskDoc["lastChanges"] = {};
   for (const [ticker, change] of Object.entries(doc.lastChanges)) {
-    if (grades[ticker] != null && change.to === grades[ticker]) lastChanges[ticker] = stripUnavailableWhy(change);
+    if (grades[ticker] != null && change.to === grades[ticker]) lastChanges[ticker] = annotateLegacyWhy(ticker, change);
   }
   if (transitions) {
     for (const [ticker, list] of Object.entries(transitions)) {
@@ -562,9 +637,13 @@ export function reconcileDeskDoc(doc: DeskDoc): DeskDoc {
       }
     }
   }
-  const latestChanges = doc.latestChanges
+  const latestChanges: DeskDoc["latestChanges"] = doc.latestChanges
     .filter((c) => grades[c.ticker] == null || c.to === grades[c.ticker])
-    .map((c) => stripUnavailableWhy(c));
+    .map((c) => {
+      if (!doc.deskAsOf) return stripUnavailableWhy(c);
+      const { date: _date, ...annotated } = annotateLegacyWhy(c.ticker, { ...c, date: doc.deskAsOf });
+      return annotated;
+    });
   let gradeSince: DeskDoc["gradeSince"];
   if (doc.gradeSince !== undefined) {
     gradeSince = { ...doc.gradeSince };

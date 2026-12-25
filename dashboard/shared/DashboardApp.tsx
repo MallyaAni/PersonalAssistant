@@ -2829,19 +2829,19 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
         <div className="mx-4 mt-3 space-y-1" aria-label={`Why ${snap.ticker} has this grade`}>
           {detail.analyst.action && (
             <p className="mono text-[13px] leading-snug">
-              <span className="font-bold">Grade action</span> <span className="text-[var(--dim)]">—</span>{" "}
-              {detail.analyst.action}, graded by what it holds.
+              <span className="font-bold">Action</span> <span className="text-[var(--dim)]">—</span>{" "}
+              {detail.analyst.action} (graded by holdings)
             </p>
           )}
           {(
             [
               ["Business", detail.analyst.reasons.fund],
               ["Value", detail.analyst.reasons.value],
-              ["Vs similar companies", detail.analyst.reasons.rot],
+              ["Vs peers", detail.analyst.reasons.rot],
               [
-                "Earnings release",
+                "Earnings",
                 detail.analyst.reasons.sentDate
-                  ? `Last release (${shortDate(detail.analyst.reasons.sentDate)}): ${detail.analyst.reasons.sent}`
+                  ? `(${shortDateMY(detail.analyst.reasons.sentDate)}) ${detail.analyst.reasons.sent}`
                   : detail.analyst.reasons.sent,
               ],
             ] as [string, string][]
@@ -2857,7 +2857,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           )}
           {detail.analyst.toneStale && (
             <p className="mono text-[13px] leading-snug text-[var(--dim)]">
-              Earnings-release read may be out of date — it could not be refreshed at the last run.
+              Earnings read may be out of date.
             </p>
           )}
         </div>
@@ -2934,53 +2934,50 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
         <>
           <p className="mono mx-4 mt-3 text-sm font-semibold leading-snug">
             {isEtf ? (
-              <>No single-company value score — this is a fund</>
+              <>Fund — no single-company value</>
             ) : valGroup ? (
               <>
-                {valGroup.metricLabel} {metricValue != null ? multFmt(metricValue) : "not available"}
-                {valGroup.metric === "bank" && <> · price vs book value {snap.priceBook != null ? multFmt(snap.priceBook) : "not available"}</>}
-                {valGroup.id === "memory" && snap.evEbitda != null && <> · price vs operating profit {multFmt(snap.evEbitda)}</>}
+                {metricValue != null ? multFmt(metricValue) : "—"} {valGroup.metricLabel.replace(/^Price vs /, "")}
+                {valGroup.metric === "bank" && <> · book {snap.priceBook != null ? multFmt(snap.priceBook) : "—"}</>}
+                {valGroup.id === "memory" && snap.evEbitda != null && <> · operating profit {multFmt(snap.evEbitda)}</>}
                 {valGroup.median != null && (
                   <>
-                    {" "}· {valGroup.anchorLabel ?? `${valGroup.label} middle company`} {multFmt(valGroup.median)}
+                    {" "}· {valGroup.anchorLabel ? valGroup.anchorLabel.replace(/ middle value$/, " middle").toLowerCase() : "peer middle"} {multFmt(valGroup.median)}
                     {vsMedianPct != null && (
                       <span style={{ color: vsMedianPct < 0 ? UP : vsMedianPct > 0 ? DOWN : "var(--dim)" }}>
-                        {" "}· {vsMedianPct < 0 ? "−" : "+"}{Math.abs(Math.round(vsMedianPct))}% vs the middle company
+                        {" "}({vsMedianPct < 0 ? "−" : "+"}{Math.abs(Math.round(vsMedianPct))}%)
                       </span>
                     )}
                   </>
                 )}
                 {valGroup.metric === "evSalesForward" && snap.evHistAvg != null && (
                   <>
-                    {" "}· past-year average {multFmt(snap.evHistAvg)} ({histLabel})
+                    {" "}· {histLabel} avg {multFmt(snap.evHistAvg)}
                     {fwdVsHistPct != null && (
                       <span style={{ color: fwdVsHistPct < 0 ? UP : fwdVsHistPct > 0 ? DOWN : "var(--dim)" }}>
-                        {" "}· expected-sales value {fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}% vs past-year average
+                        {" "}({fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}%)
                       </span>
                     )}
                   </>
                 )}
                 {fv.low != null && fv.high != null && (
-                  <> · Fair price range ${fmt(fv.low)}–${fmt(fv.high)}</>
+                  <> · fair ${fmt(fv.low, 0)}–${fmt(fv.high, 0)}</>
                 )}
               </>
             ) : (
-              <>Value score not available</>
+              <>Value unavailable</>
             )}
           </p>
           {!isEtf && valGroup && (
             <p className="mono mx-4 mt-1 text-[11px] leading-snug text-[var(--dim)]">
               {valGroup.note ? `${valGroup.note} · ` : ""}
               {valGroup.metric === "evSalesForward"
-                ? "Expected sales: analyst estimates via Yahoo Finance · Past average: SEC filings · Fair range: similar companies + its own history"
+                ? "Estimates: Yahoo · history: SEC · fair: peers + own history"
                 : valGroup.metric === "evEbitda"
-                  ? "Operating profit: past-year figures via Yahoo Finance, including debt"
-                  : valGroup.metric === "bank"
-                    ? "Expected earnings and book value: analyst estimates via Yahoo Finance"
-                    : "Expected earnings: analyst estimates via Yahoo Finance"}
-              {" "}· Value measure chosen Dec 15
+                  ? "Past-year profit via Yahoo, incl. debt"
+                  : "Estimates: Yahoo"}
               {snap.valuationAsOf && (
-                <> · Company figures as of {shortDate(ET_KEY_FMT.format(new Date(snap.valuationAsOf)))}</>
+                <> · as of {shortDateMY(ET_KEY_FMT.format(new Date(snap.valuationAsOf)))}</>
               )}
             </p>
           )}
@@ -3016,8 +3013,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           </div>
           <p className="mono mx-4 mt-1.5 text-[11px] leading-snug text-[var(--dim)]">
             {valGroup?.anchorLabel
-              ? `${valGroup.anchorLabel} — only two companies in this group, so this comparison group is used`
-              : `Middle value of ${peerBars.filter((b) => b.ticker !== "Median" && b.ticker !== "Anchor").map((b) => b.ticker).join(", ")}`}
+              ? `${valGroup.anchorLabel} (only 2 in group)`
+              : `Peer middle of ${peerBars.filter((b) => b.ticker !== "Median" && b.ticker !== "Anchor").map((b) => b.ticker).join(", ")}`}
           </p>
         </>
       )}

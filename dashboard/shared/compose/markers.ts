@@ -31,7 +31,7 @@
 // daily (no duplicates) rendered.
 import { z } from "zod";
 import { gradeActionSchema } from "./grades";
-import { displayGradeChangeWhy } from "./desk-doc";
+import { displayGradeChangeWhy, legacyChangeWhy } from "./desk-doc";
 
 export const gradeMarkerSchema = z.object({
   date: z.string(),
@@ -224,6 +224,7 @@ export function deriveDeskTransitions(
 export function deriveHistoryGradeChanges(
   entries: HistoryEntry[],
   before?: string,
+  ticker?: string,
 ): ChartMarker[] {
   const out: ChartMarker[] = [];
   for (let i = 1; i < entries.length; i++) {
@@ -231,6 +232,9 @@ export function deriveHistoryGradeChanges(
     const cur = entries[i]!;
     if (cur.grade === prev.grade) continue;
     if (before != null && cur.resetDate >= before) continue;
+    const why = ticker
+      ? legacyChangeWhy(ticker, { from: prev.grade, to: cur.grade, date: cur.resetDate })
+      : null;
     out.push({
       date: cur.resetDate,
       type: "GradeChange",
@@ -239,14 +243,14 @@ export function deriveHistoryGradeChanges(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate}`,
+      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate}${why ? ` — ${why}` : ""}`,
       source: "Daily grade history",
       origin: "history",
       grade: cur.grade,
       fromGrade: prev.grade,
       conviction: cur.conviction,
       gradeLabel: cur.grade,
-      why: null,
+      why,
     });
   }
   return out;

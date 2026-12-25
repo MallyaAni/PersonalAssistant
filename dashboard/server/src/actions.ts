@@ -2090,7 +2090,7 @@ export const Actions = {
       const mergedMarkers: ChartMarker[] = mergeGradeMarkers(
         enrichSleeveMarkers(sleeveMarkers, historyEntries),
         deriveDeskTransitions(deskDoc?.transitions?.[ticker] ?? [], points),
-        deriveHistoryGradeChanges(historyEntries, isTracked ? DESK_BASELINE_DATE : undefined),
+        deriveHistoryGradeChanges(historyEntries, isTracked ? DESK_BASELINE_DATE : undefined, ticker),
       );
       let chartWkBars = raw.wkBars;
       const tickerMarkers = mergedMarkers;
