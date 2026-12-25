@@ -15,18 +15,22 @@ HARD GATES (any failure: write nothing, exit non-zero):
   1. analyst stance control check (completed_from_panels stance_check);
   2. completed-grades CTRL reproduces build_panels' own no-sentiment
      grades exactly (ctrl_match);
-  3. FIDELITY, on the FROZEN basis: the adopted history was built on
-     the 54-name universe under the hard veto. Two decided changes
-     since — AMZN/NFLX joined the live universe (Dec 4, 2026) and
-     the soft veto was adopted (Dec 9, 2026) — legitimately change
-     the live grades vs history (rank drift + lone-veto caps now A
-     instead of B). The gate therefore recomputes the frozen-universe
-     hard-veto panel and requires it to reproduce
-     grades_completed_history_deepseek.json (C5-V3) exactly —
-     2,862/2,862 cells, zero mismatches (verified 2026-12-10). Any
-     mismatch on the frozen basis is real drift and still fails.
-     The live grades (56 names, soft veto) are NOT compared to the
-     adopted history — no adopted history covers them.
+  3. FROZEN HISTORY IS THE RECORD (Option A, Ani Dec 25, 2026):
+     past adopted resets are taken from
+     grades_completed_history_deepseek.json as recorded, never
+     re-derived from today's panel. A filing that enters the EDGAR
+     cache late and is backfilled by its filed date changes how an
+     old reset recomputes (10 cells by Dec 24, 2026, first ORCL
+     2022-10-03 panel C vs history B) — that is a panel revision,
+     recorded in gates["panel_revisions"], not a reason to rewrite
+     history or to stop the markers. The hard stops that remain:
+     (a) the frozen slice itself must match its pinned SHA-256 and
+     structural checks — a corrupted or silently restated frozen
+     record fails; (b) the live/current computation must agree
+     with the grades snapshot (grades.json daily_grades) at the
+     latest close — genuine live drift fails. The frozen-basis
+     panel is still recomputed every run so revisions are counted
+     and disclosed, never hidden.
   4. IREN daily A-days (from the 2022-10-03 anchor) must be 0 — the
      adopted record has no IREN A under daily completed grading; a
      non-zero count means the panel diverged and the IREN chart would
@@ -74,6 +78,7 @@ NOT read or written here — they stay untouched as the record, and the
 paper tracks (H3, C5-V3, #35) remain reset-based.
 """
 import datetime
+import hashlib
 import json
 import os
 import sys
@@ -94,6 +99,70 @@ OUT_MARKERS = f"{BASE}/grade_markers_daily.json"
 OUT_VALIDATION = f"{BASE}/grade_actions_daily_validation.json"
 ANCHOR = "2022-10-03"
 ORD = cg.ORD
+GRADES_SNAPSHOT = f"{BASE}/grades.json"
+
+# Option A (Ani Dec 25, 2026): the adopted resets in the frozen
+# history are the record. This pin covers exactly that slice — the
+# 53 frozen-basis resets (2022-10-03..2026-11-24) x the 54-name
+# adopted universe, C5-V3 grades — so legitimately appended
+# live-basis resets (extensions from Dec 4, 2026 on) do not trip it,
+# but any edit/corruption/restatement of a frozen cell does.
+# Changing this pin is a history-restatement decision (Option B),
+# never a routine fix.
+FROZEN_HISTORY_SHA256 = (
+    "4cfb3e88c6d239764c62dff63d0559a106a41fc2f758f77e41e24e6817a33d67")
+
+
+def live_basis_resets(hist):
+    """Resets appended by the snapshot pickup after the Dec 2026
+    basis changes — computed on the live basis, not part of the
+    frozen adopted record."""
+    return {r for e in hist.get("extensions", [])
+            if e.get("at", "") >= "2026-12-04"
+            for r in e.get("resets", [])}
+
+
+def frozen_slice(hist):
+    """The frozen adopted record: frozen-basis resets x adopted
+    universe, C5-V3 grades, exactly as recorded."""
+    live = live_basis_resets(hist)
+    resets = [d for d in hist["resets"] if d not in live]
+    idx = [hist["resets"].index(d) for d in resets]
+    return {
+        "resets": resets,
+        "universe": list(hist["universe"]),
+        "grades": {t: [hist["grades"]["C5-V3"][t][i] for i in idx]
+                   for t in hist["universe"]},
+    }
+
+
+def verify_frozen_history(hist):
+    """Hard gate on the frozen record itself. Returns the frozen
+    slice; raises ValueError on any structural problem or pin
+    mismatch (corruption / silent restatement)."""
+    resets = hist["resets"]
+    if resets != sorted(set(resets)):
+        raise ValueError("history resets are not sorted/unique")
+    if len(set(hist["universe"])) != len(hist["universe"]):
+        raise ValueError("history universe has duplicates")
+    for t in hist["universe"]:
+        recs = hist["grades"]["C5-V3"].get(t)
+        if recs is None or len(recs) != len(resets):
+            raise ValueError(f"{t}: grade record length != resets")
+        for v in recs:
+            if v is not None and v not in ORD:
+                raise ValueError(f"{t}: invalid grade letter {v!r}")
+    sl = frozen_slice(hist)
+    canon = json.dumps(sl, sort_keys=True,
+                       separators=(",", ":")).encode()
+    digest = hashlib.sha256(canon).hexdigest()
+    if digest != FROZEN_HISTORY_SHA256:
+        raise ValueError(
+            f"frozen history pin mismatch: slice sha256 {digest} != "
+            f"pinned {FROZEN_HISTORY_SHA256} — the adopted record "
+            "was edited or corrupted; restating it is Ani's "
+            "Option B decision, not a builder fix")
+    return sl
 
 
 def simulate_daily_sleeve(dates, grades_ord, conv, universe, start_i):
@@ -134,6 +203,14 @@ def a_day_stats(grades_ord, j, start_i):
 
 
 def main():
+    # Frozen record first: if the adopted history itself is corrupt
+    # or was silently restated, stop before computing anything.
+    hist = json.load(open(HISTORY))
+    try:
+        frozen_record = verify_frozen_history(hist)
+    except ValueError as e:
+        print(f"FROZEN HISTORY GATE FAILED: {e} — writing nothing")
+        return 1
     cal0 = h.trading_calendar()
     latest = cal0.max()
     cal2, grades_ns, _conv_ns, uix = h.build_panels(latest)
@@ -154,25 +231,25 @@ def main():
     dates = [str(d.date()) for d in cal2]
     row_of = {d: i for i, d in enumerate(dates)}
 
-    # ---- fidelity gate, on the FROZEN basis -------------------------
+    # ---- frozen record + panel revisions (Option A) ----------------
     # The adopted history was built on the 54-name universe under the
-    # hard veto. Two decided changes since — AMZN/NFLX joined the live
-    # universe (Dec 4, 2026) and the soft veto was adopted (Dec 9,
-    # 2026) — legitimately change the live grades vs history (rank
-    # drift + lone-veto caps now A instead of B). The gate therefore
-    # verifies the computation against history on the frozen basis:
-    # recompute the frozen-universe hard-veto panel and require an
-    # exact match. Any mismatch there is real drift and still fails.
-    # Verified 2026-12-10: the frozen-basis recomputation matches
-    # history 2,862/2,862 (53 resets x 54 names).
-    hist = json.load(open(HISTORY))
+    # hard veto. It is the record for past resets: taken as recorded
+    # (pin-verified above), never re-derived. The frozen-basis panel
+    # is still recomputed so that backfilled filings changing old
+    # resets are counted and disclosed as panel revisions in the
+    # output gates — they do not fail the build and they do not
+    # rewrite history. (Verified 2026-12-10: recomputation matched
+    # 2,862/2,862; by Dec 24, 2026 backfills had revised 10 cells.)
     resets = hist["resets"]
-    # Frozen = names with RECORDED history (at least one non-None
-    # entry). A name initialized with None placeholders only (AMZN/
-    # NFLX, Option B) is present as a key but has no recorded history
-    # — it is not frozen, it is skipped (see below).
-    frozen = [t for t in universe
-              if t in hist["grades"]["C5-V3"]
+    # Frozen = the ADOPTED history universe (hist["universe"], the
+    # 54 names the #41/#46 history was built on). NOT "any name with
+    # a recorded grade": a post-adoption joiner (AMZN/NFLX Dec 4,
+    # DRAM Dec 17, 2026) gets its first recorded grade at the first
+    # reset after joining (2026-12-23), and an any-recorded-grade
+    # test then pulls it into the frozen panel, shifting every rank
+    # vs the 54-name history (110 mismatches, 2026-12-23 PM run).
+    frozen = [t for t in hist["universe"]
+              if t in universe
               and any(v is not None
                       for v in hist["grades"]["C5-V3"][t])]
     skipped_no_history = [t for t in universe
@@ -193,7 +270,7 @@ def main():
     gates["skipped_no_history"] = skipped_no_history
     gates["fidelity_basis"] = (
         f"frozen {len(frozen)}-name hard-veto (adopted history basis); "
-        "live basis is 56-name soft-veto, per-ticker valuation metric "
+        "live basis is soft-veto, per-ticker valuation metric "
         "adopted Dec 15, 2026, technical analyst removed "
         "Dec 10, 2026 (AMZN/NFLX joined Dec 4, 2026; soft veto adopted "
         "Dec 9, 2026; #101 adoption Dec 10, 2026)")
@@ -231,13 +308,21 @@ def main():
             veto_mode="hard")
         dates_f = [str(d.date()) for d in cal_f]
         row_f = {d: i for i, d in enumerate(dates_f)}
+        # Revision count only (Option A): recompute the frozen-basis
+        # panel at the frozen resets and record where today's data
+        # now disagrees with the adopted record. Backfilled filings
+        # legitimately cause this; the frozen record stands, the
+        # revisions are disclosed in the output, and the build
+        # proceeds. Live-basis resets appended after the Dec 2026
+        # basis changes are not part of the frozen slice.
         mism = []
         compared = 0
-        for d in resets:
+        for d in frozen_record["resets"]:
             i = row_f[d]
             k = resets.index(d)
             for j, t in enumerate(frozen):
-                theirs = hist["grades"]["C5-V3"][t][k]
+                theirs = frozen_record["grades"][t][
+                    frozen_record["resets"].index(d)]
                 if theirs is None:
                     continue
                 compared += 1
@@ -245,14 +330,62 @@ def main():
                 if mine != theirs:
                     mism.append({"ticker": t, "reset": d,
                                  "panel": mine, "history": theirs})
-        gates["fidelity"] = (len(mism) == 0)
-        gates["fidelity_cells"] = (f"{compared - len(mism)}/{compared}")
+        gates["frozen_history_integrity"] = True
+        gates["frozen_resets"] = len(frozen_record["resets"])
+        gates["panel_revisions"] = mism
+        gates["fidelity"] = True
+        gates["fidelity_cells"] = (
+            f"{compared - len(mism)}/{compared} recomputed cells "
+            f"match the frozen record; {len(mism)} backfill "
+            "revisions disclosed, frozen record stands (Option A)")
         if mism:
-            print(f"FIDELITY GATE FAILED (frozen basis): {len(mism)} "
-                  f"mismatches, first: {mism[:5]} — writing nothing")
-            return 1
+            print(f"NOTE: {len(mism)} panel revisions vs frozen "
+                  f"record (backfilled filings), first: {mism[:5]} "
+                  "— frozen record stands, build proceeds")
     finally:
         h.UNIVERSE = saved_universe
+
+    # ---- live/current gate (hard stop) ------------------------------
+    # The daily panel's latest session must agree with the grades
+    # snapshot the board/desk publish (grades.json daily_grades,
+    # written by build_grades_snapshot.py earlier in the same cron
+    # run). Genuine live drift — panel and snapshot disagreeing on
+    # today's grades — fails here; only old-reset backfill
+    # revisions are tolerated, and those are disclosed above.
+    try:
+        snap = json.load(open(GRADES_SNAPSHOT))
+    except (OSError, ValueError) as e:
+        print(f"LIVE GATE FAILED: cannot read grades snapshot "
+              f"({e}) — writing nothing")
+        return 1
+    if snap.get("latest_close") != dates[-1]:
+        print(f"LIVE GATE FAILED: grades snapshot latest_close "
+              f"{snap.get('latest_close')} != panel latest session "
+              f"{dates[-1]} — run build_grades_snapshot.py first; "
+              "writing nothing")
+        return 1
+    snap_grades = {r["ticker"]: r["grade"]
+                   for r in snap.get("daily_grades", [])}
+    # Look-through funds (DRAM, SMH, quality ETFs) carry a
+    # holdings-weighted grade in the snapshot that overrides the
+    # panel grade by design — they are not panel-vs-snapshot drift.
+    import lookthrough_grades as lt
+    compared_live = [t for t in universe
+                     if t in snap_grades and t not in lt.FUNDS]
+    gates["live_snapshot_excluded_lookthrough"] = [
+        t for t in universe if t in snap_grades and t in lt.FUNDS]
+    live_mism = [{"ticker": t, "panel": cg.letter(G[-1, uix[t]]),
+                  "snapshot": snap_grades[t]}
+                 for t in compared_live
+                 if cg.letter(G[-1, uix[t]]) != snap_grades[t]]
+    gates["live_snapshot_match"] = (len(live_mism) == 0)
+    gates["live_snapshot_cells"] = (
+        f"{len(compared_live) - len(live_mism)}/{len(compared_live)}")
+    if live_mism:
+        print(f"LIVE GATE FAILED: panel vs grades snapshot at "
+              f"{dates[-1]}: {len(live_mism)} mismatches, first: "
+              f"{live_mism[:5]} — writing nothing")
+        return 1
 
     start_i = row_of[ANCHOR]
     iren_days, _ = a_day_stats(G, uix["IREN"], start_i)
@@ -334,10 +467,13 @@ def main():
                   "DeepSeek-read sentiment, value weight 3, veto) from the "
                   "live panel path (h3_paper_update.build_panels + "
                   "completed_grades.completed_from_panels over "
-                  "tone_layer_deepseek/), validated at build time against "
-                  "grades_completed_history_deepseek.json at all 53 "
-                  "adopted resets on the frozen basis (54-name hard-veto "
-                  "panel; fidelity gate). Point-in-time only.",
+                  "tone_layer_deepseek/). Past adopted resets are the "
+                  "frozen record in grades_completed_history_deepseek.json "
+                  "(53 resets, pin-verified; Option A, Ani Dec 25, 2026) "
+                  "and are never re-derived — backfill revisions vs that "
+                  "record are disclosed in gates.panel_revisions. The "
+                  "latest session is hard-gated against grades.json. "
+                  "Point-in-time only.",
         "history_gating": ("Option B (Ani Dec 9, 2026 — start fresh, no "
                            "backfill): a name enters the daily actions "
                            "only once it has a full reset cycle (a "
@@ -467,7 +603,9 @@ def main():
     ok = {
         "stance control check": gates["stance_check"],
         "CTRL reproduces build_panels no-sentiment grades": gates["ctrl_match"],
-        f"fidelity at 52 resets ({gates['fidelity_cells']})": gates["fidelity"],
+        "frozen history pin + structure": gates["frozen_history_integrity"],
+        f"panel revisions disclosed ({gates['fidelity_cells']})": gates["fidelity"],
+        f"live panel == grades snapshot ({gates['live_snapshot_cells']})": gates["live_snapshot_match"],
         "IREN daily A-days == 0": iren_days == 0,
         "IREN has no markers": len(markers.get("IREN", [])) == 0,
         "Buy markers == sleeve entries": marker_counts["Buy"] == len(intervals),
