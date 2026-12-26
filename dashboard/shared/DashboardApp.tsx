@@ -26,7 +26,7 @@ import {
 } from "./api";
 import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
 import { buildRotationDonut } from "./compose/rotation";
-import { rankBuyCandidates } from "./compose/buy-candidates";
+import { buyPillText, buyTriggerLine, lastUpgradeDates, rankBuyCandidates } from "./compose/buy-candidates";
 import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
 import { displayGradeChangeWhy } from "./compose/desk-doc";
@@ -3688,22 +3688,26 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
 }
 
 // ---------------------------------------------------------------------------
-// Best buys (Ani, 2026-12-13): rotation candidates directly after
-// positions — Desk A/A+ buy candidates (eligibility/state/blockers
-// composed server-side, unchanged), ranked by rankBuyCandidates
-// (grade, conviction, |distance to trigger|, catalyst proximity).
-// Top 5 by default so mobile needs no deep scroll; "All N" expands.
-// Row = rank, ticker + grade, price + day %, trigger + signed
-// distance (✓ = confirmed on a close), BUY or the first blocker, and
-// a near earnings catalyst (≤14d) when dated. Candidates are never
-// donut slices — the donut above is #72 allocation only.
+// Best buys (Ani, 2026-12-13; ranking changed 2026-12-25 to newest
+// upgrades first): rotation candidates directly after positions —
+// Desk A/A+ buy candidates (eligibility/state/blockers composed
+// server-side, unchanged), ranked by rankBuyCandidates (upgrade
+// date into current grade, newest first; then grade, conviction,
+// |distance to trigger|, catalyst proximity). Top 5 by default so
+// mobile needs no deep scroll; "All N" expands. Row = rank, ticker
+// + grade, upgrade date when recorded, price + day %, trigger +
+// signed distance (✓ = confirmed on a close), BUY or the first
+// blocker, and a near earnings catalyst (≤14d) when dated.
+// Candidates are never donut slices — the donut above is #72
+// allocation only.
 // ---------------------------------------------------------------------------
 function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<string, Snap>; onOpen: (t: string) => void }) {
   const [showAll, setShowAll] = useState(false);
   const conviction = new Map((dash.grades?.dailyGrades ?? []).map((g) => [g.ticker, g.conviction]));
   const catalystDays = new Map(dash.earnings.map((e) => [e.ticker, e.daysAway]));
   const earningsDate = new Map(dash.earnings.map((e) => [e.ticker, e.eventDate]));
-  const ranked = rankBuyCandidates(dash.buyCandidates, conviction, catalystDays);
+  const upgradeDates = lastUpgradeDates(dash.buyCandidates, dash.desk?.lastChanges);
+  const ranked = rankBuyCandidates(dash.buyCandidates, conviction, catalystDays, upgradeDates);
   if (ranked.length === 0) return null;
   const shown = showAll ? ranked : ranked.slice(0, 5);
   return (
@@ -3716,6 +3720,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
         {shown.map((c, i) => {
           const days = catalystDays.get(c.ticker);
           const erDate = earningsDate.get(c.ticker);
+          const upgraded = upgradeDates.get(c.ticker);
           // Same live-price resolution as every other board row
           // (livePriceOf): the candidate payload's price is the
           // regular close, so after hours this panel showed the
@@ -3745,8 +3750,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
                   <span className="ml-1.5 text-[13px]" style={{ color: UP }}>{c.grade}</span>
                 </span>
                 <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">
-                  {c.triggerLabel} ${fmt(c.triggerPrice)} · {Math.abs(dispDistPct).toFixed(1)}% {dispDistPct > 0 ? "below it" : "above it"}{c.confirmed ? " · already closed above it ✓" : ""}
-                  {dispBelow ? " · now back below it" : ""}
+                  {upgraded ? `upgraded ${monDay(upgraded)} · ` : ""}{buyTriggerLine({ confirmed: c.confirmed, triggerPrice: c.triggerPrice, dispPrice, dispDistPct, belowTrigger: dispBelow })}
                   {days != null && days <= 14 && erDate ? ` · earnings ${monDay(erDate)} (${days} day${days === 1 ? "" : "s"})` : ""}
                 </span>
               </span>
@@ -3762,7 +3766,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
                     : { background: "var(--surface2)", color: "var(--dim)" }
                 }
               >
-                {c.state === "buy" ? "BUY" : (c.blockers[0] ?? "WAIT")}{c.state !== "buy" && c.blockers.length > 1 ? ` · ${c.blockers.slice(1).join(" · ")}` : ""}
+                {buyPillText(c.state, c.blockers)}
               </span>
             </button>
           );

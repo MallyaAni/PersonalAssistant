@@ -9,6 +9,9 @@ import {
   buildRotation,
   buildRotationDonut,
   rankBuyCandidates,
+  lastUpgradeDates,
+  buyTriggerLine,
+  buyPillText,
   buildBuyCandidates,
   buildStatusPill,
   buildActionQueue,
@@ -689,26 +692,75 @@ describe("rotation donut (2026-12-13: #72 only, never holdings)", () => {
   });
 });
 
-describe("best-buys ranking (grade, conviction, distance, catalyst)", () => {
+describe("best-buys ranking (newest upgrades first, Ani 2026-12-25)", () => {
   const c = (ticker: string, grade: string, distPct: number) => ({
     ticker, grade, price: 100, changePercent: 0, triggerLabel: "Pivot",
     triggerPrice: 100 + distPct, distPct, rankDistPct: distPct, confirmed: distPct < 0,
     belowTrigger: false, state: "waiting" as const, blockers: [],
   });
-  test("A+ before A, then conviction, |distance|, catalyst, ticker", () => {
+  test("newest upgrade first: fresh A above older A+, undated last", () => {
+    const ranked = rankBuyCandidates(
+      [c("OLD", "A+", 1), c("NEW", "A", 30), c("MID", "A+", 5), c("NON", "A+", 1)],
+      new Map([["OLD", 9], ["NEW", 1], ["MID", 5], ["NON", 9]]),
+      new Map(),
+      new Map([["OLD", "2026-12-15"], ["NEW", "2026-12-24"], ["MID", "2026-12-20"]]),
+    ).map((x) => x.ticker);
+    // Freshness beats grade and conviction; NON has no recorded
+    // upgrade date, so it ranks after every dated name.
+    expect(ranked).toEqual(["NEW", "MID", "OLD", "NON"]);
+  });
+  test("same upgrade date (and undated): grade, conviction, |distance|, catalyst, ticker", () => {
     const ranked = rankBuyCandidates(
       [c("AAA", "A", 1), c("BBB", "A+", 30), c("CCC", "A+", 5), c("DDD", "A+", 5), c("EEE", "A+", 5)],
       new Map([["AAA", 9], ["BBB", 1], ["CCC", 2], ["DDD", 2], ["EEE", 2]]),
       new Map([["CCC", 20], ["DDD", 3]]),
+      new Map(),
     ).map((x) => x.ticker);
-    // BBB: only A+ at conviction 1 -> after conviction-2 A+ names;
-    // DDD before CCC on catalyst; EEE (no catalyst) last of the three.
+    // All undated -> old importance order: BBB only A+ at conviction
+    // 1, after conviction-2 A+ names; DDD before CCC on catalyst;
+    // EEE (no catalyst) last of the three; AAA (A) last overall.
     expect(ranked).toEqual(["DDD", "CCC", "EEE", "BBB", "AAA"]);
+    const sameDay = rankBuyCandidates(
+      [c("AAA", "A", 1), c("BBB", "A+", 30)],
+      new Map([["AAA", 9], ["BBB", 1]]),
+      new Map(),
+      new Map([["AAA", "2026-12-24"], ["BBB", "2026-12-24"]]),
+    ).map((x) => x.ticker);
+    expect(sameDay).toEqual(["BBB", "AAA"]);
+  });
+  test("upgrade dates come only from an upward last change into the current grade", () => {
+    const dates = lastUpgradeDates(
+      [c("MU", "A+", 1), c("DWN", "A", 1), c("STALE", "A+", 1), c("NONE", "A", 1)],
+      {
+        MU: { from: "A", to: "A+", date: "2026-12-24" },
+        DWN: { from: "A+", to: "A", date: "2026-12-24" },
+        STALE: { from: "B", to: "A", date: "2026-12-20" },
+      },
+    );
+    expect([...dates.entries()]).toEqual([["MU", "2026-12-24"]]);
+    expect(lastUpgradeDates([c("MU", "A+", 1)], null).size).toBe(0);
+  });
+  test("row wording is plain: level + what must happen, no trigger label (Ani 2026-12-25)", () => {
+    expect(buyTriggerLine({ confirmed: false, triggerPrice: 181.15, dispPrice: 179.05, dispDistPct: 1.2, belowTrigger: false }))
+      .toBe("Needs close above $181.15 · 1.2% away");
+    expect(buyTriggerLine({ confirmed: false, triggerPrice: 181.15, dispPrice: 182.4, dispDistPct: -0.7, belowTrigger: false }))
+      .toBe("Above $181.15 intraday — needs a close above it");
+    expect(buyTriggerLine({ confirmed: true, triggerPrice: 181.15, dispPrice: 183, dispDistPct: -1, belowTrigger: false }))
+      .toBe("Closed above $181.15 ✓");
+    expect(buyTriggerLine({ confirmed: true, triggerPrice: 181.15, dispPrice: 180, dispDistPct: 0.6, belowTrigger: true }))
+      .toBe("Closed above $181.15 ✓ · now back below it");
+  });
+  test("pill: BUY, or WAIT + short non-trigger blockers, trigger never repeated", () => {
+    expect(buyPillText("buy", [])).toBe("BUY");
+    expect(buyPillText("waiting", ["Wait — buy only if it closes above $181.15"])).toBe("WAIT");
+    expect(buyPillText("waiting", ["Wait — buy only if it closes above $181.15", "Market weak — rotation paused"]))
+      .toBe("WAIT · Market weak");
+    expect(buyPillText("waiting", ["Big event soon — wait to buy"])).toBe("WAIT · Big event soon");
   });
   test("live distPct moves do not rerank (rankDistPct is close-based)", () => {
     const a = { ...c("AAA", "A+", 1), distPct: 40 };
     const b = { ...c("BBB", "A+", 5), distPct: -2 };
-    expect(rankBuyCandidates([b, a], new Map(), new Map()).map((x) => x.ticker)).toEqual(["AAA", "BBB"]);
+    expect(rankBuyCandidates([b, a], new Map(), new Map(), new Map()).map((x) => x.ticker)).toEqual(["AAA", "BBB"]);
   });
 });
 

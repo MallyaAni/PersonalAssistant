@@ -475,24 +475,39 @@ if _regime_on is True and _exp_slices and _exp_slices[0][0] != "Leader":
 chk(not ({x[0] for x in _exp_slices} & {c["ticker"] for c in buy}),
     "buy candidate leaked into donut slices")
 # Shared compose logic on snapshot data must match independent recompute:
-# donut slices + best-buys order (grade, conviction, |dist|, catalyst).
+# donut slices + best-buys order (Ani 2026-12-25: newest upgrades
+# first — upgrade date into current grade from desk lastChanges,
+# upward changes only, undated last; then grade, conviction,
+# |dist|, catalyst, ticker).
 _conv = {g["ticker"]: g["conviction"] for g in (dash.get("grades") or {}).get("dailyGrades", [])}
 _cat = {e["ticker"]: e["daysAway"] for e in earn}
+_grade_ord = {"A+": 0, "A": 1, "B": 2, "C": 3}
+_last_changes = (dash.get("desk") or {}).get("lastChanges") or {}
+def _upgrade_date(c):
+    ch = _last_changes.get(c["ticker"]) or {}
+    if ch.get("to") != c["grade"]:
+        return None
+    if _grade_ord.get(ch.get("from"), 99) <= _grade_ord.get(ch.get("to"), 99):
+        return None
+    return ch.get("date")
 _exp_rank = [c["ticker"] for c in sorted(buy, key=lambda c: (
+    0 if _upgrade_date(c) else 1,
+    -int(_upgrade_date(c).replace("-", "")) if _upgrade_date(c) else 0,
     0 if c["grade"] == "A+" else 1, -_conv.get(c["ticker"], float("-inf")),
     abs(c["rankDistPct"]), _cat.get(c["ticker"], float("inf")), c["ticker"]))]
 _js = f"""
 import {{ buildRotationDonut }} from "{ROOT}/dashboard/shared/compose/rotation.ts";
-import {{ rankBuyCandidates }} from "{ROOT}/dashboard/shared/compose/buy-candidates.ts";
+import {{ lastUpgradeDates, rankBuyCandidates }} from "{ROOT}/dashboard/shared/compose/buy-candidates.ts";
 const snap = JSON.parse(await Bun.file("{ROOT}/site/snapshot.json").text());
 const d = snap.dashboard;
 const donut = buildRotationDonut({{ track: d.strategyTrack, basketLabel: d.rotation?.basketLabel ?? null }});
 const conv = new Map((d.grades?.dailyGrades ?? []).map(g => [g.ticker, g.conviction]));
 const cat = new Map(d.earnings.map(e => [e.ticker, e.daysAway]));
+const upg = lastUpgradeDates(d.buyCandidates, d.desk?.lastChanges);
 console.log(JSON.stringify({{ slices: donut?.slices.map(x => [x.label, x.pct]) ?? [],
   regime: donut?.regime ?? null,
-  ranked: rankBuyCandidates(d.buyCandidates, conv, cat).map(c => c.ticker),
-  rankedPerturbed: rankBuyCandidates(d.buyCandidates.map(c => ({{...c, distPct: c.distPct + 25, price: c.price * 1.2}})), conv, cat).map(c => c.ticker) }}));
+  ranked: rankBuyCandidates(d.buyCandidates, conv, cat, upg).map(c => c.ticker),
+  rankedPerturbed: rankBuyCandidates(d.buyCandidates.map(c => ({{...c, distPct: c.distPct + 25, price: c.price * 1.2}})), conv, cat, upg).map(c => c.ticker) }}));
 """
 _run = _sp.run(["bun", "-e", _js], capture_output=True, text=True, timeout=60)
 try:

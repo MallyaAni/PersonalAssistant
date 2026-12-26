@@ -120,27 +120,102 @@ export function buildBuyCandidates(args: {
   );
 }
 
-// Best-buys ranking (Ani, 2026-12-13): rotation candidates ordered by
-// importance — (1) grade, A+ before A; (2) conviction, highest first
-// (a name with no conviction on record ranks after every scored name
-// at the same grade — never invented); (3) distance to trigger,
-// closest first by |distPct| (a confirmed name far above its trigger
-// is not "close"); (4) catalyst proximity, soonest earnings first
-// (no dated catalyst ranks last); ticker A-Z breaks exact ties so
-// the order is stable across serves. Display order only: candidate
+// Upgrade dates for the freshness ranking: per candidate, the date
+// of the recorded last grade change INTO its current grade, but only
+// when that change was an upgrade (from a lower grade). This is the
+// same last-change record the ticker detail shows (frozen tracker /
+// history, legacy annotations included) — never an invented date. A
+// name whose current grade began with a downgrade, or with no
+// recorded change at all (grade already in place when tracking
+// began), has no upgrade date and ranks after every dated name.
+const GRADE_ORDER: Record<string, number> = { "A+": 0, A: 1, B: 2, C: 3 };
+export function lastUpgradeDates(
+  candidates: BuyCandidate[],
+  lastChanges: Record<string, { from: string; to: string; date: string }> | null | undefined,
+): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!lastChanges) return out;
+  for (const c of candidates) {
+    const change = lastChanges[c.ticker];
+    if (!change || change.to !== c.grade) continue;
+    const from = GRADE_ORDER[change.from];
+    const to = GRADE_ORDER[change.to];
+    if (from == null || to == null || from <= to) continue;
+    out.set(c.ticker, change.date);
+  }
+  return out;
+}
+
+// Best-buys ranking (Ani, 2026-12-25: "ranked in order of
+// freshness? like the newest upgrades on top" — chosen over the
+// 2026-12-13 importance order): newest upgrades first — (1) upgrade
+// date into the current grade, newest first (undated names after
+// every dated name, never invented); then the old importance keys
+// as tie-breakers — (2) grade, A+ before A; (3) conviction, highest
+// first (a name with no conviction on record ranks after every
+// scored name at the same grade — never invented); (4) distance to
+// trigger, closest first by |rankDistPct| (close-based, stable
+// between closes; a confirmed name far above its trigger is not
+// "close"); (5) catalyst proximity, soonest earnings first (no
+// dated catalyst ranks last); ticker A-Z breaks exact ties so the
+// order is stable across serves. Display order only: candidate
 // eligibility, state, blockers, grades and triggers are untouched.
 export function rankBuyCandidates(
   candidates: BuyCandidate[],
   convictionByTicker: Map<string, number>,
   catalystDaysByTicker: Map<string, number>,
+  upgradeDateByTicker: Map<string, string>,
 ): BuyCandidate[] {
   const gradeRank = (g: string) => (g === "A+" ? 0 : g === "A" ? 1 : 2);
-  return [...candidates].sort(
-    (a, b) =>
+  return [...candidates].sort((a, b) => {
+    const ua = upgradeDateByTicker.get(a.ticker);
+    const ub = upgradeDateByTicker.get(b.ticker);
+    if (ua !== ub) {
+      if (ua == null) return 1;
+      if (ub == null) return -1;
+      return ub.localeCompare(ua);
+    }
+    return (
       gradeRank(a.grade) - gradeRank(b.grade) ||
       (convictionByTicker.get(b.ticker) ?? -Infinity) - (convictionByTicker.get(a.ticker) ?? -Infinity) ||
       Math.abs(a.rankDistPct) - Math.abs(b.rankDistPct) ||
       (catalystDaysByTicker.get(a.ticker) ?? Infinity) - (catalystDaysByTicker.get(b.ticker) ?? Infinity) ||
-      a.ticker.localeCompare(b.ticker),
-  );
+      a.ticker.localeCompare(b.ticker)
+    );
+  });
+}
+
+// Best-buys row wording (Ani, 2026-12-25: "weird text below them
+// saying buy line etc" / "the wording must be more clear"): the row
+// states the level and what must happen, in plain words — no
+// trigger-type label ("Buy line" / "Middle price line" stay in the
+// composed data and ticker detail, never on the row). Display only.
+export function buyTriggerLine(args: {
+  confirmed: boolean;
+  triggerPrice: number;
+  dispPrice: number;
+  dispDistPct: number;
+  belowTrigger: boolean;
+}): string {
+  const level = `$${fmt(args.triggerPrice)}`;
+  if (args.confirmed) {
+    return `Closed above ${level} ✓${args.belowTrigger ? " · now back below it" : ""}`;
+  }
+  if (args.dispPrice > args.triggerPrice) {
+    return `Above ${level} intraday — needs a close above it`;
+  }
+  return `Needs close above ${level} · ${Math.abs(args.dispDistPct).toFixed(1)}% away`;
+}
+
+// Right-hand pill: BUY, or WAIT plus the non-trigger blockers in
+// short plain form. The trigger condition itself is stated once, in
+// the row's sub-line (buyTriggerLine) — the pill never repeats it.
+export function buyPillText(state: "buy" | "waiting", blockers: string[]): string {
+  if (state === "buy") return "BUY";
+  const short = blockers
+    .filter((b) => !/^Wait — buy only if it closes above/.test(b))
+    .map((b) =>
+      b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event soon") ? "Big event soon" : b,
+    );
+  return ["WAIT", ...short].join(" · ");
 }
