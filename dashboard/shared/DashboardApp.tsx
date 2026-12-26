@@ -30,6 +30,7 @@ import { buyPillText, buyTriggerLine, lastUpgradeDates, rankBuyCandidates } from
 import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
 import { displayGradeChangeWhy } from "./compose/desk-doc";
+import { ACTION_COLORS, ACTION_INK, actionKindOf, actionPillStyle } from "./compose/action-colors";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -389,8 +390,8 @@ function GradeMarkersLayer(rawProps: unknown) {
         const pts = upTri
           ? `${cx},${cy - th} ${cx - hw},${cy + tb} ${cx + hw},${cy + tb}`
           : `${cx},${cy + th} ${cx - hw},${cy - tb} ${cx + hw},${cy - tb}`;
-        const fill = m.type === "Buy" ? UP : DOWN;
-        const stroke = m.type === "Trim" ? AMBER : fill;
+        const fill = ACTION_INK[actionKindOf(m.type)];
+        const stroke = fill;
         // Grade label: only at a session where the grade CHANGED, showing
         // the new grade (server-computed `gradeLabel`, null elsewhere —
         // no grade letters anywhere else on the chart). Anchored entries
@@ -411,7 +412,7 @@ function GradeMarkersLayer(rawProps: unknown) {
               strokeDasharray={m.anchored ? "3 2" : undefined}
             />
             {m.type === "Trim" && (
-              <text x={cx} y={cy + 17} textAnchor="middle" fontSize={8} fill={AMBER} fontWeight={700}>
+              <text x={cx} y={cy + 17} textAnchor="middle" fontSize={8} fill={ACTION_INK.trim} fontWeight={700}>
                 TRIM
               </text>
             )}
@@ -2802,9 +2803,9 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           {tf !== "15m" && gradeCounts.changes > 0 && <span>▭ Grade</span>}
           {tf !== "15m" && gradeCounts.buy + gradeCounts.sell + gradeCounts.trim > 0 && (
             <>
-              <span style={{ color: UP }}>▲ Buy</span>
-              <span style={{ color: DOWN }}>▼ Sell</span>
-              <span style={{ color: AMBER }}>▼ Trim</span>
+              <span style={{ color: ACTION_INK.buy }}>▲ Buy</span>
+              <span style={{ color: ACTION_INK.sell }}>▼ Sell</span>
+              <span style={{ color: ACTION_INK.trim }}>▼ Trim</span>
             </>
           )}
         </div>
@@ -2830,7 +2831,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           {detail.analyst.action && (
             <p className="mono text-[13px] leading-snug">
               <span className="font-bold">Action</span> <span className="text-[var(--dim)]">—</span>{" "}
-              {detail.analyst.action} (graded by holdings)
+              <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={actionPillStyle(detail.analyst.action)}>
+                {detail.analyst.action}
+              </span>{" "}
+              (graded by holdings)
             </p>
           )}
           {(
@@ -2866,7 +2870,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
       {tappedMarker && (
         <div className="mx-4 mt-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4" role="dialog" aria-label="Grade marker detail">
           <div className="flex items-start justify-between gap-2">
-            <div className="mono text-base font-bold">
+            <div
+              className="mono text-base font-bold"
+              style={tappedMarker.type === "GradeChange" ? undefined : { color: ACTION_INK[actionKindOf(tappedMarker.type)] }}
+            >
               {tappedMarker.type === "GradeChange"
                 ? `${tappedMarker.origin === "desk" ? "Desk grade" : "Grade"} ${tappedMarker.fromGrade ? `${tappedMarker.fromGrade} → ` : "→ "}${tappedMarker.gradeLabel ?? tappedMarker.grade ?? ""}`
                 : tappedMarker.type === "Buy"
@@ -3365,13 +3372,22 @@ function livePriceOf(snap: Snap): LivePrice | null {
 // overnight read older than ~40 min in the live session) mutes the
 // strip as before — visual only, never a word.
 // ---------------------------------------------------------------------------
+// Decision chip label + color, one definition for the detail strip
+// and the board chip (Ani, 2026-12-25 action colors: TRIM orange,
+// WAIT yellow — see compose/action-colors.ts).
+function decisionChipOf(classification: DecisionStripData["classification"]): { label: string; bg: string; fg: string } {
+  const label =
+    classification === "TRIM_ON_CONFIRMED_CLOSE"
+      ? "TRIM — CLOSE CONFIRMED THE BREAK"
+      : classification === "TRIM_INTO_STRENGTH"
+        ? "TRIM INTO STRENGTH"
+        : "WAIT";
+  const style = actionPillStyle(label);
+  return { label, bg: style.background, fg: style.color };
+}
+
 function DecisionStrip({ strip }: { strip: DecisionStripData }) {
-  const chip =
-    strip.classification === "TRIM_ON_CONFIRMED_CLOSE"
-      ? { label: "TRIM — CLOSE CONFIRMED THE BREAK", bg: DOWN, fg: "#ffffff" }
-      : strip.classification === "TRIM_INTO_STRENGTH"
-        ? { label: "TRIM INTO STRENGTH", bg: UP, fg: "#04150a" }
-        : { label: "WAIT", bg: "var(--surface2)", fg: "var(--text)" };
+  const chip = decisionChipOf(strip.classification);
   const readMs = strip.priceAt ? Date.parse(strip.priceAt) : NaN;
   const aged = strip.priceSession === "Overnight" && Number.isFinite(readMs) && Date.now() - readMs > OVERNIGHT_STALE_MS;
   return (
@@ -3383,7 +3399,7 @@ function DecisionStrip({ strip }: { strip: DecisionStripData }) {
         {chip.label}
       </span>
       {strip.transfer && (
-        <span style={{ color: "var(--accent)" }}>
+        <span style={{ color: ACTION_INK.trim }}>
           → {strip.transfer.dest} {strip.transfer.pct}%
         </span>
       )}
@@ -3411,7 +3427,7 @@ function AnalystLine({ strip }: { strip: DecisionStripData }) {
   if (!a) return null;
   const hot = a.state === "CONVERT";
   return (
-    <span className="mono mt-0.5 block text-[12px] font-bold" style={{ color: hot ? "var(--accent)" : "var(--dim)" }}>
+    <span className="mono mt-0.5 block text-[12px] font-bold" style={{ color: hot ? ACTION_INK.trim : "var(--dim)" }}>
       {analystLabel(a)}
     </span>
   );
@@ -3420,7 +3436,7 @@ function ConvertCard({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
   const rows = Object.entries(dash.decisionStrips).filter(([, s]) => s.analyst?.state === "CONVERT");
   if (rows.length === 0) return null;
   return (
-    <div className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-2xl p-3 shadow-2xl" style={{ background: "var(--accent)", color: "var(--on-accent)" }} role="alert">
+    <div className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-2xl p-3 shadow-2xl" style={ACTION_COLORS.trim} role="alert">
       {rows.map(([t, s]) => (
         <button key={t} type="button" onClick={() => onOpen(t)} className="mono block w-full text-left text-sm font-bold">
           SELL PUTS INSTEAD on {t} at ${fmt(s.analyst?.price ?? s.price)} — {s.analyst ? analystLabel(s.analyst).replace(/^SELL PUTS INSTEAD: /, "") : ""}
@@ -3450,12 +3466,7 @@ function ConvertCard({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
 // strip mutes. The support distance / zone state that used to ride
 // here remains on the detail view's strip, unchanged.
 function DecisionChip({ strip }: { strip: DecisionStripData }) {
-  const chip =
-    strip.classification === "TRIM_ON_CONFIRMED_CLOSE"
-      ? { label: "TRIM — CLOSE CONFIRMED THE BREAK", bg: DOWN, fg: "#ffffff" }
-      : strip.classification === "TRIM_INTO_STRENGTH"
-        ? { label: "TRIM INTO STRENGTH", bg: UP, fg: "#04150a" }
-        : { label: "WAIT", bg: "var(--surface2)", fg: "var(--text)" };
+  const chip = decisionChipOf(strip.classification);
   const readMs = strip.priceAt ? Date.parse(strip.priceAt) : NaN;
   const aged = strip.priceSession === "Overnight" && Number.isFinite(readMs) && Date.now() - readMs > OVERNIGHT_STALE_MS;
   return (
@@ -3464,7 +3475,7 @@ function DecisionChip({ strip }: { strip: DecisionStripData }) {
         {chip.label}
       </span>
       {strip.transfer && (
-        <span style={{ color: "var(--accent)" }}>
+        <span style={{ color: ACTION_INK.trim }}>
           → {strip.transfer.dest} {strip.transfer.pct}%
         </span>
       )}
@@ -3488,11 +3499,9 @@ type StatusPillData = Dash["statusPill"];
 
 function StatusPill({ pill }: { pill: StatusPillData }) {
   const style: { background: string; color: string } =
-    pill.kind === "transfer"
-      ? { background: "var(--accent)", color: "var(--on-accent)" }
-      : pill.kind === "vwap"
-        ? { background: "color-mix(in srgb, var(--accent) 20%, transparent)", color: "var(--accent)" }
-        : { background: "var(--surface2)", color: "var(--dim)" };
+    pill.kind === "transfer" || pill.kind === "vwap"
+      ? ACTION_COLORS.trim
+      : ACTION_COLORS.wait;
   return (
     <div className="flex justify-center" role="status" aria-label={`Status: ${pill.label}${pill.stale && pill.asOf ? `, as of ${monDay(pill.asOf)}` : ""}`}>
       <span
@@ -3760,11 +3769,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
               </span>
               <span
                 className="mono w-[150px] shrink-0 rounded-lg px-2 py-1.5 text-center text-[12px] font-bold leading-tight"
-                style={
-                  c.state === "buy"
-                    ? { background: UP, color: "#04150a" }
-                    : { background: "var(--surface2)", color: "var(--dim)" }
-                }
+                style={c.state === "buy" ? ACTION_COLORS.buy : ACTION_COLORS.wait}
               >
                 {buyPillText(c.state, c.blockers)}
               </span>
@@ -3881,33 +3886,15 @@ function TodayPanel({ today }: { today: Today }) {
 // empty this section is NOT rendered at all: no heading, no filler
 // text, no placeholder. Its absence is the signal.
 // ---------------------------------------------------------------------------
-function VerbChip({ verb, color }: { verb: string; color: string }) {
+function VerbChip({ verb }: { verb: string }) {
   return (
     <span
       className="mono w-[86px] shrink-0 self-start rounded-lg px-2 py-1.5 text-center text-[13px] font-bold leading-tight"
-      style={{ color, background: `color-mix(in srgb, ${color} 16%, transparent)` }}
+      style={actionPillStyle(verb)}
     >
       {verb}
     </span>
   );
-}
-
-type QueueRow = Dash["actionQueue"][number];
-
-function queueVerbColor(kind: QueueRow["kind"], verb?: string): string {
-  if (verb === "WAIT") return AMBER;
-  switch (kind) {
-    case "confirmed_trim":
-    case "strength_trim":
-    case "transfer":
-      return DOWN;
-    case "destination":
-      return UP;
-    case "vwap":
-      return AMBER;
-    case "earnings":
-      return AMBER;
-  }
 }
 
 function ActionQueue({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void }) {
@@ -3924,7 +3911,7 @@ function ActionQueue({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
             className="flex w-full items-center gap-3 rounded-xl bg-[var(--surface2)] px-3 py-2.5 text-left"
             aria-label={`${r.verb} ${r.ticker} ${r.detail}. Open chart and full plan`}
           >
-            <VerbChip verb={r.verb} color={queueVerbColor(r.kind, r.verb)} />
+            <VerbChip verb={r.verb} />
             <span className="text-[17px] font-bold">{r.ticker}</span>
             <span className="mono text-[15px] font-bold">{r.detail}</span>
             <span className="ml-auto self-center text-lg text-[var(--dim)]" aria-hidden="true">›</span>

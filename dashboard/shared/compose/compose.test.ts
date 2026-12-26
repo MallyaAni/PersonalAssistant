@@ -52,6 +52,10 @@ import {
   resolveRegularPrice,
   parseGradesFile,
   buildAnalyst,
+  ACTION_COLORS,
+  ACTION_INK,
+  actionKindOf,
+  actionPillStyle,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -1192,5 +1196,42 @@ describe("look-through fund grading display (DRAM / SMH, 2026-12-17)", () => {
     expect(lt.fund).toBe("Holdings: Micron 30% (A+), Samsung Electronics 24%, SK hynix 23%, CXMT 6%. 88% graded, rest neutral");
     expect(lt.value).toBe("From graded holdings, by weight");
     expect(lt.sent).toContain("Samsung and SK hynix count positive");
+  });
+});
+
+describe("action pill colors (Ani 2026-12-25: buy green, wait yellow, sell red)", () => {
+  test("buy green, wait yellow, sell red, trim orange, hold neutral", () => {
+    expect(ACTION_COLORS.buy.background).toBe("#2fbf71");
+    expect(ACTION_COLORS.wait.background).toBe("#f2c94c");
+    expect(ACTION_COLORS.sell.background).toBe("#c92a2a");
+    expect(ACTION_COLORS.trim.background).toBe("#f08c00");
+    // Hold is neutral theme surface, never Buy green.
+    expect(ACTION_COLORS.hold.background).toBe("var(--surface2)");
+    expect(ACTION_COLORS.hold.background).not.toBe(ACTION_COLORS.buy.background);
+    // Every family is visually distinct.
+    const bgs = Object.values(ACTION_COLORS).map((c) => c.background);
+    expect(new Set(bgs).size).toBe(bgs.length);
+    // Chart ink matches the pill hues.
+    expect(ACTION_INK.buy).toBe(ACTION_COLORS.buy.background);
+    expect(ACTION_INK.wait).toBe(ACTION_COLORS.wait.background);
+    expect(ACTION_INK.trim).toBe(ACTION_COLORS.trim.background);
+  });
+
+  test("labels classify by leading verb; unknown stays neutral", () => {
+    expect(actionKindOf("BUY")).toBe("buy");
+    expect(actionKindOf("WAIT")).toBe("wait");
+    expect(actionKindOf("WAIT · Market weak")).toBe("wait");
+    expect(actionKindOf("Wait — no action")).toBe("wait");
+    expect(actionKindOf("SELL")).toBe("sell");
+    expect(actionKindOf("TRIM — CLOSE CONFIRMED THE BREAK")).toBe("trim");
+    expect(actionKindOf("TRIM INTO STRENGTH")).toBe("trim");
+    expect(actionKindOf("TAKE PROFIT")).toBe("trim");
+    expect(actionKindOf("Move 15% to LRCX")).toBe("trim");
+    expect(actionKindOf("DECIDE")).toBe("wait");
+    expect(actionKindOf("Hold")).toBe("hold");
+    expect(actionKindOf("something else")).toBe("hold");
+    expect(actionPillStyle("BUY")).toEqual(ACTION_COLORS.buy);
+    expect(actionPillStyle("WAIT")).toEqual(ACTION_COLORS.wait);
+    expect(actionPillStyle("SELL")).toEqual(ACTION_COLORS.sell);
   });
 });
