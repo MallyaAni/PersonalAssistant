@@ -3768,7 +3768,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
                 <span className="block text-[13px] font-bold" style={{ color: dirColor(dispPct) }}>{pct(dispPct)}</span>
               </span>
               <span
-                className="mono w-[150px] shrink-0 rounded-lg px-2 py-1.5 text-center text-[12px] font-bold leading-tight"
+                className="mono w-[110px] shrink-0 rounded-lg px-2 py-1.5 text-center text-[12px] font-bold leading-tight"
                 style={c.state === "buy" ? ACTION_COLORS.buy : ACTION_COLORS.wait}
               >
                 {buyPillText(c.state, c.blockers)}
