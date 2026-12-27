@@ -1140,3 +1140,10 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Status: SHADOW LOGGING silent from 2026-12-23** (`test140_mtf_conflict_gate`, existing shadow cron, no pings, Dec 22 replay-only). Nothing live; alert wording proposed in SUMMARY, adoption is Ani's.
 - **Bars:** forward >=30 conflict triggers or 60 trading days (later), mean>0 vs current after costs, win>=55%, worst decile no worse, system-first>=80%, then Ani adoption.
 - **Files:** stock-system/test-140-registration.md, stock-system/test-140/SUMMARY.md, run.py, results.json.
+
+### #141 — Grade-bucket forward returns on live C5-V3 grades (registered + run 2026-12-25; Ani requested)
+
+- **Question:** do live grades rank 20-session forward returns by bucket (A+/A/B/C), and specifically do B names do badly? Replaces the 2026-11-08 H2/no-sentiment side observation (A +3.60 / B +1.23 / C +2.79) Ani challenged Dec 25.
+- **Result:** NOT SUPPORTED. 53 resets 2022-10-03→2026-11-24, 2,745 rows, excess vs SPY full window: A+ +4.91% (n=150), A +1.17% (219), B +2.14% (623), C +2.27% (1,753), ALL +2.30%. Test window: A+ +8.40 / A +1.32 / B +3.13 / C +1.96. Bars: (i) monotonic FAIL (A below B and C), (ii) A/A+−B ≥1pp both windows FAIL (full +0.55pp, test +1.57pp), (iii) positive without MU pass at +0.09pp. Clustered-by-reset t=0.31. B ≈ dumb baseline, positive excess — "B names don't do well" is false on this evidence; only A+ separates; A-vs-B boundary unproven. Caveats: 2026-chosen universe (survivorship), pre-Dec-15-2026 resets carry old value analyst, 20-session horizon only.
+- **Status:** evidence only, nothing live changed. Held-B trim doctrine = opportunity-cost choice, not evidence B underperforms; evidence-backed rotation target is A+ specifically. Any doctrine change is Ani's.
+- **Files:** grade-bucket-live-test-2026-12-25.md (registration + results), grade-bucket-live-test-2026-12-25.py, grade-bucket-live-results.json.
