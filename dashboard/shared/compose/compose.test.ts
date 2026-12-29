@@ -60,8 +60,11 @@ import {
   actionPillStyle,
   adjustSharesForSplits,
   MAJOR_EVENT_SEEDS,
+  GUARD_EVENTS,
   buildGuard,
   buildLiveGuard,
+  guardArmedWindow,
+  guardNotice,
   CONFIRMED_CLOSE_TRIM_ENABLED,
 } from "./index";
 
@@ -1373,6 +1376,38 @@ describe("catalyst guard seeds (finding 5: guard could not arm past Nov 2026)", 
     expect(guardAt("2026-12-21T17:00:00Z").active).toBe(false);
     // Jan 5, 2027 is past the trading day after: cleared.
     expect(guardAt("2027-01-05T17:00:00Z").active).toBe(false);
+  });
+
+  test("guard events come from the single guard-events file", () => {
+    // Same file desk/guard_events.py reads for catalyst_call_guard.py
+    // and risk_transfer.py; fields per Ani Dec 29, 2026.
+    expect(GUARD_EVENTS).toEqual([{
+      date: "2027-01-01",
+      endDate: null,
+      label: "Chip law takes effect — becomes law Jan 1 without signature; China countermeasures unnamed",
+      scope: "all",
+      approvedBy: "Ani",
+      dateApproved: "2026-12-29",
+    }]);
+  });
+
+  test("armed window counts NYSE sessions: Dec 24, 2026 through Jan 4, 2027", () => {
+    // 5th session before Jan 1 (Dec 31/30/29/28/24; Dec 25 is a
+    // holiday, Dec 24 an early-close session) through the 1st
+    // session after (Jan 4). Identical window pinned in
+    // desk/guard_events_test.py for both Python readers.
+    expect(guardArmedWindow("2027-01-01", "2027-01-01"))
+      .toEqual({ start: "2026-12-24", end: "2027-01-04" });
+    expect(guardAt("2026-12-23T17:00:00Z").active).toBe(false);
+    expect(guardAt("2026-12-24T17:00:00Z").active).toBe(true);
+    expect(guardAt("2027-01-04T17:00:00Z").active).toBe(true);
+    expect(guardAt("2027-01-05T17:00:00Z").active).toBe(false);
+  });
+
+  test("notice when the guard list runs out", () => {
+    expect(guardNotice(MAJOR_EVENT_SEEDS, new Date("2026-12-29T17:00:00Z"))).toBeNull();
+    expect(guardNotice(MAJOR_EVENT_SEEDS, new Date("2027-01-05T17:00:00Z")))
+      .toBe("no guard event on file after 2027-01-01");
   });
 
   test("FOMC context rows still never arm the guard (test #89)", () => {

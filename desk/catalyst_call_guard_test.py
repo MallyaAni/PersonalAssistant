@@ -11,7 +11,8 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from catalyst_call_guard import check_call_text, load_catalysts
+from catalyst_call_guard import (check_call_text, guard_status,
+                                 load_catalysts, near_catalysts)
 
 AS_OF = date(2026, 12, 15)
 CATS = [{"date": "2026-12-17", "kind": "earnings", "ticker": "MU",
@@ -104,6 +105,29 @@ check("macro not invoked passes", f == [], str(f))
 live = load_catalysts(CATS)
 check("live catalyst sources merge", len(live) > len(CATS),
       f"{len(live)} catalysts")
+
+# 11. Single guard-events file (Dec 29, 2026): chip-law event merged
+# as a market-wide policy catalyst, near for its whole armed window
+# (NYSE sessions: Dec 24, 2026 through Jan 4, 2027 — same dates
+# guard.ts and risk_transfer.py pin).
+guard_cats = [c for c in live if c.get("guard")]
+check("guard event merged from single file",
+      len(guard_cats) == 1 and guard_cats[0]["date"] == "2027-01-01",
+      str(guard_cats))
+check("guard near on Dec 24 (armed, 8d before event)",
+      any(c.get("guard") for c in near_catalysts(live, date(2026, 12, 24))))
+check("guard not near on Dec 23",
+      not any(c.get("guard") for c in near_catalysts(live, date(2026, 12, 23))))
+check("guard near on Jan 4, clear Jan 5",
+      any(c.get("guard") for c in near_catalysts(live, date(2027, 1, 4)))
+      and not any(c.get("guard")
+                  for c in near_catalysts(live, date(2027, 1, 5))))
+check("guard status text armed",
+      guard_status(date(2026, 12, 29))["text"].startswith(
+          "guard on, no new buys"))
+check("guard status notice after list runs out",
+      guard_status(date(2027, 1, 5))["notice"]
+      == "no guard event on file after 2027-01-01")
 
 print(f"\n{passed}/{passed + failed} assertions pass")
 sys.exit(1 if failed else 0)

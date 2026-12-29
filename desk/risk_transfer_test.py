@@ -6,6 +6,9 @@
    broken support as resistance — TRIM_ON_CONFIRMED_CLOSE could
    never fire). Zone dicts use the real zones_trendlines.json shape.
 2. Rotation sizing/scoring capped at trim proceeds.
+3. Dec 29, 2026 decisions: breakout destinations OFF by default
+   (at-support stays eligible); catalyst guard armed -> no
+   destination named (guard parity dates in guard_events_test.py).
 Run: python3 desk/risk_transfer_test.py
 """
 import math
@@ -108,6 +111,70 @@ def test_proceeds_cap_math():
     proceeds_cap = math.floor(eff_slice * src_close / dest_close)
     assert proceeds_cap == 7
     assert proceeds_cap * dest_close <= eff_slice * src_close
+
+
+def _dest_ctx(entry):
+    return {"zones": {"tickers": {"DEST": entry}},
+            "grades": {"DEST": "A"},
+            # Reported recently, next not scheduled: earnings_ok
+            # without needing price history in this unit test.
+            "earnings": {"DEST": {"dates": ["2026-12-01"]}},
+            "prior_zones": None}
+
+
+def test_breakout_destinations_off_by_default():
+    assert rt.BREAKOUT_DESTINATIONS_ENABLED is False
+    # Breakout-only: close 16.50 through resistance hi 16.09
+    # (within 1 ATR), support far below (>0.5 ATR above its hi).
+    entry = {"as_of": "2026-12-29", "last_close": 16.50, "atr14": 1.0,
+             "ema21": 15.0,
+             "support_zones": [zone(11.21, 11.34)],
+             "inside_zone": [],
+             "resistance_zones": [zone(14.95, 16.09)]}
+    out = rt.destination_check("DEST", _dest_ctx(entry), {}, {}, 0,
+                               "2026-12-29", {})
+    assert out["breakout"] is True and out["at_support"] is False, out
+    assert out["location"] == "breakout", out
+    assert out["location_ok"] is False, out
+    assert out["eligible"] is False, out
+    # The flag is the gate: flipping it (registered backtest pass
+    # only) makes the same breakout eligible.
+    rt.BREAKOUT_DESTINATIONS_ENABLED = True
+    try:
+        out_on = rt.destination_check("DEST", _dest_ctx(entry), {}, {},
+                                      0, "2026-12-29", {})
+        assert out_on["location_ok"] is True, out_on
+        assert out_on["eligible"] is True, out_on
+    finally:
+        rt.BREAKOUT_DESTINATIONS_ENABLED = False
+
+
+def test_at_support_destination_stays_eligible():
+    # Inside support, room >= 1.5 ATR to overhead resistance.
+    entry = {"as_of": "2026-12-29", "last_close": 12.00, "atr14": 1.0,
+             "ema21": 12.50,
+             "support_zones": [zone(11.21, 12.40)],
+             "inside_zone": [],
+             "resistance_zones": [zone(14.95, 16.09)]}
+    out = rt.destination_check("DEST", _dest_ctx(entry), {}, {}, 0,
+                               "2026-12-29", {})
+    assert out["at_support"] is True, out
+    assert out["location"] == "at_support", out
+    assert out["eligible"] is True, out
+
+
+def test_guard_armed_names_no_destination():
+    guard = rt.guard_status("2026-12-29")  # chip-law window
+    assert guard["armed"] is True, guard
+    assert guard["text"].startswith("guard on, no new buys"), guard
+    fake_eligible = [{"ticker": "DEST", "eligible": True}]
+    assert rt.apply_guard_to_eligible(fake_eligible, guard) == []
+    clear = rt.guard_status("2027-01-05")
+    assert clear["armed"] is False, clear
+    assert rt.apply_guard_to_eligible(fake_eligible, clear) == fake_eligible
+    # Alert label under guard names no destination, not even CASH.
+    label = rt._dest_label({"destination": None}, guard)
+    assert "guard on, no new buys" in label and "CASH" not in label, label
 
 
 if __name__ == "__main__":
