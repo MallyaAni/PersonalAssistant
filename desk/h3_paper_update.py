@@ -41,6 +41,24 @@ LOG = f"{BASE}/log.md"
 STATUS = f"{BASE}/status.json"
 sys.path.insert(0, FILES)
 import build_edgar_gate as beg
+# share_basis lives beside this file in both trees (repo desk/ and,
+# after sync, files/h3-paper-trading/).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import share_basis as sb
+
+CAP_PRICE_DIR = f"{BASE}/data/cap_prices"
+# Foreign ADR exception: TSM's EDGAR counts are ordinary shares while
+# the price series is the ADS (1 ADS = 5 ordinary), so shares x close
+# overstates cap 5x. The ratio is in neither the EDGAR facts nor the
+# Yahoo split response, so TSM value stays no-data (as before this
+# repair) rather than hand-typing an ADR factor. ASML/ARM/NBIS list
+# 1:1 in New York and validate against Yahoo quoted cap; they are
+# not exceptions.
+SHARE_BASIS_EXCEPTIONS = {
+    "TSM": "EDGAR counts are ordinary shares, price is the ADS "
+           "(5 ordinary per ADS); value stance is no data",
+}
+_SHARE_INFO_MEMO = {}
 
 START = pd.Timestamp("2026-11-09")          # session 0
 # Reset anchor: the backtest grid (2022-10-03), chosen 2026-11-08 by Buddy's
@@ -319,8 +337,80 @@ def build_quarters(t):
     return quarters, "ok"
 
 
-def build_shares(t):
-    """Point-in-time shares outstanding: (dates, values) forward-filled by filed date."""
+def build_share_info(t, upto=None, window_start=None):
+    """Split-adjusted share series + cap closes for one ticker.
+
+    Returns a dict: points [(filed Timestamp, adjusted shares)],
+    closes {date: close} and splits from the same Yahoo response,
+    no_data_reason (stop rule / ADR exception / fetch failure) or
+    None, and the share_basis ShareSeries for audit. Adjusted shares
+    are on the cap closes' scale; CAP must use those closes, not the
+    spliced technical CLOSE panel (whose pre-split segment keeps the
+    old scale across a split after its cache vintage).
+    """
+    upto_date = upto.date() if hasattr(upto, "date") else upto
+    window_date = (window_start.date()
+                   if hasattr(window_start, "date") else window_start)
+    memo_key = (t, upto_date, window_date)
+    if memo_key in _SHARE_INFO_MEMO:
+        return _SHARE_INFO_MEMO[memo_key]
+    info = {"points": None, "closes": {}, "splits": [],
+            "no_data_reason": None, "series": None, "stale": False}
+    if t in SHARE_BASIS_EXCEPTIONS:
+        info["no_data_reason"] = SHARE_BASIS_EXCEPTIONS[t]
+        _SHARE_INFO_MEMO[memo_key] = info
+        return info
+    try:
+        raw = json.load(open(f"{EDGAR_DIR}/{t}.json"))
+    except Exception:
+        info["no_data_reason"] = "no EDGAR file"
+        _SHARE_INFO_MEMO[memo_key] = info
+        return info
+    facts = raw.get("facts", {})
+    if not sb.select_share_points(facts, beg.PERIODIC_FORMS):
+        info["no_data_reason"] = "no share-count facts"
+        _SHARE_INFO_MEMO[memo_key] = info
+        return info
+    try:
+        cap_prices = sb.load_or_fetch_cap_prices(
+            t, CAP_PRICE_DIR, upto=upto_date)
+    except Exception as e:
+        # Never fall back to raw counts x split-adjusted closes:
+        # that is the bug being repaired. No data instead.
+        info["no_data_reason"] = f"cap closes/splits unavailable: {e}"
+        _SHARE_INFO_MEMO[memo_key] = info
+        return info
+    series = sb.point_in_time_shares(
+        facts, cap_prices.splits, beg.PERIODIC_FORMS,
+        window_start=window_date)
+    info["series"] = series
+    info["closes"] = cap_prices.closes
+    info["splits"] = cap_prices.splits
+    info["stale"] = cap_prices.stale
+    info["no_data_reason"] = series.no_data_reason
+    if series.no_data_reason is None:
+        info["points"] = [(pd.Timestamp(p.filed), p.adjusted)
+                          for p in series.points]
+    _SHARE_INFO_MEMO[memo_key] = info
+    return info
+
+
+def build_shares(t, upto=None, window_start=None):
+    """Split-adjusted point-in-time shares: [(filed, adjusted)] by
+    filed date, or None when the name is value no-data (stop rule,
+    ADR exception, no facts, or cap closes/splits unavailable).
+    Callers computing cap must use build_share_info's closes."""
+    return build_share_info(t, upto=upto,
+                            window_start=window_start)["points"]
+
+
+def build_shares_legacy(t):
+    """Pre-repair share series, verbatim: raw as-filed counts,
+    CommonStockSharesOutstanding else weighted-average, pts.sort()
+    max-value selection. Used ONLY by build_panels'
+    value_basis="frozen_legacy" so the frozen-history revision count
+    keeps comparing against the basis the adopted history was built
+    on. Never use for live grades."""
     try:
         raw = json.load(open(f"{EDGAR_DIR}/{t}.json"))
     except Exception:
@@ -613,6 +703,21 @@ def build_panels(upto, value_basis="live"):
     TTM_EBITDA = np.full((T, N), np.nan)
     NET_DEBT = np.full((T, N), np.nan)
     SH_OUT = np.full((T, N), np.nan)
+    # Cap closes: same Yahoo response as the splits that adjusted
+    # SH_OUT (share_basis). Frozen-legacy keeps CAP = SH_OUT * CLOSE
+    # exactly as the adopted history was built.
+    CAP_CLOSE = CLOSE.copy()
+    VALUE_NO_DATA = {}
+    share_infos = {}
+    if value_basis != "frozen_legacy":
+        # Prefetch closes+splits in parallel; per-name failures are
+        # recorded as no-data inside build_share_info, never fatal.
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            share_infos = dict(zip(UNIVERSE, pool.map(
+                lambda t: build_share_info(t, upto=upto,
+                                           window_start=cal[0]),
+                UNIVERSE)))
     for j, t in enumerate(UNIVERSE):
         qs, _note = build_quarters(t)
         if qs:
@@ -645,7 +750,22 @@ def build_panels(upto, value_basis="live"):
         # gain finite market caps and shift the value analyst's size
         # buckets (41/2,808 reset-grade cells flipped vs the adopted
         # history). See files/daily-grading-build-2026-11-10.md.
-        sh = build_shares(t) if (qs or value_basis != "frozen_legacy") else None
+        if value_basis == "frozen_legacy":
+            sh = build_shares_legacy(t) if qs else None
+        else:
+            info = share_infos[t]
+            sh = info["points"]
+            if info["no_data_reason"]:
+                # Stop rule / ADR / unavailable: SH_OUT stays NaN, so
+                # CAP and the multiple are NaN, the value score is
+                # NaN (stance 0, no data), and the name cannot enter
+                # a peer median either.
+                VALUE_NO_DATA[t] = info["no_data_reason"]
+            elif info["closes"]:
+                cap_series = pd.Series(
+                    {pd.Timestamp(d): c
+                     for d, c in info["closes"].items()})
+                CAP_CLOSE[:, j] = cap_series.reindex(cal).values.astype(float)
         for _panel, _series in ((TTM_EBITDA, build_ttm_ebitda(t)), (NET_DEBT, build_net_debt(t))):
             if _series:
                 _dates = [d for d, _ in _series]; _vals = [v for _, v in _series]
@@ -768,7 +888,10 @@ def build_panels(upto, value_basis="live"):
     # others trailing P/E (cap/TTM NI, NI>0 only). Singleton bank/utility
     # and ETFs: no score (neutral, flagged in snapshot reasons). Missing
     # or non-USD fundamentals: no score, never invented.
-    CAP = SH_OUT * CLOSE
+    # Live: adjusted shares x closes from the same Yahoo response as
+    # the splits (CAP_CLOSE). Frozen-legacy: CAP_CLOSE is CLOSE and
+    # SH_OUT is the legacy raw series, reproducing the adopted basis.
+    CAP = SH_OUT * CAP_CLOSE
     if value_basis == "frozen_legacy":
         with np.errstate(all="ignore"):
             PS = np.log(np.where(TTM_REV > 0, CAP / np.where(TTM_REV > 0, TTM_REV, np.nan), np.nan))
@@ -908,6 +1031,10 @@ def build_panels(upto, value_basis="live"):
         "value_score": VALUE_SCORE, "rot_score": ROT_SCORE,
         "fund_stance": F_ST, "tech_stance": T_ST,
         "value_stance": V_ST, "rot_stance": R_ST,
+        # Split-cap repair audit surface: why a name's value stance
+        # is no-data, and the cap panel behind the multiples.
+        "value_no_data": VALUE_NO_DATA, "cap": CAP,
+        "shares_adjusted": SH_OUT, "cap_close": CAP_CLOSE,
     }
     return cal, grades, summed, uix
 

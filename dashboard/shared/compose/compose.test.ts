@@ -143,6 +143,12 @@ describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
     // Reverse split divides.
     const rev = [{ ms: Date.parse("2026-12-22T00:00:00Z"), numerator: 1, denominator: 30 }];
     expect(adjustSharesForSplits(45600, Date.parse("2026-12-01T00:00:00Z"), rev)).toBe(1520);
+    // Cover count as of the ex-date itself is already post-split:
+    // Yahoo timestamps the split at the open, basis is midnight --
+    // date comparison must not double-count (SNDK 8:1 shape).
+    const sndk = [{ ms: Date.parse("2026-11-20T14:30:00Z"), numerator: 8, denominator: 1 }];
+    expect(adjustSharesForSplits(1138314920, Date.parse("2026-11-20T00:00:00Z"), sndk)).toBe(1138314920);
+    expect(adjustSharesForSplits(142289365, Date.parse("2026-10-26T00:00:00Z"), sndk)).toBe(142289365 * 8);
   });
 });
 
