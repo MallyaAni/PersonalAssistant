@@ -42,9 +42,20 @@ Rules (Claude spec 2.1, 2026-12-29):
   closes here.)
 - Stop rule: any remaining step >= 1.8x (or <= 1/1.8x) between
   consecutive filings after split adjustment means the series cannot
-  be trusted as one basis. The name's value stance is "no data";
-  the step is never guess-repaired. Steps whose later filing predates
-  the panel window do not contaminate the panel and are ignored.
+  be trusted as one basis -- UNLESS the latest count validates
+  against Yahoo's quoted market cap (latest adjusted shares x latest
+  cap close within 15% of quoted cap). A validated step is real
+  issuance / de-SPAC / bankruptcy emergence (IREN 1.90x 2024, WULF,
+  CORZ, CRWV): the point-in-time counts before the step were the
+  true smaller cap, so the series is usable as filed. Ani
+  2026-12-29: "we cant get that data?" -- IREN data exists
+  (424.36M shares out, ~$5.9B cap), no-data was wrong. When Yahoo's
+  quoted sharesOutstanding itself validates (shares x price within
+  15% of quoted cap) and is fresher than the latest EDGAR point, it
+  is appended as a cover-equivalent point effective the fetch date
+  with provenance -- never backdated. Unvalidated steps (no quote,
+  cap mismatch) stay value no-data, never guess-repaired. Steps
+  whose later filing predates the panel window are ignored.
 
 Yahoo also records some spin-off distributions as split events with
 non-integer ratios (e.g. WDC 1.323 in Feb 2025). Multiplying shares
@@ -56,6 +67,8 @@ count, for points before such an event.
 import datetime
 import json
 import os
+import http.cookiejar
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
@@ -106,6 +119,7 @@ class ShareSeries:
     points: list = field(default_factory=list)  # [SharePoint], by filed
     steps: list = field(default_factory=list)  # [(prev, point, ratio)]
     no_data_reason: str = None
+    provenance: str = None  # validated-step / Yahoo-count note
 
 
 def adjust_shares(val, basis, splits):
@@ -189,6 +203,93 @@ def point_in_time_shares(facts, splits, periodic_forms, window_start=None):
             f"adjusted) after split adjustment; value stance is "
             f"no data, never guess-repaired")
     return series
+
+
+CAP_VALIDATION_TOLERANCE = 0.15
+
+
+def validate_step_series(series, quoted_cap, latest_close,
+                         quoted_shares=None, quoted_price=None,
+                         as_of=None):
+    """Clear the stop rule when the latest count validates vs Yahoo
+    quoted cap; append Yahoo sharesOutstanding as a current
+    cover-equivalent point when it validates and is fresher.
+
+    Returns True when the series is usable. Fail-closed: any missing
+    or mismatched input leaves no_data_reason set.
+    """
+    if not series.steps or series.no_data_reason is None:
+        return series.no_data_reason is None
+    if not quoted_cap or not latest_close or not series.points:
+        return False
+    latest = series.points[-1]
+    ratio = latest.adjusted * latest_close / quoted_cap
+    if not (1 - CAP_VALIDATION_TOLERANCE <= ratio
+            <= 1 + CAP_VALIDATION_TOLERANCE):
+        series.no_data_reason += (
+            f"; latest count cap validates at {ratio:.3f}x Yahoo "
+            f"quoted cap, outside 15% -- stays no data")
+        return False
+    prev, point, step = series.steps[0]
+    series.provenance = (
+        f"share-count step {step:.2f}x {prev.filed.isoformat()}->"
+        f"{point.filed.isoformat()} validated as real issuance: "
+        f"latest {latest.kind} count {latest.adjusted:,.0f} "
+        f"(filed {latest.filed.isoformat()}) x close "
+        f"{latest_close:.2f} = {ratio:.3f}x Yahoo quoted cap "
+        f"${quoted_cap/1e9:.2f}B, within 15%")
+    series.no_data_reason = None
+    # Fresher current count: Yahoo sharesOutstanding, only when it
+    # self-validates against quoted cap (CRWV's does not: class
+    # mismatch) and differs from the EDGAR point it supersedes.
+    if quoted_shares and quoted_price and as_of:
+        q_ratio = quoted_shares * quoted_price / quoted_cap
+        if (1 - CAP_VALIDATION_TOLERANCE <= q_ratio
+                <= 1 + CAP_VALIDATION_TOLERANCE
+                and as_of > latest.filed
+                and abs(quoted_shares / latest.adjusted - 1) > 0.01):
+            series.points.append(SharePoint(
+                filed=as_of, end=as_of, start=None,
+                val=float(quoted_shares), kind="cover",
+                concept="YahooSharesOutstanding", basis=as_of,
+                factor=1.0, adjusted=float(quoted_shares)))
+            series.provenance += (
+                f"; current count {quoted_shares:,.0f} from Yahoo "
+                f"quote sharesOutstanding fetched "
+                f"{as_of.isoformat()} (cover-equivalent, effective "
+                f"fetch date, not backdated; supersedes "
+                f"{latest.kind} {latest.adjusted:,.0f} filed "
+                f"{latest.filed.isoformat()})")
+    return True
+
+
+def fetch_yahoo_quote(ticker):
+    """{market_cap, shares_outstanding, price} from Yahoo quote API
+    (cookie+crumb flow). Raises on failure -- caller fails closed."""
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(jar))
+    headers = {"User-Agent": "Mozilla/5.0"}
+    try:
+        opener.open(urllib.request.Request(
+            "https://fc.yahoo.com", headers=headers), timeout=15)
+    except Exception:
+        pass  # 404 still sets the cookie
+    crumb = opener.open(urllib.request.Request(
+        "https://query1.finance.yahoo.com/v1/test/getcrumb",
+        headers=headers), timeout=15).read().decode().strip()
+    url = ("https://query1.finance.yahoo.com/v7/finance/quote"
+           f"?symbols={urllib.parse.quote(ticker)}"
+           f"&crumb={urllib.parse.quote(crumb)}")
+    body = json.load(opener.open(urllib.request.Request(
+        url, headers=headers), timeout=15))
+    results = body.get("quoteResponse", {}).get("result", [])
+    if not results:
+        raise RuntimeError(f"{ticker}: empty Yahoo quote")
+    q = results[0]
+    return {"market_cap": q.get("marketCap"),
+            "shares_outstanding": q.get("sharesOutstanding"),
+            "price": q.get("regularMarketPrice")}
 
 
 # ---------------- Yahoo closes+splits (one response) ----------------

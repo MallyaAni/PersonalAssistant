@@ -12,6 +12,10 @@ Fixtures only -- no network. Covers:
 - cascade chaining (dei cover beats a stale balance-sheet tag;
   a fresher weighted count beats a stale cover count);
 - stop rule: remaining >=1.8x step => no data, scoped to window;
+- validated step (IREN shape): latest count within 15% of Yahoo
+  quoted cap clears no-data, Yahoo sharesOutstanding appended as
+  current cover-equivalent; cap mismatch stays no-data; Yahoo
+  shares that do not self-validate (CRWV shape) are not appended;
 - Yahoo chart parsing: closes+splits from one response, ex-date in
   exchange-local time;
 - cache: closes+splits cached together, stale cache on fetch failure.
@@ -188,6 +192,72 @@ def t_stop_rule_and_window():
     s3 = sb.point_in_time_shares(f3, SNDK_SPLIT, FORMS,
                                  window_start=D(2022, 1, 3))
     assert s3.no_data_reason is None, s3.no_data_reason
+
+
+def t_validated_step_iren():
+    # IREN shape: 1.90x issuance step in window, latest EDGAR point
+    # weighted 398.6M filed 2026-11-05; Yahoo quoted cap ~$5.99B,
+    # sharesOutstanding 424.36M. Ani 2026-12-29: data exists.
+    f = merge(
+        facts("us-gaap", "WeightedAverageNumberOfSharesOutstandingBasic", [
+            entry("2024-08-01", "2024-06-30", 140_000_000,
+                  start="2024-04-01"),
+            entry("2024-11-26", "2024-09-30", 266_000_000,
+                  start="2024-07-01"),
+            entry("2026-11-05", "2026-09-30", 398_557_846,
+                  start="2026-07-01"),
+        ]))
+    s = sb.point_in_time_shares(f, [], FORMS, window_start=D(2022, 1, 3))
+    assert s.no_data_reason is not None  # 1.90x step fires first
+    ok = sb.validate_step_series(
+        s, quoted_cap=5.99e9, latest_close=13.97,
+        quoted_shares=424_357_381, quoted_price=14.12,
+        as_of=D(2026, 12, 29))
+    assert ok and s.no_data_reason is None, s.no_data_reason
+    assert "validated as real issuance" in s.provenance
+    # Yahoo count appended, effective fetch date, not backdated.
+    assert s.points[-1].adjusted == 424_357_381
+    assert s.points[-1].filed == D(2026, 12, 29)
+    assert s.points[-1].concept == "YahooSharesOutstanding"
+    cap = s.points[-1].adjusted * 13.97
+    assert 5.8e9 < cap < 6.0e9, cap
+
+
+def t_unvalidated_step_stays_no_data():
+    f = facts("dei", "EntityCommonStockSharesOutstanding", [
+        entry("2024-08-01", "2024-07-25", 100_000_000),
+        entry("2024-11-26", "2024-11-20", 200_000_000),
+    ])
+    s = sb.point_in_time_shares(f, [], FORMS, window_start=D(2022, 1, 3))
+    # Cap mismatch (200M x $10 = $2B vs $6B quoted): stays no-data.
+    ok = sb.validate_step_series(s, quoted_cap=6.0e9, latest_close=10.0)
+    assert not ok and s.no_data_reason is not None
+    assert "outside 15%" in s.no_data_reason
+    # No quote at all: fail closed.
+    s2 = sb.point_in_time_shares(f, [], FORMS, window_start=D(2022, 1, 3))
+    assert not sb.validate_step_series(s2, None, 10.0)
+    assert s2.no_data_reason is not None
+
+
+def t_yahoo_shares_not_self_validating_not_appended():
+    # CRWV shape: EDGAR weighted 559M validates vs quoted cap, but
+    # Yahoo sharesOutstanding 472.8M x price != quoted cap (class
+    # mismatch) -- EDGAR point stands, nothing appended.
+    f = facts("us-gaap", "WeightedAverageNumberOfSharesOutstandingBasic", [
+        entry("2025-05-15", "2025-03-31", 245_600_000,
+              start="2025-01-01"),
+        entry("2025-08-13", "2025-06-30", 486_591_000,
+              start="2025-04-01"),
+        entry("2026-11-12", "2026-09-30", 559_000_000,
+              start="2026-07-01"),
+    ])
+    s = sb.point_in_time_shares(f, [], FORMS, window_start=D(2022, 1, 3))
+    ok = sb.validate_step_series(
+        s, quoted_cap=31.79e9, latest_close=56.46,
+        quoted_shares=472_847_732, quoted_price=56.46,
+        as_of=D(2026, 12, 29))
+    assert ok and s.no_data_reason is None
+    assert s.points[-1].adjusted == 559_000_000, s.points[-1]
 
 
 def t_reverse_split():

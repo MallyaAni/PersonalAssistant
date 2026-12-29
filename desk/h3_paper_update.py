@@ -355,7 +355,8 @@ def build_share_info(t, upto=None, window_start=None):
     if memo_key in _SHARE_INFO_MEMO:
         return _SHARE_INFO_MEMO[memo_key]
     info = {"points": None, "closes": {}, "splits": [],
-            "no_data_reason": None, "series": None, "stale": False}
+            "no_data_reason": None, "series": None, "stale": False,
+            "provenance": None}
     if t in SHARE_BASIS_EXCEPTIONS:
         info["no_data_reason"] = SHARE_BASIS_EXCEPTIONS[t]
         _SHARE_INFO_MEMO[memo_key] = info
@@ -387,6 +388,22 @@ def build_share_info(t, upto=None, window_start=None):
     info["closes"] = cap_prices.closes
     info["splits"] = cap_prices.splits
     info["stale"] = cap_prices.stale
+    if series.steps and series.no_data_reason is not None:
+        # Ani 2026-12-29: a >=1.8x step that validates against
+        # Yahoo quoted cap is real issuance, not missing data
+        # (IREN/WULF/CORZ/CRWV). Quote fetch failure fails closed.
+        try:
+            quote = sb.fetch_yahoo_quote(t)
+            latest_close = cap_prices.closes[cap_prices.last_close_date]
+            sb.validate_step_series(
+                series, quote["market_cap"], latest_close,
+                quoted_shares=quote["shares_outstanding"],
+                quoted_price=quote["price"],
+                as_of=cap_prices.last_close_date)
+        except Exception as e:
+            series.no_data_reason += (
+                f"; Yahoo quote validation unavailable: {e}")
+    info["provenance"] = series.provenance
     info["no_data_reason"] = series.no_data_reason
     if series.no_data_reason is None:
         info["points"] = [(pd.Timestamp(p.filed), p.adjusted)
