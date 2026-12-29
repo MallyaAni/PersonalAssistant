@@ -7,6 +7,13 @@ import { analystStateSchema } from "./delta";
 
 export const DECISION_PROXIMITY_ATR = 0.5;
 
+// Test #142 (Claude, 2026-12-29): confirmed-close trim loses to
+// holding (-1.12pp/20 sessions after costs, fires 18% of stock-days).
+// OFF by default: a broken close never renders as a trim instruction
+// (strip reads WAIT / strength only). Prior-zones plumbing stays.
+// Re-enable only on a pre-registered test that beats holding.
+export const CONFIRMED_CLOSE_TRIM_ENABLED = false;
+
 export type DecisionZone = { lo: number; hi: number; touches: number };
 export function decisionQuality(touches: number): "fragile" | "developing" | "established" {
   // trim_context.quality_label: <=1 fragile, <3 developing, else established.
@@ -195,7 +202,7 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
   // (inside / beyond it) is a different state — the sanctioned
   // execution — and outranks the proximity gate.
   let classification: DecisionStrip["classification"];
-  if (brokenClose) {
+  if (brokenClose && CONFIRMED_CLOSE_TRIM_ENABLED) {
     classification = "TRIM_ON_CONFIRMED_CLOSE";
   } else if (strengthZone && (strengthState === "inside" || strengthState === "above")) {
     classification = "TRIM_INTO_STRENGTH";

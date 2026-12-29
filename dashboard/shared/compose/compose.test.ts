@@ -62,6 +62,7 @@ import {
   MAJOR_EVENT_SEEDS,
   buildGuard,
   buildLiveGuard,
+  CONFIRMED_CLOSE_TRIM_ENABLED,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -89,15 +90,16 @@ const zonesContent = JSON.stringify({
 });
 
 describe("decision strip", () => {
-  test("confirmed close below support trims; intraday dip alone waits", () => {
+  test("confirmed-close trim OFF by default (Test #142); dip waits", () => {
+    expect(CONFIRMED_CLOSE_TRIM_ENABLED).toBe(false);
     const zonesFile = parseZonesFile(zonesContent);
     const zt = buildZonesTrendlinesPayload("IREN", [], zonesFile, {
       now: new Date("2026-12-12T15:00:00Z"),
     });
     const snap = { ticker: "IREN", price: 11.0, extPrice: null, extSession: null, extAsOf: null };
-    expect(buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"))?.classification).toBe(
-      "TRIM_ON_CONFIRMED_CLOSE",
-    );
+    const offStrip = buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"));
+    expect(offStrip?.classification).toBe("WAIT");
+    expect(offStrip?.brokenClose).toBeNull();
     const ztAbove = { ...zt!, lastClose: 12.06 };
     expect(buildDecisionStrip(ztAbove, snap, new Date("2026-12-12T15:00:00Z"))?.classification).toBe("WAIT");
     const inStrength = { ...snap, price: 12.5 };
@@ -108,7 +110,7 @@ describe("decision strip", () => {
 });
 
 describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
-  test("confirmed close judged vs prior support, not rebuilt file", () => {
+  test("prior support break is information-only while rule is off", () => {
     // Rebuilt Dec 11 file: close 12.06, broken 12.40-13.62 support
     // relabelled resistance. Without prior zones this reads WAIT;
     // with prior_support_zones it is a confirmed-close break.
@@ -127,8 +129,9 @@ describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
     });
     const snap = { ticker: "IREN", price: 12.06, extPrice: null, extSession: null, extAsOf: null };
     const strip = buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"));
-    expect(strip?.classification).toBe("TRIM_ON_CONFIRMED_CLOSE");
-    expect(strip?.brokenClose?.lo).toBe(12.4);
+    // Prior-zones plumbing intact, but Test #142: never an instruction.
+    expect(strip?.classification).toBe("WAIT");
+    expect(strip?.brokenClose).toBeNull();
   });
 
   test("share counts split-adjusted to price scale", () => {

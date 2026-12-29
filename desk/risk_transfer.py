@@ -51,6 +51,12 @@ from pathlib import Path
 # Named constants — mirror files/risk-transfer-spec.md exactly.
 # ---------------------------------------------------------------------------
 STEP_PCT = 0.15                    # standing trim step transferred
+# Test #142 (Claude, 2026-12-29): confirmed-close trim loses to
+# holding (-1.12pp/20 sessions after costs, fires 18% of stock-days).
+# OFF by default: break is information-only, never a trim reason.
+# Re-enable only on a pre-registered test that beats holding.
+CONFIRMED_CLOSE_TRIM_ENABLED = False
+PRIOR_ZONES_MAX_AGE_DAYS = 7       # stale prior zones never fire
 DEST_CAP_PCT_OF_EQUITY = 0.35      # destination total-position cap
 CORR_MAX = 0.80                    # source<->dest 60d correlation must be <
 CORR_WINDOW = 60                   # sessions
@@ -282,7 +288,7 @@ def save_prior_zones(zones_doc, anchor, path=PRIOR_ZONES_PATH):
     return True
 
 
-def broken_prior_support(prior_entry, price):
+def broken_prior_support(prior_entry, price, as_of=None):
     """Nearest prior-session support zone this close broke, or None.
 
     A zone counts only if it was unbroken at the prior close
@@ -292,6 +298,19 @@ def broken_prior_support(prior_entry, price):
     if not prior_entry:
         return None
     prior_close = prior_entry.get("last_close")
+    # Age limit: zones >7 calendar days old (e.g. 13 sessions) never fire.
+    if as_of and prior_entry.get("as_of"):
+        try:
+            age = (date.fromisoformat(str(as_of)[:10])
+                   - date.fromisoformat(str(prior_entry["as_of"])[:10])).days
+            if age < 0 or age > PRIOR_ZONES_MAX_AGE_DAYS:
+                return None
+        except ValueError:
+            return None
+    # Split guard: a >40% one-step drop vs prior close is a split
+    # rescale, not a support break (zones are pre-split scale).
+    if prior_close and float(prior_close) > 0 and price < 0.6 * float(prior_close):
+        return None
     broken = [z for z in support_zones(prior_entry)
               if price < float(z["lo"])
               and (prior_close is None or float(prior_close) >= float(z["lo"]))]
@@ -571,10 +590,21 @@ def trigger_legs(ticker, ctx_in, regime):
 
     ctx = trim_trigger_context(ticker, entry, price)
     detail["trim_classification"] = ctx["classification"] if ctx else None
+    if (not CONFIRMED_CLOSE_TRIM_ENABLED
+            and detail["trim_classification"] == "TRIM_ON_CONFIRMED_CLOSE"):
+        detail["trim_classification"] = "WAIT"
     # Confirmed-close break judged vs PRIOR session zones (2026-12-29):
     # same-close rebuilt zones relabel broken support as resistance.
     prior_entry = (ctx_in.get("prior_zones") or {}).get("tickers", {}).get(ticker)
-    broken = broken_prior_support(prior_entry, price)
+    broken = broken_prior_support(prior_entry, price,
+                                  as_of=entry.get("as_of"))
+    if broken is not None and not CONFIRMED_CLOSE_TRIM_ENABLED:
+        # Information only (Test #142): record, never instruct.
+        detail["broken_prior_support_info"] = [float(broken["lo"]),
+                                              float(broken["hi"])]
+        if detail.get("trim_classification") == "TRIM_ON_CONFIRMED_CLOSE":
+            detail["trim_classification"] = "WAIT"
+        broken = None
     if broken is not None:
         detail["trim_classification"] = "TRIM_ON_CONFIRMED_CLOSE"
         detail["broken_prior_support"] = [float(broken["lo"]), float(broken["hi"])]
@@ -582,7 +612,8 @@ def trigger_legs(ticker, ctx_in, regime):
             f"confirmed close beyond support ${float(broken['lo']):.2f}-"
             f"${float(broken['hi']):.2f} (prior-session zone, "
             f"trim_context: TRIM_ON_CONFIRMED_CLOSE)")
-    elif ctx and ctx["classification"] == "TRIM_ON_CONFIRMED_CLOSE":
+    elif (CONFIRMED_CLOSE_TRIM_ENABLED and ctx
+          and ctx["classification"] == "TRIM_ON_CONFIRMED_CLOSE"):
         lvl = ctx["level"]
         reasons.append(
             f"confirmed close beyond support ${lvl['lo']:.2f}-${lvl['hi']:.2f} "

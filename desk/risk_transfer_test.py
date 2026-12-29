@@ -53,13 +53,24 @@ def test_no_fire_if_already_broken_prior_close():
     assert rt.broken_prior_support(prior, 11.90) is None
 
 
-def test_trigger_legs_uses_prior_zones():
+def test_trigger_legs_confirmed_close_off_by_default():
+    # Test #142: rule loses to holding; OFF, information-only.
+    assert rt.CONFIRMED_CLOSE_TRIM_ENABLED is False
     ctx = {"zones": {"tickers": {"IREN": REBUILT}},
            "grades": {"IREN": "A+"}, "prior_zones": {"as_of": "2026-12-10",
                                                      "tickers": {"IREN": PRIOR}}}
     reasons, detail = rt.trigger_legs("IREN", ctx, {"known": False})
-    assert detail["trim_classification"] == "TRIM_ON_CONFIRMED_CLOSE", detail
-    assert any("confirmed close beyond support" in r for r in reasons), reasons
+    assert detail["trim_classification"] != "TRIM_ON_CONFIRMED_CLOSE", detail
+    assert not any("confirmed close" in r for r in reasons), reasons
+    assert detail["broken_prior_support_info"] == [12.40, 13.62], detail
+
+
+def test_broken_prior_support_age_and_split_guards():
+    # 13-session-old prior zones never fire.
+    assert rt.broken_prior_support(PRIOR, 12.06, as_of="2026-12-29") is None
+    assert rt.broken_prior_support(PRIOR, 12.06, as_of="2026-12-11") is not None
+    # Split rescale (price halved vs prior close) is not a break.
+    assert rt.broken_prior_support(PRIOR, 6.03, as_of="2026-12-11") is None
 
 
 def test_trigger_legs_without_prior_cannot_fire():
