@@ -19,6 +19,7 @@ Alerts only; never trades. --replay TICKER DATE, --self-test, --dry-run.
 import argparse, json, math, os, statistics, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vwap_stretch_dedupe as dedupe
+import trend_change
 from datetime import datetime, time as dtime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -184,6 +185,15 @@ def evaluate(ticker, shares, day, cont, vix_vals, cache):
         bret = basket_ret(ticker, day, b["dt"], cache)
         ok, f = gates(ctx, b, bars, i, bret, cont)
         if ok:
+            # Ani Dec 28, 2026: 15m 9/21 EMA curving up together = potential
+            # trend change, an adding opportunity — never a trim window.
+            try:
+                tc = trend_change.check(ticker, upto=b["dt"])
+            except Exception:
+                tc = None
+            if tc:
+                armed = False
+                continue
             mins = b["dt"].hour * 60 + b["dt"].minute - 570
             pace = b["cumvol"] / (ctx["avgvol"] * max(mins, 15) / 390) if ctx["avgvol"] else None
             fires.append(dict(
