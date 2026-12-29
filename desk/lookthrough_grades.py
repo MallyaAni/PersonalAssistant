@@ -491,20 +491,55 @@ def lookthrough(ticker, board, today=None):
     }
 
 
+def transition_action(prior_grade, grade):
+    """The same grade-to-action rule as every other daily row
+    (completed_grades._transition_action, mirrored in
+    extra_name_grades): into A/A+ = Buy, staying A/A+ = Hold,
+    leaving A/A+ = Sell, below A both sessions = Wait. An unknown
+    prior is not permission: Wait, never a hard-coded Hold."""
+    if prior_grade not in ("A+", "A", "B", "C"):
+        return "Wait"
+    prev_a = prior_grade in ("A", "A+")
+    now_a = grade in ("A", "A+")
+    if now_a and not prev_a:
+        return "Buy"
+    if now_a and prev_a:
+        return "Hold"
+    if prev_a and not now_a:
+        return "Sell"
+    return "Wait"
+
+
+def prior_lookthrough_grades(prev_doc):
+    """{ticker: grade} of the prior session's LOOK-THROUGH letters
+    from a previous grades doc (its daily_grades rows carrying a
+    lookthrough block). The live caller (build_grades_snapshot.py,
+    outside this repo) must pass this as prior_grades so a
+    downgrade displays and actions as one; rows without a
+    lookthrough block are a different method's letter and are
+    never borrowed."""
+    out = {}
+    for e in (prev_doc or {}).get("daily_grades", []):
+        if e.get("lookthrough") and e.get("grade") in ("A+", "A", "B", "C"):
+            out[e["ticker"]] = e["grade"]
+    return out
+
+
 def apply_lookthrough(daily_grades, prior_grades=None, today=None):
     """Override DRAM in place; append other funds if absent. Returns
     {ticker: lookthrough result}.
 
-    prior_grades: optional {ticker: grade} of the prior session's
-    LOOK-THROUGH grades (e.g. from the frozen prior capture). When
+    prior_grades: {ticker: grade} of the prior session's
+    LOOK-THROUGH grades — the caller must pass the previous
+    session's letters (prior_lookthrough_grades(prev_doc)). When
     supplied, prior_grade shows that real prior letter, so a
-    downgrade (A+ -> B) displays as one. When not supplied,
-    prior_grade is None — unknown, never the current letter copied
-    over (that hid every downgrade), and never the panel prior
-    already on the entry, which is a different method's letter
-    (DRAM's panel grade is the no-opinion C look-through replaced).
-    The transition action still reads Hold (held) / Wait (not held);
-    it is not derived from prior_grade here."""
+    downgrade (A+ -> C) displays as one, and the action follows
+    the same transition rule as other rows (A+ -> C = Sell, never
+    a hard-coded Hold). When not supplied, prior_grade is None —
+    unknown, never the current letter copied over (that hid every
+    downgrade), never the panel prior already on the entry (a
+    different method's letter — DRAM's panel grade is the
+    no-opinion C look-through replaced) — and the action is Wait."""
     board = {e["ticker"]: e for e in daily_grades}
     results = {}
     for ticker in FUNDS:
@@ -524,7 +559,7 @@ def apply_lookthrough(daily_grades, prior_grades=None, today=None):
             # No factor-level why is computed for look-through rows;
             # the prior/current letters themselves carry the move.
             "grade_change_why": None,
-            "action": "Hold" if ticker == "DRAM" else "Wait",
+            "action": transition_action(prior, r["grade"]),
             "stances": r["stances"], "veto_cap": None,
             "reasons": r["reasons"],
             "lookthrough": {

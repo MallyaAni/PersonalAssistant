@@ -23,6 +23,40 @@ export function shiftDateStr(dateStr: string, days: number): string {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+// NYSE sessions (2026-12-29 review D4): weekends plus a small
+// holiday table. Partial by design — it covers the year-end /
+// New Year gap and the fixed 2027 holidays; a missing holiday only
+// ever keeps an arm in force one session longer, never invents one.
+export const NYSE_HOLIDAYS: ReadonlySet<string> = new Set([
+  "2026-12-25", // Christmas (Fri)
+  "2027-01-01", // New Year's Day (Fri)
+  "2027-01-18", // MLK Day
+  "2027-02-15", // Presidents Day
+  "2027-05-31", // Memorial Day
+  "2027-09-06", // Labor Day
+  "2027-11-25", // Thanksgiving
+  "2027-12-24", // Christmas observed (Dec 25 is Sat)
+]);
+export function isNyseSession(dateStr: string): boolean {
+  const dow = new Date(`${dateStr}T12:00:00Z`).getUTCDay();
+  return dow !== 0 && dow !== 6 && !NYSE_HOLIDAYS.has(dateStr);
+}
+export function nextNyseSession(dateStr: string): string {
+  let cur = shiftDateStr(dateStr, 1);
+  for (let i = 0; i < 14 && !isNyseSession(cur); i++) cur = shiftDateStr(cur, 1);
+  return cur;
+}
+// The latest date whose regular session has COMPLETED at `now` (ET):
+// today once the 16:00 bell has passed on a session day, else the
+// prior session. Bars dated after this are unfinished and must never
+// confirm a close-based trigger (2026-12-29 review D1).
+export function lastCompletedSessionDate(now: Date = new Date()): string {
+  const { key, minutes } = etParts(now);
+  if (isNyseSession(key) && minutes >= 960) return key;
+  let cur = shiftDateStr(key, -1);
+  for (let i = 0; i < 14 && !isNyseSession(cur); i++) cur = shiftDateStr(cur, -1);
+  return cur;
+}
 // Trading days (Mon–Fri) from today ET to dateStr: positive when the
 // date is ahead, negative when past, 0 when today. Used for catalyst
 // distance display; the guard window itself counts NYSE sessions

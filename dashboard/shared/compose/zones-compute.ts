@@ -105,10 +105,11 @@ export function computeZonesTrendlines(points: Bar[]): {
     // its two anchor points (see the client TrendlinesLayer note).
     let broken = false;
     let breakDate: string | null = null;
+    const lineAt = (date: string) =>
+      p1[1] + slopePerDay * Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${p1[0]}T12:00:00Z`)) / 86400000);
     for (const bar of bars) {
       if (bar.date <= p2[0] || bar.close == null) continue;
-      const d = Math.round((Date.parse(`${bar.date}T12:00:00Z`) - Date.parse(`${p1[0]}T12:00:00Z`)) / 86400000);
-      const lineVal = p1[1] + slopePerDay * d;
+      const lineVal = lineAt(bar.date);
       if (kind === "desc" && bar.close > lineVal) {
         broken = true;
         breakDate = bar.date;
@@ -119,6 +120,16 @@ export function computeZonesTrendlines(points: Bar[]): {
         breakDate = bar.date;
         break;
       }
+    }
+    // D2 (2026-12-29 review): a failed breakout is not a break. The
+    // line reads broken only while the LATEST close is still beyond
+    // today's line value; a close back through it re-arms the line
+    // (breakDate keeps the first crossing as history).
+    if (broken) {
+      const lastBar = bars[bars.length - 1]!;
+      const lastLine = lineAt(lastBar.date);
+      if (kind === "desc" && !(lastBar.close! > lastLine)) broken = false;
+      if (kind === "asc" && !(lastBar.close! < lastLine)) broken = false;
     }
     return {
       p1,

@@ -92,6 +92,22 @@ const zonesContent = JSON.stringify({
   },
 });
 
+// A calm destination zones file (support far below, ceiling far
+// above) so the extension gate can actually clear a move — since
+// D6, missing quote/zones reads WAIT, never permission.
+const destZones = (ticker: string, lastClose: number) =>
+  parseZonesFile(JSON.stringify({
+    generated_at: "2026-12-29T21:00:00Z",
+    tickers: {
+      [ticker]: {
+        as_of: "2026-12-29", targets: [], last_close: lastClose, atr14: 5,
+        support_zones: [{ lo: lastClose * 0.8, hi: lastClose * 0.85, touches: 3, last_touch: "2026-12-20" }],
+        resistance_zones: [{ lo: lastClose * 1.3, hi: lastClose * 1.4, touches: 3, last_touch: "2026-12-20" }],
+        inside_zone: [],
+      },
+    },
+  }));
+
 describe("decision strip", () => {
   test("confirmed-close trim OFF by default (Test #142); dip waits", () => {
     expect(CONFIRMED_CLOSE_TRIM_ENABLED).toBe(false);
@@ -230,9 +246,14 @@ describe("status pill", () => {
   const now = new Date("2026-12-12T15:00:00Z"); // Sat Dec 12 ET
   test("transfer beats vwap beats wait (brake removed 2026-12-14)", () => {
     const risk = { asOf: "2026-12-12", leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "SNDK", pct: 15 }] };
-    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, now).kind).toBe("transfer");
+    const gate = {
+      destinationQuotes: new Map([["SNDK", { price: 100, prevClose: 99, vwap: 99.5 }]]),
+      zonesFile: destZones("SNDK", 99),
+      irenClassification: "TRIM_INTO_STRENGTH" as const,
+    };
+    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, now, gate).kind).toBe("transfer");
     expect(
-      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, now).kind,
+      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, now, gate).kind,
     ).toBe("vwap");
     expect(buildStatusPill({ ...risk, transfers: [] }, null, now).kind).toBe("wait");
     expect(buildStatusPill(null, null, now)).toEqual({ kind: "wait", label: "Wait — no action", stale: false, asOf: null });
@@ -272,10 +293,14 @@ describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs 
   test("prior-close destination arm is in force next session; TAKE PROFIT still yields to WAIT", () => {
     const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
     expect(liveRiskTransfers(destRisk, "2026-12-29")).toEqual(destRisk.transfers);
-    const pill = buildStatusPill(destRisk, vwapFired, dec29, { irenClassification: "WAIT" });
+    const gate = {
+      destinationQuotes: new Map([["MU", { price: 100, prevClose: 99, vwap: 99.5 }]]),
+      zonesFile: destZones("MU", 99),
+    };
+    const pill = buildStatusPill(destRisk, vwapFired, dec29, { ...gate, irenClassification: "WAIT" });
     expect(pill.kind).toBe("transfer");
     expect(pill.label).toBe("Move 15% to MU");
-    const rows = queueOf(destRisk as never, waitStrip);
+    const rows = queueOf(destRisk as never, waitStrip, gate);
     expect(rows.map((r) => `${r.verb} ${r.ticker} ${r.detail}`)).toEqual(["TRIM IREN → MU 15%"]);
   });
 
@@ -303,7 +328,11 @@ describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs 
 
   test("destination-at-support queues only for a live arm's destination", () => {
     const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
-    const live = queueOf(destRisk as never, {}, { vwap: null, destinationFires: ["MU", "LRCX"] });
+    const live = queueOf(destRisk as never, {}, {
+      vwap: null, destinationFires: ["MU", "LRCX"],
+      destinationQuotes: new Map([["MU", { price: 100, prevClose: 99, vwap: 99.5 }]]),
+      zonesFile: destZones("MU", 99),
+    });
     expect(live.map((r) => `${r.verb} ${r.ticker}`)).toEqual(["TRIM IREN", "BUY MU"]);
     const orphan = queueOf(cashRisk as never, {}, { vwap: null, destinationFires: ["MU"] });
     expect(orphan).toEqual([]);
@@ -1413,5 +1442,141 @@ describe("catalyst guard seeds (finding 5: guard could not arm past Nov 2026)", 
   test("FOMC context rows still never arm the guard (test #89)", () => {
     // Jan 26, 2027 is inside 5 trading days of the Jan 27 FOMC row.
     expect(guardAt("2027-01-26T17:00:00Z").active).toBe(false);
+  });
+});
+
+describe("Claude dashboard review D1/D2/D4/D5/D6 (2026-12-29)", () => {
+  const snapOf = (ticker: string, price: number) =>
+    ({ ticker, price, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null }) as never;
+
+  test("D1: intraday bar above the line needs a close above, not BUY", () => {
+    // Mon Dec 14 completed close 85 (pivot 88.33); Tue Dec 15
+    // intraday print 95 is above it but the session is unfinished.
+    const bars = [
+      { date: "2026-12-14", open: 85, high: 100, low: 80, close: 85, volume: 1 },
+      { date: "2026-12-15", open: 90, high: 96, low: 90, close: 95, volume: 1 },
+    ] as never[];
+    const args = {
+      deskGrades: { NVDA: "A+" },
+      byTicker: new Map([["NVDA", snapOf("NVDA", 95)]]),
+      pointsByTicker: new Map([["NVDA", bars]]),
+      regimeOn: true,
+      guard: { active: false, eventActive: false },
+    };
+    const intraday = buildBuyCandidates({ ...args, now: new Date("2026-12-15T15:00:00Z") })[0]!;
+    expect(intraday.confirmed).toBe(false);
+    expect(intraday.state).toBe("waiting");
+    expect(buyTriggerLine({
+      confirmed: intraday.confirmed, triggerPrice: intraday.triggerPrice,
+      dispPrice: 95, dispDistPct: intraday.distPct, belowTrigger: intraday.belowTrigger,
+    })).toContain("needs a close above");
+    // After the Tue close the same bars DO confirm.
+    const closed = buildBuyCandidates({ ...args, now: new Date("2026-12-15T21:30:00Z") })[0]!;
+    expect(closed.confirmed).toBe(true);
+    expect(closed.state).toBe("buy");
+  });
+
+  test("D2: failed breakout (93, 84, 82, 80 vs ~90 line) reads WAIT", () => {
+    // Descending line through swing highs 110 -> 100; a close at 93
+    // crossed it, then 84/82/80 fell back under. Latest completed
+    // close is below today's line: not confirmed.
+    const bars: { date: string; open: number; high: number; low: number; close: number; volume: number }[] = [];
+    const d = new Date("2026-09-01T12:00:00Z");
+    while (bars.length < 80) {
+      const dow = d.getUTCDay();
+      if (dow !== 0 && dow !== 6) {
+        const i = bars.length;
+        const close = i === 76 ? 93 : i === 77 ? 84 : i === 78 ? 82 : i === 79 ? 80 : 108 - i * 0.35;
+        const high = i === 30 ? 110 : i === 55 ? 100 : close + 1;
+        bars.push({ date: d.toISOString().slice(0, 10), open: close, high, low: close - 1, close, volume: 1 });
+      }
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    const out = buildBuyCandidates({
+      deskGrades: { MU: "A+" },
+      byTicker: new Map([["MU", snapOf("MU", 80)]]),
+      pointsByTicker: new Map([["MU", bars as never[]]]),
+      regimeOn: true,
+      guard: { active: false, eventActive: false },
+      now: new Date("2027-01-15T21:30:00Z"),
+    })[0]!;
+    expect(out.triggerLabel).toBe("Buy line");
+    expect(out.triggerPrice).toBeGreaterThan(89);
+    expect(out.triggerPrice).toBeLessThan(92);
+    expect(out.confirmed).toBe(false);
+    expect(out.state).toBe("waiting");
+    expect(buyPillText(out.state, out.blockers)).toContain("WAIT");
+  });
+
+  test("D4: arm in force next NYSE session only (Mon live Tue, expired Wed)", () => {
+    const arm = (asOf: string) => ({
+      asOf, leader: null, gateOn: true,
+      transfers: [{ source: "IREN", dest: "MU", pct: 15 }],
+    });
+    // Mon Dec 28 arm: live Tue Dec 29, expired Wed Dec 30.
+    expect(liveRiskTransfers(arm("2026-12-28"), "2026-12-29")).toHaveLength(1);
+    expect(liveRiskTransfers(arm("2026-12-28"), "2026-12-30")).toEqual([]);
+    // Thu Dec 24 arm over Christmas + weekend: live Mon Dec 28 only.
+    expect(liveRiskTransfers(arm("2026-12-24"), "2026-12-28")).toHaveLength(1);
+    expect(liveRiskTransfers(arm("2026-12-24"), "2026-12-29")).toEqual([]);
+    // Thu Dec 31 arm over Jan 1 2027 + weekend: live Mon Jan 4 only.
+    expect(liveRiskTransfers(arm("2026-12-31"), "2027-01-04")).toHaveLength(1);
+    expect(liveRiskTransfers(arm("2026-12-31"), "2027-01-05")).toEqual([]);
+    // Future-dated arm is never live.
+    expect(liveRiskTransfers(arm("2026-12-30"), "2026-12-29")).toEqual([]);
+  });
+
+  test("D5: queue follows the pill's Hold when no eligible destination", () => {
+    const dec29 = new Date("2026-12-29T21:00:00Z");
+    const cashRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "CASH", pct: 15 }] };
+    const trimStrip = { IREN: { classification: "TRIM_INTO_STRENGTH" } as never };
+    const pill = buildStatusPill(cashRisk, { date: "2026-12-29", fireTimes: ["09:36"] }, dec29, {
+      irenClassification: "TRIM_INTO_STRENGTH",
+    });
+    expect(pill.label).toBe("Hold — no eligible destination");
+    const rows = buildActionQueue({
+      decisionStrips: trimStrip, riskDoc: cashRisk,
+      vwap: { date: "2026-12-29", fireTimes: ["09:36"] },
+      destinationFires: [], verifiedEarnings: new Map(), held: new Set(["IREN"]),
+      positionDetails: new Map(), zonesFile: null, now: dec29,
+    });
+    // Both Hold: no TRIM 15%, no TAKE PROFIT beside the Hold pill.
+    expect(rows.map((r) => r.verb)).toEqual(["HOLD"]);
+    expect(rows[0]?.detail).toContain("no eligible destination");
+  });
+
+  test("D6: missing quote or zones reads WAIT with reason, never Move/TAKE PROFIT", () => {
+    const dec29 = new Date("2026-12-29T21:00:00Z");
+    const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
+    // No quote at all.
+    const noQuote = buildStatusPill(destRisk, null, dec29, { zonesFile: destZones("MU", 99) });
+    expect(noQuote.kind).toBe("wait");
+    expect(noQuote.label).toContain("no current price for MU");
+    // Quote present, zones missing.
+    const noZones = buildStatusPill(destRisk, null, dec29, {
+      destinationQuotes: new Map([["MU", { price: 100, prevClose: 99, vwap: 99.5 }]]),
+      zonesFile: null,
+    });
+    expect(noZones.kind).toBe("wait");
+    expect(noZones.label).toContain("price zones missing for MU");
+    // Queue agrees: WAIT row, no TRIM.
+    const rows = buildActionQueue({
+      decisionStrips: {}, riskDoc: destRisk, vwap: null, destinationFires: [],
+      verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
+      zonesFile: null, now: dec29,
+    });
+    expect(rows.map((r) => r.verb)).toEqual(["WAIT"]);
+    expect(rows[0]?.detail).toContain("no current price for MU");
+    // VWAP fired but IREN strip missing (zones missing): no
+    // TAKE PROFIT row, no VWAP pill.
+    const vwapRows = buildActionQueue({
+      decisionStrips: {}, riskDoc: null,
+      vwap: { date: "2026-12-29", fireTimes: ["09:36"] },
+      destinationFires: [], verifiedEarnings: new Map(), held: new Set(["IREN"]),
+      positionDetails: new Map(), zonesFile: null, now: dec29,
+    });
+    expect(vwapRows).toEqual([]);
+    expect(buildStatusPill(null, { date: "2026-12-29", fireTimes: ["09:36"] }, dec29).label)
+      .toBe("Wait — no action");
   });
 });

@@ -135,6 +135,42 @@ def t_stale_warning_on_entry():
     assert voo["lookthrough"]["staleness_warning"] is None
 
 
+def t_a_plus_to_c_is_sell_not_hold():
+    # MU bearish C on the board grades DRAM C today; yesterday's
+    # look-through letter was A+. Shows A+ -> C, action Sell (the
+    # same transition rule as other rows), never hard-coded Hold.
+    daily = [{"ticker": "MU", "grade": "C", "conviction": 0.5,
+              "stances": {"fund": -1, "value": -1, "rot": -1,
+                          "sent": -1}},
+             {"ticker": "DRAM", "grade": "C", "prior_grade": "C"}]
+    lt.apply_lookthrough(daily, prior_grades={"DRAM": "A+"},
+                         today=FRESH)
+    dram = [e for e in daily if e["ticker"] == "DRAM"][0]
+    assert dram["prior_grade"] == "A+", dram["prior_grade"]
+    assert dram["grade"] == "C", dram["grade"]
+    assert dram["action"] == "Sell", dram["action"]
+
+
+def t_transition_action_matches_other_rows():
+    assert lt.transition_action("B", "A") == "Buy"
+    assert lt.transition_action("A+", "A") == "Hold"
+    assert lt.transition_action("A", "B") == "Sell"
+    assert lt.transition_action("B", "C") == "Wait"
+    # Unknown prior is not permission.
+    assert lt.transition_action(None, "A+") == "Wait"
+
+
+def t_prior_lookthrough_grades_from_prev_doc():
+    prev = {"daily_grades": [
+        {"ticker": "DRAM", "grade": "A+", "lookthrough": {"x": 1}},
+        {"ticker": "MU", "grade": "A+"},
+        {"ticker": "SMH", "grade": "Z", "lookthrough": {"x": 1}},
+    ]}
+    # Only look-through rows count; panel letters never borrowed.
+    assert lt.prior_lookthrough_grades(prev) == {"DRAM": "A+"}
+    assert lt.prior_lookthrough_grades(None) == {}
+
+
 for name, fn in [
         ("foreign stances carry as-of + expiry", t_foreign_stances_dated),
         ("fresh stances not flagged", t_fresh_not_flagged),
@@ -149,7 +185,13 @@ for name, fn in [
          t_prior_unknown_is_none_not_current),
         ("invalid prior grade ignored", t_invalid_prior_ignored),
         ("staleness warning surfaced on applied entry",
-         t_stale_warning_on_entry)]:
+         t_stale_warning_on_entry),
+        ("A+ -> C shows downgrade, action Sell not Hold",
+         t_a_plus_to_c_is_sell_not_hold),
+        ("transition action matches other rows",
+         t_transition_action_matches_other_rows),
+        ("prior look-through grades from prev doc",
+         t_prior_lookthrough_grades_from_prev_doc)]:
     check(name, fn)
 
 print(f"{passed}/{passed + failed} pass")

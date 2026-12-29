@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { shiftDateStr, todayET } from "./time";
 import type { DecisionStrip } from "./decision";
-import { liveRiskTransfers, type RiskTransferDoc } from "./rotation";
+import { cashArmSources, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
 import type { ZonesFileEntry } from "./zones";
 
 export const actionQueueRowSchema = z.object({
@@ -42,7 +42,7 @@ export type DestinationQuote = {
   prevClose: number | null;
   vwap?: number | null;
 };
-export type DestinationGate = { extended: boolean; reason: string | null; pullback: number | null };
+export type DestinationGate = { extended: boolean; reason: string | null; pullback: number | null; missing?: boolean };
 export function destinationGate(
   dest: string,
   quote: DestinationQuote | undefined,
@@ -51,6 +51,16 @@ export function destinationGate(
 ): DestinationGate {
   const price = quote?.price ?? null;
   const atr = zonesEntry?.atr14 && zonesEntry.atr14 > 0 ? zonesEntry.atr14 : null;
+  // D6 (2026-12-29 review): missing data is not permission. With no
+  // current price, or no zones/ATR to judge extension against, the
+  // gate cannot clear a move — it reads WAIT with the reason named,
+  // never an unconditional TRIM / "Move 15%".
+  if (price == null || !(price > 0)) {
+    return { extended: true, reason: `no current price for ${dest}`, pullback: null, missing: true };
+  }
+  if (!zonesEntry || atr == null) {
+    return { extended: true, reason: `price zones missing for ${dest}`, pullback: null, missing: true };
+  }
   let pullback: number | null = null;
   if (price != null && zonesEntry) {
     const tops = [...zonesEntry.inside_zone, ...zonesEntry.support_zones]
@@ -360,14 +370,23 @@ export function buildActionQueue(args: {
   // TRIM, and neither hides the strip's own trim classification.
   const liveTransfers = liveRiskTransfers(args.riskDoc, today);
   const transferredSources = new Set(liveTransfers.map((t) => t.source));
+  // D5 (2026-12-29 review): a trim-to-CASH arm is the pill's "Hold —
+  // no eligible destination"; the queue follows the same hold rule
+  // for that source instead of printing TRIM 15% beside it.
+  const holdSources = cashArmSources(args.riskDoc, today);
 
-  // Strip-classified trims — the strip's own classification, verbatim.
+  // Strip-classified trims — the strip's own classification, verbatim,
+  // except a hold source reads HOLD (D5), never TRIM.
   for (const [ticker, strip] of Object.entries(args.decisionStrips)) {
     if (transferredSources.has(ticker)) continue;
-    if (strip.classification === "TRIM_ON_CONFIRMED_CLOSE") {
-      rows.push({ kind: "confirmed_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
-    } else if (strip.classification === "TRIM_INTO_STRENGTH") {
-      rows.push({ kind: "strength_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
+    if (strip.classification === "TRIM_ON_CONFIRMED_CLOSE" || strip.classification === "TRIM_INTO_STRENGTH") {
+      if (holdSources.has(ticker)) {
+        rows.push({ kind: "strength_trim", verb: "HOLD", ticker, detail: "· no eligible destination" });
+      } else if (strip.classification === "TRIM_ON_CONFIRMED_CLOSE") {
+        rows.push({ kind: "confirmed_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
+      } else {
+        rows.push({ kind: "strength_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
+      }
     }
   }
   // Armed transfers — destination extension gate: an extended
@@ -375,7 +394,7 @@ export function buildActionQueue(args: {
   for (const t of liveTransfers) {
     const gate = destinationGate(t.dest, args.destinationQuotes?.get(t.dest), args.zonesFile?.tickers.get(t.dest), today);
     if (gate.extended) {
-      const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : " · wait for a pullback";
+      const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : gate.missing ? " · wait" : " · wait for a pullback";
       rows.push({ kind: "transfer", verb: "WAIT", ticker: t.source, detail: `→ ${t.dest} ${t.pct}% · ${gate.reason}${wait}` });
     } else {
       rows.push({ kind: "transfer", verb: "TRIM", ticker: t.source, detail: `→ ${t.dest} ${t.pct}%` });
@@ -390,17 +409,23 @@ export function buildActionQueue(args: {
     if (!liveDests.has(dest)) continue;
     const gate = destinationGate(dest, args.destinationQuotes?.get(dest), args.zonesFile?.tickers.get(dest), today);
     if (gate.extended) {
-      const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : " · wait for a pullback";
+      const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : gate.missing ? " · wait" : " · wait for a pullback";
       rows.push({ kind: "destination", verb: "WAIT", ticker: dest, detail: `· ${gate.reason}${wait}` });
     } else {
       rows.push({ kind: "destination", verb: "BUY", ticker: dest, detail: "· at a price floor" });
     }
   }
   // VWAP extension fired today — the hook's ticker is IREN by
-  // construction (iren-vwap-fade-alerts). No TAKE PROFIT row while
-  // the strip says WAIT (2026-12-29) — one call per name across
-  // pill, queue, and strip.
-  if (args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0 && args.decisionStrips["IREN"]?.classification !== "WAIT") {
+  // construction (iren-vwap-fade-alerts). TAKE PROFIT only when the
+  // strip itself classifies a trim: WAIT, a missing strip (zones
+  // missing — D6), and a hold source (D5) all suppress it. One call
+  // per name across pill, queue, and strip.
+  const irenClass = args.decisionStrips["IREN"]?.classification;
+  if (
+    args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0 &&
+    (irenClass === "TRIM_INTO_STRENGTH" || irenClass === "TRIM_ON_CONFIRMED_CLOSE") &&
+    !holdSources.has("IREN")
+  ) {
     rows.push({ kind: "vwap", verb: "TAKE PROFIT", ticker: "IREN", detail: "· stretched above today's average price" });
   }
   // Earnings eve: verified date IS the next trading day, held, and
