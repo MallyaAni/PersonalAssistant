@@ -24,11 +24,9 @@ export function shiftDateStr(dateStr: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 // Trading days (Mon–Fri) from today ET to dateStr: positive when the
-// date is ahead, negative when past, 0 when today. The catalyst guard
-// window is stated in trading days (Ani's rule: no new buy in the 5
-// trading days before a guarded event, the day of, or the day after),
-// so the window is measured in trading days, never calendar days —
-// a calendar count would arm the guard early across a weekend.
+// date is ahead, negative when past, 0 when today. Used for catalyst
+// distance display; the guard window itself counts NYSE sessions
+// (guardArmedWindow below), never weekdays or calendar days.
 export function tradingDaysUntil(dateStr: string, now: Date = new Date()): number {
   const today = todayET(now);
   if (dateStr === today) return 0;
@@ -42,11 +40,44 @@ export function tradingDaysUntil(dateStr: string, now: Date = new Date()): numbe
   }
   return count;
 }
-// The guard window: from 5 trading days before the event's first day
-// through the trading day after its last day (endDate covers
-// multi-day events whose results land after the event day).
+// NYSE full-day holidays 2026-2027 — mirror of desk/guard_events.py
+// and scripts/shadow_intraday_scenarios.py; extend all three before
+// 2028. Early closes (e.g. Dec 24, 2026) are sessions.
+export const NYSE_HOLIDAYS: ReadonlySet<string> = new Set(
+  ("2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 " +
+   "2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 " +
+   "2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 " +
+   "2027-11-25 2027-12-24").split(" "),
+);
+export function isNyseSession(dateStr: string): boolean {
+  const dow = new Date(`${dateStr}T12:00:00Z`).getUTCDay();
+  return dow !== 0 && dow !== 6 && !NYSE_HOLIDAYS.has(dateStr);
+}
+function sessionShift(dateStr: string, sessions: number): string {
+  const step = sessions > 0 ? 1 : -1;
+  let remaining = Math.abs(sessions);
+  let cur = dateStr;
+  while (remaining > 0) {
+    cur = shiftDateStr(cur, step);
+    if (isNyseSession(cur)) remaining -= 1;
+  }
+  return cur;
+}
+// The guard window (Ani, Dec 29, 2026 — same semantics in
+// desk/guard_events.py, pinned by tests on both sides): from the 5th
+// NYSE session strictly before the event's first day through the 1st
+// NYSE session strictly after its last day (endDate covers multi-day
+// events), inclusive of non-session days inside the span. Sessions,
+// not weekdays: the Jan 1, 2027 chip-law event (a holiday) arms
+// Thu Dec 24, 2026 through Mon Jan 4, 2027 — a weekday count armed
+// it a day late (Dec 25) because Dec 25/Jan 1 are not sessions.
+export function guardArmedWindow(eventDate: string, endDate: string): { start: string; end: string } {
+  return { start: sessionShift(eventDate, -5), end: sessionShift(endDate, 1) };
+}
 export function guardWindowArmed(eventDate: string, endDate: string, now: Date = new Date()): boolean {
-  return tradingDaysUntil(eventDate, now) <= 5 && tradingDaysUntil(endDate, now) >= -1;
+  const today = todayET(now);
+  const w = guardArmedWindow(eventDate, endDate);
+  return today >= w.start && today <= w.end;
 }
 export function fmtDateShort(dateStr: string): string {
   const d = new Date(`${dateStr}T12:00:00Z`);

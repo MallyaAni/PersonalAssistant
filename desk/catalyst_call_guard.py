@@ -27,6 +27,11 @@ are why the checklist also lives in the stock_signal_discipline
 skill and in the premarket / pre-close / EOD cron bodies.
 
 Catalyst sources (merged, deduped):
+  - the single guard-events file (dashboard/shared/compose/
+    guard-events.json via desk/guard_events.py — the same file
+    guard.ts and risk_transfer.py read; Ani, Dec 29, 2026). Guard
+    events count as near for their whole armed window (5th NYSE
+    session before through 1st session after), not just 7 days.
   - an explicit --catalysts JSON list (same shape the EOD note uses:
     [{"date","kind","ticker","label","source"}]),
   - files/data/earnings_verified.json (company-verified dates only),
@@ -52,6 +57,9 @@ import os
 import re
 import sys
 from datetime import date, datetime, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import guard_events  # noqa: E402  (single-source guard events)
 
 GOAL = os.path.join(os.path.expanduser("~"), "workspace",
                     "goals", "daily-end-of-day-stock-analysis")
@@ -124,6 +132,18 @@ def load_catalysts(explicit=None):
         out.append({"date": str(d), "kind": kind, "ticker": ticker,
                     "label": label or f"{ticker or kind} {kind}"})
 
+    try:
+        for e in guard_events.load_guard_events():
+            # Direct append, not add(): two guard events on one date
+            # must both survive (add() dedupes on date/kind/ticker).
+            out.append({"date": e["date"], "kind": "policy",
+                        "ticker": None, "label": e["label"],
+                        "guard": True, "end_date": e.get("end_date")})
+    except Exception:
+        # Missing/unreadable guard file is surfaced by guard_status()
+        # in the CLI output (fail-closed there); framing checks on
+        # the other catalyst sources still run.
+        pass
     for c in explicit or []:
         add(c.get("date"), c.get("kind") or "earnings",
             c.get("ticker"), c.get("label"))
@@ -170,9 +190,20 @@ def near_catalysts(catalysts, as_of, window_days=WINDOW_DAYS):
             d = parse_date(c["date"])
         except Exception:
             continue
-        if lo <= d <= hi:
+        if c.get("guard"):
+            start, end = guard_events.armed_window(
+                c["date"], c.get("end_date"))
+            if start <= as_of <= end:
+                near.append(c)
+        elif lo <= d <= hi:
             near.append(c)
     return near
+
+
+def guard_status(as_of):
+    """Shared guard state (desk/guard_events.py) — same armed dates
+    guard.ts and risk_transfer.py compute from the same file."""
+    return guard_events.guard_status(as_of)
 
 
 def _date_mentioned(text, d):
@@ -287,9 +318,12 @@ def main():
     catalysts = load_catalysts(explicit)
     findings = check_call_text(text, catalysts, as_of,
                                args.window_days)
+    guard = guard_status(as_of)
     print(json.dumps({"ok": not findings, "as_of": as_of.isoformat(),
                       "window_days": args.window_days,
+                      "guard": guard,
                       "findings": findings}, indent=1))
+    print(f"\n{guard['text']}.", file=sys.stderr)
     if findings:
         print("\nCATALYST FRAMING GUARD FAILED: one-sided or "
               "incomplete catalyst framing. Add the two-sided block "

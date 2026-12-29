@@ -3,7 +3,8 @@
 // stores major-event rows in its DB (seeded from MAJOR_EVENT_SEEDS);
 // the desk builder composes the same rows from the same seeds plus
 // the catalyst calendar file's FOMC dates.
-import { daysUntil, fmtDateShort, guardWindowArmed, isGuardEvent, todayET, tradingDaysUntil } from "./time";
+import { daysUntil, fmtDateShort, guardArmedWindow, guardWindowArmed, isGuardEvent, todayET, tradingDaysUntil } from "./time";
+import guardEventsDoc from "./guard-events.json" with { type: "json" };
 import { ownEarningsGuardText, type NameBlock } from "./grades";
 
 export interface MajorEventRow {
@@ -13,18 +14,44 @@ export interface MajorEventRow {
   scope: string;
 }
 
-// Seed rows exactly as ensureSeeds inserts them (midterm guard event
-// + FOMC context rows Dec 2026 and 2027 rate-setting decisions).
-// Guard events (scope "all") are elections / major policy only; the
-// catalyst calendar file carries no upcoming guard event past the
-// Nov 2026 midterms (FOMC/CPI/jobs/PPI are context since test #89),
-// so each known major-policy date is seeded here explicitly. The
-// chip law becomes law Jan 1, 2027 without a signature (stated
-// Dec 27, 2026; China countermeasures unnamed) — a dated major
-// policy event, so it arms the guard like the midterms did.
+// Guard events (scope "all": elections / major policy only) live in
+// ONE file — guard-events.json beside this module, fields date /
+// label / scope / approved_by / date_approved — read here as a
+// bundled import and by desk/catalyst_call_guard.py +
+// desk/risk_transfer.py via desk/guard_events.py (Ani, Dec 29,
+// 2026). Add a guard event there, nowhere else; all three readers
+// arm on the same NYSE-session window (time.ts guardArmedWindow).
+// The chip law becomes law Jan 1, 2027 without a signature (stated
+// Dec 27, 2026; China countermeasures unnamed), so it arms the
+// guard Dec 24, 2026 through Jan 4, 2027. The Nov 2026 midterm
+// seed is gone: its window has passed and the artifact DB already
+// carries the row; the file is the going-forward source.
+export interface GuardEventRow {
+  date: string;
+  endDate: string | null;
+  label: string;
+  scope: string;
+  approvedBy: string;
+  dateApproved: string;
+}
+export const GUARD_EVENTS: GuardEventRow[] = (
+  guardEventsDoc as { events: Record<string, string | null>[] }
+).events.map((e) => ({
+  date: String(e.date),
+  endDate: (e.end_date as string | null) ?? null,
+  label: String(e.label),
+  scope: String(e.scope),
+  approvedBy: String(e.approved_by),
+  dateApproved: String(e.date_approved),
+}));
+
+// Seed rows exactly as ensureSeeds inserts them: the guard events
+// from guard-events.json plus FOMC context rows (Dec 2026 and 2027
+// rate-setting decisions; context since test #89, never guard
+// events — the catalyst calendar carries no other guard event, so
+// each known major-policy date goes in guard-events.json).
 export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
-  { eventDate: "2026-11-03", endDate: "2026-11-05", label: "Midterm elections — results Nov 4; Texas data-center policy risk", scope: "all" },
-  { eventDate: "2027-01-01", endDate: null, label: "Chip law takes effect — becomes law Jan 1 without signature; China countermeasures unnamed", scope: "all" },
+  ...GUARD_EVENTS.map((e) => ({ eventDate: e.date, endDate: e.endDate, label: e.label, scope: e.scope })),
   { eventDate: "2026-12-09", endDate: null, label: "Fed rate decision — Dec 8–9 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
   { eventDate: "2027-01-27", endDate: null, label: "Fed rate decision — Jan 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
   { eventDate: "2027-03-17", endDate: null, label: "Fed rate decision — Mar 16–17 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
@@ -34,6 +61,19 @@ export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
   { eventDate: "2027-09-15", endDate: null, label: "Fed rate decision — Sep 14–15 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
   { eventDate: "2027-10-27", endDate: null, label: "Fed rate decision — Oct 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
 ];
+
+// Once every guard event's armed window has passed, the list has
+// run out and surfaces say so instead of silently never arming
+// again (same wording in desk/guard_events.py). Null while any
+// guard window is open or still ahead.
+export function guardNotice(majorRows: MajorEventRow[], now: Date = new Date()): string | null {
+  const today = todayET(now);
+  const guardRows = majorRows.filter(isGuardEvent);
+  if (guardRows.some((m) => guardArmedWindow(m.eventDate, m.endDate ?? m.eventDate).end >= today)) return null;
+  if (guardRows.length === 0) return "no guard event on file";
+  const last = guardRows.map((m) => m.eventDate).sort().at(-1);
+  return `no guard event on file after ${last}`;
+}
 
 export function buildMajorEvents(rows: MajorEventRow[], now: Date = new Date()) {
   return rows

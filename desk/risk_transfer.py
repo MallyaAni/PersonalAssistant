@@ -34,6 +34,16 @@ Drawdown brake REMOVED by Ani 2026-12-14 ("I want to remove the
 brake"): no brake is computed, recorded, alerted, or consulted
 anywhere. #72 regime, destination filters, grades and trim rules
 are unchanged.
+
+Catalyst guard (Ani, Dec 29, 2026): while a guard event from the
+single guard-events file (dashboard/shared/compose/guard-events.json,
+via desk/guard_events.py — same file guard.ts and
+catalyst_call_guard.py read) is armed, the engine prints "guard on,
+no new buys" and names NO destination; triggered trims still fire
+(trim-to-cash arm, as when no destination is eligible). Breakout
+destinations are OFF until a registered backtest passes
+(BREAKOUT_DESTINATIONS_ENABLED); at-support destinations stay
+eligible. See desk/decisions-2026-12-29.md.
 """
 
 import argparse
@@ -56,6 +66,12 @@ STEP_PCT = 0.15                    # standing trim step transferred
 # OFF by default: break is information-only, never a trim reason.
 # Re-enable only on a pre-registered test that beats holding.
 CONFIRMED_CLOSE_TRIM_ENABLED = False
+# Breakout destinations OFF (Ani, Dec 29, 2026): a destination whose
+# only location qualification is a breakout close is ineligible
+# until a registered backtest of breakout destinations passes.
+# At-support destinations remain eligible. Re-enable only on that
+# registered pass, never by flipping this on a hunch.
+BREAKOUT_DESTINATIONS_ENABLED = False
 PRIOR_ZONES_MAX_AGE_DAYS = 7       # stale prior zones never fire
 DEST_CAP_PCT_OF_EQUITY = 0.35      # destination total-position cap
 CORR_MAX = 0.80                    # source<->dest 60d correlation must be <
@@ -124,6 +140,24 @@ _spec = importlib.util.spec_from_file_location(
     "trim_context", FILES_DIR / "trim_context.py")
 trim_context = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(trim_context)
+
+_gspec = importlib.util.spec_from_file_location(
+    "guard_events", FILES_DIR / "guard_events.py")
+guard_events = importlib.util.module_from_spec(_gspec)
+_gspec.loader.exec_module(guard_events)
+
+
+def apply_guard_to_eligible(eligible, guard):
+    """While the catalyst guard is armed, no destination is eligible
+    to be named — selection gets an empty list. Trims unaffected."""
+    return [] if guard["armed"] else eligible
+
+
+def guard_status(as_of):
+    """Shared guard state (desk/guard_events.py) — same armed dates
+    guard.ts and catalyst_call_guard.py compute from the same file.
+    Missing/unreadable file fails closed (armed, no destination)."""
+    return guard_events.guard_status(as_of)
 
 
 class RiskTransferError(Exception):
@@ -534,8 +568,11 @@ def destination_check(ticker, ctx_in, rs, ranks, rs_n, anchor, hist):
     # Test #126 (Dec 14 2026): stacked gates picked nothing (V0 picks
     # 12% of resets, mean ~0). Live eligibility = grade + location +
     # room + earnings. RS/safety/extension are ranking/info only.
-    # Location: inside support, within 0.5 ATR above support hi, or
-    # breakout close within 1 ATR above a resistance zone hi.
+    # Location: inside support or within 0.5 ATR above support hi.
+    # A breakout close within 1 ATR above a resistance zone hi also
+    # counted until Dec 29, 2026, when Ani turned breakout
+    # destinations OFF until a registered backtest passes
+    # (BREAKOUT_DESTINATIONS_ENABLED, default False).
     at_support = bool(zone) and state in ("inside","above") and \
         (price - zone["hi"]) <= 0.5 * atr
     # Breakout judged vs PRIOR session resistance when available: in
@@ -547,9 +584,16 @@ def destination_check(ticker, ctx_in, rs, ranks, rs_n, anchor, hist):
     else:
         breakout = any(z["hi"] < price <= z["hi"] + 1.0 * atr
                        for z in entry.get("resistance_zones", []))
-    out["location_ok"] = bool(at_support or breakout)
-    out["location"] = "breakout" if breakout else ("at_support" if at_support else "mid_zone")
-    if breakout:
+    out["at_support"] = bool(at_support)
+    out["breakout"] = bool(breakout)
+    out["breakout_destinations_enabled"] = BREAKOUT_DESTINATIONS_ENABLED
+    out["location_ok"] = bool(
+        at_support or (breakout and BREAKOUT_DESTINATIONS_ENABLED))
+    # At-support wins the label: a name both at support and breaking
+    # out is eligible as at-support even while breakouts are off.
+    out["location"] = ("at_support" if at_support
+                       else "breakout" if breakout else "mid_zone")
+    if breakout and BREAKOUT_DESTINATIONS_ENABLED:
         out["room_ok"] = True
     checks = [out["grade_ok"], out["support_ok"], out["location_ok"],
               out["earnings_ok"], out["room_ok"]]
@@ -766,6 +810,8 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         lines.append(f"  #72 regime: UNKNOWN — {regime.get('reason')}")
     lines.append(f"  Aggregate equity (Ani shares positions): ${equity:,.2f} "
                  f"{equity_parts if verbose else ''}")
+    guard = guard_status(anchor)
+    lines.append(f"  Catalyst guard: {guard['text']}")
 
     # Destination candidate table (computed once; shared by all sources).
     # Leveraged products are excluded by type BEFORE any ranking — a
@@ -791,7 +837,15 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
     eligible = [c for c in candidates.values() if c["eligible"]]
     eligible.sort(key=lambda c: (-(c["room_atr"] if c["room_atr"] is not None else 1e9),
                                  -(c["rs"] if c["rs"] is not None else -9)))
-    if verbose:
+    if guard["armed"]:
+        # Guard on: name NO destination anywhere in the output —
+        # selection gets an empty list and the verbose candidate
+        # table is suppressed. Trims below are unaffected.
+        eligible = apply_guard_to_eligible(eligible, guard)
+        if verbose:
+            lines.append("  Destination candidates suppressed — "
+                         "guard on, no new buys.")
+    elif verbose:
         lines.append("  Destination candidates (grade A/A+ shown in full; "
                      "others summarised):")
         for c in sorted(candidates.values(),
@@ -879,12 +933,20 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         src_atr = float(src_entry["atr14"])
         src_close = float(src_entry["last_close"])
         if chosen is None:
-            blocks.append(
-                f"{ticker}: TRIGGERED ({'; '.join(reasons)}). No eligible "
-                f"destination on this close — recommendation: "
-                f"TRIM TO CASH {slice_shares} sh ({STEP_PCT:.0%} step). "
-                + ("; ".join(corr_notes) if corr_notes else
-                   "No eligible destinations at all on this close."))
+            if guard["armed"]:
+                blocks.append(
+                    f"{ticker}: TRIGGERED ({'; '.join(reasons)}). "
+                    f"guard on, no new buys — no destination named; "
+                    f"trim unaffected: TRIM {slice_shares} sh "
+                    f"({STEP_PCT:.0%} step), proceeds uninvested "
+                    f"until the guard clears.")
+            else:
+                blocks.append(
+                    f"{ticker}: TRIGGERED ({'; '.join(reasons)}). No eligible "
+                    f"destination on this close — recommendation: "
+                    f"TRIM TO CASH {slice_shares} sh ({STEP_PCT:.0%} step). "
+                    + ("; ".join(corr_notes) if corr_notes else
+                       "No eligible destinations at all on this close."))
             transfers.append({
                 "source": ticker, "destination": None,
                 "step_pct": STEP_PCT, "slice_shares": slice_shares,
@@ -894,7 +956,9 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
             _ledger_append(anchor, ticker, reasons, shares_held, STEP_PCT,
                            slice_shares, src_close, src_atr, None, 0, None,
                            None, 0.0, None, None, rs_n,
-                           "no eligible destination",
+                           ("guard on, no new buys — no destination named"
+                            if guard["armed"]
+                            else "no eligible destination"),
                            dry_run)
             continue
 
@@ -975,6 +1039,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         "aggregate_equity": round(equity, 2),
         "excluded_by_type": excluded_by_type,
         "excluded_sources": excluded_sources,
+        "guard": guard,
         "transfers": transfers,
     }
     if not dry_run:
@@ -1052,13 +1117,20 @@ def _transfer_key(t):
     return (t.get("source"), t.get("destination"), t.get("action"))
 
 
-def _dest_label(t):
-    return t.get("destination") or "CASH"
+def _dest_label(t, guard=None):
+    if t.get("destination"):
+        return t["destination"]
+    # Guard-armed arm names no destination (Ani, Dec 29, 2026) —
+    # not even CASH, which reads as an instruction to sell to cash.
+    if guard and guard.get("armed"):
+        return "no destination (guard on, no new buys)"
+    return "CASH"
 
 
 def _state_summary(state):
     return {
         "as_of": state.get("as_of"),
+        "guard": state.get("guard"),
         "transfers": [
             {"source": t.get("source"),
              "destination": t.get("destination"),
@@ -1105,7 +1177,7 @@ def alert_diff(state_path=STATE_PATH, snapshot_path=ALERT_SNAPSHOT_PATH):
             continue
         trig = "; ".join(_short_trigger(r) for r in t["trigger_reasons"])
         blocks.append(
-            f"Risk transfer armed — {t['source']} → {_dest_label(t)} "
+            f"Risk transfer armed — {t['source']} → {_dest_label(t, current.get('guard'))} "
             f"{_fmt_pct(t['step_pct'])} ({t['slice_shares']:,} sh "
             f"{t['source']}).\n"
             f"Trigger: {trig or 'trigger fired'}.\n"
@@ -1114,7 +1186,7 @@ def alert_diff(state_path=STATE_PATH, snapshot_path=ALERT_SNAPSHOT_PATH):
         if key in cur_arms:
             continue
         blocks.append(
-            f"Risk transfer disarmed — {t['source']} → {_dest_label(t)} "
+            f"Risk transfer disarmed — {t['source']} → {_dest_label(t, previous.get('guard'))} "
             "(trigger cleared; not executed).")
     snap = dict(current)
     snap["seeded_at"] = previous.get("seeded_at")

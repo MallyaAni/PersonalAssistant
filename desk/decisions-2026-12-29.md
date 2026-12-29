@@ -1,0 +1,84 @@
+# Decisions — Dec 29, 2026 (Ani delegated best-call decisions)
+
+Recorded on branch `claude/guard-breakout-decisions`. No positions
+or balances in this file.
+
+## 1. Confirmed-close trim: information-only
+
+Already implemented in `08c87a70` (Test #142: confirmed-close trim
+OFF by default, loses to holding). A confirmed close beyond prior
+support is recorded as information only
+(`broken_prior_support_info` in `desk/risk_transfer.py`, decision
+strip wording in `dashboard/shared/compose/decision.ts`); it never
+instructs a trim. Re-enable only on a pre-registered test that
+beats holding. No code change in this branch for this item.
+
+## 2. Chip-law catalyst guard kept through Mon Jan 4, 2027
+
+- One guard-events file:
+  `dashboard/shared/compose/guard-events.json`, fields
+  `date / label / scope / approved_by / date_approved` (optional
+  `end_date`). Sole current event: chip law, 2027-01-01,
+  scope `all`, approved by Ani, approved 2026-12-29. Add future
+  guard events there only.
+- All three readers read that file and arm on the same window:
+  `dashboard/shared/compose/guard.ts` (bundled JSON import;
+  `MAJOR_EVENT_SEEDS` guard rows now come from the file, FOMC
+  context rows unchanged), `desk/catalyst_call_guard.py`, and
+  `desk/risk_transfer.py` (the Python pair via the shared
+  `desk/guard_events.py`).
+- Armed window counts NYSE sessions, not weekdays: 5th session
+  strictly before the event through 1st session strictly after it.
+  For Jan 1, 2027 that is Thu Dec 24, 2026 through Mon Jan 4, 2027
+  (Dec 25 and Jan 1 are holidays; Dec 24 is an early-close
+  session). The previous weekday count in `time.ts` armed Dec 25;
+  session counting arms Dec 24 and matches the spec. Holiday
+  tables (2026–2027) are mirrored in `time.ts`,
+  `desk/guard_events.py`, and `scripts/shadow_intraday_scenarios.py`
+  — extend all three before 2028.
+- While armed, `risk_transfer.py` prints "guard on, no new buys",
+  names no destination (selection list emptied, verbose candidate
+  table suppressed, alert label names no destination — not even
+  CASH), and writes the guard state into the state file. Trims are
+  unaffected: a triggered trim still fires as a trim-to-cash arm
+  with proceeds uninvested until the guard clears. A missing or
+  unreadable guard-events file fails closed (armed, reason
+  printed) rather than silently naming destinations.
+- When the list runs out, surfaces say "no guard event on file
+  after 2027-01-01": risk-transfer evaluation line, catalyst-guard
+  CLI output (`guard` field + stderr line), and the exported
+  `guardNotice()` in `guard.ts`. The dashboard UI does not render
+  the notice yet (that needs a payload-schema/UI change; not in
+  this branch).
+- Deployment note: when the desk Python modules run from a copied
+  `files/` directory outside the repo, `guard_events.py` must be
+  copied alongside `risk_transfer.py` / `catalyst_call_guard.py`;
+  the events JSON is then found at the repo path
+  (`~/workspace/stock-system/dashboard/shared/compose/guard-events.json`)
+  or as a `guard-events.json` beside `guard_events.py`.
+
+## 3. Breakout destinations OFF until a registered backtest passes
+
+- `BREAKOUT_DESTINATIONS_ENABLED = False` in
+  `desk/risk_transfer.py`. A destination whose only location
+  qualification is a breakout close is ineligible; at-support
+  destinations (inside support or within 0.5 ATR above its top)
+  remain eligible, including a name that is both at support and
+  breaking out. Re-enable only on a registered backtest pass.
+- Shared compose has no destination-eligibility mirror to gate:
+  `rotation.ts` only parses armed transfers, and buy candidates
+  already block on the catalyst guard. No compose change for this
+  item beyond the guard work above.
+
+## Tests
+
+- `desk/guard_events_test.py` — single-file event, NYSE-session
+  window Dec 24, 2026–Jan 4, 2027, both Python readers agree on
+  armed dates Dec 20, 2026–Jan 8, 2027, guard texts, fail-closed.
+- `dashboard/shared/compose/compose.test.ts` — identical armed
+  window pinned on the TS side, guard-events file contents,
+  run-out notice.
+- `desk/risk_transfer_test.py` — breakout default OFF (and flag is
+  the gate), at-support eligible, guard-armed names no destination.
+- `desk/catalyst_call_guard_test.py` — guard event merged, near
+  for the whole armed window, status/notice texts.
