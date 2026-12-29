@@ -158,7 +158,12 @@ async function loadSnapshot(force = false): Promise<DeskSnapshot> {
   // provisional transition never serves it on the desk either.
   if (snap.dashboard.desk) snap.dashboard.desk = reconcileDeskDoc(snap.dashboard.desk);
   snapshotCache = snap;
-  dashboardCache = structuredClone(snap.dashboard);
+  // D3 (2026-12-29 review): recompose after EVERY snapshot load,
+  // including the first and every forced source refresh. Caching
+  // the stored dashboard verbatim resurrected expired arms (the
+  // stored pill/queue) until the next live-price refresh happened
+  // to recompose.
+  dashboardCache = recompose(snap, structuredClone(snap.dashboard));
   return snap;
 }
 

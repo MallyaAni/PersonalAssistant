@@ -81,8 +81,15 @@ export function buildStatusPill(
     // reads WAIT, never an unconditional move-now arrow.
     const gate = destinationGate(first.dest, gateInputs?.destinationQuotes?.get(first.dest), gateInputs?.zonesFile?.tickers.get(first.dest), today);
     if (gate.extended) {
-      const wait = gate.pullback != null ? ` at $${gate.pullback.toFixed(2)} or lower` : " for a pullback";
-      return { kind: "wait", label: `Wait for ${first.dest}${wait}`, stale, asOf: riskDoc.asOf };
+      // Missing quote/zones (D6) names its reason; an extended
+      // destination names its pullback price.
+      const label =
+        gate.pullback != null
+          ? `Wait for ${first.dest} at $${gate.pullback.toFixed(2)} or lower`
+          : gate.reason
+            ? `Wait — ${gate.reason}`
+            : `Wait for ${first.dest} for a pullback`;
+      return { kind: "wait", label, stale, asOf: riskDoc.asOf };
     }
     return { kind: "transfer", label: `Move ${first.pct}% to ${first.dest}`, stale, asOf: riskDoc.asOf };
   }
@@ -90,7 +97,14 @@ export function buildStatusPill(
   if (cashArmInForce(riskDoc, today)) {
     return { kind: "wait", label: "Hold — no eligible destination", stale, asOf: riskDoc?.asOf ?? null };
   }
-  if (vwap && vwap.date === today && vwap.fireTimes.length > 0 && gateInputs?.irenClassification !== "WAIT") {
+  // D6: the VWAP state shows only when IREN's strip itself
+  // classifies a trim — WAIT or a missing strip (zones missing)
+  // reads Wait, never a take-profit pill on absent data.
+  if (
+    vwap && vwap.date === today && vwap.fireTimes.length > 0 &&
+    (gateInputs?.irenClassification === "TRIM_INTO_STRENGTH" ||
+      gateInputs?.irenClassification === "TRIM_ON_CONFIRMED_CLOSE")
+  ) {
     return { kind: "vwap", label: `Stretched above average price · ${vwap.fireTimes[0]}`, stale: false, asOf: null };
   }
   return { kind: "wait", label: "Wait — no action", stale, asOf: riskDoc?.asOf ?? null };

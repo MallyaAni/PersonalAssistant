@@ -1,6 +1,6 @@
 // Rotation donut + holdings/risk-state parsing, shared verbatim.
 import { z } from "zod";
-import { extSessionOf, todayET } from "./time";
+import { extSessionOf, nextNyseSession, todayET } from "./time";
 import type { PriceSnapshot } from "./types";
 import { regimeOnOf, type StrategyTrack } from "./strategy";
 import type { ZonesFileEntry } from "./zones";
@@ -147,19 +147,19 @@ export function parseRiskTransferDoc(content: string): RiskTransferDoc | null {
 //     instead (cashArmInForce), and no TRIM row or "→ CASH" suffix
 //     renders anywhere.
 //   - An arm is in force from the close it was armed on through the
-//     next session: the engine evaluates at EOD and the arm governs
-//     the following session (pre-close check: "its armed transfers
-//     are the ones in force going into today's close"), so a
-//     prior-close destination arm IS live today, muted + dated.
-//     The longest close-to-next-session gap is 4 calendar days
-//     (holiday + weekend, e.g. Thu Dec 24 → Mon Dec 28); an arm
-//     older than that means at least one intervening EOD evaluation
-//     never landed, so it has expired and renders nowhere. An
-//     undated arm is never live.
+//     NEXT NYSE session only (D4, 2026-12-29 review — the old
+//     4-calendar-day window kept a Monday arm live on Thursday):
+//     the engine evaluates at EOD and the arm governs the following
+//     session (pre-close check: "its armed transfers are the ones
+//     in force going into today's close"), so a prior-close
+//     destination arm IS live today, muted + dated, across a
+//     weekend/holiday gap (Thu Dec 24 → Mon Dec 28; Thu Dec 31 →
+//     Mon Jan 4 over New Year's Day). Past that session at least
+//     one intervening EOD evaluation never landed: expired, renders
+//     nowhere. An undated or future-dated arm is never live.
 function armInForce(riskDoc: RiskTransferDoc | null, today: string): boolean {
   if (!riskDoc?.asOf || !/^\d{4}-\d{2}-\d{2}$/.test(riskDoc.asOf)) return false;
-  const ageDays = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${riskDoc.asOf}T00:00:00Z`)) / 86400000;
-  return ageDays <= 4;
+  return today >= riskDoc.asOf && today <= nextNyseSession(riskDoc.asOf);
 }
 export function liveRiskTransfers(
   riskDoc: RiskTransferDoc | null,
@@ -170,6 +170,13 @@ export function liveRiskTransfers(
 }
 export function cashArmInForce(riskDoc: RiskTransferDoc | null, today: string): boolean {
   return armInForce(riskDoc, today) && (riskDoc?.transfers ?? []).some((t) => t.dest === "CASH");
+}
+// Sources whose in-force arm is trim-to-CASH (no eligible
+// destination = hold). Every surface follows the pill's hold rule
+// for these names (D5): no TRIM / TAKE PROFIT row beside the Hold.
+export function cashArmSources(riskDoc: RiskTransferDoc | null, today: string): Set<string> {
+  if (!armInForce(riskDoc, today)) return new Set();
+  return new Set((riskDoc?.transfers ?? []).filter((t) => t.dest === "CASH").map((t) => t.source));
 }
 
 // The price the board itself would show for a name right now — the

@@ -4,6 +4,7 @@ import type { Bar, Snapshot } from "./snapshot";
 import { calculatedLevels } from "./actionable";
 import { fmt } from "./technicals";
 import { computeZonesTrendlines, trendlineValueAtDate } from "./zones-compute";
+import { lastCompletedSessionDate } from "./time";
 
 
 // Buy candidates for the board's action list (Ani's rule, 2026-11-13):
@@ -65,7 +66,13 @@ export function buildBuyCandidates(args: {
   pointsByTicker: Map<string, Bar[]>;
   regimeOn: boolean;
   guard: { active: boolean; eventActive: boolean };
+  now?: Date;
 }): BuyCandidate[] {
+  // D1 (2026-12-29 review): an unfinished bar is not a close. Drop
+  // every bar after the last completed session before computing the
+  // trigger, so an intraday print above the line reads "needs a
+  // close above", never confirmed.
+  const completedCutoff = lastCompletedSessionDate(args.now ?? new Date());
   const panelRowTickers = new Set(["IREN", "QQQ"]);
   const aNames = args.deskGrades
     ? Object.entries(args.deskGrades)
@@ -77,7 +84,7 @@ export function buildBuyCandidates(args: {
   for (const c of aNames) {
     const snap = args.byTicker.get(c.ticker);
     if (!snap || snap.price == null) continue;
-    const points = args.pointsByTicker.get(c.ticker) ?? [];
+    const points = (args.pointsByTicker.get(c.ticker) ?? []).filter((p) => p.date <= completedCutoff);
     if (points.length === 0) continue;
     const zt = computeZonesTrendlines(points);
     const lastBar = points[points.length - 1]!;
@@ -89,7 +96,10 @@ export function buildBuyCandidates(args: {
     if (desc && zt) {
       triggerLabel = "Buy line";
       triggerPrice = Math.round(trendlineValueAtDate(desc, zt.asOf) * 100) / 100;
-      confirmed = desc.broken;
+      // D2: a breakout that has since failed (latest completed close
+      // back under today's line) is not confirmed, however long ago
+      // a close first crossed it.
+      confirmed = desc.broken && lastClose > triggerPrice;
     } else {
       const pivot = calculatedLevels(snap, points).find((l) => l.kind === "pivot")?.price ?? null;
       if (pivot != null) {
