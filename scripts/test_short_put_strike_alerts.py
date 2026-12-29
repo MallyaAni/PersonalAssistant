@@ -39,7 +39,7 @@ def main():
         "DEF_PUT": {"kind": "short_put", "contracts": 3, "strike": 50.0},
         "GHI": {"kind": "short_put", "contracts": 0, "strike": 50.0},
     }})
-    assert list(found) == ["XYZ"], found
+    assert list(found) == ["XYZ", "DEF"], found  # DEF_PUT normalized (2026-12-29)
 
     values = [lv["value"] for lv in LEVELS]
     # supports 132/111 kept; multiples 125/115/105/100 kept; 110 dropped

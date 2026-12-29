@@ -23,10 +23,14 @@ bars and prints both pings. --self-test runs synthetic checks.
 Earnings-within-7-days note only; other events are not checked here.
 """
 import argparse, json, os, sys, urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 GOAL = "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
-ET = timezone(timedelta(hours=-5))
+# Real ET zone, not a fixed -05:00: a fixed winter offset reads every
+# bar an hour late once DST starts (Mar 14, 2027), shifting the
+# session window and cross/confirm minutes.
+ET = ZoneInfo("America/New_York")
 CONFIRM_AFTER_MIN = 15
 # Regular-session close (minutes after midnight ET) from the shared
 # market-calendar gate via the hook wrapper; 960 normal, 780 on
@@ -183,18 +187,40 @@ def maybe_confirm(entry, now_minutes, **kw):
     return confirmation(entry["ticker"], entry["grade"], entry["buy_line"], **kw)
 
 
+def catalyst_from_data(data, ticker, today):
+    """Earnings-within-7-days note from parsed earnings_verified.json.
+
+    Actual file shape: {TICKER: [{"date": "YYYY-MM-DD", ...}, ...]}
+    plus a "_note" string — the old reader expected a list of
+    {"ticker", "eventDate"} rows (or {"earnings": [...]}) and so
+    matched nothing, silently disabling the warning. The legacy
+    row shape is still accepted."""
+    rows = []
+    if isinstance(data, dict) and isinstance(data.get(ticker), list):
+        rows = [(ticker, r.get("date") or r.get("eventDate"))
+                for r in data[ticker] if isinstance(r, dict)]
+    else:
+        raw = data if isinstance(data, list) else (
+            data.get("earnings", []) if isinstance(data, dict) else [])
+        rows = [(r.get("ticker"), r.get("eventDate") or r.get("date"))
+                for r in raw if isinstance(r, dict)]
+    upcoming = []
+    for t, ds in rows:
+        if t == ticker and ds:
+            d = date.fromisoformat(str(ds)[:10])
+            if 0 <= (d - today).days <= 7:
+                upcoming.append(d)
+    if upcoming:
+        return f"{ticker} earnings {min(upcoming).isoformat()}"
+    return None
+
+
 def catalyst_for(ticker, today):
     try:
         data = json.load(open(f"{GOAL}/data/earnings_verified.json"))
-        rows = data if isinstance(data, list) else data.get("earnings", [])
-        for r in rows:
-            if r.get("ticker") == ticker:
-                d = date.fromisoformat(r["eventDate"][:10])
-                if 0 <= (d - today).days <= 7:
-                    return f"{ticker} earnings {d.isoformat()}"
+        return catalyst_from_data(data, ticker, today)
     except Exception:
-        pass
-    return None
+        return None
 
 
 def load_state(state_path, today):

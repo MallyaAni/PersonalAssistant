@@ -44,13 +44,20 @@ NEAR_DUP_PCT = 1.0
 
 def short_put_positions(holdings):
     out = {}
-    for ticker, pd in (holdings.get("position_details") or {}).items():
-        if "_" in ticker or not isinstance(pd, dict):
+    for key, pd in (holdings.get("position_details") or {}).items():
+        if not isinstance(pd, dict):
             continue
         if pd.get("kind") != "short_put":
             continue
         contracts, strike = pd.get("contracts") or 0, pd.get("strike") or 0
         if contracts > 0 and strike > 0:
+            # A put on a name also held as shares is keyed
+            # "<TICKER>_PUT" in the holdings file (e.g. IREN_PUT next
+            # to IREN shares); zones/price lookups downstream need
+            # the underlying ticker, so normalize the key to it.
+            # Underscore keys are never skipped outright — that
+            # silently dropped exactly those positions.
+            ticker = key[:-4] if key.endswith("_PUT") else key
             out[ticker] = {"contracts": contracts, "strike": float(strike),
                            "expiry": pd.get("expiry")}
     return out

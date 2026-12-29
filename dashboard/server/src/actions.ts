@@ -872,7 +872,19 @@ async function ensureSeeds(ctx: Ctx) {
   // (scope "context" — see the Dec 2026 block above), not guards.
   for (const f of MAJOR_EVENT_SEEDS.filter((m) => m.eventDate >= "2027-01-01")) {
     if (!majors.some((m) => m.eventDate === f.eventDate)) {
-      await db.insert(schema.majorEvents).values([{ eventDate: f.eventDate, endDate: null, label: f.label, scope: "context" }]);
+      // Preserve the seed's own scope (2026-12-29): forcing "context"
+      // here disarmed the Jan 1 2027 chip-law guard seed, which is
+      // scope "all" — FOMC seeds carry "context" themselves.
+      await db.insert(schema.majorEvents).values([{ eventDate: f.eventDate, endDate: null, label: f.label, scope: f.scope }]);
+    }
+  }
+  // Correction (2026-12-29): a chip-law row inserted as "context" by
+  // the pre-fix seeding above is re-scoped to "all" so the guard can
+  // arm; matched by label, only while still "context".
+  const chipRows = await db.select().from(schema.majorEvents);
+  for (const m of chipRows) {
+    if (m.scope === "context" && m.label.startsWith("Chip law takes effect")) {
+      await db.update(schema.majorEvents).set({ scope: "all" }).where(eq(schema.majorEvents.id, m.id));
     }
   }
   // Correction (2026-12-02, test #89): FOMC rows seeded as guard

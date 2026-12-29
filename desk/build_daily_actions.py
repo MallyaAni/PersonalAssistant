@@ -31,10 +31,13 @@ HARD GATES (any failure: write nothing, exit non-zero):
      latest close — genuine live drift fails. The frozen-basis
      panel is still recomputed every run so revisions are counted
      and disclosed, never hidden.
-  4. IREN daily A-days (from the 2022-10-03 anchor) must be 0 — the
-     adopted record has no IREN A under daily completed grading; a
-     non-zero count means the panel diverged and the IREN chart would
-     draw Buy markers the adopted system never produced.
+  4. IREN daily A-days (from the 2022-10-03 anchor) are DISCLOSED,
+     not gated (external review Dec 29, 2026): the adopted record
+     had no IREN A under daily completed grading, but a future
+     genuine A day must not stop the build from writing actions and
+     markers for every name. The count lands in
+     gates["iren_a_days"] and the validation doc; IREN then flows
+     through the actions/markers/sleeve like any other name.
 
 PER-NAME HISTORY GATING (Option B, Ani Dec 9, 2026 — start fresh,
 no backfill): a name joins the daily actions only once it has a
@@ -200,6 +203,24 @@ def a_day_stats(grades_ord, j, start_i):
         elif v < ORD["A"]:
             inrun = False
     return a_days, eps
+
+
+def iren_a_day_gate(iren_days, iren_eps=0):
+    """IREN A-days are disclosed, never fatal: a genuine future A
+    day writes actions/markers for all names like any other name.
+    Returns the gate fields to record plus a note to print when the
+    count is non-zero (None when it is the historical zero)."""
+    return {
+        "proceed": True,
+        "iren_a_days": int(iren_days),
+        "iren_a_episodes": int(iren_eps),
+        "iren_a_days_zero": int(iren_days) == 0,
+        "note": (None if iren_days == 0 else
+                 f"NOTE: IREN has {iren_days} daily A-day(s) in "
+                 f"{iren_eps} episode(s) since the {ANCHOR} anchor "
+                 "— disclosed in gates, build proceeds and writes "
+                 "all names"),
+    }
 
 
 def main():
@@ -388,12 +409,15 @@ def main():
         return 1
 
     start_i = row_of[ANCHOR]
-    iren_days, _ = a_day_stats(G, uix["IREN"], start_i)
+    iren_days, iren_eps = a_day_stats(G, uix["IREN"], start_i)
     crwv_days, crwv_eps = a_day_stats(G, uix["CRWV"], start_i)
-    gates["iren_a_days_zero"] = (iren_days == 0)
-    if iren_days != 0:
-        print(f"IREN GATE FAILED: {iren_days} daily A-days — writing nothing")
-        return 1
+    # Disclosed, not gated: an IREN A day writes all names.
+    iren_gate = iren_a_day_gate(iren_days, iren_eps)
+    gates["iren_a_days"] = iren_gate["iren_a_days"]
+    gates["iren_a_episodes"] = iren_gate["iren_a_episodes"]
+    gates["iren_a_days_zero"] = iren_gate["iren_a_days_zero"]
+    if iren_gate["note"]:
+        print(iren_gate["note"])
 
     sessions = dates[start_i:]
     n_sessions = len(sessions)
@@ -606,8 +630,9 @@ def main():
         "frozen history pin + structure": gates["frozen_history_integrity"],
         f"panel revisions disclosed ({gates['fidelity_cells']})": gates["fidelity"],
         f"live panel == grades snapshot ({gates['live_snapshot_cells']})": gates["live_snapshot_match"],
-        "IREN daily A-days == 0": iren_days == 0,
-        "IREN has no markers": len(markers.get("IREN", [])) == 0,
+        "IREN A-days disclosed in gates (not a gate)":
+            gates.get("iren_a_days") == iren_days
+            and gates.get("iren_a_days_zero") == (iren_days == 0),
         "Buy markers == sleeve entries": marker_counts["Buy"] == len(intervals),
         "Sell markers == closed sleeve exits": marker_counts["Sell"] == len(closed),
         "occupancy Sell == closed sleeve exits": counts_occ["Sell"] == len(closed),
@@ -631,12 +656,15 @@ def main():
                "counts": counts, "counts_occupancy": counts_occ,
                "marker_counts": marker_counts,
                "skipped_no_history": skipped_no_history,
-               "iren_daily": {"a_days": iren_days},
+               "iren_daily": {"a_days": iren_days,
+                              "episodes": iren_eps},
                "crwv_daily": {"a_days": crwv_days, "episodes": crwv_eps},
-               "note": "Daily completed grading (C5-V3). IREN has zero "
-                       "A-days under daily completed grading — the "
-                       "January 2026 A exists only under the REC record "
-                       "configuration. See daily-grading-build-"
+               "note": "Daily completed grading (C5-V3). IREN A-days "
+                       "are disclosed, not gated: "
+                       f"{iren_days} A-day(s) in {iren_eps} episode(s) "
+                       f"since the {ANCHOR} anchor (historically zero; "
+                       "the January 2026 A exists only under the REC "
+                       "record configuration). See daily-grading-build-"
                        "2026-11-10.md."},
               open(OUT_VALIDATION, "w"), indent=1)
     print(f"wrote {OUT_ACTIONS}")

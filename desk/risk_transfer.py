@@ -106,6 +106,13 @@ STATE_PATH = GOAL_DIR / "hidden_files" / "risk-transfer-state.json"
 LEDGER_PATH = GOAL_DIR / "hidden_files" / "risk-transfer-ledger.csv"
 ALERT_SNAPSHOT_PATH = (GOAL_DIR / "hidden_files" /
                        "risk-transfer-alert-state.json")
+# Prior-session zones snapshot (2026-12-29 fix): the zones file is
+# rebuilt nightly from the same close it is judged against, so broken
+# support relabels as resistance and TRIM_ON_CONFIRMED_CLOSE could
+# never fire. evaluate() snapshots each session's zones here and the
+# next session's close is judged against them.
+PRIOR_ZONES_PATH = (GOAL_DIR / "hidden_files" /
+                    "risk-transfer-prior-zones.json")
 
 _spec = importlib.util.spec_from_file_location(
     "trim_context", FILES_DIR / "trim_context.py")
@@ -237,6 +244,71 @@ def trim_trigger_context(ticker, entry, price):
         return None
     return trim_context.compute_context(
         ticker, lo=float(zone["lo"]), hi=float(zone["hi"]), price=price)
+
+
+def load_prior_zones(path=PRIOR_ZONES_PATH):
+    """Prior-session zones snapshot, or None (first run seeds it)."""
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    return doc if isinstance(doc, dict) and doc.get("tickers") else None
+
+
+def save_prior_zones(zones_doc, anchor, path=PRIOR_ZONES_PATH):
+    """Snapshot this session's zones for the next session's close.
+
+    Never overwrites a snapshot from the same or a later anchor, so a
+    same-day rerun cannot replace prior zones with today's rebuilt
+    file (that would reintroduce the can't-fire bug).
+    """
+    existing = load_prior_zones(path)
+    if existing and str(existing.get("as_of", "")) >= anchor:
+        return False
+    tickers = {}
+    for t, e in zones_doc.get("tickers", {}).items():
+        tickers[t] = {
+            "as_of": e.get("as_of"), "last_close": e.get("last_close"),
+            "support_zones": e.get("support_zones", []),
+            "inside_zone": e.get("inside_zone", []),
+            "resistance_zones": e.get("resistance_zones", []),
+        }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps({"as_of": anchor, "tickers": tickers}, indent=1))
+    os.replace(tmp, path)
+    return True
+
+
+def broken_prior_support(prior_entry, price):
+    """Nearest prior-session support zone this close broke, or None.
+
+    A zone counts only if it was unbroken at the prior close
+    (prior last_close >= zone lo) and this close is below its lo —
+    a confirmed close beyond support (trim_context's definition).
+    """
+    if not prior_entry:
+        return None
+    prior_close = prior_entry.get("last_close")
+    broken = [z for z in support_zones(prior_entry)
+              if price < float(z["lo"])
+              and (prior_close is None or float(prior_close) >= float(z["lo"]))]
+    if not broken:
+        return None
+    return min(broken, key=lambda z: float(z["lo"]))
+
+
+def prior_breakout(prior_entry, price, atr):
+    """True if price closed through a prior-session resistance zone
+    (within 1 ATR above its hi, prior close at/below hi)."""
+    if not prior_entry:
+        return False
+    prior_close = prior_entry.get("last_close")
+    return any(float(z["hi"]) < price <= float(z["hi"]) + 1.0 * atr
+               and (prior_close is None or float(prior_close) <= float(z["hi"]))
+               for z in prior_entry.get("resistance_zones", []))
 
 
 # ---------------------------------------------------------------------------
@@ -447,8 +519,15 @@ def destination_check(ticker, ctx_in, rs, ranks, rs_n, anchor, hist):
     # breakout close within 1 ATR above a resistance zone hi.
     at_support = bool(zone) and state in ("inside","above") and \
         (price - zone["hi"]) <= 0.5 * atr
-    breakout = any(z["hi"] < price <= z["hi"] + 1.0 * atr
-                   for z in entry.get("resistance_zones", []))
+    # Breakout judged vs PRIOR session resistance when available: in
+    # the same-close rebuilt file a broken resistance relabels as
+    # support, so this check could never fire either (2026-12-29).
+    prior_entry = (ctx_in.get("prior_zones") or {}).get("tickers", {}).get(ticker)
+    if prior_entry:
+        breakout = prior_breakout(prior_entry, price, atr)
+    else:
+        breakout = any(z["hi"] < price <= z["hi"] + 1.0 * atr
+                       for z in entry.get("resistance_zones", []))
     out["location_ok"] = bool(at_support or breakout)
     out["location"] = "breakout" if breakout else ("at_support" if at_support else "mid_zone")
     if breakout:
@@ -492,7 +571,18 @@ def trigger_legs(ticker, ctx_in, regime):
 
     ctx = trim_trigger_context(ticker, entry, price)
     detail["trim_classification"] = ctx["classification"] if ctx else None
-    if ctx and ctx["classification"] == "TRIM_ON_CONFIRMED_CLOSE":
+    # Confirmed-close break judged vs PRIOR session zones (2026-12-29):
+    # same-close rebuilt zones relabel broken support as resistance.
+    prior_entry = (ctx_in.get("prior_zones") or {}).get("tickers", {}).get(ticker)
+    broken = broken_prior_support(prior_entry, price)
+    if broken is not None:
+        detail["trim_classification"] = "TRIM_ON_CONFIRMED_CLOSE"
+        detail["broken_prior_support"] = [float(broken["lo"]), float(broken["hi"])]
+        reasons.append(
+            f"confirmed close beyond support ${float(broken['lo']):.2f}-"
+            f"${float(broken['hi']):.2f} (prior-session zone, "
+            f"trim_context: TRIM_ON_CONFIRMED_CLOSE)")
+    elif ctx and ctx["classification"] == "TRIM_ON_CONFIRMED_CLOSE":
         lvl = ctx["level"]
         reasons.append(
             f"confirmed close beyond support ${lvl['lo']:.2f}-${lvl['hi']:.2f} "
@@ -609,6 +699,9 @@ def aggregate_equity(ctx_in, hist, anchor):
 def evaluate(as_of=None, dry_run=False, verbose=False):
     ctx_in = load_inputs()
     anchor = as_of or ctx_in["anchor"]
+    prior = load_prior_zones()
+    # Only a strictly earlier session's zones may judge this close.
+    ctx_in["prior_zones"] = prior if prior and str(prior.get("as_of", "")) < anchor else None
     zones = ctx_in["zones"]["tickers"]
 
     # "VIX" is a context-only zones entry (added 2026-12-06 for
@@ -789,6 +882,14 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         dest_atr = float(dest_entry["atr14"])
         dest_close = float(dest_entry["last_close"])
         dest_shares = math.floor(eff_slice * src_atr / dest_atr)
+        # Cap at sale proceeds (2026-12-29): ATR-parity sizing alone
+        # bought a median 2.4x the trimmed value — rotation must not
+        # spend money the trim did not raise.
+        proceeds_cap = math.floor(eff_slice * src_close / dest_close) if dest_close > 0 else 0
+        proceeds_note = ""
+        if dest_shares > proceeds_cap:
+            dest_shares = proceeds_cap
+            proceeds_note = " Size capped at trim proceeds."
         existing = 0
         dpos = ctx_in["positions"].get(cand["ticker"])
         if dpos and dpos.get("kind") == "shares":
@@ -818,7 +919,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
             f"{cand['strength_zone']}, earnings {cand['next_earnings']} "
             f"({cand['earnings_trading_days']} trading days). Vol-parity: "
             f"{eff_slice} sh x ATR {src_atr:.2f} = {dest_shares} sh x ATR "
-            f"{dest_atr:.2f}.{halve_note}{cap_note}")
+            f"{dest_atr:.2f}.{halve_note}{cap_note}{proceeds_note}")
         transfers.append({
             "source": ticker, "destination": cand["ticker"],
             "step_pct": eff_step, "slice_shares": eff_slice,
@@ -829,7 +930,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
                        eff_slice, src_close, src_atr, cand["ticker"],
                        dest_shares, dest_close, dest_atr, pct_equity, corr,
                        cand["rs_rank"], rs_n,
-                       (halve_note + cap_note).strip(), dry_run)
+                       (halve_note + cap_note + proceeds_note).strip(), dry_run)
 
     if not blocks:
         lines.append("No held name triggered on this close.")
@@ -846,6 +947,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         "transfers": transfers,
     }
     if not dry_run:
+        save_prior_zones(ctx_in["zones"], anchor)
         STATE_PATH.write_text(json.dumps(state, indent=1))
         if not LEDGER_PATH.exists():
             with open(LEDGER_PATH, "w", newline="") as fh:
@@ -1031,13 +1133,24 @@ def score():
             if not len(d):
                 lines.append(f"{entry_date} {r['source']}: destination has no later close.")
                 continue
-            xfer_val = int(r["dest_shares"]) * float(d.iloc[-1])
+            # Cap at proceeds (2026-12-29): ledger rows sized by ATR
+            # parity alone could exceed the trimmed value and score
+            # the excess as profit. Excess shares are not bought;
+            # unspent proceeds stay cash.
+            dest_entry_close = float(r["dest_close"]) if r.get("dest_close") else None
+            eff_dest_shares = int(r["dest_shares"])
+            leftover_cash = 0.0
+            if dest_entry_close and dest_entry_close > 0:
+                eff_dest_shares = min(eff_dest_shares,
+                                      math.floor(cash_val / dest_entry_close))
+                leftover_cash = cash_val - eff_dest_shares * dest_entry_close
+            xfer_val = eff_dest_shares * float(d.iloc[-1]) + leftover_cash
             # max drawdown of each leg over the path since entry
             src_path = hist[r["source"]]["close"]
             src_path = src_path[src_path.index >= entry_date]
             dst_path = hist[r["destination"]]["close"]
             dst_path = dst_path[dst_path.index >= entry_date]
-            xfer_path = int(r["dest_shares"]) * dst_path
+            xfer_path = eff_dest_shares * dst_path + leftover_cash
             hold_path = slice_shares * src_path.reindex(dst_path.index).ffill()
             def max_dd(v):
                 peak = v.cummax()

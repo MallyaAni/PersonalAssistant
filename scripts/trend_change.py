@@ -47,21 +47,34 @@ def check_closes(closes):
             "spread_pct": round((e9[i] / e21[i] - 1) * 100, 2)}
 
 
+BAR_SECS = 15 * 60
+
+
+def completed_closes(timestamps, closes, ref):
+    """Closes of 15m bars completed by ref (datetime; naive = ET).
+
+    Yahoo timestamps are bar STARTS, so a bar counts only once
+    start + 15m <= ref. The in-progress bar's close is a partial
+    print that moves every poll (and, in replay, the bar's final
+    close leaking in before it existed) — it must not feed the
+    EMA cross until the bar completes."""
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=ET)
+    ref_ts = ref.timestamp()
+    return [float(c) for ts, c in zip(timestamps, closes)
+            if c is not None and ts + BAR_SECS <= ref_ts]
+
+
 def check(ticker, upto=None):
-    """Live/replay check. upto: datetime ET — only bars at/before it."""
+    """Live/replay check. upto: datetime ET — only 15m bars completed
+    by it (live: completed by now ET)."""
     u = (f"https://query2.finance.yahoo.com/v8/finance/chart/{ticker}"
          f"?interval=15m&range=5d&includePrePost=true")
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
     r = json.load(urllib.request.urlopen(req, timeout=20))["chart"]["result"][0]
     q = r["indicators"]["quote"][0]
-    closes = []
-    for ts, c in zip(r["timestamp"], q["close"]):
-        if c is None:
-            continue
-        dt = datetime.fromtimestamp(ts, ET)
-        if upto is not None and dt > upto:
-            continue
-        closes.append(float(c))
+    ref = upto if upto is not None else datetime.now(ET)
+    closes = completed_closes(r["timestamp"], q["close"], ref)
     out = check_closes(closes)
     if out:
         # Ani Dec 28, 2026, later same day: the add-opportunity holds until

@@ -15,8 +15,16 @@ export interface MajorEventRow {
 
 // Seed rows exactly as ensureSeeds inserts them (midterm guard event
 // + FOMC context rows Dec 2026 and 2027 rate-setting decisions).
+// Guard events (scope "all") are elections / major policy only; the
+// catalyst calendar file carries no upcoming guard event past the
+// Nov 2026 midterms (FOMC/CPI/jobs/PPI are context since test #89),
+// so each known major-policy date is seeded here explicitly. The
+// chip law becomes law Jan 1, 2027 without a signature (stated
+// Dec 27, 2026; China countermeasures unnamed) — a dated major
+// policy event, so it arms the guard like the midterms did.
 export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
   { eventDate: "2026-11-03", endDate: "2026-11-05", label: "Midterm elections — results Nov 4; Texas data-center policy risk", scope: "all" },
+  { eventDate: "2027-01-01", endDate: null, label: "Chip law takes effect — becomes law Jan 1 without signature; China countermeasures unnamed", scope: "all" },
   { eventDate: "2026-12-09", endDate: null, label: "Fed rate decision — Dec 8–9 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
   { eventDate: "2027-01-27", endDate: null, label: "Fed rate decision — Jan 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
   { eventDate: "2027-03-17", endDate: null, label: "Fed rate decision — Mar 16–17 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },

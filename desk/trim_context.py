@@ -157,6 +157,30 @@ def expected_range(price, atr, days):
     }
 
 
+
+def classify_vs_zone(price, lo, hi, side, atr):
+    """Action classification of a price vs one zone (Ani, 2026-12-06).
+
+    The only sanctioned executions: trim/rotate into strength on a
+    bounce TO the strength level, or trim on a confirmed CLOSE beyond
+    the decision level. Everything else is WAIT. Extracted 2026-12-29
+    so callers can classify a close against the PRIOR session's zones:
+    the nightly zones file is rebuilt from the same close it is judged
+    against, so a broken support is relabelled resistance and
+    TRIM_ON_CONFIRMED_CLOSE could never fire from that file alone
+    (external review, 2026-12-29; verified 0/464 support zones with
+    price below lo in the Dec 29 file).
+    """
+    if lo <= price <= hi:
+        return "TRIM_INTO_STRENGTH" if side == "resistance" else "WAIT"
+    if side == "support":
+        return "TRIM_ON_CONFIRMED_CLOSE" if price < lo else "WAIT"
+    # resistance, price outside the zone
+    if price > hi or (lo - price) / atr <= PROXIMITY_ATR:
+        return "TRIM_INTO_STRENGTH"
+    return "WAIT"
+
+
 def compute_context(ticker, lo, hi, price=None, side=None,
                     days=DEFAULT_RANGE_DAYS, zones_path=None):
     """Compute the full ATR context for one ticker / decision level.
@@ -210,28 +234,7 @@ def compute_context(ticker, lo, hi, price=None, side=None,
         and state == "above_zone"
         and dist_atr <= PROXIMITY_ATR
     )
-
-    # --- derived action classification ------------------------------------
-    # The only sanctioned executions (Ani, 2026-12-06): trim/rotate into
-    # strength on a bounce TO the strength level, or trim on a confirmed
-    # CLOSE beyond the decision level. Everything else is WAIT.
-    if state == "inside_zone":
-        if zone_side == "resistance":
-            classification = "TRIM_INTO_STRENGTH"
-        else:
-            classification = "WAIT"  # tested-not-broken
-    elif zone_side == "support":
-        if state == "below_zone":
-            classification = "TRIM_ON_CONFIRMED_CLOSE"
-        else:
-            classification = "WAIT"  # clear above, or proximity rule fires
-    else:  # resistance, price outside the zone
-        if state == "above_zone":
-            classification = "TRIM_INTO_STRENGTH"
-        elif dist_atr <= PROXIMITY_ATR:
-            classification = "TRIM_INTO_STRENGTH"
-        else:
-            classification = "WAIT"  # strength level not yet reached
+    classification = classify_vs_zone(price, zlo, zhi, zone_side, atr)
 
     ctx = {
         "ticker": ticker,

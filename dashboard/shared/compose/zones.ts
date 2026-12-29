@@ -46,6 +46,13 @@ export const zonesTrendlinesSchema = z.object({
   fileGeneratedAt: z.string().nullable(),
   supportZones: z.array(zoneBandSchema),
   resistanceZones: z.array(zoneBandSchema),
+  // Prior session's support zones (2026-12-29): the nightly file is
+  // rebuilt from the same close it is judged against, so broken
+  // support relabels as resistance and a confirmed-close break could
+  // never render. When the builder emits prior_support_zones, the
+  // decision strip judges the close against those. Defaulted so
+  // stored payloads without the field still parse.
+  priorSupportZones: z.array(zoneBandSchema).default([]),
   insideZone: zoneBandSchema.extend({ kind: z.enum(["support", "resistance", "inside"]) }).nullable(),
   weeklyZones: zoneSetSchema.nullable(),
   monthlyZones: zoneSetSchema.nullable(),
@@ -102,6 +109,7 @@ export const zonesFileEntrySchema = z.object({
   last_close: z.number(),
   atr14: z.number().optional(),
   support_zones: z.array(zonesFileBandSchema).default([]),
+  prior_support_zones: z.array(zonesFileBandSchema).default([]),
   resistance_zones: z.array(zonesFileBandSchema).default([]),
   inside_zone: z.array(zonesFileBandSchema).default([]),
   zones_weekly: zonesFileTfSchema.optional(),
@@ -220,6 +228,7 @@ export function buildZonesTrendlinesPayload(
       fileGeneratedAt: zonesFile?.generatedAt ?? null,
       supportZones: daily.supportZones,
       resistanceZones: daily.resistanceZones,
+      priorSupportZones: (entry.prior_support_zones ?? []).map(fileBand),
       insideZone: daily.insideZone,
       weeklyZones: entry.zones_weekly ? fileZoneSet(entry.zones_weekly.support, entry.zones_weekly.resistance, entry.zones_weekly.inside) : null,
       monthlyZones: entry.zones_monthly ? fileZoneSet(entry.zones_monthly.support, entry.zones_monthly.resistance, entry.zones_monthly.inside) : null,
@@ -251,6 +260,7 @@ export function buildZonesTrendlinesPayload(
     fileGeneratedAt: null,
     supportZones: daily.supportZones,
     resistanceZones: daily.resistanceZones,
+    priorSupportZones: [],
     insideZone: daily.insideZone,
     weeklyZones: daily,
     monthlyZones: daily,

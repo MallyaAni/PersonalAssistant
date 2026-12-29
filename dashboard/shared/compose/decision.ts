@@ -174,7 +174,13 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
   // below the nearest support-side zone overhead of it. The live
   // price plays no part in this branch — closes decide.
   const close = zt.lastClose;
-  const brokenZone = supZones.filter((z) => z.lo > close).sort((a, b) => a.lo - b.lo)[0] ?? null;
+  // Judge the break vs PRIOR session support when the payload
+  // carries it (2026-12-29): same-close rebuilt zones relabel broken
+  // support as resistance, so supZones can never contain a zone
+  // overhead of the close it was built from.
+  const priorSup = (zt.priorSupportZones ?? []).map((z) => ({ lo: z.lo, hi: z.hi, touches: z.touches }));
+  const breakZones = priorSup.length > 0 ? priorSup : supZones;
+  const brokenZone = breakZones.filter((z) => z.lo > close).sort((a, b) => a.lo - b.lo)[0] ?? null;
   const brokenClose = brokenZone ? { close, lo: brokenZone.lo, hi: brokenZone.hi } : null;
 
   // Classification precedence. trim_context judges ONE level per

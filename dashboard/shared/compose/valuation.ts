@@ -364,19 +364,38 @@ export async function secCikMap(): Promise<Map<string, string> | null> {
   }
 }
 
-export async function fetchMonthlyCloses(ticker: string): Promise<{ ms: number; close: number }[]> {
+export type SplitEvent = { ms: number; numerator: number; denominator: number };
+
+// Split adjustment for share counts (2026-12-29 external review):
+// Yahoo chart closes are split-adjusted to today's scale, but SEC
+// share counts are as-filed. Multiplying them understates market cap
+// by the split factor for every quarter before the first post-split
+// filing (AVGO 10:1, KLA 10:1, SNDK examples). A count stated as of
+// asOfMs is brought to today's scale by every split after that date.
+export function adjustSharesForSplits(shares: number, asOfMs: number, splits: SplitEvent[]): number {
+  let factor = 1;
+  for (const sp of splits) {
+    if (sp.ms > asOfMs && sp.numerator > 0 && sp.denominator > 0)
+      factor *= sp.numerator / sp.denominator;
+  }
+  return shares * factor;
+}
+
+export async function fetchMonthlyCloses(
+  ticker: string,
+): Promise<{ closes: { ms: number; close: number }[]; splits: SplitEvent[] }> {
   for (const host of ["query2.finance.yahoo.com", "query1.finance.yahoo.com"]) {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
-        const res = await fetch(`https://${host}/v8/finance/chart/${encodeURIComponent(ticker)}?range=6y&interval=1mo`, {
+        const res = await fetch(`https://${host}/v8/finance/chart/${encodeURIComponent(ticker)}?range=6y&interval=1mo&events=split`, {
           headers: { "User-Agent": YAHOO_UA },
           signal: ctrl.signal,
         });
         if (!res.ok) continue;
         const body = (await res.json()) as {
-          chart?: { result?: { timestamp?: number[]; indicators?: { quote?: { close?: (number | null)[] }[] } }[] };
+          chart?: { result?: { timestamp?: number[]; indicators?: { quote?: { close?: (number | null)[] }[] }; events?: { splits?: Record<string, { date?: number; numerator?: number; denominator?: number }> } }[] };
         };
         const r = body?.chart?.result?.[0];
         const ts = r?.timestamp ?? [];
@@ -386,7 +405,10 @@ export async function fetchMonthlyCloses(ticker: string): Promise<{ ms: number; 
           const c = closes[i];
           if (typeof ts[i] === "number" && typeof c === "number" && c > 0) out.push({ ms: ts[i]! * 1000, close: c });
         }
-        if (out.length > 0) return out;
+        const splits: SplitEvent[] = Object.values(r?.events?.splits ?? {})
+          .filter((sp) => typeof sp.date === "number" && typeof sp.numerator === "number" && typeof sp.denominator === "number")
+          .map((sp) => ({ ms: sp.date! * 1000, numerator: sp.numerator!, denominator: sp.denominator! }));
+        if (out.length > 0) return { closes: out, splits };
       } finally {
         clearTimeout(timer);
       }
@@ -394,7 +416,7 @@ export async function fetchMonthlyCloses(ticker: string): Promise<{ ms: number; 
       /* try the mirror host, then give up */
     }
   }
-  return [];
+  return { closes: [], splits: [] };
 }
 
 // CIK overrides where SEC's company_tickers.json maps a ticker to
@@ -749,18 +771,20 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
     const d = new Date(endMs);
     return `CY${d.getUTCFullYear()}Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
   };
-  const sharesAt = (endMs: number): number | null => {
-    let best: { dist: number; val: number } | null = null;
+  // Returns the count plus the date it was stated as of, so the
+  // caller can split-adjust it to the price series' scale.
+  const sharesAt = (endMs: number): { val: number; asOfMs: number } | null => {
+    let best: { dist: number; val: number; endMs: number } | null = null;
     for (const p of sharePts) {
       if (p.endMs < endMs - 15 * DAY || p.endMs > endMs + 75 * DAY) continue;
       const dist = Math.abs(p.endMs - (endMs + 30 * DAY));
-      if (!best || dist < best.dist) best = { dist, val: p.val };
+      if (!best || dist < best.dist) best = { dist, val: p.val, endMs: p.endMs };
     }
-    if (best) return best.val;
+    if (best) return { val: best.val, asOfMs: best.endMs };
     const framed = dilutedByFrame.get(frameOf(endMs));
-    if (framed != null) return framed;
+    if (framed != null) return { val: framed, asOfMs: endMs };
     for (const [e, w] of weightedByEnd) {
-      if (Math.abs(e - endMs) <= 3 * DAY) return w.val;
+      if (Math.abs(e - endMs) <= 3 * DAY) return { val: w.val, asOfMs: e };
     }
     return null;
   };
@@ -920,7 +944,7 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
     if (debt == null || cash == null) return null;
     return debt + (atQuarterEnd(prefS, endMs) ?? 0) + (atQuarterEnd(minorityS, endMs) ?? 0) - cash;
   };
-  const monthly = await fetchMonthlyCloses(ticker);
+  const { closes: monthly, splits } = await fetchMonthlyCloses(ticker);
   if (monthly.length === 0) return null;
   const priceAt = (endMs: number): number | null => {
     const d = new Date(endMs);
@@ -944,10 +968,12 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
   for (const endMs of [...candidateEnds].sort((a, b) => a - b)) {
     const ttm = ttmAt(endMs);
     if (ttm == null || ttm <= 0) continue;
-    const shares = sharesAt(endMs);
+    const shareCount = sharesAt(endMs);
     const price = priceAt(endMs);
     const netDebt = netDebtAt(endMs);
-    if (shares == null || price == null || netDebt == null) continue;
+    if (shareCount == null || price == null || netDebt == null) continue;
+    // Bring the as-filed count to the split-adjusted price scale.
+    const shares = adjustSharesForSplits(shareCount.val, shareCount.asOfMs, splits);
     const ev = price * shares + netDebt;
     if (!(ev > 0)) continue;
     const evs = ev / ttm;

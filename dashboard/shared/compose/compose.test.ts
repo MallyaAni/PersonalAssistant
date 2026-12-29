@@ -58,6 +58,10 @@ import {
   ACTION_INK,
   actionKindOf,
   actionPillStyle,
+  adjustSharesForSplits,
+  MAJOR_EVENT_SEEDS,
+  buildGuard,
+  buildLiveGuard,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -100,6 +104,42 @@ describe("decision strip", () => {
     expect(buildDecisionStrip(ztAbove, inStrength, new Date("2026-12-12T15:00:00Z"))?.classification).toBe(
       "TRIM_INTO_STRENGTH",
     );
+  });
+});
+
+describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
+  test("confirmed close judged vs prior support, not rebuilt file", () => {
+    // Rebuilt Dec 11 file: close 12.06, broken 12.40-13.62 support
+    // relabelled resistance. Without prior zones this reads WAIT;
+    // with prior_support_zones it is a confirmed-close break.
+    const content = JSON.stringify({
+      generated_at: "2026-12-11T21:00:00Z",
+      tickers: { IREN: {
+        as_of: "2026-12-11", targets: [21], last_close: 12.06, atr14: 1.79,
+        support_zones: [{ lo: 11.21, hi: 11.34, touches: 7, last_touch: "2026-11-25" }],
+        prior_support_zones: [{ lo: 12.4, hi: 13.62, touches: 8, last_touch: "2026-12-10" }],
+        resistance_zones: [{ lo: 12.4, hi: 13.62, touches: 8, last_touch: "2026-12-11" }],
+        inside_zone: [],
+      } },
+    });
+    const zt = buildZonesTrendlinesPayload("IREN", [], parseZonesFile(content), {
+      now: new Date("2026-12-12T15:00:00Z"),
+    });
+    const snap = { ticker: "IREN", price: 12.06, extPrice: null, extSession: null, extAsOf: null };
+    const strip = buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"));
+    expect(strip?.classification).toBe("TRIM_ON_CONFIRMED_CLOSE");
+    expect(strip?.brokenClose?.lo).toBe(12.4);
+  });
+
+  test("share counts split-adjusted to price scale", () => {
+    const splits = [{ ms: Date.parse("2024-10-25T00:00:00Z"), numerator: 10, denominator: 1 }];
+    // AVGO-style: 465M as filed June 2024 -> 4.65B on today's scale.
+    expect(adjustSharesForSplits(465e6, Date.parse("2024-06-30T00:00:00Z"), splits)).toBe(4.65e9);
+    // Count stated after the split is already on today's scale.
+    expect(adjustSharesForSplits(4.67e9, Date.parse("2024-12-31T00:00:00Z"), splits)).toBe(4.67e9);
+    // Reverse split divides.
+    const rev = [{ ms: Date.parse("2026-12-22T00:00:00Z"), numerator: 1, denominator: 30 }];
+    expect(adjustSharesForSplits(45600, Date.parse("2026-12-01T00:00:00Z"), rev)).toBe(1520);
   });
 });
 
@@ -1306,5 +1346,34 @@ describe("action pill colors (Ani 2026-12-25: buy green, wait yellow, sell red)"
     expect(actionPillStyle("BUY")).toEqual(ACTION_COLORS.buy);
     expect(actionPillStyle("WAIT")).toEqual(ACTION_COLORS.wait);
     expect(actionPillStyle("SELL")).toEqual(ACTION_COLORS.sell);
+  });
+});
+
+describe("catalyst guard seeds (finding 5: guard could not arm past Nov 2026)", () => {
+  const guardAt = (iso: string) =>
+    buildGuard({ majorRows: MAJOR_EVENT_SEEDS, vixyChangePercent: null, qqqPrice: null, qqqSma200: null, now: new Date(iso) });
+
+  test("chip law Jan 1 2027 is a seeded guard event (scope all)", () => {
+    const chip = MAJOR_EVENT_SEEDS.find((m) => m.eventDate === "2027-01-01");
+    expect(chip?.scope).toBe("all");
+    expect(chip?.label).toContain("Chip law");
+  });
+
+  test("guard arms in the chip-law window and clears after it", () => {
+    // Dec 29, 2026 (3 trading days before Jan 1): armed, chip named.
+    const armed = guardAt("2026-12-29T17:00:00Z");
+    expect(armed.active).toBe(true);
+    expect(armed.eventActive).toBe(true);
+    expect(armed.reasons.join(" ")).toContain("Chip law");
+    expect(buildLiveGuard(MAJOR_EVENT_SEEDS, new Date("2026-12-29T17:00:00Z"))).toContain("Chip law");
+    // Dec 21 is more than 5 trading days out: not yet armed.
+    expect(guardAt("2026-12-21T17:00:00Z").active).toBe(false);
+    // Jan 5, 2027 is past the trading day after: cleared.
+    expect(guardAt("2027-01-05T17:00:00Z").active).toBe(false);
+  });
+
+  test("FOMC context rows still never arm the guard (test #89)", () => {
+    // Jan 26, 2027 is inside 5 trading days of the Jan 27 FOMC row.
+    expect(guardAt("2027-01-26T17:00:00Z").active).toBe(false);
   });
 });

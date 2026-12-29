@@ -19,7 +19,12 @@ Method (same rules as every other name, applied to the holdings):
   quarters, raised outlooks — cited in FOREIGN_STANCES); value and
   rotation stay neutral and their conviction contribution is 0,
   because no board-consistent rank exists for them. Nothing is
-  invented: no multiple, no rank.
+  invented: no multiple, no rank. These hand-entered stances carry
+  an as-of date and an expiry (the next quarterly print supersedes
+  the evidence): past expiry the stance is flagged stale in the
+  output and reasons, never silently trusted. Flagging only — the
+  grade math and thresholds do not change when a stance goes stale;
+  refreshing or retiring it is a human decision.
 - Every other slice (CXMT, Kioxia, TXN, cash, ...) is ungraded and
   counts as neutral at its full fund weight. The graded coverage %
   is stated in the reasons, so the drag from the ungraded slice is
@@ -41,6 +46,7 @@ Method (same rules as every other name, applied to the holdings):
   (ungraded/foreign slices contribute 0) — conservative by
   construction, and labelled as such in the reasons.
 """
+import datetime
 import math
 
 # Issuer holdings, verified 2026-12-17.
@@ -276,18 +282,42 @@ FUNDS = {
 
 # Foreign holdings not on the board: stances from dated earnings
 # evidence only. Value/rotation neutral, conviction contribution 0.
+# Hand-entered, so each stance carries as_of (the earnings date the
+# evidence is from) and expires (review-by: the next quarterly
+# prints, due late Jan 2027, supersede Q3 evidence). Past expiry
+# the stance is flagged stale in the output — see
+# foreign_stance_status — instead of being silently trusted.
 FOREIGN_STANCES = {
     "SAMSUNG": {
         "stances": {"fund": 1, "value": 0, "rot": 0, "sent": 1},
+        "as_of": "2026-10-29",
+        "expires": "2027-01-31",
         "evidence": ("Q3 2026 (Oct 29): record revenue and operating "
                      "profit, memory record, 2027 HBM sold out"),
     },
     "SKHYNIX": {
         "stances": {"fund": 1, "value": 0, "rot": 0, "sent": 1},
+        "as_of": "2026-10-28",
+        "expires": "2027-01-31",
         "evidence": ("Q3 2026 (Oct 28): record revenue, 80% operating "
                      "margin, demand above supply guided for years"),
     },
 }
+
+
+def foreign_stance_status(key, today=None):
+    """Staleness of one hand-entered foreign stance. `today` is a
+    datetime.date (default: today); injectable for tests. A stance
+    is stale once today is past its expiry date."""
+    spec = FOREIGN_STANCES[key]
+    if today is None:
+        today = datetime.date.today()
+    as_of = datetime.date.fromisoformat(spec["as_of"])
+    expires = datetime.date.fromisoformat(spec["expires"])
+    return {"key": key, "as_of": spec["as_of"],
+            "expires": spec["expires"],
+            "age_days": (today - as_of).days,
+            "stale": today > expires}
 
 # C5-V3 analyst weights, normalised exactly as
 # completed_grades.analyst_weights does (equal-weight sum 4.5 over
@@ -314,9 +344,13 @@ def _letter(votes, sent_bullish, n_bearish):
     return grade
 
 
-def lookthrough(ticker, board):
+def lookthrough(ticker, board, today=None):
     """board: {ticker: daily_grade entry}. Returns dict with grade,
-    conviction, stances (-1/0/+1), coverage, holdings table, reasons."""
+    conviction, stances (-1/0/+1), coverage, holdings table, reasons,
+    and the staleness status of any hand-entered foreign stances the
+    grade relies on (foreign_stances / stale_foreign_stances /
+    staleness_warning). `today` (datetime.date) is injectable for
+    tests; staleness flags only, it never changes the grade math."""
     fund = FUNDS[ticker]
     listed_w = sum(w for _, _, w in fund["holdings"])
     total_w = max(100.0, listed_w)
@@ -385,6 +419,29 @@ def lookthrough(ticker, board):
     elif coverage < 20:
         fund_reason += (" Coverage is low, so this grade is only a weak "
                         "read on the fund, not a full judgment.")
+    # Hand-entered foreign stances this fund relies on, with their
+    # expiry status. Stale ones are named in a warning carried in
+    # the result and appended to the reasons — flagged, not trusted
+    # silently, and not dropped from the math either (that would be
+    # a grade-rule change; refreshing the stance is a human call).
+    foreign_status = []
+    seen_foreign = set()
+    for label, key, _w in fund["holdings"]:
+        if key in FOREIGN_STANCES and key not in seen_foreign:
+            seen_foreign.add(key)
+            foreign_status.append(
+                {"label": label, **foreign_stance_status(key, today)})
+    stale_foreign = [s for s in foreign_status if s["stale"]]
+    staleness_warning = None
+    if stale_foreign:
+        named = "; ".join(
+            f"{s['label']} positive stance is stale (earnings "
+            f"evidence as of {s['as_of']}, expired {s['expires']})"
+            for s in stale_foreign)
+        staleness_warning = (
+            f"Warning: {named}. The grade still uses it until the "
+            f"stance is refreshed — do not read it as current "
+            f"evidence.")
     foreign_keys = {key for _, key, _ in fund["holdings"]}
     if {"SAMSUNG", "SKHYNIX"} <= foreign_keys:
         sent_extra = ("; Samsung and SK hynix count positive on "
@@ -416,6 +473,9 @@ def lookthrough(ticker, board):
             "sent": ("Earnings read is the weighted earnings stance of "
                      "its graded holdings" + sent_extra),
         }
+    if staleness_warning:
+        reasons["fund"] += " " + staleness_warning
+        reasons["sent"] += " " + staleness_warning
     return {
         "ticker": ticker, "grade": grade,
         "conviction": round(conviction, 3),
@@ -425,30 +485,44 @@ def lookthrough(ticker, board):
         "ungraded_pct": round(ungraded, 1),
         "holdings": table, "reasons": reasons,
         "as_of": as_of, "source": fund["source"],
+        "foreign_stances": foreign_status,
+        "stale_foreign_stances": [s["key"] for s in stale_foreign],
+        "staleness_warning": staleness_warning,
     }
 
 
-def apply_lookthrough(daily_grades):
+def apply_lookthrough(daily_grades, prior_grades=None, today=None):
     """Override DRAM in place; append other funds if absent. Returns
-    {ticker: lookthrough result}. Prior grade = same look-through
-    letter (method change, not a market move — see
-    rule_change_crossings registry), so the transition action reads
-    Hold (held) / Wait (not held) instead of a false Buy/Sell."""
+    {ticker: lookthrough result}.
+
+    prior_grades: optional {ticker: grade} of the prior session's
+    LOOK-THROUGH grades (e.g. from the frozen prior capture). When
+    supplied, prior_grade shows that real prior letter, so a
+    downgrade (A+ -> B) displays as one. When not supplied,
+    prior_grade is None — unknown, never the current letter copied
+    over (that hid every downgrade), and never the panel prior
+    already on the entry, which is a different method's letter
+    (DRAM's panel grade is the no-opinion C look-through replaced).
+    The transition action still reads Hold (held) / Wait (not held);
+    it is not derived from prior_grade here."""
     board = {e["ticker"]: e for e in daily_grades}
     results = {}
     for ticker in FUNDS:
-        r = lookthrough(ticker, board)
+        r = lookthrough(ticker, board, today=today)
         results[ticker] = r
         entry = board.get(ticker)
         if entry is None:
             entry = {"ticker": ticker}
             daily_grades.append(entry)
             board[ticker] = entry
+        prior = (prior_grades or {}).get(ticker)
+        if prior not in ("A+", "A", "B", "C"):
+            prior = None
         entry.update({
             "grade": r["grade"], "conviction": r["conviction"],
-            "prior_grade": r["grade"],
-            # Prior grade is the same look-through letter by design
-            # (above), so there is no grade change to explain.
+            "prior_grade": prior,
+            # No factor-level why is computed for look-through rows;
+            # the prior/current letters themselves carry the move.
             "grade_change_why": None,
             "action": "Hold" if ticker == "DRAM" else "Wait",
             "stances": r["stances"], "veto_cap": None,
@@ -459,6 +533,9 @@ def apply_lookthrough(daily_grades):
                 "ungraded_pct": r["ungraded_pct"],
                 "listed_scope": FUNDS[ticker].get("listed_scope"),
                 "holdings": r["holdings"],
+                "foreign_stances": r["foreign_stances"],
+                "stale_foreign_stances": r["stale_foreign_stances"],
+                "staleness_warning": r["staleness_warning"],
             },
         })
     return results
