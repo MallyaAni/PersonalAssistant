@@ -3459,8 +3459,8 @@ function ConvertCard({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
 // Main-board decision chip (Ani, 2026-12-06 wording purge: the board
 // is glance-only — depth lives in the detail view's full strip). The
 // chip carries ONLY the classification word and the armed
-// risk-transfer step when one exists ("→ ORCL 15%", or "→ CASH 15%"
-// for a trim-to-cash step, server-read from risk-transfer-state.json).
+// LIVE risk-transfer step when one exists ("→ ORCL 15%"; a
+// trim-to-cash arm is a hold and never suffixes — 2026-12-29).
 // No session tag (2026-12-06 one-price rule); an aged overnight read
 // behind the strip's price mutes the chip exactly as the detail
 // strip mutes. The support distance / zone state that used to ride
@@ -3877,7 +3877,7 @@ function TodayPanel({ today }: { today: Today }) {
 // "Now" — the ACTION QUEUE (Ani, 2026-12-06: the old "What to do now"
 // panel becomes a queue that exists only when something is
 // actionable). The server composes the rows per serve from the live
-// action states (getDashboard's actionQueue — armed transfers,
+// action states (getDashboard's actionQueue — live armed transfers,
 // decision-strip TRIM classifications, the VWAP hook's fired-today
 // state, the destination hook's at-support fire, earnings-eve
 // decisions), priority-ordered and capped at 5. Each row is exactly

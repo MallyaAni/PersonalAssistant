@@ -58,14 +58,17 @@ export const decisionStripSchema = z.object({
   // Set only when the classification is TRIM_ON_CONFIRMED_CLOSE: the
   // regular close that broke the zone and the zone it closed below.
   brokenClose: z.object({ close: z.number(), lo: z.number(), hi: z.number() }).nullable(),
-  // The risk-transfer mechanism's armed step for this name (Ani,
-  // 2026-12-06): read verbatim from risk-transfer-state.json on the
-  // same per-serve path as the holdings/zones reads — never computed
-  // here. dest is the destination ticker, or "CASH" for a
-  // trim_to_cash step; pct is step_pct as a whole percent. Null when
-  // no transfer entry names this ticker (the normal state), when the
-  // state file is missing/unreadable, and on the detail view's strip
-  // (the suffix is a board-chip surface only).
+  // The risk-transfer mechanism's LIVE armed step for this name
+  // (Ani, 2026-12-06; live-only since the 2026-12-29 conflicting-
+  // signals fix): read from risk-transfer-state.json on the same
+  // per-serve path as the holdings/zones reads — never computed
+  // here, and attached only when liveRiskTransfers passes it (real
+  // destination, in force). A trim-to-CASH arm (no eligible
+  // destination = hold) and an expired/undated arm attach nothing,
+  // so no "→ CASH 15%" suffix ever sits beside a WAIT chip. pct is
+  // step_pct as a whole percent. Null when no live transfer entry
+  // names this ticker (the normal state) or the state file is
+  // missing/unreadable.
   transfer: z.object({ dest: z.string(), pct: z.number() }).nullable(),
   // Delta risk analyst live state (adopted 2026-12-13): attached from
   // delta-analyst-state.json like transfer; null when no state yet.

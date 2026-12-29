@@ -15,6 +15,8 @@ import {
   buildBuyCandidates,
   buildStatusPill,
   buildActionQueue,
+  liveRiskTransfers,
+  cashArmInForce,
   destinationGate,
   buildToday,
   buildZonesTrendlinesPayload,
@@ -188,6 +190,77 @@ describe("status pill", () => {
     ).toBe("vwap");
     expect(buildStatusPill({ ...risk, transfers: [] }, null, now).kind).toBe("wait");
     expect(buildStatusPill(null, null, now)).toEqual({ kind: "wait", label: "Wait — no action", stale: false, asOf: null });
+  });
+});
+
+describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs WAIT)", () => {
+  // The exact Dec 29 shape: Dec 28 EOD arm IREN trim-to-CASH 15%
+  // (no eligible destination), VWAP hook fired Dec 29 09:36, IREN
+  // decision strip WAIT. One call must render: Hold / WAIT, no
+  // Move, no TRIM row, no TAKE PROFIT row, no live transfer suffix.
+  const dec29 = new Date("2026-12-29T21:00:00Z"); // 4pm ET
+  const cashRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "CASH", pct: 15 }] };
+  const vwapFired = { date: "2026-12-29", fireTimes: ["09:36"] };
+  const waitStrip = { IREN: { classification: "WAIT" } as never };
+  const queueOf = (riskDoc: never, strips: Record<string, never>, extra: Record<string, unknown> = {}) =>
+    buildActionQueue({
+      decisionStrips: strips, riskDoc, vwap: vwapFired, destinationFires: [],
+      verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
+      zonesFile: null, now: dec29, ...extra,
+    } as never);
+
+  test("trim-to-CASH arm is a hold: pill, queue, and live list agree", () => {
+    expect(liveRiskTransfers(cashRisk, "2026-12-29")).toEqual([]);
+    expect(cashArmInForce(cashRisk, "2026-12-29")).toBe(true);
+    const pill = buildStatusPill(cashRisk, vwapFired, dec29, { irenClassification: "WAIT" });
+    expect(pill).toEqual({ kind: "wait", label: "Hold — no eligible destination", stale: true, asOf: "2026-12-28" });
+    expect(queueOf(cashRisk as never, waitStrip)).toEqual([]);
+  });
+
+  test("a same-day cash arm is still never a move", () => {
+    const fresh = { ...cashRisk, asOf: "2026-12-29" };
+    expect(buildStatusPill(fresh, null, dec29).label).toBe("Hold — no eligible destination");
+    expect(queueOf(fresh as never, {}, { vwap: null })).toEqual([]);
+  });
+
+  test("prior-close destination arm is in force next session; TAKE PROFIT still yields to WAIT", () => {
+    const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
+    expect(liveRiskTransfers(destRisk, "2026-12-29")).toEqual(destRisk.transfers);
+    const pill = buildStatusPill(destRisk, vwapFired, dec29, { irenClassification: "WAIT" });
+    expect(pill.kind).toBe("transfer");
+    expect(pill.label).toBe("Move 15% to MU");
+    const rows = queueOf(destRisk as never, waitStrip);
+    expect(rows.map((r) => `${r.verb} ${r.ticker} ${r.detail}`)).toEqual(["TRIM IREN → MU 15%"]);
+  });
+
+  test("expired and undated arms render nowhere and never hide a strip trim", () => {
+    const expired = { asOf: "2026-12-21", leader: null, gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
+    const undated = { ...expired, asOf: null };
+    for (const risk of [expired, undated]) {
+      expect(liveRiskTransfers(risk, "2026-12-29")).toEqual([]);
+      expect(buildStatusPill(risk, null, dec29).label).toBe("Wait — no action");
+    }
+    const trimStrip = { IREN: { classification: "TRIM_INTO_STRENGTH" } as never };
+    const rows = queueOf(expired as never, trimStrip, { vwap: null });
+    expect(rows.map((r) => r.kind)).toEqual(["strength_trim"]);
+    // Holiday + weekend gap stays in force: Thu Dec 24 close → Mon Dec 28.
+    expect(liveRiskTransfers({ ...expired, asOf: "2026-12-24" }, "2026-12-28")).toHaveLength(1);
+  });
+
+  test("TAKE PROFIT and the VWAP pill show only when the strip is not WAIT", () => {
+    const trimStrip = { IREN: { classification: "TRIM_INTO_STRENGTH" } as never };
+    expect(queueOf(null as never, trimStrip).map((r) => r.verb)).toEqual(["TRIM", "TAKE PROFIT"]);
+    expect(queueOf(null as never, waitStrip)).toEqual([]);
+    expect(buildStatusPill(null, vwapFired, dec29, { irenClassification: "WAIT" }).label).toBe("Wait — no action");
+    expect(buildStatusPill(null, vwapFired, dec29, { irenClassification: "TRIM_INTO_STRENGTH" }).kind).toBe("vwap");
+  });
+
+  test("destination-at-support queues only for a live arm's destination", () => {
+    const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
+    const live = queueOf(destRisk as never, {}, { vwap: null, destinationFires: ["MU", "LRCX"] });
+    expect(live.map((r) => `${r.verb} ${r.ticker}`)).toEqual(["TRIM IREN", "BUY MU"]);
+    const orphan = queueOf(cashRisk as never, {}, { vwap: null, destinationFires: ["MU"] });
+    expect(orphan).toEqual([]);
   });
 });
 
@@ -1010,9 +1083,9 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
   }));
   const entry = zones!.tickers.get("CRWV");
   const risk = { asOf: "2026-12-16", leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "CRWV", pct: 15 }] };
-  const queue = (quote: { price: number; prevClose: number; vwap: number | null }, now: Date) =>
+  const queue = (quote: { price: number; prevClose: number; vwap: number | null }, now: Date, asOf = "2026-12-16") =>
     buildActionQueue({
-      decisionStrips: {}, riskDoc: risk, vwap: null, destinationFires: [],
+      decisionStrips: {}, riskDoc: { ...risk, asOf }, vwap: null, destinationFires: [],
       verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
       zonesFile: zones, destinationQuotes: new Map([["CRWV", quote]]), now,
     });
@@ -1034,7 +1107,7 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
     const calm = { price: 42.5, prevClose: 41.24, vwap: 42.2 };
     expect(destinationGate("CRWV", calm, entry, "2026-12-16").extended).toBe(true);
     expect(destinationGate("CRWV", calm, entry, "2026-12-16").reason).toContain("leaves the Nasdaq-100");
-    const rows = queue(calm, new Date("2026-12-22T19:20:00Z"));
+    const rows = queue(calm, new Date("2026-12-22T19:20:00Z"), "2026-12-22");
     expect(rows[0]?.verb).toBe("TRIM");
     expect(rows[0]?.detail).toBe("→ CRWV 15%");
   });

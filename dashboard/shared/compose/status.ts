@@ -1,7 +1,7 @@
 // Status pill composition, shared verbatim.
 import { z } from "zod";
 import { todayET } from "./time";
-import type { RiskTransferDoc } from "./rotation";
+import { cashArmInForce, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
 import { destinationGate, type DestinationQuote } from "./queue";
 import type { ZonesFileEntry } from "./zones";
 
@@ -53,10 +53,16 @@ export function parseVwapHookState(content: string): { date: string; fireTimes: 
 }
 
 // Compose the one pill state from the alert system's own state docs.
-// Priority: armed transfer > VWAP extension fired today > wait.
-// (Drawdown brake removed by Ani 2026-12-14 — no brake state exists.)
-// The risk-transfer doc's staleness (as_of before today ET) marks
-// transfer / wait states derived from it.
+// Priority: live armed transfer (liveRiskTransfers — a real
+// destination, in force) > trim-to-CASH arm ("Hold — no eligible
+// destination", never "Move to CASH") > VWAP extension fired today
+// > wait. (Drawdown brake removed by Ani 2026-12-14 — no brake
+// state exists.) The risk-transfer doc's staleness (as_of before
+// today ET) marks transfer / hold / wait states derived from it:
+// a prior-close arm is in force for today's session, muted + dated.
+// One call per name (2026-12-29): the VWAP state never shows while
+// IREN's decision strip says WAIT — the strip is the call, and a
+// stretched-price pill beside it read as a second, conflicting one.
 export function buildStatusPill(
   riskDoc: RiskTransferDoc | null,
   vwap: { date: string; fireTimes: string[] } | null,
@@ -64,11 +70,12 @@ export function buildStatusPill(
   gateInputs?: {
     destinationQuotes?: Map<string, DestinationQuote>;
     zonesFile?: { tickers: Map<string, ZonesFileEntry> } | null;
+    irenClassification?: "WAIT" | "TRIM_INTO_STRENGTH" | "TRIM_ON_CONFIRMED_CLOSE" | null;
   },
 ): StatusPill {
   const today = todayET(now);
   const stale = riskDoc != null && (riskDoc.asOf == null || riskDoc.asOf < today);
-  const first = riskDoc?.transfers[0] ?? null;
+  const first = liveRiskTransfers(riskDoc, today)[0] ?? null;
   if (riskDoc && first) {
     // Destination extension gate (2026-12-16): extended destination
     // reads WAIT, never an unconditional move-now arrow.
@@ -79,7 +86,11 @@ export function buildStatusPill(
     }
     return { kind: "transfer", label: `Move ${first.pct}% to ${first.dest}`, stale, asOf: riskDoc.asOf };
   }
-  if (vwap && vwap.date === today && vwap.fireTimes.length > 0) {
+  // No eligible destination is a hold, not a move to cash.
+  if (cashArmInForce(riskDoc, today)) {
+    return { kind: "wait", label: "Hold — no eligible destination", stale, asOf: riskDoc?.asOf ?? null };
+  }
+  if (vwap && vwap.date === today && vwap.fireTimes.length > 0 && gateInputs?.irenClassification !== "WAIT") {
     return { kind: "vwap", label: `Stretched above average price · ${vwap.fireTimes[0]}`, stale: false, asOf: null };
   }
   return { kind: "wait", label: "Wait — no action", stale, asOf: riskDoc?.asOf ?? null };
@@ -94,10 +105,12 @@ export function buildStatusPill(
 //   1. confirmed-close trim — a held name whose decision strip (the
 //      strip computed above, verbatim) classifies
 //      TRIM_ON_CONFIRMED_CLOSE: "TRIM <T> 15%".
-//   2. armed transfer — risk-transfer-state.json's transfers list:
-//      "TRIM <SRC> → <DEST> <pct>%" ("→ CASH" for a trim-to-cash arm).
-//      A name with an armed transfer shows ONLY this row, never a
-//      duplicate strip-trim row for the same name.
+//   2. armed transfer — risk-transfer-state.json's LIVE transfers
+//      only (liveRiskTransfers: real destination, in force):
+//      "TRIM <SRC> → <DEST> <pct>%". A trim-to-CASH arm (no eligible
+//      destination = hold) and an expired/undated arm never queue.
+//      A name with a live armed transfer shows ONLY this row, never
+//      a duplicate strip-trim row for the same name.
 //   3. strength trim — a held name whose strip classifies
 //      TRIM_INTO_STRENGTH: "TRIM <T> 15%" (the standing 15% step).
 //   4. destination at support — the risk-transfer-destination-alerts
@@ -107,7 +120,9 @@ export function buildStatusPill(
 //      silently.
 //   5. VWAP extension — the iren-vwap-fade-alerts hook fired today
 //      (the same state the status pill reads): "TAKE PROFIT IREN ·
-//      VWAP ext", only on the session day it fired.
+//      VWAP ext", only on the session day it fired and only while
+//      IREN's decision strip is not WAIT (2026-12-29: one call per
+//      name — no TAKE PROFIT row beside a WAIT strip).
 //   6. earnings eve — a held, non-excluded name whose COMPANY-
 //      VERIFIED earnings date (earnings_verified.json — the only
 //      dates the earnings-eve checker may use) is the next trading

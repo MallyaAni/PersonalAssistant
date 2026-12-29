@@ -18,6 +18,7 @@ import {
   buildDecisionStrip,
   buildEarningsBlock,
   buildGuard,
+  liveRiskTransfers,
   buildLiveDowngrade,
   buildLiveGuard,
   buildNextCatalyst,
@@ -186,6 +187,13 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
     qqqSma200: byTicker.get("QQQ")?.sma200 ?? null,
     now,
   });
+  // Only a LIVE arm suffixes a chip (2026-12-29): trim-to-CASH is a
+  // hold, expired/undated is not an instruction. Derived from the
+  // risk doc at render time, never the stored transfers map, so a
+  // snapshot published before the fix still renders one call.
+  const liveTransfers = new Map(
+    liveRiskTransfers(inputs.riskDoc, todayET(now)).map((t) => [t.source, { dest: t.dest, pct: t.pct }]),
+  );
   const decisionStrips: DashboardData["decisionStrips"] = {};
   for (const ticker of held) {
     const row = byTicker.get(ticker);
@@ -197,7 +205,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       now,
     );
     if (strip) {
-      const transfer = inputs.transfers[ticker];
+      const transfer = liveTransfers.get(ticker);
       decisionStrips[ticker] = transfer ? { ...strip, transfer } : strip;
     }
   }
@@ -205,7 +213,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
   // rows, VWAP from the snapshot / live-session refresh.
   const storedQuotes = new Map(inputs.destinationQuotes ?? []);
   const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
-  for (const t of inputs.riskDoc?.transfers ?? []) {
+  for (const t of liveRiskTransfers(inputs.riskDoc, todayET(now))) {
     const row = byTicker.get(t.dest);
     destinationQuotes.set(t.dest, {
       price: row?.price ?? storedQuotes.get(t.dest)?.price ?? null,
@@ -247,7 +255,11 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       track: dash.strategyTrack,
       now,
     }),
-    statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, now, { destinationQuotes, zonesFile }),
+    statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, now, {
+      destinationQuotes,
+      zonesFile,
+      irenClassification: decisionStrips["IREN"]?.classification ?? null,
+    }),
     catalystTimeline: buildCatalystTimeline(inputs.verifiedFull, inputs.macroCal, now),
     actionQueue: buildActionQueue({
       decisionStrips,
@@ -294,7 +306,7 @@ async function refreshLivePrices(): Promise<{ updated: number; failed: string[];
   }
   dash.refreshedAt = body.generated_at;
   // Destination VWAP refresh for the extension gate (2026-12-16).
-  for (const t of snap.composeInputs.riskDoc?.transfers ?? []) {
+  for (const t of liveRiskTransfers(snap.composeInputs.riskDoc, todayET())) {
     try {
       const live = await deskApi.getLiveSession({ ticker: t.dest });
       if (live.vwap != null) {
@@ -458,8 +470,8 @@ export const deskApi: DashboardApi = {
     );
     const held = new Set(inputs.heldTickers);
     let decisionStrip = held.has(ticker) ? buildDecisionStrip(zonesTrendlines, snapshotRow, now) : null;
-    const transfer = inputs.transfers[ticker];
-    if (decisionStrip && transfer) decisionStrip = { ...decisionStrip, transfer };
+    const transfer = liveRiskTransfers(inputs.riskDoc, todayET(now)).find((t) => t.source === ticker);
+    if (decisionStrip && transfer) decisionStrip = { ...decisionStrip, transfer: { dest: transfer.dest, pct: transfer.pct } };
 
     const settings = dash.settings.find((s) => s.ticker === ticker) ?? null;
     const { levels, levelsSource } = levelsForTicker(settings, snapshotRow as Snapshot, points);

@@ -1,6 +1,6 @@
 // Rotation donut + holdings/risk-state parsing, shared verbatim.
 import { z } from "zod";
-import { extSessionOf } from "./time";
+import { extSessionOf, todayET } from "./time";
 import type { PriceSnapshot } from "./types";
 import { regimeOnOf, type StrategyTrack } from "./strategy";
 import type { ZonesFileEntry } from "./zones";
@@ -46,8 +46,11 @@ export type Rotation = z.infer<typeof rotationSchema>;
 //   3. otherwise the calm default: "Wait".
 // (Drawdown brake removed by Ani 2026-12-14.)
 // Staleness: a risk-transfer state whose as_of is before today's ET
-// date is not the live state — the pill carries stale=true with the
-// as_of date and renders muted + dated, never as live.
+// date renders muted + dated (stale=true) — the engine arms on a
+// close, so a prior-close arm is the one in force for the next
+// session. It stops being a live instruction only when it has
+// expired or names no destination (liveRiskTransfers below,
+// 2026-12-29 conflicting-signals fix).
 // ---------------------------------------------------------------------------
 
 export function parseHoldingsPositions(content: string): {
@@ -130,6 +133,43 @@ export function parseRiskTransferDoc(content: string): RiskTransferDoc | null {
   } catch {
     return null;
   }
+}
+
+// Which armed transfers may render as a live instruction today
+// (Ani, 2026-12-29: "stock dashboard showing conflicting signals" —
+// the pill said "Move 15% to CASH", the queue said TRIM → CASH and
+// TAKE PROFIT, while the decision strip said WAIT/HOLD). One rule,
+// every surface (pill, queue, chip suffix, rotation payload):
+//   - A trim-to-CASH arm is NEVER a live instruction. It means the
+//     engine found no eligible destination, and Ani's call is hold
+//     (2026-12-14: "Stop telling me to go to cash. I can't go to
+//     cash") — the pill reads "Hold — no eligible destination"
+//     instead (cashArmInForce), and no TRIM row or "→ CASH" suffix
+//     renders anywhere.
+//   - An arm is in force from the close it was armed on through the
+//     next session: the engine evaluates at EOD and the arm governs
+//     the following session (pre-close check: "its armed transfers
+//     are the ones in force going into today's close"), so a
+//     prior-close destination arm IS live today, muted + dated.
+//     The longest close-to-next-session gap is 4 calendar days
+//     (holiday + weekend, e.g. Thu Dec 24 → Mon Dec 28); an arm
+//     older than that means at least one intervening EOD evaluation
+//     never landed, so it has expired and renders nowhere. An
+//     undated arm is never live.
+function armInForce(riskDoc: RiskTransferDoc | null, today: string): boolean {
+  if (!riskDoc?.asOf || !/^\d{4}-\d{2}-\d{2}$/.test(riskDoc.asOf)) return false;
+  const ageDays = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${riskDoc.asOf}T00:00:00Z`)) / 86400000;
+  return ageDays <= 4;
+}
+export function liveRiskTransfers(
+  riskDoc: RiskTransferDoc | null,
+  today: string,
+): RiskTransferDoc["transfers"] {
+  if (!armInForce(riskDoc, today)) return [];
+  return (riskDoc?.transfers ?? []).filter((t) => t.dest !== "CASH");
+}
+export function cashArmInForce(riskDoc: RiskTransferDoc | null, today: string): boolean {
+  return armInForce(riskDoc, today) && (riskDoc?.transfers ?? []).some((t) => t.dest === "CASH");
 }
 
 // The price the board itself would show for a name right now — the
@@ -230,7 +270,7 @@ export function buildRotation(args: {
     scope: "individual" as const,
     segments,
     total: r2(total),
-    transfers: args.riskDoc?.transfers ?? [],
+    transfers: liveRiskTransfers(args.riskDoc, todayET(args.now ?? new Date())),
     basketLabel,
     asOf: args.riskDoc?.asOf ?? null,
   };

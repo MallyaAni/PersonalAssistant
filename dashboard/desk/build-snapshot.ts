@@ -71,7 +71,7 @@ import {
   parseOvernightPrices,
   parsePositionDetails,
   parseRiskTransferDoc,
-  parseRiskTransfers,
+  liveRiskTransfers,
   parseAnalystStates,
   parseScenarioLog,
   parseStrategyTrack,
@@ -227,7 +227,12 @@ const positionDetails = parsePositionDetails(holdingsContent);
 
 const riskContent = await readOptional(join(HIDDEN, "risk-transfer-state.json"));
 const riskDoc = riskContent ? parseRiskTransferDoc(riskContent) : null;
-const transfers = riskContent ? parseRiskTransfers(riskContent) : new Map();
+// Live arms only (2026-12-29): trim-to-CASH is a hold, expired/
+// undated is not an instruction — strips and the stored compose
+// inputs carry nothing else, so no surface can print "→ CASH".
+const transfers = new Map(
+  liveRiskTransfers(riskDoc, todayET(now)).map((t) => [t.source, { dest: t.dest, pct: t.pct }]),
+);
 const vwapContent = await readOptional(join(homedir(), "hooks/state/iren-vwap-fade-alerts.json"));
 const vwapState = vwapContent ? parseVwapHookState(vwapContent) : null;
 const destContent = await readOptional(join(homedir(), "hooks/state/risk-transfer-destination-alerts.json"));
@@ -632,13 +637,17 @@ const qqqSma200 = byTicker.get("QQQ")?.sma200 ?? null;
 // Destination extension gate inputs (2026-12-16) — same gate the
 // artifact runs per serve.
 const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
-for (const t of riskDoc?.transfers ?? []) {
-  if (t.dest === "CASH" || destinationQuotes.has(t.dest)) continue;
+for (const t of liveRiskTransfers(riskDoc, todayET(now))) {
+  if (destinationQuotes.has(t.dest)) continue;
   const snap = byTicker.get(t.dest);
   const vwap = sessionVwap(await fetchYahooIntraday(t.dest, "1m", "1d").catch(() => []), todayET(now));
   destinationQuotes.set(t.dest, { price: snap?.price ?? null, prevClose: snap?.prevClose ?? null, vwap });
 }
-const statusPill = buildStatusPill(riskDoc, vwapState, now, { destinationQuotes, zonesFile });
+const statusPill = buildStatusPill(riskDoc, vwapState, now, {
+  destinationQuotes,
+  zonesFile,
+  irenClassification: decisionStrips["IREN"]?.classification ?? null,
+});
 const catalystTimeline = buildCatalystTimeline(verifiedFull, macroCal, now);
 const actionQueue = buildActionQueue({
   decisionStrips, riskDoc, vwap: vwapState, destinationFires,

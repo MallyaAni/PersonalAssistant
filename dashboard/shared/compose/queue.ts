@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { shiftDateStr, todayET } from "./time";
 import type { DecisionStrip } from "./decision";
-import type { RiskTransferDoc } from "./rotation";
+import { liveRiskTransfers, type RiskTransferDoc } from "./rotation";
 import type { ZonesFileEntry } from "./zones";
 
 export const actionQueueRowSchema = z.object({
@@ -354,7 +354,12 @@ export function buildActionQueue(args: {
     earnings: 5,
   };
   const rows: ActionQueueRow[] = [];
-  const transferredSources = new Set((args.riskDoc?.transfers ?? []).map((t) => t.source));
+  // Only a LIVE arm queues or suppresses a strip row (2026-12-29):
+  // a trim-to-CASH arm is a hold (no eligible destination), and an
+  // expired/undated arm is not an instruction — neither may print
+  // TRIM, and neither hides the strip's own trim classification.
+  const liveTransfers = liveRiskTransfers(args.riskDoc, today);
+  const transferredSources = new Set(liveTransfers.map((t) => t.source));
 
   // Strip-classified trims — the strip's own classification, verbatim.
   for (const [ticker, strip] of Object.entries(args.decisionStrips)) {
@@ -367,7 +372,7 @@ export function buildActionQueue(args: {
   }
   // Armed transfers — destination extension gate: an extended
   // destination reads WAIT + pullback price, never move-now.
-  for (const t of args.riskDoc?.transfers ?? []) {
+  for (const t of liveTransfers) {
     const gate = destinationGate(t.dest, args.destinationQuotes?.get(t.dest), args.zonesFile?.tickers.get(t.dest), today);
     if (gate.extended) {
       const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : " · wait for a pullback";
@@ -377,8 +382,12 @@ export function buildActionQueue(args: {
     }
   }
   // Destination at support (fired under the current arming) — same
-  // gate: extended never reads ENTER.
+  // gate: extended never reads ENTER. Only a destination a live arm
+  // actually names may queue: a fire left over from an expired or
+  // cash arm is not an instruction.
+  const liveDests = new Set(liveTransfers.map((t) => t.dest));
   for (const dest of args.destinationFires) {
+    if (!liveDests.has(dest)) continue;
     const gate = destinationGate(dest, args.destinationQuotes?.get(dest), args.zonesFile?.tickers.get(dest), today);
     if (gate.extended) {
       const wait = gate.pullback != null ? ` · wait for $${gate.pullback.toFixed(2)} or lower` : " · wait for a pullback";
@@ -388,8 +397,10 @@ export function buildActionQueue(args: {
     }
   }
   // VWAP extension fired today — the hook's ticker is IREN by
-  // construction (iren-vwap-fade-alerts).
-  if (args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0) {
+  // construction (iren-vwap-fade-alerts). No TAKE PROFIT row while
+  // the strip says WAIT (2026-12-29) — one call per name across
+  // pill, queue, and strip.
+  if (args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0 && args.decisionStrips["IREN"]?.classification !== "WAIT") {
     rows.push({ kind: "vwap", verb: "TAKE PROFIT", ticker: "IREN", detail: "· stretched above today's average price" });
   }
   // Earnings eve: verified date IS the next trading day, held, and
