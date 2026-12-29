@@ -123,9 +123,15 @@ def _fund_reason(ticker, recs, fundamentals):
 METRIC_LABEL = {"ev_sales": "EV/TTM sales", "ev_ebitda": "EV/TTM EBITDA", "pe": "trailing P/E"}
 
 
-def _value_multiples(universe, latest, load_history):
+def _value_multiples(universe, latest, load_history, window_start=None):
     """Current per-ticker multiple + peer median, same basis as grade
-    value analyst (Ani adopted 2026-12-15). Missing -> (None, None)."""
+    value analyst (Ani adopted 2026-12-15). Missing -> (None, None).
+
+    Cap is split-adjusted shares x the close from the same Yahoo
+    response as the splits (share_basis, spec 2.1) -- never raw
+    as-filed shares x the spliced price cache. A name the stop rule
+    marks no-data gets no multiple here either, so the reason text
+    cannot contradict the grade's value stance."""
     import sys
     sys.path.insert(0, os.path.join(FILES, "h3-paper-trading"))
     import h3_paper_update as h
@@ -134,14 +140,14 @@ def _value_multiples(universe, latest, load_history):
         metric = h.VALUE_METRIC.get(t)
         if not metric:
             continue
-        df = load_history(t)
-        sh = h.build_shares(t)
-        if df is None or not sh:
+        info = h.build_share_info(t, upto=latest,
+                                  window_start=window_start)
+        sh = info["points"]
+        if not sh:
             continue
-        df = df[df.index <= latest]
-        if df.empty:
+        close = info["closes"].get(pd.Timestamp(latest).date())
+        if close is None:
             continue
-        close = float(df["Close"].iloc[-1])
         shares = [v for d, v in sh if d <= latest]
         if not shares:
             continue
@@ -322,7 +328,8 @@ def build_reasons(cal, universe, records, load_history, grade_conv=None):
         return histories[t]
 
     spy_adj = _adj("SPY")
-    value_mult = _value_multiples(universe, latest, load_history)
+    value_mult = _value_multiples(universe, latest, load_history,
+                                  window_start=pd.Timestamp(cal[0]))
     out = {}
     for t in universe:
         recs = records.get(t) or ()

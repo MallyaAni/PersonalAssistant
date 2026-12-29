@@ -371,11 +371,19 @@ export type SplitEvent = { ms: number; numerator: number; denominator: number };
 // share counts are as-filed. Multiplying them understates market cap
 // by the split factor for every quarter before the first post-split
 // filing (AVGO 10:1, KLA 10:1, SNDK examples). A count stated as of
-// asOfMs is brought to today's scale by every split after that date.
+// asOfMs is brought to today's scale by every split whose ex-date is
+// strictly after the basis DATE (spec 2.1, same rule as
+// desk/share_basis.py): a cover count as of the ex-date itself is
+// already post-split, and Yahoo timestamps the split at the open
+// (14:30 UTC), so comparing raw ms against a midnight basis would
+// double-count it. Basis is the as-of date for cover counts and the
+// filing date for weighted counts (retroactively restated).
 export function adjustSharesForSplits(shares: number, asOfMs: number, splits: SplitEvent[]): number {
+  const DAY_MS = 86400000;
+  const basisDay = Math.floor(asOfMs / DAY_MS);
   let factor = 1;
   for (const sp of splits) {
-    if (sp.ms > asOfMs && sp.numerator > 0 && sp.denominator > 0)
+    if (Math.floor(sp.ms / DAY_MS) > basisDay && sp.numerator > 0 && sp.denominator > 0)
       factor *= sp.numerator / sp.denominator;
   }
   return shares * factor;
@@ -731,9 +739,10 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
   const sharePts = units("dei", "EntityCommonStockSharesOutstanding", "shares")
     .filter((p) => typeof p.val === "number" && p.val > 0 && p.end)
     .map((p) => ({ endMs: Date.parse(`${p.end}T00:00:00Z`), val: p.val! }));
-  const dilutedByFrame = new Map<string, number>();
+  const dilutedByFrame = new Map<string, { val: number; filed: string }>();
   for (const p of units("us-gaap", "WeightedAverageNumberOfDilutedSharesOutstanding", "shares")) {
-    if (p.frame && /^CY\d{4}Q[1-4]$/.test(p.frame) && typeof p.val === "number" && p.val > 0) dilutedByFrame.set(p.frame, p.val);
+    if (p.frame && /^CY\d{4}Q[1-4]$/.test(p.frame) && typeof p.val === "number" && p.val > 0)
+      dilutedByFrame.set(p.frame, { val: p.val, filed: p.filed ?? "" });
   }
   // IFRS weighted-share frames (full-history extension): filers
   // that reported under IFRS before redomiciling carry their
@@ -742,7 +751,7 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
   for (const tag of ["WeightedAverageShares", "AdjustedWeightedAverageShares"]) {
     for (const p of units("ifrs-full", tag, "shares")) {
       if (p.frame && /^CY\d{4}Q[1-4]$/.test(p.frame) && typeof p.val === "number" && p.val > 0 && !dilutedByFrame.has(p.frame))
-        dilutedByFrame.set(p.frame, p.val);
+        dilutedByFrame.set(p.frame, { val: p.val, filed: p.filed ?? "" });
     }
   }
   // Duration-based weighted shares (full-history extension): a
@@ -771,8 +780,12 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
     const d = new Date(endMs);
     return `CY${d.getUTCFullYear()}Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
   };
-  // Returns the count plus the date it was stated as of, so the
-  // caller can split-adjust it to the price series' scale.
+  // Returns the count plus its split-adjustment basis date, so the
+  // caller can bring it to the price series' scale. Cover counts:
+  // basis is the as-of (end) date. Weighted counts: basis is the
+  // FILING date -- a weighted count filed after a split is already
+  // retroactively restated, so basing it on the period end would
+  // multiply it a second time (NVDA 24.94B -> 249.4B).
   const sharesAt = (endMs: number): { val: number; asOfMs: number } | null => {
     let best: { dist: number; val: number; endMs: number } | null = null;
     for (const p of sharePts) {
@@ -782,9 +795,11 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
     }
     if (best) return { val: best.val, asOfMs: best.endMs };
     const framed = dilutedByFrame.get(frameOf(endMs));
-    if (framed != null) return { val: framed, asOfMs: endMs };
+    if (framed != null)
+      return { val: framed.val, asOfMs: framed.filed ? Date.parse(`${framed.filed}T00:00:00Z`) : endMs };
     for (const [e, w] of weightedByEnd) {
-      if (Math.abs(e - endMs) <= 3 * DAY) return { val: w.val, asOfMs: e };
+      if (Math.abs(e - endMs) <= 3 * DAY)
+        return { val: w.val, asOfMs: w.filed ? Date.parse(`${w.filed}T00:00:00Z`) : e };
     }
     return null;
   };
