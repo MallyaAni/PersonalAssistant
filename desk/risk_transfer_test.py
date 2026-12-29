@@ -177,6 +177,27 @@ def test_guard_armed_names_no_destination():
     assert "guard on, no new buys" in label and "CASH" not in label, label
 
 
+def test_destinations_hold_and_alert_says_hold():
+    assert rt.DESTINATIONS_ENABLED is False
+    label = rt._dest_label({"destination": None}, {"armed": False})
+    assert "Hold" in label and "CASH" not in label, label
+    import json, tempfile
+    from pathlib import Path as _P
+    with tempfile.TemporaryDirectory() as td:
+        state = _P(td) / "state.json"; snap = _P(td) / "snap.json"
+        snap.write_text(json.dumps({"as_of": "2026-12-28", "guard": {"armed": True},
+                                    "transfers": []}))
+        state.write_text(json.dumps({
+            "as_of": "2026-12-29", "guard": {"armed": True},
+            "transfers": [{"source": "IREN", "destination": None,
+                           "action": "trim_to_cash", "step_pct": 0.15,
+                           "slice_shares": 150,
+                           "trigger_reasons": ["live grade B"]}]}))
+        alert = rt.alert_diff(state, snap)
+        assert alert.startswith("Hold — IREN"), alert
+        assert "Risk transfer armed" not in alert and "TRIM" not in alert, alert
+
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

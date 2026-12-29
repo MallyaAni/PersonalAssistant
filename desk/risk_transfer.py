@@ -72,6 +72,13 @@ CONFIRMED_CLOSE_TRIM_ENABLED = False
 # At-support destinations remain eligible. Re-enable only on that
 # registered pass, never by flipping this on a hunch.
 BREAKOUT_DESTINATIONS_ENABLED = False
+# Destinations Hold (Buddy decision, Ani delegated, Dec 29, 2026):
+# Test #144 destination rules both FAIL (at-support -0.15pp,
+# breakout -0.61pp vs holding); grade was the only remaining reason
+# to name a destination and the old record has A/A+ outside memory
+# trailing B/C by 2.6pp. No destination is named until Test #143
+# passes. Triggered names read Hold, never TRIM-to-cash.
+DESTINATIONS_ENABLED = False
 PRIOR_ZONES_MAX_AGE_DAYS = 7       # stale prior zones never fire
 DEST_CAP_PCT_OF_EQUITY = 0.35      # destination total-position cap
 CORR_MAX = 0.80                    # source<->dest 60d correlation must be <
@@ -837,14 +844,15 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
     eligible = [c for c in candidates.values() if c["eligible"]]
     eligible.sort(key=lambda c: (-(c["room_atr"] if c["room_atr"] is not None else 1e9),
                                  -(c["rs"] if c["rs"] is not None else -9)))
-    if guard["armed"]:
-        # Guard on: name NO destination anywhere in the output —
-        # selection gets an empty list and the verbose candidate
-        # table is suppressed. Trims below are unaffected.
-        eligible = apply_guard_to_eligible(eligible, guard)
+    if guard["armed"] or not DESTINATIONS_ENABLED:
+        # Guard on / destinations held: name NO destination anywhere
+        # in the output — selection gets an empty list and the
+        # verbose candidate table is suppressed.
+        eligible = apply_guard_to_eligible(eligible, guard) if guard["armed"] else []
         if verbose:
             lines.append("  Destination candidates suppressed — "
-                         "guard on, no new buys.")
+                         + ("guard on, no new buys." if guard["armed"]
+                            else "destinations Hold until Test #143 passes."))
     elif verbose:
         lines.append("  Destination candidates (grade A/A+ shown in full; "
                      "others summarised):")
@@ -933,20 +941,14 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         src_atr = float(src_entry["atr14"])
         src_close = float(src_entry["last_close"])
         if chosen is None:
-            if guard["armed"]:
-                blocks.append(
-                    f"{ticker}: TRIGGERED ({'; '.join(reasons)}). "
-                    f"guard on, no new buys — no destination named; "
-                    f"trim unaffected: TRIM {slice_shares} sh "
-                    f"({STEP_PCT:.0%} step), proceeds uninvested "
-                    f"until the guard clears.")
-            else:
-                blocks.append(
-                    f"{ticker}: TRIGGERED ({'; '.join(reasons)}). No eligible "
-                    f"destination on this close — recommendation: "
-                    f"TRIM TO CASH {slice_shares} sh ({STEP_PCT:.0%} step). "
-                    + ("; ".join(corr_notes) if corr_notes else
-                       "No eligible destinations at all on this close."))
+            why = ("guard on, no new buys" if guard["armed"]
+                   else "destinations Hold until Test #143 passes"
+                   if not DESTINATIONS_ENABLED
+                   else "no eligible destination")
+            blocks.append(
+                f"{ticker}: Hold — triggered ({'; '.join(reasons)}) but "
+                f"no destination named ({why}); no trim armed. "
+                f"One call: Hold.")
             transfers.append({
                 "source": ticker, "destination": None,
                 "step_pct": STEP_PCT, "slice_shares": slice_shares,
@@ -958,7 +960,9 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
                            None, 0.0, None, None, rs_n,
                            ("guard on, no new buys — no destination named"
                             if guard["armed"]
-                            else "no eligible destination"),
+                            else "destinations Hold until Test #143 passes — Hold"
+                            if not DESTINATIONS_ENABLED
+                            else "no eligible destination — Hold"),
                            dry_run)
             continue
 
@@ -1124,7 +1128,7 @@ def _dest_label(t, guard=None):
     # not even CASH, which reads as an instruction to sell to cash.
     if guard and guard.get("armed"):
         return "no destination (guard on, no new buys)"
-    return "CASH"
+    return "no destination (destinations Hold until Test #143 passes)"
 
 
 def _state_summary(state):
@@ -1176,18 +1180,32 @@ def alert_diff(state_path=STATE_PATH, snapshot_path=ALERT_SNAPSHOT_PATH):
         if key in prev_arms:
             continue
         trig = "; ".join(_short_trigger(r) for r in t["trigger_reasons"])
-        blocks.append(
-            f"Risk transfer armed — {t['source']} → {_dest_label(t, current.get('guard'))} "
-            f"{_fmt_pct(t['step_pct'])} ({t['slice_shares']:,} sh "
-            f"{t['source']}).\n"
-            f"Trigger: {trig or 'trigger fired'}.\n"
-            "Execution is yours — nothing has been traded.")
+        if t.get("destination"):
+            blocks.append(
+                f"Risk transfer armed — {t['source']} → {t['destination']} "
+                f"{_fmt_pct(t['step_pct'])} ({t['slice_shares']:,} sh "
+                f"{t['source']}).\n"
+                f"Trigger: {trig or 'trigger fired'}.\n"
+                "Execution is yours — nothing has been traded.")
+        else:
+            # No destination = Hold (Dec 29, 2026): never alert a
+            # trim the page does not show. One call everywhere.
+            blocks.append(
+                f"Hold — {t['source']}: {_dest_label(t, current.get('guard'))}; "
+                f"no trim armed.\n"
+                f"Trigger noted: {trig or 'trigger fired'}.")
     for key, t in prev_arms.items():
         if key in cur_arms:
             continue
-        blocks.append(
-            f"Risk transfer disarmed — {t['source']} → {_dest_label(t, previous.get('guard'))} "
-            "(trigger cleared; not executed).")
+        if t.get("destination"):
+            blocks.append(
+                f"Risk transfer disarmed — {t['source']} → {t['destination']} "
+                "(trigger cleared; not executed).")
+        else:
+            blocks.append(
+                f"Hold note cleared — {t['source']}: "
+                f"{_dest_label(t, previous.get('guard'))} "
+                "(trigger cleared; nothing was armed or executed).")
     snap = dict(current)
     snap["seeded_at"] = previous.get("seeded_at")
     snap["updated_at"] = datetime.now().astimezone().isoformat()

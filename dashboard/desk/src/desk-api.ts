@@ -211,7 +211,11 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
     );
     if (strip) {
       const transfer = liveTransfers.get(ticker);
-      decisionStrips[ticker] = transfer ? { ...strip, transfer } : strip;
+      // D11/D3 regression (Dec 29, 2026): recompose must carry the
+      // delta analyst (put-conversion) state through; buildDecisionStrip
+      // sets analyst null and the stored strip is the source.
+      const analyst = dash.decisionStrips?.[ticker]?.analyst ?? null;
+      decisionStrips[ticker] = { ...strip, analyst, ...(transfer ? { transfer } : {}) };
     }
   }
   // Destination gate quotes: live price/prevClose from the board

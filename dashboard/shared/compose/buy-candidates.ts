@@ -1,7 +1,6 @@
 // Buy-candidate schema, shared verbatim.
 import { z } from "zod";
 import type { Bar, Snapshot } from "./snapshot";
-import { calculatedLevels } from "./actionable";
 import { fmt } from "./technicals";
 import { computeZonesTrendlines, trendlineValueAtDate } from "./zones-compute";
 import { lastCompletedSessionDate } from "./time";
@@ -100,14 +99,11 @@ export function buildBuyCandidates(args: {
       // back under today's line) is not confirmed, however long ago
       // a close first crossed it.
       confirmed = desc.broken && lastClose > triggerPrice;
-    } else {
-      const pivot = calculatedLevels(snap, points).find((l) => l.kind === "pivot")?.price ?? null;
-      if (pivot != null) {
-        triggerLabel = "Middle price line";
-        triggerPrice = pivot;
-        confirmed = lastClose >= pivot;
-      }
     }
+    // No descending trendline = no real trigger (Dec 29, 2026):
+    // the old pivot fallback was the name's own day average, so
+    // "close above it" was a coin flip (~49% on random prices)
+    // yet could read BUY. No invented trigger: not listed.
     if (triggerLabel == null || triggerPrice == null) continue;
     const blockers: string[] = [];
     if (!confirmed) blockers.push(`Wait — buy only if it closes above $${fmt(triggerPrice)}`);

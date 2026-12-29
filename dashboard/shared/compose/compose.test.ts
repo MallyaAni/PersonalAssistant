@@ -1273,11 +1273,9 @@ describe("plain-language labels (Ani, 2026-12-16)", () => {
       regimeOn: false,
       guard: { active: true, eventActive: true },
     });
-    expect(out[0]?.triggerLabel).toBe("Middle price line");
-    expect(out[0]?.blockers).toContain("Market weak — rotation paused");
-    expect(out[0]?.blockers).toContain("Big event soon — wait to buy");
-    expect(out[0]?.blockers[0]).toMatch(/^Wait — buy only if it closes above \$/);
-    expect(out[0]?.blockers.join(" ")).not.toMatch(/regime|trigger|guard on|needs close/i);
+    // No descending trendline = no real trigger: not listed at
+    // all (Dec 29, 2026 coin-flip pivot fallback removed).
+    expect(out).toEqual([]);
   });
 });
 
@@ -1455,9 +1453,10 @@ describe("Claude dashboard review D1/D2/D4/D5/D6 (2026-12-29)", () => {
   const snapOf = (ticker: string, price: number) =>
     ({ ticker, price, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null }) as never;
 
-  test("D1: intraday bar above the line needs a close above, not BUY", () => {
-    // Mon Dec 14 completed close 85 (pivot 88.33); Tue Dec 15
-    // intraday print 95 is above it but the session is unfinished.
+  test("D1: no descending trendline = no listing, never coin-flip BUY", () => {
+    // Pivot fallback removed Dec 29, 2026: close above own day
+    // average confirmed ~49% on random prices. Intraday or closed,
+    // a name with no real trigger is not a buy candidate.
     const bars = [
       { date: "2026-12-14", open: 85, high: 100, low: 80, close: 85, volume: 1 },
       { date: "2026-12-15", open: 90, high: 96, low: 90, close: 95, volume: 1 },
@@ -1469,17 +1468,8 @@ describe("Claude dashboard review D1/D2/D4/D5/D6 (2026-12-29)", () => {
       regimeOn: true,
       guard: { active: false, eventActive: false },
     };
-    const intraday = buildBuyCandidates({ ...args, now: new Date("2026-12-15T15:00:00Z") })[0]!;
-    expect(intraday.confirmed).toBe(false);
-    expect(intraday.state).toBe("waiting");
-    expect(buyTriggerLine({
-      confirmed: intraday.confirmed, triggerPrice: intraday.triggerPrice,
-      dispPrice: 95, dispDistPct: intraday.distPct, belowTrigger: intraday.belowTrigger,
-    })).toContain("needs a close above");
-    // After the Tue close the same bars DO confirm.
-    const closed = buildBuyCandidates({ ...args, now: new Date("2026-12-15T21:30:00Z") })[0]!;
-    expect(closed.confirmed).toBe(true);
-    expect(closed.state).toBe("buy");
+    expect(buildBuyCandidates({ ...args, now: new Date("2026-12-15T15:00:00Z") })).toEqual([]);
+    expect(buildBuyCandidates({ ...args, now: new Date("2026-12-15T21:30:00Z") })).toEqual([]);
   });
 
   test("D2: failed breakout (93, 84, 82, 80 vs ~90 line) reads WAIT", () => {

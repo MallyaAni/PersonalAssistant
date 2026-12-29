@@ -107,14 +107,25 @@ def load_guard_events(path=None):
                 f"guard events file has no events list: {cand}")
         events = []
         for row in rows:
-            if not isinstance(row, dict) or row.get("scope") != "all":
-                continue
+            # Fail closed on ANY malformed row (Dec 29, 2026): a
+            # mistyped scope or missing label must arm the guard,
+            # never silently drop the event and disarm it.
+            if not isinstance(row, dict):
+                raise GuardEventsError(
+                    f"guard event not an object: {row!r} ({cand})")
             for field in ("date", "label", "scope",
                           "approved_by", "date_approved"):
-                if not row.get(field):
+                if not isinstance(row.get(field), str) or not row[field].strip():
                     raise GuardEventsError(
                         f"guard event missing {field}: {row!r} ({cand})")
-            _parse(row["date"])  # validate; raises ValueError if bad
+            if row["scope"] != "all":
+                raise GuardEventsError(
+                    f"guard event scope must be 'all', got "
+                    f"{row['scope']!r}: {row!r} ({cand})")
+            _parse(row["date"])
+            if row.get("end_date"):
+                _parse(row["end_date"])
+            _parse(row["date_approved"])
             events.append(row)
         return events
     raise GuardEventsError(

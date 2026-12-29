@@ -82,3 +82,11 @@ beats holding. No code change in this branch for this item.
   the gate), at-support eligible, guard-armed names no destination.
 - `desk/catalyst_call_guard_test.py` — guard event merged, near
   for the whole armed window, status/notice texts.
+
+## 4. Destinations Hold until Test #143 passes; no-value-data cap at B (evening, Ani delegated)
+
+- Test #144: at-support −0.15pp, breakout −0.61pp vs holding — both FAIL. Breakout off permanently pending new evidence; no destination named at all until Test #143 passes. Engine note and alert say Hold when guard armed or no destination (never TRIM/proceeds-uninvested/Risk-transfer-armed without a destination).
+- Bad guard-events file (mistyped scope, missing label, bad date) fails closed guard ON in all readers (guard.ts, guard_events.py, catalyst_call_guard.py).
+- No-value-data names cannot grade A/A+: cap at B in live variants (TSM case), frozen history untouched.
+- Best Buys: pivot fallback removed — no descending trendline, no listing (coin-flip BUY). Desk recompose carries delta analyst state through (put-conversion line restored).
+- Share-count steps: validated-issuance fix already in 89760ec5 (IREN/WULF/CORZ/CRWV full history restored); filings-based split-vs-issuance distinction registered as branch work if Claude still wants it.

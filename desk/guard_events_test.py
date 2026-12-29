@@ -84,6 +84,25 @@ def test_missing_file_fails_closed():
     assert status["text"].startswith("guard on, no new buys"), status
 
 
+def test_bad_guard_file_fails_closed():
+    import json, tempfile
+    good = {"date": "2027-01-01", "label": "x", "scope": "all",
+            "approved_by": "Ani", "date_approved": "2026-12-29"}
+    for bad in (dict(good, scope="al"), dict(good, label=""),
+                {k: v for k, v in good.items() if k != "label"},
+                dict(good, date="not-a-date")):
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "guard-events.json"
+            f.write_text(json.dumps({"events": [bad]}))
+            orig = ge.GUARD_EVENTS_CANDIDATES
+            ge.GUARD_EVENTS_CANDIDATES = (f,)
+            try:
+                status = ge.guard_status("2026-12-29")
+            finally:
+                ge.GUARD_EVENTS_CANDIDATES = orig
+            assert status["armed"] is True, (bad, status)
+
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

@@ -241,6 +241,18 @@ def completed_from_panels(cal, universe, analyst_panels, records_by_ticker,
         veto_mode="soft")
     g_rec, v_rec, c_rec, w_rec = grade_stances_gen(
         st_rec, cv_rec, None, veto=False, veto_names=())
+    # No-value-data cap (Buddy decision, Ani delegated, Dec 29,
+    # 2026): a name whose value analyst is no-data (e.g. TSM ADR)
+    # cannot grade A/A+ — cap at B in the live variants. CTRL is
+    # the reproduction control and REC has no value analyst; both
+    # unchanged. Frozen history is never rewritten; cap applies
+    # from this build forward.
+    _vnd = fp.get("value_no_data") or {}
+    for _t, _reason in _vnd.items():
+        if _reason and _t in universe:
+            _j = list(universe).index(_t)
+            for _g in (g_eq, g_v3):
+                _g[_g[:, _j] > ORD["B"], _j] = ORD["B"]
 
     out = {
         "CTRL": (g_ctrl, c_ctrl, v_ctrl), "C5-EQ": (g_eq, c_eq, v_eq),

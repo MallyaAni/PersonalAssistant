@@ -34,16 +34,38 @@ export interface GuardEventRow {
   approvedBy: string;
   dateApproved: string;
 }
-export const GUARD_EVENTS: GuardEventRow[] = (
-  guardEventsDoc as { events: Record<string, string | null>[] }
-).events.map((e) => ({
-  date: String(e.date),
-  endDate: (e.end_date as string | null) ?? null,
-  label: String(e.label),
-  scope: String(e.scope),
-  approvedBy: String(e.approved_by),
-  dateApproved: String(e.date_approved),
-}));
+// Fail closed on a malformed guard-events file (Dec 29, 2026):
+// mistyped scope / missing label / bad date arms the guard in
+// every reader (mirror desk/guard_events.py), never silently
+// drops the event. GUARD_FILE_ERROR non-null => guard ON.
+const _rawGuardEvents = (guardEventsDoc as { events?: unknown }).events;
+export const GUARD_FILE_ERROR: string | null = (() => {
+  if (!Array.isArray(_rawGuardEvents)) return "guard events file has no events list";
+  for (const e of _rawGuardEvents as Record<string, unknown>[]) {
+    if (!e || typeof e !== "object") return "guard event not an object";
+    for (const f of ["date", "label", "scope", "approved_by", "date_approved"]) {
+      if (typeof e[f] !== "string" || !(e[f] as string).trim())
+        return `guard event missing ${f}`;
+    }
+    if (e.scope !== "all") return `guard event scope must be 'all', got ${String(e.scope)}`;
+    for (const f of ["date", "date_approved", "end_date"]) {
+      const v = e[f];
+      if (v != null && (typeof v !== "string" || Number.isNaN(Date.parse(v))))
+        return `guard event bad ${f}`;
+    }
+  }
+  return null;
+})();
+export const GUARD_EVENTS: GuardEventRow[] = GUARD_FILE_ERROR
+  ? []
+  : (_rawGuardEvents as Record<string, string | null>[]).map((e) => ({
+      date: String(e.date),
+      endDate: (e.end_date as string | null) ?? null,
+      label: String(e.label),
+      scope: String(e.scope),
+      approvedBy: String(e.approved_by),
+      dateApproved: String(e.date_approved),
+    }));
 
 // Seed rows exactly as ensureSeeds inserts them: the guard events
 // from guard-events.json plus FOMC context rows (Dec 2026 and 2027
@@ -67,6 +89,7 @@ export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
 // again (same wording in desk/guard_events.py). Null while any
 // guard window is open or still ahead.
 export function guardNotice(majorRows: MajorEventRow[], now: Date = new Date()): string | null {
+  if (GUARD_FILE_ERROR) return `guard on, no new buys — guard events file invalid: ${GUARD_FILE_ERROR}`;
   const today = todayET(now);
   const guardRows = majorRows.filter(isGuardEvent);
   if (guardRows.some((m) => guardArmedWindow(m.eventDate, m.endDate ?? m.eventDate).end >= today)) return null;
@@ -91,6 +114,10 @@ export function buildGuard(args: {
 }): { active: boolean; eventActive: boolean; reasons: string[] } {
   const now = args.now ?? new Date();
   const guardReasons: string[] = [];
+  if (GUARD_FILE_ERROR) {
+    guardReasons.push(`Guard events file invalid — failing closed, wait to buy (${GUARD_FILE_ERROR})`);
+    return { active: true, eventActive: true, reasons: guardReasons };
+  }
   let guardEventActive = false;
   for (const m of args.majorRows) {
     if (!isGuardEvent(m)) continue;
@@ -106,6 +133,7 @@ export function buildGuard(args: {
 }
 
 export function buildLiveGuard(majorRows: MajorEventRow[], now: Date = new Date()): string | null {
+  if (GUARD_FILE_ERROR) return `Guard events file invalid — failing closed (${GUARD_FILE_ERROR})`;
   const eventReasons: string[] = [];
   for (const m of majorRows) {
     if (!isGuardEvent(m)) continue;

@@ -139,11 +139,14 @@ def load_catalysts(explicit=None):
             out.append({"date": e["date"], "kind": "policy",
                         "ticker": None, "label": e["label"],
                         "guard": True, "end_date": e.get("end_date")})
-    except Exception:
-        # Missing/unreadable guard file is surfaced by guard_status()
-        # in the CLI output (fail-closed there); framing checks on
-        # the other catalyst sources still run.
-        pass
+    except Exception as exc:
+        # Bad/missing guard file fails CLOSED (Dec 29, 2026):
+        # market-wide policy catalyst dated today, armed, so every
+        # verdict needs two-sided framing until the file is fixed.
+        today = date.today().isoformat()
+        out.append({"date": today, "kind": "policy", "ticker": None,
+                    "label": f"guard events file invalid — failing closed ({exc})",
+                    "guard": True, "end_date": today})
     for c in explicit or []:
         add(c.get("date"), c.get("kind") or "earnings",
             c.get("ticker"), c.get("label"))

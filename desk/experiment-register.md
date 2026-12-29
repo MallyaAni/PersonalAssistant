@@ -1093,3 +1093,8 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Status: SHADOW LOGGING (Ani approved Dec 21, 2026; best return includes minimizing losses).** Scenario `test139_opening_rejection_no_volume` in scripts/shadow_intraday_scenarios.py under cron shadow-intraday-scenarios-scan (15m, holiday/early-close gated, deduped, prompt_origin=system, no pings). Forward from 2026-12-22; Dec 21 replay-only, excluded. Primary strict match = separated flag only.
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
+
+### #144 — Destination rules: at-support vs breakout (run 2026-12-29, Claude verification)
+
+- **Result: BOTH FAIL.** At-support destinations −0.15pp and breakout destinations −0.61pp vs holding (20 sessions, after costs as reported by Claude). Neither rule beats the dumb baseline (hold).
+- **Status: NOT LIVE.** Breakout destinations stay OFF permanently pending new evidence (new pre-registered test on unseen data). All destinations Hold until Test #143 passes (Buddy decision, Ani delegated, Dec 29, 2026): grade was the only remaining reason to name a destination, and the old record has A/A+ outside memory trailing B/C by 2.6pp. No destination named; triggered names read Hold.
