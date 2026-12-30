@@ -1,0 +1,20 @@
+{
+ "locked_utc": "2026-12-30T02:57:47Z",
+ "state": "no return after a decision has been read",
+ "sha256": {
+  "test-146-registration.md": "56ccd5d9204da275574508fa711c2a1493989be8d30f30a008114aa3759ddd97",
+  "test-146/equal_risk.py": "6041d83ae67de5bedc7338ec8dae58381a4fe29c640a67065e19c978014eaeb2",
+  "test-146/selftest.py": "e0a2e7fd2a9293a5eb8f98a141e0d7bd36a2caa533071c6e9ba8552bdb5cba77",
+  "test-146/check_lookahead.py": "792a0e435eab67230a9720a680b82212f2f2207876246b991eb7f21af6f11dc4",
+  "test-146/corrections.csv": "1b62bc38f9a9ccb96ae9951ed9b7bddab8a351a39d3a800c383f2beccca54317",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9"
+ },
+ "decisions": {
+  "what": "printed by: equal_risk.py plan",
+  "sha256": "c730ead48926c6182e34ffe7d08615ff359cb9d5b368d91b0b1c27757a30287e",
+  "dates": 97,
+  "baskets_per_date_and_set": 1000
+ }
+}

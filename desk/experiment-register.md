@@ -1094,6 +1094,13 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #146 — Size holdings by risk instead of by dollars (REGISTERED 2026-12-29, not yet scored)
+
+- **Question:** does sizing each holding by the inverse of its 60-session swing make bad months smaller than holding, and earn more than the dumb way to get the same bad months, selling a slice of everything?
+- **Protocol:** registration `test-146-registration.md`; code and the hash of every decision locked in `test-146/hashes.json` before any return after a decision was read. 97 dates (Jul 2009 to Mar 2017), 1,000 random 8-stock baskets a date from ungraded companies, 20-session windows, 0.10pp cost.
+- **Bars:** worst 5% of windows at least 8% smaller; no more than 0.10pp below hold; extra over the dumb slice with its 95% range above zero; both halves of dates; 5 and 12 names, uneven starts, two halves of companies. PASS / RISK ONLY / FAIL. Predicted: 25% / 60% / 15%.
+- **Status: LOCKED, no result.** Nothing live.
+
 ### #145 — Cheapness, share issuance and profitability on ungraded companies (registered 2026-12-29; stage 1 run same day)
 
 - **Question:** on US companies the system never graded or showed, do a ranked value score (idea 1), low share issuance (idea 2) and profitability with value held equal (idea 5) rank 20-session returns by at least 0.30pp after costs?
