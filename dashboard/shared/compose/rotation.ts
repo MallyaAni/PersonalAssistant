@@ -16,8 +16,7 @@ export const rotationSchema = z.object({
   // The chart's account scope (Ani, 2026-12-07): the Individual
   // account only — it holds no leveraged products, so the leveraged
   // IRE (Roth / Rollover only) never enters the chart at all, and
-  // IREN counts at its Individual shares (8,405 of 8,514; 109 sit in
-  // the HSA). Segments and total are Individual-account equity only.
+  // IREN counts at its Individual shares only. Segments and total are Individual-account equity only.
   scope: z.literal("individual"),
   segments: z.array(rotationSegmentSchema),
   total: z.number(),

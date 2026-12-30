@@ -457,11 +457,11 @@ describe("today + desk doc + strategy", () => {
     const today = buildToday({
       desk: { latestChanges: [{ ticker: "IREN", from: "C", to: "B" }], deskAsOf: "2026-12-09" },
       strategyTrack: { lastRegime: "INDEX", lastW: 0 },
-      irenSettings: { shares: 8514, note: null, noteUntil: null },
+      irenSettings: { shares: 1000, note: null, noteUntil: null },
       now: new Date("2026-12-12T15:00:00Z"),
     });
     expect(today.regimeLine).toBe("Market weak — rotation paused · 100% QQQ");
-    expect(today.positionShares).toBe("IREN 8,514 shares");
+    expect(today.positionShares).toBe("IREN 1,000 shares");
     expect(today.ruleChanges.length).toBeGreaterThan(0);
   });
   test("desk doc completes grades from daily run", () => {

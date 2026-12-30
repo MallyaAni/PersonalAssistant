@@ -1342,7 +1342,7 @@ const dashboardResponse = z.object({
   // position_details (Ani, 2026-12-06 fold): IRE is a leveraged
   // product derived from IREN and has no standalone presence on the
   // board — IREN's holding card, detail view and Today tag carry it
-  // as the small tag "IRE 45,600 sh" next to IREN's own share count.
+  // as the small tag "IRE N shares" next to IREN's own share count.
   // Null when the holdings file carries no IRE shares position.
   ireShares: z.number().nullable(),
   // Sector (peer-group) valuation medians + per-peer multiples — the
@@ -1595,7 +1595,7 @@ export const Actions = {
         // the #72 track stance. Scoped to the INDIVIDUAL account
         // (Ani, 2026-12-07): positions are the per-account Individual
         // share counts, so IRE (Roth / Rollover only) is excluded
-        // outright and IREN counts at 8,405 sh, not 8,514. Null when
+        // outright and IREN counts at that account's shares. Null when
         // any in-scope position is unpriceable — the visual hides
         // rather than show wrong weights. A missing risk-transfer
         // file leaves riskDoc null: the donut still renders, with
@@ -1800,7 +1800,7 @@ export const Actions = {
       // derived from IREN and has no detail view of its own (it is
       // not a served ticker — it has no snapshot, so a request for
       // it returns found:false exactly like any non-served ticker);
-      // IREN's position line carries it as the tag "IRE 45,600 sh".
+      // IREN's position line carries it as the tag "IRE N shares".
       // Null for every other ticker and when no IRE position exists.
       ireShares: z.number().nullable(),
       // The next dated catalyst for this name — its own next earnings

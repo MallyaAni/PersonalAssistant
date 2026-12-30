@@ -124,8 +124,7 @@ def _universe():
     # Zones-only coverage extras (added 2026-11-27 by the daily
     # system-improvement run): held names that are NOT in the graded
     # panel — ASTS (underlying of Ani's short Jan-2029 $20 puts),
-    # IRE (the 2x IREN ETF Ani holds 45,600 sh of) and AVAV (1 sh held
-    # in Individual — added 2026-11-29 by the daily system-improvement
+    # IRE (the 2x IREN ETF) and AVAV (added 2026-11-29 by the daily system-improvement
     # run after AVAV was found missing from current-holdings.json and
     # every holdings-driven coverage list built from it). Zones
     # coverage only; this does NOT add them to the graded universe or

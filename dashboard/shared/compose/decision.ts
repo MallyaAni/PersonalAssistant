@@ -284,7 +284,7 @@ export function parseRiskTransfers(content: string): Map<string, { dest: string;
 // are no leveraged products in it"): the donut counts ONLY the
 // Individual account — share counts are the per-account Individual
 // splits from current-holdings.json's `position_details[].accounts`
-// (IREN 8,405 of 8,514; the 109 HSA shares are out), so IRE — held
+// (shares held in other accounts are out), so IRE — held
 // only in the Roth / Rollover accounts — is excluded outright rather
 // than folded, and the total is Individual-account equity only. The
 // 2026-12-06 IRE fold in buildRotation remains only as the guard for

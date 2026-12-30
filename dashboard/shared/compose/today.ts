@@ -58,7 +58,7 @@ export const todaySchema = z.object({
   // payload as the record; since the 2026-12-06 wording purge the
   // main board renders only positionShares below.
   positionLine: z.string().nullable(),
-  // The shares fragment alone ("IREN 8,514 sh") — the only part of
+  // The shares fragment alone ("IREN N shares") — the only part of
   // the position line the glance board renders.
   positionShares: z.string().nullable(),
 });

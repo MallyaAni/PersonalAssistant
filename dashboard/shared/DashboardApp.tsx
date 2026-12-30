@@ -2668,7 +2668,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             it used to exist only inside the editor at the bottom,
             stated twice on the page (2026-11-26 simplification).
             IRE fold (2026-12-06): on IREN's detail only, the tag
-            "IRE 45,600 sh" sits right after IREN's own share count —
+            "IRE N shares" sits right after IREN's own share count —
             IRE is folded under its non-leveraged reference name and
             has no detail view of its own. */}
         {(() => {
