@@ -1,0 +1,629 @@
+{
+ "A": {
+  "main": {
+   "dates": 122,
+   "hold": 1.0267292879807057,
+   "resized": 0.9483147183157417,
+   "drag": -0.07841456966496407,
+   "drag_95": [
+    -0.18645128286367307,
+    0.029371739105576326
+   ],
+   "bad_hold": -14.424921541254228,
+   "bad_resized": -13.430701199512798,
+   "bad_ratio": 0.9310762045465528,
+   "bad_ratio_95": [
+    0.8919797138465978,
+    0.9511669067544378
+   ],
+   "extra": -0.007648490234118399,
+   "extra_95": [
+    -0.10339865591876245,
+    0.11146535454058369
+   ],
+   "extra_t": -0.14072570190718606,
+   "best_hold": 14.878002778945078,
+   "best_resized": 13.4290450076319
+  },
+  "first half": {
+   "dates": 61,
+   "hold": 1.323750746039645,
+   "resized": 1.260691865038666,
+   "drag": -0.0630588810009789,
+   "drag_95": [
+    -0.2229225154410445,
+    0.0976969345355946
+   ],
+   "bad_hold": -17.583345806511286,
+   "bad_resized": -16.556369555095852,
+   "bad_ratio": 0.9415938091239078,
+   "bad_ratio_95": [
+    0.8581979063410049,
+    0.9594006723003352
+   ],
+   "extra": 0.014256357744582004,
+   "extra_95": [
+    -0.11229320623785366,
+    0.2618842231549601
+   ],
+   "extra_t": 0.15313071633422845,
+   "best_hold": 17.381675988091757,
+   "best_resized": 16.088732078830695
+  },
+  "second half": {
+   "dates": 61,
+   "hold": 0.7297078299217661,
+   "resized": 0.6359375715928166,
+   "drag": -0.09377025832894947,
+   "drag_95": [
+    -0.2425404508778301,
+    0.05963276279469325
+   ],
+   "bad_hold": -11.257257853280107,
+   "bad_resized": -10.286644023292846,
+   "bad_ratio": 0.9137788400481165,
+   "bad_ratio_95": [
+    0.8819602145335407,
+    0.9370418257353312
+   ],
+   "extra": -0.030854002807123027,
+   "extra_95": [
+    -0.1595873974434435,
+    0.10470731984226599
+   ],
+   "extra_t": -0.4546596990129204,
+   "best_hold": 11.99813055077919,
+   "best_resized": 10.331254747174604
+  },
+  "list_up_drag": -0.3039055899535867,
+  "list_down_drag": 0.32131951175577655,
+  "5 names": {
+   "dates": 122,
+   "hold": 1.0420482314400992,
+   "resized": 0.9647367909800825,
+   "drag": -0.0773114404600167,
+   "drag_95": [
+    -0.17479848982086402,
+    0.022340912859087545
+   ],
+   "bad_hold": -15.197964067506659,
+   "bad_resized": -14.193722538679825,
+   "bad_ratio": 0.9339226277699979,
+   "bad_ratio_95": [
+    0.8983851731135488,
+    0.9552401440274868
+   ],
+   "extra": -0.008455631589533885,
+   "extra_95": [
+    -0.09499980587207052,
+    0.10284846963011385
+   ],
+   "extra_t": -0.16730942969272772,
+   "best_hold": 16.28507291541124,
+   "best_resized": 14.567381143858341
+  },
+  "12 names": {
+   "dates": 122,
+   "hold": 1.0243517238631419,
+   "resized": 0.9375704297333975,
+   "drag": -0.08678129412974434,
+   "drag_95": [
+    -0.2024875690950996,
+    0.02776330837255851
+   ],
+   "bad_hold": -14.006483126285657,
+   "bad_resized": -13.043541665810942,
+   "bad_ratio": 0.9312503037491557,
+   "bad_ratio_95": [
+    0.8922336924599871,
+    0.9504018522798104
+   ],
+   "extra": -0.016357424260124653,
+   "extra_95": [
+    -0.11727052815957123,
+    0.10682897538167743
+   ],
+   "extra_t": -0.28968807837812477,
+   "best_hold": 14.024394253930623,
+   "best_resized": 12.668421851052114
+  },
+  "uneven start": {
+   "dates": 122,
+   "hold": 1.030502796111625,
+   "resized": 0.9028805703651874,
+   "drag": -0.12762222574643767,
+   "drag_95": [
+    -0.23609246037267065,
+    -0.015638147172736604
+   ],
+   "bad_hold": -15.502959304497933,
+   "bad_resized": -13.458172595755414,
+   "bad_ratio": 0.8681034589215971,
+   "bad_ratio_95": [
+    0.7819840236176275,
+    0.9180051333835901
+   ],
+   "extra": 0.00829752863230826,
+   "extra_95": [
+    -0.11133473823449765,
+    0.22162027181731958
+   ],
+   "extra_t": 0.09624982892952566,
+   "best_hold": 16.370258306263956,
+   "best_resized": 13.233164942568845
+  },
+  "companies A": {
+   "dates": 122,
+   "hold": 1.0134367530219544,
+   "resized": 0.9542937768398905,
+   "drag": -0.05914297618206388,
+   "drag_95": [
+    -0.16457416929539756,
+    0.05033988769442791
+   ],
+   "bad_hold": -14.285790152147312,
+   "bad_resized": -13.32517984932586,
+   "bad_ratio": 0.9327576359031802,
+   "bad_ratio_95": [
+    0.8927447218300532,
+    0.9525695228786994
+   ],
+   "extra": 0.009002906953737289,
+   "extra_95": [
+    -0.08380072051256279,
+    0.1290409232715204
+   ],
+   "extra_t": 0.16792394914453218,
+   "best_hold": 14.646795611046594,
+   "best_resized": 13.353369675644222
+  },
+  "companies B": {
+   "dates": 122,
+   "hold": 1.0339637423937498,
+   "resized": 0.9415469287950418,
+   "drag": -0.09241681359870801,
+   "drag_95": [
+    -0.21025080653802683,
+    0.01932056815744866
+   ],
+   "bad_hold": -14.549933139805908,
+   "bad_resized": -13.506215222051182,
+   "bad_ratio": 0.928266480146269,
+   "bad_ratio_95": [
+    0.8896356522973491,
+    0.9482274377036082
+   ],
+   "extra": -0.01824695495566797,
+   "extra_95": [
+    -0.11617729146136423,
+    0.10205342368394142
+   ],
+   "extra_t": -0.3231247048105987,
+   "best_hold": 14.801026951939738,
+   "best_resized": 13.221501609537441
+  },
+  "volatile half": {
+   "dates": 122,
+   "hold": 1.240078430344454,
+   "resized": 1.1659224371679455,
+   "drag": -0.07415599317650856,
+   "drag_95": [
+    -0.16684315313321474,
+    0.02106616984355552
+   ],
+   "bad_hold": -17.156343489584835,
+   "bad_resized": -16.334804966210637,
+   "bad_ratio": 0.9521145910914565,
+   "bad_ratio_95": [
+    0.9224063699023999,
+    0.9713224576636109
+   ],
+   "extra": -0.014774330460799456,
+   "extra_95": [
+    -0.10743246440286482,
+    0.09911528531278302
+   ],
+   "extra_t": -0.2825491429017326,
+   "best_hold": 18.88309057231024,
+   "best_resized": 17.477734431150765
+  },
+  "verdict": "FAIL",
+  "legs": {
+   "bad_windows_8pct_smaller": false,
+   "costs_at_most_0.10": true,
+   "beats_selling_a_slice": false,
+   "both_halves_of_dates": false,
+   "holds_elsewhere": false
+  }
+ },
+ "B": {
+  "tight group": {
+   "dates": 122,
+   "hold": 0.9936282875132959,
+   "resized": 0.9364072353972313,
+   "drag": -0.05722105211606465,
+   "drag_95": [
+    -0.0938923950719869,
+    -0.021401357493028975
+   ],
+   "bad_hold": -14.576543780238655,
+   "bad_resized": -14.207838849033244,
+   "bad_ratio": 0.9747055998483494,
+   "bad_ratio_95": [
+    0.9471433983406096,
+    0.9921174954347203
+   ],
+   "extra": -0.03208782060970394,
+   "extra_95": [
+    -0.0751362377797867,
+    0.027447984619517172
+   ],
+   "extra_t": -1.2128371355700582,
+   "best_hold": 15.123594732559834,
+   "best_resized": 14.36909062981282
+  },
+  "tight group | against holding": {
+   "dates": 122,
+   "hold": 1.0557016562058255,
+   "resized": 0.9364072353972313,
+   "drag": -0.1192944208085942,
+   "drag_95": [
+    -0.2250195914554656,
+    -0.013017718165754687
+   ],
+   "bad_hold": -15.488051153679217,
+   "bad_resized": -14.207838849033244,
+   "bad_ratio": 0.9173419372170748,
+   "bad_ratio_95": [
+    0.866095215499903,
+    0.9492779953216803
+   ],
+   "extra": -0.032032167029894976,
+   "extra_95": [
+    -0.13318582248880165,
+    0.11110764972138884
+   ],
+   "extra_t": -0.5169318511505031,
+   "best_hold": 16.521354424092003,
+   "best_resized": 14.36909062981282
+  },
+  "first half": {
+   "dates": 61,
+   "hold": 1.2863424491867432,
+   "resized": 1.238843872459377,
+   "drag": -0.047498576727366126,
+   "drag_95": [
+    -0.10896352921558228,
+    0.009108405803163742
+   ],
+   "bad_hold": -17.502420399650322,
+   "bad_resized": -17.241969682864358,
+   "bad_ratio": 0.9851191600453634,
+   "bad_ratio_95": [
+    0.9298933127359723,
+    1.0004360041891776
+   ],
+   "extra": -0.028356720614162834,
+   "extra_95": [
+    -0.0947498016431683,
+    0.11278973410281877
+   ],
+   "extra_t": -0.5468447648867815,
+   "best_hold": 17.376661609018125,
+   "best_resized": 16.529785095759777
+  },
+  "second half": {
+   "dates": 61,
+   "hold": 0.7009141258398486,
+   "resized": 0.6339705983350857,
+   "drag": -0.06694352750476285,
+   "drag_95": [
+    -0.10853345502737975,
+    -0.02300664694035803
+   ],
+   "bad_hold": -11.645113269410134,
+   "bad_resized": -11.166301857704408,
+   "bad_ratio": 0.9588830610206697,
+   "bad_ratio_95": [
+    0.9339617055090224,
+    0.9818894349406572
+   ],
+   "extra": -0.038124084162855176,
+   "extra_95": [
+    -0.09278457651093504,
+    0.018390824528329155
+   ],
+   "extra_t": -1.348297390130517,
+   "best_hold": 12.669628126787575,
+   "best_resized": 11.957839356843992
+  },
+  "share of money in linked stocks": {
+   "held": 0.6241164982641815,
+   "equal risk": 0.6198530089264144,
+   "one bet": 0.435995434763245
+  },
+  "two tight groups": {
+   "dates": 122,
+   "hold": 1.017071295707904,
+   "resized": 0.9818035115463718,
+   "drag": -0.0352677841615322,
+   "drag_95": [
+    -0.0672529263768232,
+    -0.005270854157822719
+   ],
+   "bad_hold": -14.805901502932795,
+   "bad_resized": -14.828438053948805,
+   "bad_ratio": 1.0015221329826858,
+   "bad_ratio_95": [
+    0.9928434301410418,
+    1.0110606358614564
+   ],
+   "extra": -0.036815901926472105,
+   "extra_95": [
+    -0.07466107555824136,
+    -0.004153223357579543
+   ],
+   "extra_t": -2.048897791288376,
+   "best_hold": 15.597903685127351,
+   "best_resized": 15.39839669426556
+  },
+  "two tight groups | against holding": {
+   "dates": 122,
+   "hold": 1.063292909646145,
+   "resized": 0.9818035115463718,
+   "drag": -0.08148939809977318,
+   "drag_95": [
+    -0.17549747658615608,
+    0.011697517641610066
+   ],
+   "bad_hold": -15.71526667858412,
+   "bad_resized": -14.828438053948805,
+   "bad_ratio": 0.9435689738664228,
+   "bad_ratio_95": [
+    0.9154708101376361,
+    0.9603065214528314
+   ],
+   "extra": -0.021486688127884235,
+   "extra_95": [
+    -0.10714281824312182,
+    0.07881478369927536
+   ],
+   "extra_t": -0.46498755469194947,
+   "best_hold": 16.806905992543047,
+   "best_resized": 15.39839669426556
+  },
+  "uneven start": {
+   "dates": 122,
+   "hold": 0.9371526323850747,
+   "resized": 0.9184807917425735,
+   "drag": -0.01867184064250127,
+   "drag_95": [
+    -0.05128115862785976,
+    0.014337135858015609
+   ],
+   "bad_hold": -14.683602182644588,
+   "bad_resized": -14.2406811350748,
+   "bad_ratio": 0.9698356682467669,
+   "bad_ratio_95": [
+    0.9416597965671338,
+    0.9860918637468087
+   ],
+   "extra": 0.009596742264177838,
+   "extra_95": [
+    -0.029775262413341785,
+    0.06980488729816157
+   ],
+   "extra_t": 0.3799528399459544,
+   "best_hold": 14.877982588700629,
+   "best_resized": 14.15680131504115
+  },
+  "uneven start | against holding": {
+   "dates": 122,
+   "hold": 1.0517318417549948,
+   "resized": 0.9184807917425735,
+   "drag": -0.13325105001242132,
+   "drag_95": [
+    -0.2387204495344029,
+    -0.024297989221010615
+   ],
+   "bad_hold": -16.470700281351156,
+   "bad_resized": -14.2406811350748,
+   "bad_ratio": 0.8646069014563224,
+   "bad_ratio_95": [
+    0.7884921497028402,
+    0.9121790976572067
+   ],
+   "extra": 0.009146182879836262,
+   "extra_95": [
+    -0.10750744062044189,
+    0.2020066796586316
+   ],
+   "extra_t": 0.11383598143329592,
+   "best_hold": 17.514388468878398,
+   "best_resized": 14.15680131504115
+  },
+  "random": {
+   "dates": 122,
+   "hold": 0.9575898710298435,
+   "resized": 0.9487855446161098,
+   "drag": -0.008804326413733743,
+   "drag_95": [
+    -0.023945432943065833,
+    0.00651287880847858
+   ],
+   "bad_hold": -13.400323079002117,
+   "bad_resized": -13.458652792236167,
+   "bad_ratio": 1.004352858725134,
+   "bad_ratio_95": [
+    0.999143957592761,
+    1.0090448508027188
+   ],
+   "extra": -0.012972579838945952,
+   "extra_95": [
+    -0.030370713877415384,
+    0.00364650717227574
+   ],
+   "extra_t": -1.5167957278106117,
+   "best_hold": 13.466126776941532,
+   "best_resized": 13.48068090235551
+  },
+  "random | against holding": {
+   "dates": 122,
+   "hold": 1.035286955052341,
+   "resized": 0.9487855446161098,
+   "drag": -0.08650141043623116,
+   "drag_95": [
+    -0.1926542534525651,
+    0.02351165871345004
+   ],
+   "bad_hold": -14.43370332314482,
+   "bad_resized": -13.458652792236167,
+   "bad_ratio": 0.9324462676640212,
+   "bad_ratio_95": [
+    0.8923449137610405,
+    0.955812020098263
+   ],
+   "extra": -0.01656391258369483,
+   "extra_95": [
+    -0.1091604189241914,
+    0.1074136237785234
+   ],
+   "extra_t": -0.3027424452610998,
+   "best_hold": 15.018382412756486,
+   "best_resized": 13.48068090235551
+  },
+  "legs": {
+   "bad_windows_5pct_smaller": false,
+   "costs_at_most_0.10": true,
+   "beats_selling_a_slice": false,
+   "both_halves": false,
+   "holds_elsewhere": false
+  },
+  "verdict": "CLOSED"
+ },
+ "names": 786,
+ "dropped": {
+  "ACOR": "does not match the archive in early 2017",
+  "ADPT": "does not match the archive in early 2017",
+  "ADT": "does not match the archive in early 2017",
+  "AES": "does not match the archive in early 2017",
+  "AL": "unreadable: KeyError",
+  "AMTD": "does not match the archive in early 2017",
+  "ANSS": "does not match the archive in early 2017",
+  "APC": "does not match the archive in early 2017",
+  "ARI": "does not match the archive in early 2017",
+  "ARIA": "does not match the archive in early 2017",
+  "ARRY": "does not match the archive in early 2017",
+  "AVB": "does not match the archive in early 2017",
+  "AXL": "unreadable: KeyError",
+  "BBBY": "does not match the archive in early 2017",
+  "BBT": "does not match the archive in early 2017",
+  "BID": "does not match the archive in early 2017",
+  "BIIB": "does not match the archive in early 2017",
+  "BK": "unreadable: KeyError",
+  "BKH": "does not match the archive in early 2017",
+  "BLOX": "does not match the archive in early 2017",
+  "CA": "unreadable: KeyError",
+  "CAM": "does not match the archive in early 2017",
+  "CBL": "does not match the archive in early 2017",
+  "CMA": "unreadable: KeyError",
+  "CNL": "does not match the archive in early 2017",
+  "COR": "does not match the archive in early 2017",
+  "CR": "does not match the archive in early 2017",
+  "CRC": "does not match the archive in early 2017",
+  "CSGS": "unreadable: KeyError",
+  "CUK": "unreadable: KeyError",
+  "DBD": "does not match the archive in early 2017",
+  "DD": "does not match the archive in early 2017",
+  "DOC": "does not match the archive in early 2017",
+  "DOW": "does not match the archive in early 2017",
+  "DV": "does not match the archive in early 2017",
+  "DYN": "does not match the archive in early 2017",
+  "EA": "does not match the archive in early 2017",
+  "EMC": "does not match the archive in early 2017",
+  "EQR": "does not match the archive in early 2017",
+  "ESPR": "unreadable: KeyError",
+  "EVER": "does not match the archive in early 2017",
+  "EXAS": "unreadable: KeyError",
+  "FII": "does not match the archive in early 2017",
+  "FOLD": "unreadable: KeyError",
+  "FOX": "does not match the archive in early 2017",
+  "FOXA": "does not match the archive in early 2017",
+  "GCI": "unreadable: KeyError",
+  "GES": "unreadable: KeyError",
+  "GK": "does not match the archive in early 2017",
+  "GPOR": "does not match the archive in early 2017",
+  "GPT": "does not match the archive in early 2017",
+  "HAWK": "does not match the archive in early 2017",
+  "HBI": "unreadable: KeyError",
+  "HLX": "does not match the archive in early 2017",
+  "HTZ": "does not match the archive in early 2017",
+  "IHS": "does not match the archive in early 2017",
+  "INCR": "does not match the archive in early 2017",
+  "INT": "does not match the archive in early 2017",
+  "INVN": "does not match the archive in early 2017",
+  "IPG": "unreadable: KeyError",
+  "IR": "does not match the archive in early 2017",
+  "IRBT": "unreadable: KeyError",
+  "K": "unreadable: KeyError",
+  "KAR": "unreadable: KeyError",
+  "LB": "does not match the archive in early 2017",
+  "LC": "unreadable: KeyError",
+  "LDRH": "does not match the archive in early 2017",
+  "LEG": "does not match the archive in early 2017",
+  "LOCK": "unreadable: KeyError",
+  "MASI": "unreadable: KeyError",
+  "MIC": "does not match the archive in early 2017",
+  "MKTX": "does not match the archive in early 2017",
+  "MPW": "unreadable: KeyError",
+  "MRC": "unreadable: KeyError",
+  "NE": "does not match the archive in early 2017",
+  "NFX": "does not match the archive in early 2017",
+  "NWE": "does not match the archive in early 2017",
+  "ODP": "unreadable: KeyError",
+  "OMI": "unreadable: KeyError",
+  "P": "does not match the archive in early 2017",
+  "PAY": "does not match the archive in early 2017",
+  "PCLN": "does not match the archive in early 2017",
+  "PCRX": "does not match the archive in early 2017",
+  "PLCE": "does not match the archive in early 2017",
+  "POM": "does not match the archive in early 2017",
+  "Q": "does not match the archive in early 2017",
+  "QRVO": "does not match the archive in early 2017",
+  "RBC": "does not match the archive in early 2017",
+  "RGC": "does not match the archive in early 2017",
+  "S": "does not match the archive in early 2017",
+  "SCOR": "does not match the archive in early 2017",
+  "SE": "does not match the archive in early 2017",
+  "SEE": "unreadable: KeyError",
+  "SEMG": "does not match the archive in early 2017",
+  "SERV": "does not match the archive in early 2017",
+  "SIX": "does not match the archive in early 2017",
+  "SN": "does not match the archive in early 2017",
+  "SNCR": "unreadable: KeyError",
+  "SNV": "unreadable: KeyError",
+  "SPLS": "does not match the archive in early 2017",
+  "SPR": "unreadable: KeyError",
+  "SPWR": "does not match the archive in early 2017",
+  "SSS": "does not match the archive in early 2017",
+  "STI": "does not match the archive in early 2017",
+  "TCBI": "does not match the archive in early 2017",
+  "TE": "does not match the archive in early 2017",
+  "TECH": "does not match the archive in early 2017",
+  "TEN": "does not match the archive in early 2017",
+  "TMH": "does not match the archive in early 2017",
+  "TPH": "unreadable: KeyError",
+  "TSE": "unreadable: KeyError",
+  "TWO": "does not match the archive in early 2017",
+  "ULTI": "does not match the archive in early 2017",
+  "USG": "does not match the archive in early 2017",
+  "VAL": "does not match the archive in early 2017",
+  "VG": "does not match the archive in early 2017",
+  "VRNT": "does not match the archive in early 2017",
+  "WBS": "does not match the archive in early 2017",
+  "WES": "does not match the archive in early 2017",
+  "WOOF": "does not match the archive in early 2017",
+  "WR": "does not match the archive in early 2017",
+  "WTW": "does not match the archive in early 2017"
+ }
+}
