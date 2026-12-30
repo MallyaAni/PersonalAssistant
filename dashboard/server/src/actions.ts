@@ -638,7 +638,7 @@ async function loadGradeMarkers(ctx: Ctx): Promise<GradeMarkersDoc | null> {
 }
 
 // ---------------------------------------------------------------------------
-// Per-name grade-action history — READ ONLY. grade_actions_daily.json
+// Per-name grade-action history — READ ONLY. grade_actions_uniform.json (uniform current-formula backfill; frozen grade_actions_daily.json kept as record, not displayed)
 // (same grading job) carries, for EVERY ticker, one row per SESSION
 // from the 2022-10-03 anchor: the grade, conviction, transition
 // `action`, `action_occupancy` and Adj Close, point-in-time — a

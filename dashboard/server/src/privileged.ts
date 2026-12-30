@@ -38,7 +38,7 @@ const GRADE_MARKERS_PATH =
 // verbatim and derives only the chart's per-name streak arrows from
 // its occupancy actions — it never computes a grade.
 const GRADE_ACTIONS_HISTORY_PATH =
-  "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/h3-paper-trading/grade_actions_daily.json";
+  "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/h3-paper-trading/grade_actions_uniform.json";
 
 // The live system of record, run forward as a paper track on this
 // challenger track since 2026-11-09: test #72, the subsector rotation

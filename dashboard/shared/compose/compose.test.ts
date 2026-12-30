@@ -722,6 +722,8 @@ describe("grade markers every timeframe", () => {
       .toEqual([["2026-08-07", "A", "A+"]]);
     // Merged name: the whole history chips.
     expect(deriveHistoryGradeChanges(entries).map((m) => m.date)).toEqual(["2026-08-07", "2026-11-24"]);
+    expect(deriveHistoryGradeChanges(entries)[0]!.source).toBe("Uniform current-formula backfill");
+    expect(deriveHistoryGradeChanges(entries)[0]!.reason).toContain("uniform current-formula backfill");
     // A change recorded by both draws once, as the Desk chip.
     const desk = deriveDeskTransitions([{ from: "A+", to: "B", date: "2026-11-24" }], []);
     const merged = mergeGradeMarkers([], desk, deriveHistoryGradeChanges(entries));

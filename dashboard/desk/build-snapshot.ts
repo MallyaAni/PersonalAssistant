@@ -703,7 +703,7 @@ const dashboard: DashboardData = {
 
 // --- Detail inputs ---
 const markersContent = await readOptional(join(FILES, "h3-paper-trading/grade_markers_daily.json"));
-const actionsContent = await readOptional(join(FILES, "h3-paper-trading/grade_actions_daily.json"));
+const actionsContent = await readOptional(join(FILES, "h3-paper-trading/grade_actions_uniform.json"));
 const markerDoc = markersContent ? parseGradeMarkersFile(markersContent) : null;
 const historyDoc = actionsContent ? parseGradeActionsHistoryFile(actionsContent) : null;
 const scenarioContent = await readOptional(join(FILES, "scenario-calls-log.md"));
@@ -776,7 +776,7 @@ const snapshot = {
     "h3-paper-trading/grades.json", "zones_trendlines.json", "current-holdings.json",
     "data/earnings_verified.json", "data/earnings_dates.json",
     "valuation-forward/rich-flag-log.csv", "tone_layer_deepseek/<TICKER>.json",
-    "h3-paper-trading/grade_markers_daily.json", "h3-paper-trading/grade_actions_daily.json",
+    "h3-paper-trading/grade_markers_daily.json", "h3-paper-trading/grade_actions_uniform.json",
     "scenario-calls-log.md", "yahoo chart/quote/quoteSummary (shared/compose)",
     "challenger-paper-trading/status.json+ledger.csv",
     "hybrid33-paper-trading/status.json+ledger.csv",

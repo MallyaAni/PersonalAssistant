@@ -6,7 +6,7 @@
 // Desk grade-transition markers derived from the tracker snapshot
 // history (one neutral GradeChange chip per recorded change, never a
 // trade action), and historical grade-change chips derived from the
-// completed-grades history file itself (grade_actions_daily.json —
+// uniform current-formula backfill file (grade_actions_uniform.json, reset cadence —
 // one chip per session where the recorded grade letter changed).
 // The tracker only ever carried 32 names from its 2026-11-11
 // baseline, so without the history chips 38 of 56 graded names
@@ -15,9 +15,9 @@
 // tracker cannot speak for: before the baseline for tracked names,
 // every date for merged names the tracker never carried. On/after
 // the baseline a tracked name's chips are the Desk transitions
-// alone — the history file's frozen basis (5 analysts, hard veto)
-// disagrees with the live grade there (IREN B in history while the
-// Desk held C, 2026-11-24 → 12-09) and must not contradict it.
+// alone — post-baseline chips are the live record; uniform backfill
+// chips are labelled as such and never presented as the frozen
+// historical letters (grade_actions_daily.json, kept as record).
 //
 // Placement is BY DATE on every timeframe: daily = the session's own
 // bar, weekly = the week containing the session, monthly = the
@@ -243,8 +243,8 @@ export function deriveHistoryGradeChanges(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate}${why ? ` — ${why}` : ""}`,
-      source: "Daily grade history",
+      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate} (uniform current-formula backfill)${why ? ` — ${why}` : ""}`,
+      source: "Uniform current-formula backfill",
       origin: "history",
       grade: cur.grade,
       fromGrade: prev.grade,
@@ -277,9 +277,11 @@ export function mergeGradeMarkers(
 }
 
 export function enrichSleeveMarkers(sleeve: GradeMarker[], entries: HistoryEntry[]): ChartMarker[] {
-  const idxByDate = new Map(entries.map((e, k) => [e.resetDate, k]));
+  // Uniform backfill is reset-cadence: enrich with the latest reset
+  // on/before the trade date (exact-date match was daily-file era).
   return sleeve.map((m) => {
-    const k = idxByDate.get(m.date);
+    let k: number | undefined;
+    for (let i = 0; i < entries.length; i++) { if (entries[i]!.resetDate <= m.date) k = i; else break; }
     if (k == null)
       return { ...m, origin: "sleeve" as const, grade: null, fromGrade: null, conviction: null, gradeLabel: null, why: null };
     const cur = entries[k]!;

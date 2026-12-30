@@ -2813,7 +2813,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           {tf !== "15m" && <span style={{ color: EMA21C }}>— 21-day average</span>}
           {tf === "15m" && <span style={{ color: VWAPC }}>┄ Today's average price</span>}
           {tf === "1w" && chartBars.some((b) => b.ema200 != null) && <span style={{ color: EMA200C }}>— 200-week average</span>}
-          {tf !== "15m" && gradeCounts.changes > 0 && <span>▭ Grade</span>}
+          {tf !== "15m" && gradeCounts.changes > 0 && <span>▭ Grade (history: uniform current-formula backfill; recent: live record)</span>}
           {tf !== "15m" && gradeCounts.buy + gradeCounts.sell + gradeCounts.trim > 0 && (
             <>
               <span style={{ color: ACTION_INK.buy }}>▲ Buy</span>
