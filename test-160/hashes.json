@@ -1,0 +1,36 @@
+{
+ "locked_utc": "2026-12-30T23:19:41Z",
+ "state": "no company figure after March 2017 read",
+ "sha256": {
+  "test-160-registration.md": "e9c0be5843294e7269107ba0012bdf05f8030e6870d6a0e7537f902a0d261031",
+  "test-160/grade_model.py": "caf1047c5e4660392ced749ee7520f43deb400eac6badfd10ea1d9010982ad55",
+  "test-160/figures.py": "36a40db3875362cb54ba432a2af331de8f931285cf2d05eaea8dbfdcb0df73cc",
+  "test-160/pull_filings.py": "d5dbedec4c225850e40d4db619609eba6657e4b1c60dc13ddc4082665427a45c",
+  "test-160/pack_closes.py": "473cfa9f384fef627367235b83367acaa445e1d2097a9dcfa4c70a684056d5b8",
+  "test-160/old_rows.py": "0ccf0a656fde2eaf8ce3eebba0cb51ab865a09fbb701e2f0ed8f7e4de783e9e4",
+  "test-160/old_walk.py": "607a717edbafb7c812a555cec4fefb738a7c536cb56a91cfdbee088c03da11c7",
+  "test-160/recheck.py": "d4c34c110c0f6b6ba20c86edfafe959dbfc3708779de10e627528a2290e78807",
+  "test-160/prepare.sh": "34a1855701716f78936980982b6be92072264409742cb1b835dc44f548fd8089",
+  "test-160/plan.json": "c2a3d5c55e3acc0635e1dfc63fde3ffad12bcfc71659040d758edd82fe376584",
+  "test-160/board.txt": "caf1eb3da4aa2166e62bcd2477e0fe2688078eff7000273233668461e0064e10",
+  "test-160/ciks.csv": "0b65e08584e26198368053576f8fd762a40e540d19cfe22f603f5aa220572c59",
+  "test-160/vix.csv": "493979b18263f916e147f0a1be2ddcbfbd40a2478f00801bc1cede43fd070e83",
+  "test-160/rows-old.npz": "83bbcb214f81119dfcb16454907d2ebae149c46698f5c536275045d8ee037cc7",
+  "test-153/later-prices.npz": "7fe4267a17bc268c98db5ff56dc8b9e5ae2f992e93a3161c2bfe1e07bd0a7a44",
+  "test-153/names.txt": "6342b58cf885b62dfba00994b888ddb48a1b97e7c2e22d03cdecd947a59226ec",
+  "test-153/pull_prices.py": "db64d828c13f7479d1a9dc4b5b71d873d1f68ea2e79ba0a66cbeffed81a8fce9",
+  "test-158/pick_model.py": "1b33addaad2342fe7bb9863208c4ee580ce338c53b95126b112d14401c550ca0",
+  "test-158/rows-2001-2009.npz": "79e756a819797d4a2600a5a67ee2f2235bf7fc043e57aad6a54cb8b90d569ff6",
+  "test-158/rows-2010-2017.npz": "33ab3d488c893364ae475fa390ab0b45e82b1f9b8e047571a19f1dbfa56766b3",
+  "test-155/worlds.py": "8cc1a0e4de26385d25ffd606023195ebd6f118063e19dd733b2f7590d71a0517",
+  "test-155/leaders.py": "e97ecc055ed76ec441a6ce8d6b969ea93c5e42beaed35568334249b4b1816a54",
+  "test-151/grade_changes.py": "8629fb0b65c62961733eddd5a3671cbd85a7c15a3cd37033c48b0c2c2972c8b2"
+ },
+ "dry_run": {
+  "what": "prepare.sh, run and recheck on made-up company figures with the real prices and returns; must not pass",
+  "full, jumpiest third": "+0.03 (t 0.2)",
+  "company half, jumpiest third": "-0.13 (t -1.0)",
+  "pass": false
+ },
+ "outside_the_repo": "nothing"
+}

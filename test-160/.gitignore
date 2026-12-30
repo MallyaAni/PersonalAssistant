@@ -1,0 +1,5 @@
+FILINGS/
+ANSWERS/
+filings.csv.gz
+closes.npz
+__pycache__/
