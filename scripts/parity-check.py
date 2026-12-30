@@ -464,6 +464,15 @@ _bb_src = open(f"{ROOT}/dashboard/shared/compose/buy-candidates.ts").read()
 _bb_m = _re.search(r"export const BEST_BUYS_ENABLED = (true|false);", _bb_src)
 chk(_bb_m is not None, "BEST_BUYS_ENABLED not found in compose buy-candidates.ts")
 _best_buys_on = bool(_bb_m) and _bb_m.group(1) == "true"
+# MAIN_CELL_TRIM_ENABLED mirror (Dec 29, 2026 lead decision): #136
+# clock-fixed rerun pooled +5 -0.159pp, BULL -0.458pp. Alert is
+# info-only; dashboard/desk carry no main-cell trim surface, so
+# parity pins the switch off and the info wording in source.
+_mc_src = open(f"{ROOT}/scripts/main_cell_trim_alerts.py").read()
+chk("MAIN_CELL_TRIM_ENABLED = False" in _mc_src,
+    "main-cell trim switch not OFF in scripts/main_cell_trim_alerts.py")
+chk("Stretch info" in _mc_src and "no trim" in _mc_src,
+    "main-cell info-only wording missing")
 for _c in buy:
     _weak = "Market weak — rotation paused" in (_c.get("blockers") or [])
     chk(_weak == (not _regime_on),

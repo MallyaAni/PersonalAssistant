@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Main-cell partial trim alert — LIVE, adopted by Ani Dec 19, 2026.
+"""Main-cell stretch alert — INFO-ONLY since Dec 29, 2026 lead decision.
+
+Adopted by Ani Dec 19, 2026 as a partial-trim alert. Clock-fixed
+Test #136 rerun (ZoneInfo, Dec 29): pooled +5 trim+rebuy -0.159pp
+(was +0.015pp), BULL regime -0.458pp — edge gone. MAIN_CELL_TRIM_
+ENABLED=False: detection and forward logging continue for retest,
+but the alert carries NO trim instruction. Re-enable only on a
+pre-registered retest that beats holding after costs.
 
 Rule (Test #135 main cell, exact adopted gates): held names only;
 prior close below daily 21 EMA; intraday uptrend (price > session
@@ -43,6 +50,10 @@ EXCLUDE = {"IRE"}  # leveraged, follows IREN, exit-only; no separate levels
 # prints past the real close.
 CLOSE_MIN = int(os.environ.get("MC_CLOSE_MIN") or 960)
 CLOSE_T = dtime(CLOSE_MIN // 60, CLOSE_MIN % 60)
+# Lead decision Dec 29, 2026 (Ani delegated): #136 clock-fixed rerun
+# pooled +5 edge gone (-0.159pp), BULL -0.458pp. Info-only until a
+# pre-registered retest passes; detection/logging unchanged.
+MAIN_CELL_TRIM_ENABLED = False
 
 
 def fetch(ticker, interval, rng):
@@ -163,6 +174,12 @@ def gates(ctx, bar, bars, idx, bret, cont):
 
 
 def alert_lines(ticker, bar, ctx):
+    if not MAIN_CELL_TRIM_ENABLED:
+        l1 = (f"Stretch info — {ticker} ${bar['c']:.2f}, "
+              f"+{bar['ext']*100:.1f}% above today's average price ${bar['vwap']:.2f}.")
+        l2 = ("Lean: hold, no trim — this rule is unproven after the "
+              "clock-fixed retest; logging only.")
+        return [l1, l2]
     floor = bar["c"] - 0.25 * ctx["atr"]
     l1 = (f"Trim 10-15% — {ticker} ${bar['c']:.2f}, "
           f"+{bar['ext']*100:.1f}% above today's average price ${bar['vwap']:.2f}.")
@@ -197,11 +214,14 @@ def evaluate(ticker, shares, day, cont, vix_vals, cache):
             mins = b["dt"].hour * 60 + b["dt"].minute - 570
             pace = b["cumvol"] / (ctx["avgvol"] * max(mins, 15) / 390) if ctx["avgvol"] else None
             fires.append(dict(
-                kind="main_cell_trim", ticker=ticker, shares=shares,
+                kind="main_cell_trim" if MAIN_CELL_TRIM_ENABLED else "main_cell_info",
+                info_only=not MAIN_CELL_TRIM_ENABLED,
+                ticker=ticker, shares=shares,
                 episode=dedupe.episode_index([x["ext"] for x in bars], i),
                 date=str(day), time_et=b["dt"].strftime("%H:%M"),
                 price=round(b["c"], 2), vwap=round(b["vwap"], 2),
-                trim_pct="10-15", who_prompted="system",
+                trim_pct="10-15" if MAIN_CELL_TRIM_ENABLED else None,
+                who_prompted="system",
                 lines=alert_lines(ticker, b, ctx),
                 features=dict(**f, contango=cont, vix=vix_vals,
                               volume_pace=round(pace, 2) if pace else None,
@@ -230,7 +250,9 @@ def self_test():
     ctx_up = dict(ctx, prev_close=15.0)
     assert not gates(ctx_up, bars[1], bars, 1, 0.02, True)[0], "daily up must block"
     lines = alert_lines("IREN", bars[1], ctx)
-    assert len(lines) == 2 and "Trim 10-15%" in lines[0] and "+0.5%" in lines[1]
+    assert MAIN_CELL_TRIM_ENABLED is False  # Dec 29 lead decision, #136 rerun
+    assert len(lines) == 2 and lines[0].startswith("Stretch info")
+    assert "no trim" in lines[1] and "Trim" not in lines[0]
     print("self-test PASS")
 
 

@@ -2,7 +2,8 @@
 """Test #137 bull-exit early warning. See ../test-137-registration.md"""
 import json,urllib.request,datetime,statistics,collections,os
 from concurrent.futures import ThreadPoolExecutor
-ET=datetime.timezone(datetime.timedelta(hours=-5))
+from zoneinfo import ZoneInfo
+ET=ZoneInfo("America/New_York")  # clock repair Dec 29: fixed UTC-5 mis-timed EDT bars
 GOAL="/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
 def fetch(t):
     u=f"https://query2.finance.yahoo.com/v8/finance/chart/{t}?interval=1d&range=10y"

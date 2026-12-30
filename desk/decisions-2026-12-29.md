@@ -115,3 +115,18 @@ beats holding. No code change in this branch for this item.
   65-name rows Dec 24, 28, 29 with A+ letters present
   (CLS/CRWV/DRAM/MU/NVDA/SNDK each day); Dec 23 row is a 1-row
   stub — known gap, not backfilled.
+
+## 6. Main-cell partial trim alert to INFO-ONLY (evening, lead decision)
+
+- Clock-fixed Test #136 rerun: pooled +5 trim+rebuy -0.159pp
+  (was +0.015pp), BULL regime -0.458pp (n250). Edge gone.
+- `MAIN_CELL_TRIM_ENABLED=False` in
+  `scripts/main_cell_trim_alerts.py`: detection, dedupe and
+  forward logging continue for retest; alert reads "Stretch
+  info ... Lean: hold, no trim", kind `main_cell_info`,
+  `trim_pct=None`. Dashboard/desk carry no main-cell surface;
+  parity-check pins switch + wording. Re-enable only on a
+  pre-registered retest beating holding after costs.
+- UTC-5 clock also fixed in test-137/run.py and test-138/run.py
+  (ZoneInfo America/New_York); results not rerun — daily-bar
+  date keys, EDT timestamps could shift a date boundary.
