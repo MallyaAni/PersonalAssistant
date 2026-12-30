@@ -75,13 +75,15 @@ export function buildPositionHeaders(
   }
   const inv = rows.map((r) => {
     const sw = swings.get(r.ticker) ?? null;
-    return r.ticker !== "IRE" && r.kind === "shares" && r.value != null && r.value >= 1000 // IRE folds into IREN; counting both double-counts one bet && sw != null && sw > 0 ? 1 / sw : null; // sub-$1k excluded (2026-12-06 reporting rule)
+    // IRE folds into IREN (counting both double-counts one bet); sub-$1k excluded.
+    return r.ticker !== "IRE" && r.kind === "shares" && r.value != null && r.value >= 1000 && sw != null && sw > 0 ? 1 / sw : null;
   });
   const invSum = inv.reduce((a: number, x) => a + (x ?? 0), 0);
+  const eqBook = rows.reduce((a, r, i) => a + (inv[i] != null ? (r.value ?? 0) : 0), 0);
   rows.forEach((r, i) => {
-    if (inv[i] != null && invSum > 0 && book > 0) {
+    if (inv[i] != null && invSum > 0 && eqBook > 0) {
       r.equalRiskPct = (inv[i]! / invSum) * 100;
-      r.equalRiskShares = r.close != null && r.close > 0 ? Math.round((book * r.equalRiskPct) / 100 / r.close) : null;
+      r.equalRiskShares = r.close != null && r.close > 0 ? Math.round((eqBook * r.equalRiskPct) / 100 / r.close) : null;
     }
   });
   return Object.fromEntries(rows.map((r) => [r.ticker, r]));
