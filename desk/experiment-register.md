@@ -1094,6 +1094,23 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #161 — Can a model be trained for the market it is in? (registered, locked + run 2026-12-30, Claude; asked for by Ani)
+
+- **Question:** #158 worked to 2020 and then failed. Does training for the market of the day do better: shorter memory, recent weeks counting more, a model for each state, retraining each quarter, learning from similar days, switching off after a bad year?
+- **Old years, 15 ways, 2006 to February 2017, jumpiest third after costs:** plain (everything so far, each January) +0.52. Last two years only +0.14, half after one year +0.24. One way came out ahead: own model above and below the 200-day average, +0.65 (+0.14 over plain across five seeds, t 1.4).
+- **RESULT, one look at April 2017 to November 2026, bar +0.30 at t 3.0 because the years were already known to be bad for #158: NOT A PASS.** Own model by the 200-day average +0.26 (t 1.1), from 2021 -0.21; no better than plain on the same days (+0.02, t 0.2). Whole list +0.10. Shown without a bar: last three years only -0.31, from 2021 -0.43; half after one year -0.12. Confirmed with separate code.
+- **Rule kept:** learn from every year, the market's state as an input, a new model each January, a stop rule agreed before the first trade. **Status: CLOSED for these price inputs, nothing live.** Files: test-161-registration.md, test-161/SUMMARY.md.
+
+### #160 — One learned grade from raw numbers, price and market state (registered + locked 2026-12-30, Claude; approved by Ani; WAITING for one download, Buddy runs)
+
+- **Question:** in years it never saw, does the best fifth of the jumpiest third beat holding that whole group after costs? Asked for the full grade (raw company figures plus price and market state) and for the company half alone. No votes, no letters, no tone: a language model has read those years, so its score for an old release can carry the answer.
+- **Model:** two halves with equal weight. Twelve raw figures (value and fundamentals), 230,088 rows from August 2011; the six price and market inputs of #158, 561,726 rows from 2001. The trees of #158, trained again each January on everything so far.
+- **Dumb baselines:** holding the group, today's formula, the same numbers without learning, worthless picks, QQQ.
+- **Old years, always predicting ahead, 2013 to February 2017, jumpiest third after costs:** full +0.43 (t 1.6), company half +0.37 (t 1.6), both without learning +0.30 (t 1.0), today's formula -0.04. Adding price and market state gained +0.06 (t 0.3). Neither grade would pass its own bars there.
+- **Unseen:** April 2017 to November 2026, no company figure read yet. **Bars:** +0.30 per 20 sessions after costs with t 2.5 for the full grade (its price half was already seen in #158) and t 2.2 for the company half; both periods; beyond market exposure; above 97.5% of worthless picks; better than today's formula and than the same numbers without learning. **Kill:** any miss.
+- **The board cannot judge a grade.** On companies the system never graded, a board of 25 later winners and 25 calm names turns a grade's order from about +0.02 to about -0.04 and lifts today's formula. The real board shows the same -0.05. So the letter follows the result on the wide list.
+- **Predicted pass:** full 8%, company half 17%. #42 and #43 asked a like question of 54 board names and failed; Ani's request reopens that line. **Status: LOCKED, nothing live.** Files: test-160-registration.md, test-160/.
+
 ### #159 — When to buy during the day: a small model on five-minute bars since 2016 (registered + locked 2026-12-30, Claude; WAITING for a free data account, Ani's yes)
 
 - **Question:** once she has decided to buy a stock today, can a small model pick a better time than 09:45? #154 closed seven VWAP, EMA and level rules, but on 103 days of 2016 and none of her stocks.
@@ -1108,6 +1125,7 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Model:** 150 small trees, six inputs (twelve-month strength, 21-day trend, distance to the 52-week high, swing, market against its 200-day average, VIX against its ten-day average), 561,726 training rows on 811 dates (2001 to March 2017), retrained each January with a five-week gap. VWAP, volume and the grade added nothing on old years and were left out.
 - **RESULT: NOT A PASS, closed for these inputs.** April 2017 to November 2026: jumpy +0.26 points per 20 sessions after costs (t 1.1; bar 0.30 and 2.2), whole list +0.10 (t 0.4). To 2020 +0.86, **from 2021 -0.12**. No better than the best fixed rule among jumpy stocks. Confirmed with separate code.
 - **Also measured on old years, not registered:** buy at the open or the close is predictable (0.089, t 22) but worth 0.004% a purchase on the board's names; during the day VWAP, EMAs, levels and the clock together predict nothing (0.010, t 0.9); a new swing model adds almost nothing to the live one.
+- **Correction (Claude, 2026-12-30):** the old price table behind #155 and #158 holds failed companies from March 2015 on, not from 2010 as their pages say. Neither result changes: both missed their bars on later years.
 - **Next:** #159, then a model that reads filings (desk/model-plan-2026-12-30.md). **Status: NOTHING LIVE.** Files: test-158-registration.md, test-158/SUMMARY.md.
 
 ### #157 — Jumpy stocks that earn overnight and give it back by day (registered + locked 2026-12-30, Claude; Buddy runs)

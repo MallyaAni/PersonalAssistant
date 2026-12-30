@@ -44,7 +44,7 @@ edge on liquid US stocks should be read as an error until it survives unseen dat
 - **Rule:** compare each 10-K and 10-Q risk section with the one a year earlier (share of words in common). The fifth that changed most is
   the avoid list, from two sessions after filing.
 - **Primary number:** points per 60 sessions against companies of the same swing and industry.
-- **Sample:** SEC EDGAR, free. Design: filings 2010 to March 2017 on the archive with failed companies. Unseen: April 2017 to 2026.
+- **Sample:** SEC EDGAR, free. Design: filings 2010 to March 2017 on the archive that keeps failed companies from March 2015 on. Unseen: April 2017 to 2026.
 - **Baselines:** the list, worthless scores, filing length alone.
 - **Bar:** lags by at least 0.75 per 60 sessions, t at least 2.4, both unseen halves, without any one industry.
 - **Kill:** t weaker than 1.0 on design data, or any missed bar. **Predicted pass: 10%.** The published effect (Cohen, Malloy and Nguyen, 2020) covers
