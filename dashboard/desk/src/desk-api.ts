@@ -8,6 +8,7 @@
 
 import {
   actionableLevelsFor,
+  applyLiveQuote,
   applyLiveValuation,
   buildActionQueue,
   buildActionable,
@@ -117,6 +118,9 @@ interface DeskSnapshot {
 interface LiveQuote {
   ticker: string;
   price: number;
+  // Yahoo's own regular-session price: outside regular hours the last
+  // print above is an extended trade, and this is the close.
+  regular_price?: number | null;
   prev_close: number | null;
   pct: number | null;
   quote_time: string | null;
@@ -306,10 +310,7 @@ async function refreshLivePrices(): Promise<{ updated: number; failed: string[];
       failed.push(row.ticker);
       continue;
     }
-    row.price = quote.price;
-    row.prevClose = quote.prev_close;
-    row.change = quote.prev_close != null ? quote.price - quote.prev_close : null;
-    row.changePercent = quote.pct;
+    Object.assign(row, applyLiveQuote(row, quote));
     if (quote.name) row.name = quote.name;
     if (quote.day_high != null) row.dayHigh = quote.day_high;
     if (quote.day_low != null) row.dayLow = quote.day_low;

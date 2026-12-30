@@ -1,7 +1,7 @@
 // Extended-hours + day-change base, shared verbatim.
-import { ET_DATE_FMT, etParts, extSessionOf, isNyseSession, lastCompletedSessionDate, shiftDateStr } from "./time";
+import { ET_DATE_FMT, etParts, extSessionOf, isNyseSession, lastCompletedSessionDate, liveExtPrint, shiftDateStr } from "./time";
 import type { ExtSession } from "./types";
-import type { Bar } from "./snapshot";
+import type { Bar, Snapshot } from "./snapshot";
 import { getYahooAuth, yahooApi, YAHOO_UA } from "./yahoo";
 
 //
@@ -544,4 +544,51 @@ export function resolveRegularPrice(args: {
   if (quote != null) return { price: quote, source: "live-quote", ...base };
   if (chart != null) return { price: chart, source: "chart-quote", ...base };
   return { price: null, source: "none", ...base };
+}
+
+// ---------------------------------------------------------------------------
+// One live quote onto a board row (desk, 2026-12-30), by the same rules as
+// the dashboard's price poll: `price` is only ever a regular-session price,
+// and a print from before the open or after the close goes to the ext* line,
+// with its change measured from the last completed close. Until then the desk
+// wrote every print into `price` and left the ext* line at its published
+// value, so before the open and after the close it kept showing the price
+// from the last publish.
+// ---------------------------------------------------------------------------
+type LiveRow = Pick<Snapshot, "price" | "change" | "changePercent" | "prevClose" | "extPrice" | "extChangePercent" | "extSession" | "extAsOf">;
+export function applyLiveQuote(
+  row: LiveRow,
+  q: { price: number; regular_price?: number | null; prev_close: number | null; quote_time: string | null },
+  now: Date = new Date(),
+): LiveRow {
+  const session = extSessionOf(now);
+  const regular = session === "regular" ? q.price : (q.regular_price ?? row.price);
+  if (regular == null) return row;
+  const at = q.quote_time ? Date.parse(q.quote_time) / 1000 : null;
+  const held = liveExtPrint(row, now); // the published overnight read: the live source has none
+  const ext = resolveExtQuote(
+    regular,
+    { regularPrice: regular, prePrice: q.price, preTime: at, postPrice: q.price, postTime: at },
+    undefined,
+    held ? { price: held.price, pct: row.extChangePercent, atMs: held.readMs } : undefined,
+    session,
+    now,
+  );
+  // Before the open the quote's previous close is this very close, so it
+  // says nothing about that session's own move: keep the published one.
+  const base = q.prev_close;
+  const unknown = base == null || !(base > 0) || (session !== "regular" && Math.abs(regular - base) < 0.005);
+  const samePrice = row.price != null && Math.abs(row.price - regular) < 0.005;
+  const change = !unknown ? regular - base! : samePrice ? row.change : null;
+  const changeBase = change != null ? regular - change : null;
+  return {
+    price: regular,
+    change,
+    changePercent: change != null && changeBase! > 0 ? (change / changeBase!) * 100 : null,
+    prevClose: ext ? regular : changeBase,
+    extPrice: ext?.price ?? null,
+    extChangePercent: ext?.changePercent ?? null,
+    extSession: ext?.session ?? null,
+    extAsOf: ext?.asOf ?? null,
+  };
 }

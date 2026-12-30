@@ -147,3 +147,20 @@ export function extSessionOf(d: Date): ExtSession {
   if (t < 960) return "regular";
   return "post";
 }
+
+// The stored extended-hours print while its own session is still running,
+// else null. The label alone cannot tell: a desk snapshot published in
+// yesterday's pre-market also says "Pre-market" (2026-12-30). Sessions of
+// one kind are 16+ hours apart, so under 12 hours means the same one.
+const EXT_LABEL = { pre: "Pre-market", post: "After-hours", overnight: "Overnight" } as const;
+export function liveExtPrint(
+  snap: { extPrice: number | null; extSession: string | null; extAsOf: string | null },
+  now: Date = new Date(),
+): { price: number; label: (typeof EXT_LABEL)[keyof typeof EXT_LABEL]; readMs: number } | null {
+  const session = extSessionOf(now);
+  if (session === "regular" || session === "closed" || snap.extPrice == null) return null;
+  const label = EXT_LABEL[session];
+  const readMs = snap.extAsOf ? Date.parse(snap.extAsOf) : NaN;
+  if (snap.extSession !== label || !(now.getTime() - readMs < 12 * 3600 * 1000)) return null;
+  return { price: snap.extPrice, label, readMs };
+}

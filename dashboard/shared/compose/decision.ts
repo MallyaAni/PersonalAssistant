@@ -1,6 +1,6 @@
 // Live decision strip + held/risk-transfer parsing, shared verbatim.
 import { z } from "zod";
-import { extSessionOf } from "./time";
+import { extSessionOf, liveExtPrint } from "./time";
 import type { PriceSnapshot } from "./types";
 import type { ZonesTrendlinesPayload } from "./zones";
 import { analystStateSchema } from "./delta";
@@ -108,25 +108,10 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
   // regular price; an extended session → its stored trade, only
   // when the stored session IS the live one; otherwise the last
   // regular close, labelled "Close".
-  const session = extSessionOf(now);
-  let price: number | null = null;
-  let priceSession: DecisionStrip["priceSession"] = "Close";
-  let priceAt: string | null = null;
-  if (session === "regular") {
-    price = snap.price;
-    priceSession = "Live";
-  } else if (session === "pre" || session === "post" || session === "overnight") {
-    const label = session === "pre" ? "Pre-market" : session === "post" ? "After-hours" : "Overnight";
-    if (snap.extPrice != null && snap.extSession === label) {
-      price = snap.extPrice;
-      priceSession = label;
-      priceAt = snap.extAsOf;
-    } else {
-      price = snap.price;
-    }
-  } else {
-    price = snap.price;
-  }
+  const ext = liveExtPrint(snap, now);
+  const price = ext?.price ?? snap.price;
+  const priceSession: DecisionStrip["priceSession"] = ext?.label ?? (extSessionOf(now) === "regular" ? "Live" : "Close");
+  const priceAt = ext ? snap.extAsOf : null;
   if (price == null || !(price > 0)) return null;
   const p = price;
   const r2 = (n: number) => Math.round(n * 100) / 100;

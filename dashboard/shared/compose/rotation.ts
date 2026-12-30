@@ -1,6 +1,6 @@
 // Rotation donut + holdings/risk-state parsing, shared verbatim.
 import { z } from "zod";
-import { extSessionOf, nextNyseSession, todayET } from "./time";
+import { liveExtPrint, nextNyseSession, todayET } from "./time";
 import type { PriceSnapshot } from "./types";
 import { regimeOnOf, type StrategyTrack } from "./strategy";
 import type { ZonesFileEntry } from "./zones";
@@ -257,12 +257,7 @@ export function cashArmSources(riskDoc: RiskTransferDoc | null, today: string): 
 // regular price; an extended session → its stored trade only when
 // the stored session IS the live one; otherwise the regular close.
 export function livePriceOf(snap: PriceSnapshot, now: Date = new Date()): number | null {
-  const session = extSessionOf(now);
-  if (session === "pre" || session === "post" || session === "overnight") {
-    const label = session === "pre" ? "Pre-market" : session === "post" ? "After-hours" : "Overnight";
-    if (snap.extPrice != null && snap.extSession === label) return snap.extPrice;
-  }
-  return snap.price;
+  return liveExtPrint(snap, now)?.price ?? snap.price;
 }
 
 export function buildRotation(args: {

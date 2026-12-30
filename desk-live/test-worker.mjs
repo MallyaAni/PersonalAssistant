@@ -13,6 +13,7 @@ const mockPayload = { chart: { result: [{
 const q = parseYahoo("IREN", mockPayload);
 assert.equal(q.price, 12.45);
 assert.equal(q.prev_close, 13.74);
+assert.equal(q.regular_price, 12.50); // the close, when the last print is an extended trade
 assert.ok(Math.abs(q.pct - (12.45 / 13.74 - 1) * 100) < 1e-9);
 assert.equal(q.quote_time, new Date(1797000060 * 1000).toISOString());
 assert.equal(parseYahoo("X", { chart: { result: null } }), null);

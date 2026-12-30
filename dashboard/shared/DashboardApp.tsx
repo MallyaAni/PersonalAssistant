@@ -31,7 +31,7 @@ import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
 import { displayGradeChangeWhy } from "./compose/desk-doc";
 import { ACTION_COLORS, ACTION_INK, actionKindOf, actionPillStyle } from "./compose/action-colors";
-import { etParts, extSessionOf, isNyseSession } from "./compose/time";
+import { etParts, extSessionOf, isNyseSession, liveExtPrint } from "./compose/time";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -2352,11 +2352,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
       const p = liveSess?.price ?? snap.price;
       return p != null ? { price: p } : null;
     }
-    const expected = EXT_SESSION_BY_STATE[state];
-    if (!expected || snap.extPrice == null || snap.extSession !== expected) return null;
-    const readMs = snap.extAsOf ? Date.parse(snap.extAsOf) : NaN;
-    const stale = expected === "Overnight" && Number.isFinite(readMs) && Date.now() - readMs > OVERNIGHT_STALE_MS;
-    return { price: snap.extPrice, stale };
+    const ext = liveExtPrint(snap);
+    return ext && { price: ext.price, stale: ext.label === "Overnight" && Date.now() - ext.readMs > OVERNIGHT_STALE_MS };
   })();
   // The header's ONE price (2026-12-06 one-price rule): the live
   // price from livePriceOf, with its $ change vs the prior close.
@@ -3333,7 +3330,6 @@ function statusFor(snap: Snap, levels: Level[]): { dot: string; word: string } {
 // Decisions still run off the regular close server-side; this is
 // display resolution only.
 // ---------------------------------------------------------------------------
-const EXT_SESSION_BY_STATE: Record<string, string> = { "Pre-market": "Pre-market", "After hours": "After-hours", Overnight: "Overnight" };
 // Overnight freshness (Ani, 2026-12-06): a writer read older than
 // ~40 minutes while the overnight session is live is shown aged —
 // muted, never labelled.
@@ -3344,16 +3340,15 @@ function livePriceOf(snap: Snap): LivePrice | null {
   if (state === "Open") {
     return snap.price != null ? { price: snap.price, pctVsPrev: snap.changePercent, aged: false } : null;
   }
-  const expected = EXT_SESSION_BY_STATE[state];
-  if (expected && snap.extPrice != null && snap.extSession === expected) {
-    const readMs = snap.extAsOf ? Date.parse(snap.extAsOf) : NaN;
-    const aged = expected === "Overnight" && Number.isFinite(readMs) && Date.now() - readMs > OVERNIGHT_STALE_MS;
+  const ext = liveExtPrint(snap);
+  if (ext) {
+    const aged = ext.label === "Overnight" && Date.now() - ext.readMs > OVERNIGHT_STALE_MS;
     let pctVsPrev: number | null;
-    if (snap.prevClose != null && snap.prevClose > 0) pctVsPrev = (snap.extPrice / snap.prevClose - 1) * 100;
+    if (snap.prevClose != null && snap.prevClose > 0) pctVsPrev = (ext.price / snap.prevClose - 1) * 100;
     else if (snap.changePercent != null && snap.extChangePercent != null)
       pctVsPrev = ((1 + snap.changePercent / 100) * (1 + snap.extChangePercent / 100) - 1) * 100;
     else pctVsPrev = snap.extChangePercent ?? snap.changePercent;
-    return { price: snap.extPrice, pctVsPrev, aged };
+    return { price: ext.price, pctVsPrev, aged };
   }
   // No session live, or the live session has no print for this name
   // yet: the freshest price is the last regular close — muted.

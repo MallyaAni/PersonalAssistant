@@ -1,6 +1,6 @@
 // Scenario simulation schema, shared verbatim.
 import { z } from "zod";
-import { extSessionOf, fmtMonDay, todayET } from "./time";
+import { extSessionOf, fmtMonDay, liveExtPrint, todayET } from "./time";
 import type { ScenarioCallInfo } from "./queue";
 import type { DecisionStrip } from "./decision";
 
@@ -53,7 +53,7 @@ export function buildScenarioSim(args: {
   close: number | null;
   zonesAsOf: string | null;
   decisionStrip: DecisionStrip | null;
-  snap: { price: number | null; extPrice: number | null; extSession: string | null };
+  snap: { price: number | null; extPrice: number | null; extSession: string | null; extAsOf: string | null };
   call: ScenarioCallInfo | null;
   majorRows: { label: string; eventDate: string }[];
   now?: Date;
@@ -81,12 +81,9 @@ export function buildScenarioSim(args: {
   } else {
     const session = extSessionOf(now);
     const snap = args.snap;
-    if (session === "overnight" && snap.extPrice != null && snap.extSession === "Overnight") {
-      anchor = snap.extPrice; basis = "overnight"; basisDate = null; basisLabel = "from the overnight price";
-    } else if (session === "pre" && snap.extPrice != null && snap.extSession === "Pre-market") {
-      anchor = snap.extPrice; basis = "pre-market"; basisDate = null; basisLabel = "from the pre-market price";
-    } else if (session === "post" && snap.extPrice != null && snap.extSession === "After-hours") {
-      anchor = snap.extPrice; basis = "after-hours"; basisDate = null; basisLabel = "from the after-hours price";
+    const ext = liveExtPrint(snap, now);
+    if (ext) {
+      anchor = ext.price; basis = ext.label.toLowerCase() as ScenarioSim["basis"]; basisDate = null; basisLabel = `from the ${basis} price`;
     } else if (session === "regular" && snap.price != null) {
       anchor = snap.price; basis = "live"; basisDate = null; basisLabel = "from the live price";
     } else {

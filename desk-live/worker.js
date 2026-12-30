@@ -45,6 +45,7 @@ export function parseYahoo(ticker, payload) {
   const ts = lastTs ?? meta.regularMarketTime ?? null;
   return {
     ticker, price,
+    regular_price: meta.regularMarketPrice ?? null,
     prev_close: prevClose,
     pct: prevClose ? (price / prevClose - 1) * 100 : null,
     quote_time: ts ? new Date(ts * 1000).toISOString() : null,
