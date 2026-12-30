@@ -395,10 +395,15 @@ function toDetailBars(bars: WorkerBar[], interval: "1d" | "1wk" | "1mo"): Detail
   }));
 }
 
+// Weekly and monthly charts start where the dashboard's do. The worker
+// sends ten years, which gave the 200-week line a different starting
+// point here (typically 1.5% apart, over 5% for one name in ten).
+const PERIOD_BARS_SINCE = "2021-01-01";
 async function fetchHistory(ticker: string, interval: "1d" | "1wk" | "1mo") {
   const res = await fetch(`${BASE}/api/history?ticker=${ticker}&interval=${interval}`, { cache: "no-store" });
   if (!res.ok) return { name: null as string | null, bars: [] as WorkerBar[] };
-  return (await res.json()) as { name: string | null; bars: WorkerBar[] };
+  const body = (await res.json()) as { name: string | null; bars: WorkerBar[] };
+  return interval === "1d" ? body : { ...body, bars: body.bars.filter((b) => b.ts >= PERIOD_BARS_SINCE) };
 }
 
 export const deskApi: DashboardApi = {
@@ -494,6 +499,8 @@ export const deskApi: DashboardApi = {
       zonesFile: zonesFileOf(snap),
     }).find((t) => t.source === ticker);
     if (decisionStrip && transfer) decisionStrip = { ...decisionStrip, transfer: { dest: transfer.dest, pct: transfer.pct } };
+    // The put-conversion watch, as on the board and the dashboard's detail.
+    if (decisionStrip) decisionStrip = { ...decisionStrip, analyst: dash.decisionStrips?.[ticker]?.analyst ?? null };
 
     const settings = dash.settings.find((s) => s.ticker === ticker) ?? null;
     const { levels, levelsSource } = levelsForTicker(settings, snapshotRow as Snapshot, points);
@@ -586,7 +593,12 @@ export const deskApi: DashboardApi = {
     const res = await fetch(`${BASE}/api/intraday?ticker=${ticker}`, { cache: "no-store" });
     if (!res.ok) return { available: false, interval: null, note: null, bars: [] };
     const body = (await res.json()) as { bars15: WorkerBar[]; bars1: WorkerBar[] };
-    const bars15 = body.bars15.filter((b) => b.close != null);
+    // Regular session only, like the dashboard: the worker's bars carry
+    // pre-market and after-hours too, which drew extra candles here.
+    const bars15 = body.bars15.filter((b) => {
+      const hm = ET_HM.format(new Date(b.ts));
+      return b.close != null && hm >= "09:30" && hm < "16:00";
+    });
     if (bars15.length < 2) return { available: false, interval: null, note: null, bars: [] };
     const closes = bars15.map((b) => b.close!);
     const e9 = emaSeries(closes, 9);
@@ -621,8 +633,8 @@ export const deskApi: DashboardApi = {
         const s = ET_DATE.format(new Date(b.ts));
         let vwap: number | null = null;
         for (const p of vwapPoints) {
-          if (p.session === s && p.t <= end) vwap = p.vwap;
-          else if (p.t > end) break;
+          if (p.t >= end) break;
+          if (p.session === s) vwap = p.vwap;
         }
         return {
           ts: b.ts,

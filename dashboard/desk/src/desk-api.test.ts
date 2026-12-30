@@ -118,3 +118,38 @@ describe("desk live prices outside regular hours", () => {
     expect(liveExtPrint(row, new Date("2026-12-31T13:00:00Z"))).toBeNull();
   });
 });
+
+// 2026-12-30: same charts on both pages.
+describe("desk charts carry the dashboard's bars", () => {
+  const bar = (ts: string, close: number, volume = 100) => ({ ts, open: close, high: close, low: close, close, volume });
+  test("15-minute chart: regular session only, average price up to the bar's own end", async () => {
+    const g = globalThis as Record<string, unknown>;
+    g.location = { hash: "#desk", pathname: "/" };
+    const bars15 = [bar("2026-12-30T14:15:00Z", 90), bar("2026-12-30T14:30:00Z", 100), bar("2026-12-30T14:45:00Z", 102), bar("2026-12-30T21:00:00Z", 80)];
+    const bars1 = [bar("2026-12-30T14:20:00Z", 90), bar("2026-12-30T14:30:00Z", 100), bar("2026-12-30T14:44:00Z", 100), bar("2026-12-30T14:45:00Z", 130)];
+    g.fetch = async () => ({ ok: true, json: async () => ({ bars15, bars1 }) });
+    const { deskApi } = await import("./desk-api");
+    const r = await deskApi.getIntraday({ ticker: "NVDA" } as never);
+    expect(r.bars.map((b) => b.close)).toEqual([100, 102]);
+    expect(r.bars.map((b) => b.vwap)).toEqual([100, 110]); // the 09:45 minute belongs to the second bar
+  });
+
+  test("detail page: weekly bars start in 2021, and the put-conversion watch stays on the strip", async () => {
+    const g = globalThis as Record<string, unknown>;
+    const snap = structuredClone(snapshot) as Record<string, any>;
+    const blank = Object.fromEntries(Object.keys(snapshotSchema.shape).map((k) => [k, null]));
+    snap.dashboard.snapshots = [{ ...blank, ticker: "NVDA", name: "NVDA", tier: 1, evHistSeries: [], price: 100 }];
+    const analyst = { state: "WATCH", price: 100, distPct: 4, ret5Pct: 1, ext9Pct: 1, combinedScore: 0, distToTriggerPp: 6, best: null, runnerUp: null, asOf: "2026-12-30" };
+    snap.dashboard.decisionStrips = { NVDA: { analyst } };
+    snap.dashboard.settings = [];
+    snap.composeInputs.heldTickers = ["NVDA"];
+    snap.composeInputs.zonesEntries = { NVDA: { as_of: "2026-12-29", last_close: 100, atr14: 4, targets: [], support_zones: [{ lo: 90, hi: 92, touches: 4, last_touch: "2026-12-01" }], resistance_zones: [], inside_zone: [] } };
+    const history = [bar("2019-06-03T04:00:00Z", 40), bar("2021-01-04T05:00:00Z", 60), bar("2026-12-28T05:00:00Z", 99), bar("2026-12-29T05:00:00Z", 100)];
+    g.fetch = async (url: string) => ({ ok: true, json: async () => (String(url).includes("/api/history") ? { name: "NVIDIA", bars: structuredClone(String(url).includes("interval=1d") ? history.slice(2) : history) } : structuredClone(snap)) });
+    const { deskApi } = await import("./desk-api");
+    await deskApi.refreshSources({} as never);
+    const d = await deskApi.getTickerDetail({ ticker: "NVDA" } as never);
+    expect(d.weeklyBars[0]!.date).toBe("2021-01-04");
+    expect(d.decisionStrip?.analyst?.state).toBe("WATCH");
+  });
+});

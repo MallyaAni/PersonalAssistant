@@ -1527,6 +1527,7 @@ export const Actions = {
         };
         let positionDetails = new Map<string, { kind: string | null; shares: number | null; expiry: string | null }>();
         let riskDoc: RiskTransferDoc | null = null;
+        let holdingsContent: string | null = null;
         try {
           const hres = await ctx.executePrivileged(privileged.readCurrentHoldings, {});
           if (hres.found && hres.content) {
@@ -1534,7 +1535,7 @@ export const Actions = {
             holdingsPositions = parseHoldingsPositions(hres.content);
             positionDetails = parsePositionDetails(hres.content);
             ireShares = holdingsPositions.shares.get("IRE") ?? null;
-            positions = buildPositionsList(hres.content, new Map());
+            holdingsContent = hres.content;
           }
         } catch {
           /* holdings file unreadable → no chips, never guessed ones */
@@ -1545,6 +1546,12 @@ export const Actions = {
           if (zres.found && zres.content) zonesFile = parseZonesFile(zres.content);
         } catch {
           /* zones file unreadable → no chips */
+        }
+        // The zones file's close prices a held name with no board row (a
+        // sold put), as the desk builder does; it read "$—" here.
+        if (holdingsContent) {
+          const closes = new Map([...(zonesFile?.tickers ?? [])].map(([t, z]) => [t, z.last_close] as [string, number]));
+          positions = buildPositionsList(holdingsContent, closes);
         }
         // Risk-transfer state (Ani, 2026-12-06), read fresh on this
         // same per-serve path. Only a LIVE arm (liveRiskTransfers:
@@ -2168,7 +2175,7 @@ export const Actions = {
               .map((p) => ({ date: p.date!, open: p.open ?? null, high: p.high ?? null, low: p.low ?? null, close: p.close, volume: p.volume ?? null }));
             if (fetched.length === 0) {
               // Fallback source for symbols the managed resolver misses.
-              const y = await fetchYahoo(ticker, "1wk", "5y");
+              const y = await fetchYahoo(ticker, "1wk", "10y");
               if (y) fetched = y.points.filter((p) => p.date >= "2021-01-01");
             }
             if (fetched.length > 0 && fetched[0]!.date <= earliestMarker) {
@@ -2215,7 +2222,7 @@ export const Actions = {
               .map((p) => ({ date: p.date!, open: p.open ?? null, high: p.high ?? null, low: p.low ?? null, close: p.close, volume: p.volume ?? null }));
             if (fetched.length === 0) {
               // Fallback source for symbols the managed resolver misses.
-              const y = await fetchYahoo(ticker, "1wk", "5y");
+              const y = await fetchYahoo(ticker, "1wk", "10y");
               if (y) fetched = y.points.filter((p) => p.date >= "2021-01-01");
             }
             if (fetched.length > effectiveWeeklyLen) {
@@ -3038,7 +3045,7 @@ export const Actions = {
             if (wkPoints.length === 0) {
               // Fallback source (QQQ's resolver miss would otherwise
               // starve the 3-year regime gate of its weekly series).
-              const y = await fetchYahoo(ticker, "1wk", "5y");
+              const y = await fetchYahoo(ticker, "1wk", "10y");
               if (y) {
                 wkPoints = y.points.filter((p) => p.date >= "2023-01-01" && p.close != null).map((p) => ({ date: p.date, close: p.close! }));
               }
@@ -3061,7 +3068,7 @@ export const Actions = {
               /* weekly extension is a bonus; aggregated weekly carries the view */
             }
             if (wkBars.length === 0) {
-              const y = await fetchYahoo(ticker, "1wk", "5y");
+              const y = await fetchYahoo(ticker, "1wk", "10y");
               if (y) wkBars = y.points.filter((p) => p.date >= "2021-01-01");
             }
           }
