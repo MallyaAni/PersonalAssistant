@@ -1,0 +1,22 @@
+{
+ "n": 929,
+ "tone_unmasked": {
+  "ic": -0.0966,
+  "t": -2.95
+ },
+ "tone_masked": {
+  "ic": -0.1099,
+  "t": -3.37
+ },
+ "guidance_unmasked": {
+  "ic": -0.0585,
+  "t": -1.78
+ },
+ "guidance_masked": {
+  "ic": -0.0588,
+  "t": -1.79
+ },
+ "masked_vs_unmasked_corr": 0.9546,
+ "edge_retained_pct": 113.8,
+ "verdict": "MASKING CHANGES NOTHING (corr 0.95, IC unchanged); but event-level IC is NEGATIVE in both arms, so no positive edge exists on this metric to retain. Hindsight recognition is not what drives tone scores. Does not validate #46 panel IC (different construction: daily cross-section, tone in force)."
+}
