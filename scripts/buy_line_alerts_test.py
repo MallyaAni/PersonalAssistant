@@ -6,10 +6,11 @@ import sys
 from datetime import date, datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from buy_line_alerts import ET, bars_of, catalyst_from_data
+from buy_line_alerts import BEST_BUYS_ENABLED, ET, bars_of, catalyst_from_data
 
 
 def main():
+    assert BEST_BUYS_ENABLED is False  # #143 fail; live pings silent
     # ET must follow DST: EST (-5) in winter, EDT (-4) after the
     # Mar 14, 2027 spring-forward. A fixed -05:00 read every summer
     # bar an hour late.

@@ -36,6 +36,11 @@ CONFIRM_AFTER_MIN = 15
 # market-calendar gate via the hook wrapper; 960 normal, 780 on
 # early-close days. Holiday silence is the wrapper's gate.
 CLOSE_MIN = int(os.environ.get("MC_CLOSE_MIN") or 960)
+# Best Buys BUY OFF (Dec 29, 2026): Test #143 FAIL; #54/#128 A/A+
+# breakout win 32% vs B/C 52%. Live buy-line pings are a BUY lean,
+# so live() is silent while off. --self-test/--replay stay for
+# research. Mirror compose/desk BEST_BUYS_ENABLED.
+BEST_BUYS_ENABLED = False
 
 
 def fetch(ticker, interval, rng):
@@ -426,6 +431,8 @@ if __name__ == "__main__":
         result = self_test()
     elif a.replay:
         result = replay(a.replay[0], a.replay[1], a.buy_line)
+    elif not BEST_BUYS_ENABLED:
+        result = []
     else:
         result = live(a.state)
     print(json.dumps(result))

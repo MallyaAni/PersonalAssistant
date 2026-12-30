@@ -90,3 +90,28 @@ beats holding. No code change in this branch for this item.
 - No-value-data names cannot grade A/A+: cap at B in live variants (TSM case), frozen history untouched.
 - Best Buys: pivot fallback removed — no descending trendline, no listing (coin-flip BUY). Desk recompose carries delta analyst state through (put-conversion line restored).
 - Share-count steps: validated-issuance fix already in 89760ec5 (IREN/WULF/CORZ/CRWV full history restored); filings-based split-vs-issuance distinction registered as branch work if Claude still wants it.
+
+## 5. Best Buys BUY off; guard seed gap; grade formula frozen (evening)
+
+- `BEST_BUYS_ENABLED=False` (compose `buy-candidates.ts`, engine
+  `desk/risk_transfer.py`, live buy-line alerts
+  `scripts/buy_line_alerts.py` silent; self-test/replay stay).
+  Rationale: Test #143 FAIL (A/A+ vs B/C -0.05pp outside memory,
+  split-corrected); Tests #54/#128 A/A+ breakout win 32% vs B/C
+  52%. Best Buys rows stay as information — grade and
+  closed-above line unchanged — pill reads "WAIT · Not proven",
+  never BUY. Re-enable only on a pre-registered pass.
+- Guard seed gap fixed: live-page `ensureSeeds` deduped major
+  events by date alone, so a new guard event sharing a date with
+  an existing row was skipped, pre-2027 seeds never landed, and
+  endDate was dropped. Now `missingMajorEventSeeds` keys
+  date+label+scope and preserves endDate/scope.
+- Grade formula FROZEN as of Dec 29, 2026: no weight, threshold,
+  veto, analyst-set, or cap change without a pre-registered test
+  and Ani approval. Repairs (data accuracy, e.g. split caps) are
+  not formula changes but must be recorded with changed letters.
+- Daily A+ letter logging checked Dec 29, 2026:
+  `daily_grades_history.jsonl` (goal h3-paper-trading) has full
+  65-name rows Dec 24, 28, 29 with A+ letters present
+  (CLS/CRWV/DRAM/MU/NVDA/SNDK each day); Dec 23 row is a 1-row
+  stub — known gap, not backfilled.

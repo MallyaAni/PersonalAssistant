@@ -141,7 +141,7 @@ import {
   IREN_SUPPORT_ZONE,
   QQQ_SUPPORT_ZONE,
   QQQ_BEAR_ZONE,
-  MAJOR_EVENT_SEEDS,
+  missingMajorEventSeeds,
   SNDK_ENTRY_PRICE,
   IREN_ENTRY_PRICE,
   IREN_SETTINGS_NOTE,
@@ -870,13 +870,13 @@ async function ensureSeeds(ctx: Ctx) {
   // up on their next load; never duplicated. Since the 2026-12-02
   // test #89 verdict the rate-setting meetings are context too
   // (scope "context" — see the Dec 2026 block above), not guards.
-  for (const f of MAJOR_EVENT_SEEDS.filter((m) => m.eventDate >= "2027-01-01")) {
-    if (!majors.some((m) => m.eventDate === f.eventDate)) {
-      // Preserve the seed's own scope (2026-12-29): forcing "context"
-      // here disarmed the Jan 1 2027 chip-law guard seed, which is
-      // scope "all" — FOMC seeds carry "context" themselves.
-      await db.insert(schema.majorEvents).values([{ eventDate: f.eventDate, endDate: null, label: f.label, scope: f.scope }]);
-    }
+  // Insert every missing seed, keyed date+label+scope (Dec 29,
+  // 2026 gap fix): the old loop deduped by date alone, so a new
+  // guard event sharing a date with an existing row (e.g. FOMC
+  // context) was silently skipped, pre-2027 seeds never landed,
+  // and endDate was dropped. Preserve seed scope/endDate exactly.
+  for (const f of missingMajorEventSeeds(majors)) {
+    await db.insert(schema.majorEvents).values([{ eventDate: f.eventDate, endDate: f.endDate, label: f.label, scope: f.scope }]);
   }
   // Correction (2026-12-29): a chip-law row inserted as "context" by
   // the pre-fix seeding above is re-scoped to "all" so the guard can

@@ -88,6 +88,20 @@ export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
 // run out and surfaces say so instead of silently never arming
 // again (same wording in desk/guard_events.py). Null while any
 // guard window is open or still ahead.
+// Seeds the live DB is missing, keyed by date+label+scope — NOT
+// date alone (Dec 29, 2026 gap: ensureSeeds skipped a new guard
+// event whenever ANY row already carried that date, e.g. an FOMC
+// context row, and dropped endDate). A same-date different-label
+// or different-scope seed is missing and must be inserted.
+export function missingMajorEventSeeds(
+  existing: MajorEventRow[],
+  seeds: MajorEventRow[] = MAJOR_EVENT_SEEDS,
+): MajorEventRow[] {
+  const key = (m: MajorEventRow) => `${m.eventDate}|${m.label}|${m.scope}`;
+  const have = new Set(existing.map(key));
+  return seeds.filter((s) => !have.has(key(s)));
+}
+
 export function guardNotice(majorRows: MajorEventRow[], now: Date = new Date()): string | null {
   if (GUARD_FILE_ERROR) return `guard on, no new buys — guard events file invalid: ${GUARD_FILE_ERROR}`;
   const today = todayET(now);

@@ -179,6 +179,7 @@ def test_guard_armed_names_no_destination():
 
 def test_destinations_hold_and_alert_says_hold():
     assert rt.DESTINATIONS_ENABLED is False
+    assert rt.BEST_BUYS_ENABLED is False
     label = rt._dest_label({"destination": None}, {"armed": False})
     assert "Hold" in label and "CASH" not in label, label
     import json, tempfile

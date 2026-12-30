@@ -72,6 +72,13 @@ CONFIRMED_CLOSE_TRIM_ENABLED = False
 # At-support destinations remain eligible. Re-enable only on that
 # registered pass, never by flipping this on a hunch.
 BREAKOUT_DESTINATIONS_ENABLED = False
+# Best Buys BUY OFF (Dec 29, 2026): Test #143 FAIL (A/A+ vs B/C
+# -0.05pp outside memory); #54/#128 A/A+ breakout win 32% vs B/C
+# 52%. Mirror of compose BEST_BUYS_ENABLED: rows stay information
+# (grade + closed-above line), pill "WAIT · Not proven", never BUY.
+# Buy-line live alerts gated by the same flag in
+# scripts/buy_line_alerts.py. Re-enable only on registered pass.
+BEST_BUYS_ENABLED = False
 # Destinations Hold (Buddy decision, Ani delegated, Dec 29, 2026):
 # Test #144 destination rules both FAIL (at-support -0.15pp,
 # breakout -0.61pp vs holding); grade was the only remaining reason

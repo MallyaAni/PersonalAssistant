@@ -56,6 +56,14 @@ export const buyCandidateSchema = z.object({
 
 export type BuyCandidate = z.infer<typeof buyCandidateSchema>;
 
+// Best Buys BUY is OFF (Dec 29, 2026): Test #143 FAIL — A/A+ vs
+// B/C spread -0.05pp outside memory, split-corrected; Tests
+// #54/#128: A/A+ breakout win rate 32% vs B/C 52%. The list stays
+// as information (grades + closed-above line), but no row may read
+// BUY: every row is waiting with a "Not proven" blocker, pill
+// "WAIT · Not proven". Re-enable only on a pre-registered pass.
+export const BEST_BUYS_ENABLED = false;
+
 // Buy-candidate composition (one code path): Desk A/A+ only, trigger
 // from the name's descending trendline or calculated pivot over its
 // own bars, blockers exactly as the artifact composes them.
@@ -106,6 +114,7 @@ export function buildBuyCandidates(args: {
     // yet could read BUY. No invented trigger: not listed.
     if (triggerLabel == null || triggerPrice == null) continue;
     const blockers: string[] = [];
+    if (!BEST_BUYS_ENABLED) blockers.push("Not proven — Best Buys off until a registered test passes");
     if (!confirmed) blockers.push(`Wait — buy only if it closes above $${fmt(triggerPrice)}`);
     if (!args.regimeOn) blockers.push("Market weak — rotation paused");
     if (args.guard.eventActive) blockers.push("Big event soon — wait to buy");
@@ -213,7 +222,8 @@ export function buyTriggerLine(args: {
   return `Needs close above ${level} · ${Math.abs(args.dispDistPct).toFixed(1)}% away`;
 }
 
-// Right-hand pill: BUY, or WAIT plus the non-trigger blockers in
+// Right-hand pill: BUY (only while BEST_BUYS_ENABLED), or WAIT
+// plus the non-trigger blockers in
 // short plain form. The trigger condition itself is stated once, in
 // the row's sub-line (buyTriggerLine) — the pill never repeats it.
 export function buyPillText(state: "buy" | "waiting", blockers: string[]): string {
@@ -221,7 +231,7 @@ export function buyPillText(state: "buy" | "waiting", blockers: string[]): strin
   const short = blockers
     .filter((b) => !/^Wait — buy only if it closes above/.test(b))
     .map((b) =>
-      b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event soon") ? "Big event soon" : b,
+      b.startsWith("Not proven") ? "Not proven" : b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event soon") ? "Big event soon" : b,
     );
   return ["WAIT", ...short].join(" · ");
 }

@@ -66,6 +66,8 @@ import {
   guardArmedWindow,
   guardNotice,
   CONFIRMED_CLOSE_TRIM_ENABLED,
+  BEST_BUYS_ENABLED,
+  missingMajorEventSeeds,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -914,6 +916,52 @@ describe("best-buys ranking (newest upgrades first, Ani 2026-12-25)", () => {
     expect(buyPillText("waiting", ["Wait — buy only if it closes above $181.15", "Market weak — rotation paused"]))
       .toBe("WAIT · Market weak");
     expect(buyPillText("waiting", ["Big event soon — wait to buy"])).toBe("WAIT · Big event soon");
+    expect(buyPillText("waiting", ["Not proven — Best Buys off until a registered test passes"]))
+      .toBe("WAIT · Not proven");
+  });
+  test("BEST_BUYS_ENABLED off: confirmed A+ row waits, grade/line stay", () => {
+    expect(BEST_BUYS_ENABLED).toBe(false);
+    // Rising closes through a descending line: confirmed, regime
+    // on, guard off — would have read BUY before Dec 29, 2026.
+    const bars: { date: string; open: number; high: number; low: number; close: number; volume: number }[] = [];
+    const d = new Date("2026-09-01T12:00:00Z");
+    while (bars.length < 80) {
+      const dow = d.getUTCDay();
+      if (dow !== 0 && dow !== 6) {
+        const i = bars.length;
+        const close = i >= 76 ? 96 : 108 - i * 0.35;
+        const high = i === 30 ? 110 : i === 55 ? 100 : close + 1;
+        bars.push({ date: d.toISOString().slice(0, 10), open: close, high, low: close - 1, close, volume: 1 });
+      }
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    const snap = { ticker: "MU", price: 96, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null } as never;
+    const out = buildBuyCandidates({
+      deskGrades: { MU: "A+" }, byTicker: new Map([["MU", snap]]),
+      pointsByTicker: new Map([["MU", bars as never[]]]),
+      regimeOn: true, guard: { active: false, eventActive: false },
+      now: new Date("2027-01-15T21:30:00Z"),
+    })[0]!;
+    expect(out.grade).toBe("A+");
+    expect(out.confirmed).toBe(true);
+    expect(out.state).toBe("waiting");
+    expect(buyPillText(out.state, out.blockers)).toBe("WAIT · Not proven");
+    expect(buyTriggerLine({ confirmed: out.confirmed, triggerPrice: out.triggerPrice, dispPrice: 96, dispDistPct: out.distPct, belowTrigger: out.belowTrigger }))
+      .toContain("Closed above");
+  });
+  test("guard seeds: same-date existing row does not skip new guard event", () => {
+    const existing = [
+      { eventDate: "2027-01-27", endDate: null, label: "Fed rate decision — Jan 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+    ];
+    const seeds = [
+      ...existing,
+      { eventDate: "2027-01-27", endDate: "2027-01-28", label: "New policy event", scope: "all" },
+      { eventDate: "2026-12-30", endDate: null, label: "Pre-2027 guard event", scope: "all" },
+    ];
+    const missing = missingMajorEventSeeds(existing, seeds);
+    expect(missing.map((m) => m.label)).toEqual(["New policy event", "Pre-2027 guard event"]);
+    expect(missing[0]!.endDate).toBe("2027-01-28");
+    expect(missingMajorEventSeeds(seeds, seeds)).toEqual([]);
   });
   test("live distPct moves do not rerank (rankDistPct is close-based)", () => {
     const a = { ...c("AAA", "A+", 1), distPct: 40 };
