@@ -74,6 +74,7 @@ export interface DashboardApi {
     costsIncluded: boolean;
     frozenData: boolean;
     sampleSize: number;
+    tStat: number | null;
     testsPass: boolean;
     parityPass: boolean;
     secretScanPass: boolean;

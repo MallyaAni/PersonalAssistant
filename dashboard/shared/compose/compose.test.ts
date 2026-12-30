@@ -76,6 +76,9 @@ import {
   buildGuard,
   buildLiveGuard,
   evaluateChangeGate,
+  changeProposalSchema,
+  BEST_BUYS_ENABLED,
+  BUY_SIGNAL_OFF_UNTIL_PROVEN,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -1681,6 +1684,7 @@ describe("branch + backtest gate (2026-12-29)", () => {
     costsIncluded: true,
     frozenData: true,
     sampleSize: 416,
+    tStat: 2.4,
     testsPass: true,
     parityPass: true,
     secretScanPass: true,
@@ -1712,6 +1716,22 @@ describe("branch + backtest gate (2026-12-29)", () => {
     expect(evaluateChangeGate({ ...base, result: { ...result, costsIncluded: false } }).status).toBe("failed");
     expect(evaluateChangeGate({ ...base, result: { ...result, sampleSize: 50 } }).status).toBe("failed");
     expect(evaluateChangeGate({ ...base, result: { ...result, parityPass: false } }).status).toBe("failed");
+  });
+
+  test("an edge that could be luck fails, and so does one with no t value", () => {
+    expect(evaluateChangeGate({ ...base, result: { ...result, tStat: 1.3 } }).status).toBe("failed");
+    expect(evaluateChangeGate({ ...base, result: { ...result, tStat: null } }).status).toBe("failed");
+    // A result stored before the field existed still parses, and fails.
+    const { tStat: _t, ...old } = result;
+    const stored = changeProposalSchema.parse({ ...base, result: old });
+    expect(stored.result?.tStat).toBeNull();
+    expect(evaluateChangeGate(stored).status).toBe("failed");
+    // Repairs are judged on correctness, so they need none.
+    expect(evaluateChangeGate({ ...base, kind: "repair", requiredEdgePp: 0, result: { ...result, tStat: null } }).status).toBe("passed");
+  });
+
+  test("Best Buys has one switch", () => {
+    expect(BUY_SIGNAL_OFF_UNTIL_PROVEN).toBe(!BEST_BUYS_ENABLED);
   });
 
   test("proper pass waits for Ani, then approval clears merge", () => {

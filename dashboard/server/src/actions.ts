@@ -3570,6 +3570,7 @@ export const Actions = {
       costsIncluded: z.boolean(),
       frozenData: z.boolean(),
       sampleSize: z.number().int().min(0).max(1000000),
+      tStat: z.number().min(-1000).max(1000).nullable(),
       testsPass: z.boolean(),
       parityPass: z.boolean(),
       secretScanPass: z.boolean(),

@@ -4207,7 +4207,7 @@ function RecordResultForm({ proposal, onDone }: { proposal: GateProposal; onDone
   const [error, setError] = useState<string | null>(null);
   const [f, setF] = useState({
     candidatePct: "", baselinePct: "", unseenCandidatePct: "", unseenBaselinePct: "",
-    sampleSize: "", note: "",
+    sampleSize: "", tStat: "", note: "",
     costsIncluded: false, frozenData: false, testsPass: false, parityPass: false, secretScanPass: false,
   });
   const set = (k: keyof typeof f, v: string | boolean) => setF((s) => ({ ...s, [k]: v }));
@@ -4223,6 +4223,7 @@ function RecordResultForm({ proposal, onDone }: { proposal: GateProposal; onDone
         costsIncluded: f.costsIncluded,
         frozenData: f.frozenData,
         sampleSize: Number(f.sampleSize),
+        tStat: num(f.tStat),
         testsPass: f.testsPass,
         parityPass: f.parityPass,
         secretScanPass: f.secretScanPass,
@@ -4265,6 +4266,9 @@ function RecordResultForm({ proposal, onDone }: { proposal: GateProposal; onDone
         </GateField>
         <GateField label="Sample size (n)">
           <input aria-label="Sample size" className={gateInputCls()} type="number" step="1" min="0" value={f.sampleSize} onChange={(e) => set("sampleSize", e.target.value)} />
+        </GateField>
+        <GateField label="t value of the edge (dates, not rows)">
+          <input aria-label="t value of the edge" className={gateInputCls()} type="number" step="any" value={f.tStat} onChange={(e) => set("tStat", e.target.value)} placeholder="blank = not measured (fails gate)" />
         </GateField>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2">

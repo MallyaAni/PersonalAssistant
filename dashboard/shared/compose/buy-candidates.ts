@@ -26,7 +26,7 @@ import { extSessionOf, lastCompletedSessionDate, todayET } from "./time";
 // BUY. Every candidate therefore reads "waiting" with the
 // not-proven blocker first, even after the catalyst guard lifts.
 // Re-enable only through the branch + backtest gate + Ani approval
-// (flip BUY_SIGNAL_OFF_UNTIL_PROVEN; tests pass buySignalOff:false
+// (flip BEST_BUYS_ENABLED; tests pass buySignalOff:false
 // to keep the old mechanics covered). Earnings are context
 // only and NEVER block or fail a Buy (Ani's rule, 2026-11-11): a
 // candidate's own earnings date appears in the earnings strip and
@@ -38,10 +38,10 @@ import { extSessionOf, lastCompletedSessionDate, todayET } from "./time";
 // The dashboard grades nothing and invents no
 // trigger: a name with no snapshot or no computable trigger is
 // simply not listed.
-export const BUY_SIGNAL_OFF_UNTIL_PROVEN = true;
-// Canonical mirror name (parity-check.py pins this exact line):
-// Best Buys BUY is OFF until a pre-registered test passes.
+// The one switch (parity-check.py pins this exact line): Best Buys
+// BUY is OFF until a pre-registered test passes.
 export const BEST_BUYS_ENABLED = false;
+export const BUY_SIGNAL_OFF_UNTIL_PROVEN: boolean = !BEST_BUYS_ENABLED;
 export const NOT_PROVEN_BLOCKER = "Not proven — this buy rule has not passed its backtest";
 
 export const buyCandidateSchema = z.object({

@@ -28,6 +28,9 @@ export const backtestResultSchema = z.object({
   costsIncluded: z.boolean(),
   frozenData: z.boolean(),
   sampleSize: z.number().int().min(0),
+  // t value of the edge over the baseline, counted in dates, not
+  // rows. Null on results recorded before this field: they fail.
+  tStat: z.number().nullable().default(null),
   testsPass: z.boolean(),
   parityPass: z.boolean(),
   secretScanPass: z.boolean(),
@@ -57,6 +60,11 @@ export const changeProposalSchema = z.object({
   mergeCommit: z.string().nullable(),
 });
 export type ChangeProposal = z.infer<typeof changeProposalSchema>;
+
+// An edge smaller than twice its own error is luck until shown
+// otherwise. Without this leg a worthless rule clears "unseen edge
+// above zero" half the time.
+export const MIN_EDGE_T = 2;
 
 export const BRANCH_RE = /^(claude|buddy)\/[a-z0-9][a-z0-9-]*$/;
 
@@ -147,6 +155,11 @@ export function evaluateChangeGate(p: ChangeProposal): ChangeGateVerdict {
         detail: r
           ? `${r.costsIncluded ? "costs in" : "NO costs"}, ${r.frozenData ? "frozen data" : "data not frozen"}`
           : "not run yet",
+      },
+      {
+        label: `Too big to be luck: t at least ${MIN_EDGE_T.toFixed(1)}, counted in dates`,
+        ok: r ? r.tStat != null && r.tStat >= MIN_EDGE_T : null,
+        detail: r ? (r.tStat != null ? `t ${r.tStat.toFixed(2)}` : "no t value recorded") : "not run yet",
       },
       {
         label: "Repeats on unseen data",
