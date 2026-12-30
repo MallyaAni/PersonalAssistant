@@ -37,6 +37,12 @@ export function niceTicks(domain: [number, number]): number[] {
   return best.length >= 2 ? best : [lo, hi];
 }
 
+/** A tick's own value, to the cent. Rounding to whole dollars above $200
+ *  printed the 212.50 line as 213 (2026-12-30). */
+export function axisLabel(v: number): string {
+  return String(Math.round(v * 100) / 100);
+}
+
 export function chartDomain(args: {
   bars: { low: number | null; high: number | null }[];
   bands: ChartBand[];

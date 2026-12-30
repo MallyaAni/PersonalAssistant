@@ -27,7 +27,7 @@ import {
 import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
 import { buildRotationDonut } from "./compose/rotation";
 import { buyPillText, buyTriggerLine, gradePriceDropLine, lastUpgradeDates, rankBuyCandidates, recentPriceMove } from "./compose/buy-candidates";
-import { chartDomain, niceTicks } from "./compose/chart";
+import { axisLabel, chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
 import { displayGradeChangeWhy } from "./compose/desk-doc";
 import { ACTION_COLORS, ACTION_INK, actionKindOf, actionPillStyle } from "./compose/action-colors";
@@ -352,8 +352,9 @@ function GradeMarkersLayer(rawProps: unknown) {
                 rx={3.5}
                 fill={isA ? UP : "var(--surface2)"}
                 fillOpacity={isA ? 0.22 : 0.95}
-                stroke={isA ? UP : "var(--border)"}
+                stroke={isA ? UP : m.origin === "history" ? "var(--dim)" : "var(--border)"}
                 strokeWidth={0.75}
+                strokeDasharray={m.origin === "history" ? "2.5 2" : undefined}
               />
               <text x={clampCx(cx, w / 2)} y={yTop + h / 2 + 3.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={isA ? UP : "var(--dim)"}>
                 {label}
@@ -525,19 +526,38 @@ function zoneSetForTf(zt: ZT, tf: TF): ZoneSetLike {
 function zoneRangeLabel(z: { lo: number; hi: number }): string {
   return z.hi > z.lo ? `$${fmt(z.lo)}–${fmt(z.hi)}` : `$${fmt(z.lo)}`;
 }
+// A visit is any time price entered the band, including straight through
+// it, so "tested" claimed more than the count knows (2026-12-30).
 function zoneTouchLabel(z: { touches: number }): string {
-  return `tested ${z.touches} time${z.touches === 1 ? "" : "s"}`;
+  return `visited ${z.touches} time${z.touches === 1 ? "" : "s"}`;
 }
 
+// A band wider than half its own low edge is not a floor or a ceiling. The
+// width follows today's monthly or weekly swing, so prices from years ago
+// merged into one block (2026-12-30: MU "$0.34–65.67 price floor", NVDA
+// "$0.06–11.57"; 51 of 123 names carried one on the monthly chart).
+const usableZone = (z: { lo: number; hi: number }) => z.lo > 0 && z.hi <= 1.5 * z.lo;
+
 function drawnZoneBands(zt: ZT, tf: TF): ZoneBandDraw[] {
-  const set = zoneSetForTf(zt, tf);
+  const stored = zoneSetForTf(zt, tf);
+  const set = {
+    resistanceZones: stored.resistanceZones.filter(usableZone),
+    supportZones: stored.supportZones.filter(usableZone),
+    insideZone: stored.insideZone && usableZone(stored.insideZone) ? stored.insideZone : null,
+  };
   const close = zt.lastClose;
   const bands: ZoneBandDraw[] = [];
-  const res = set.resistanceZones
+  // A close newer than the zones file can have moved into a zone or out
+  // of the one it was in: place every zone by that close, so none
+  // vanishes or keeps saying the close is inside it.
+  const holds = (z: { lo: number; hi: number }) => z.lo <= close && close <= z.hi;
+  const inside = [set.insideZone, ...set.resistanceZones, ...set.supportZones].find((z) => z != null && holds(z)) ?? null;
+  const left = set.insideZone && !holds(set.insideZone) ? [set.insideZone] : [];
+  const res = [...set.resistanceZones, ...left]
     .filter((z) => z.lo > close)
     .sort((a, b) => a.lo - b.lo)
     .slice(0, 2);
-  const sup = set.supportZones
+  const sup = [...set.supportZones, ...left]
     .filter((z) => z.hi < close)
     .sort((a, b) => b.hi - a.hi)
     .slice(0, 2);
@@ -564,9 +584,8 @@ function drawnZoneBands(zt: ZT, tf: TF): ZoneBandDraw[] {
       label: `${zoneRangeLabel(z)} ${isDeeper ? "deeper floor" : "price floor"} · ${zoneTouchLabel(z)}`,
     });
   }
-  if (set.insideZone) {
-    const z = set.insideZone;
-    bands.push({ kind: "inside", lo: z.lo, hi: z.hi, label: `${zoneRangeLabel(z)} · price is inside · ${zoneTouchLabel(z)}` });
+  if (inside) {
+    bands.push({ kind: "inside", lo: inside.lo, hi: inside.hi, label: `${zoneRangeLabel(inside)} · last close is inside · ${zoneTouchLabel(inside)}` });
   }
   return bands;
 }
@@ -716,7 +735,6 @@ function ScrubLayer(rawProps: unknown) {
     scrub?: ScrubState | null;
     firstKey?: string;
     lastKey?: string;
-    decimals?: number;
   };
   const xScale = props.xAxisMap ? Object.values(props.xAxisMap)[0]?.scale : undefined;
   const yScale = props.yAxisMap ? Object.values(props.yAxisMap)[0]?.scale : undefined;
@@ -731,7 +749,7 @@ function ScrubLayer(rawProps: unknown) {
   // the crosshair sits at the same price under any transform; only
   // the drawing is kept inside the plot rect.
   const y = Math.max(rect.top, Math.min(rect.bottom, yScale(props.scrub.price)));
-  const priceText = props.scrub.price.toFixed(props.decimals ?? 2);
+  const priceText = props.scrub.price.toFixed(2);
   const chipW = props.scrub.label.length * 6.4 + 12;
   const chipX = Math.max(rect.left, Math.min(rect.right - chipW, cx - chipW / 2));
   return (
@@ -1195,7 +1213,6 @@ function PriceChart({
     [allPivots, firstDate, lastDate],
   );
 
-  const decimals = (bars[bars.length - 1]?.close ?? 0) >= 200 ? 0 : 2;
   // The latest close marker draws only while the last real bar is in
   // the visible window (panned back into history it scrolls off with
   // its bar, like every marker).
@@ -1642,7 +1659,7 @@ function PriceChart({
                 axis scale is narrower than the visible bars, or the
                 window pans into the future slots (whose [0,0] bar
                 range dragged the union's bottom to $0). */}
-            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(decimals))} tickLine={false} axisLine={false} />
+            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={axisLabel} tickLine={false} axisLine={false} />
             <Customized component={ZonesBandsLayer} bands={bands} domain={domain} avoidPrices={[closeInfo?.close, live?.price]} firstDate={firstDate} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="ema21" stroke={EMA21C} strokeWidth={1.3} dot={false} connectNulls isAnimationActive={false} name="21-day average price" />
@@ -1666,7 +1683,7 @@ function PriceChart({
                 if (r.startIndex != null && r.endIndex != null) setWin(clampChartWindow(len, futureCount, r.startIndex, r.endIndex));
               }}
             />
-            <Customized component={ScrubLayer} scrub={scrub} domain={domain} firstKey={firstDate} lastKey={lastKey} decimals={decimals} />
+            <Customized component={ScrubLayer} scrub={scrub} domain={domain} firstKey={firstDate} lastKey={lastKey} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -2159,7 +2176,6 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
       </p>
     );
   }
-  const decimals = (bars[len - 1]?.close ?? 0) >= 200 ? 0 : 2;
   const presets: { label: string; start: number }[] = [
     { label: "Today", start: sessionStarts[sessionStarts.length - 1] ?? 0 },
     { label: "2 days", start: defaultStart },
@@ -2193,7 +2209,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
             {/* allowDataOverflow: the scale's domain is EXACTLY this
                 domain (see PriceChart) — axis and overlays agree
                 under every transform. */}
-            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={(v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(decimals))} tickLine={false} axisLine={false} />
+            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={axisLabel} tickLine={false} axisLine={false} />
             <Customized component={ZonesBandsLayer} bands={bands} domain={domain} avoidPrices={[live?.price]} firstDate={firstTs} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="vwap" stroke={VWAPC} strokeWidth={1.1} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} name="Today's average price" />
@@ -2212,7 +2228,7 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
                 if (r.startIndex != null && r.endIndex != null) setWin(clampChartWindow(len, futureCount, r.startIndex, r.endIndex));
               }}
             />
-            <Customized component={ScrubLayer} scrub={scrub} domain={domain} firstKey={firstTs} lastKey={lastKey} decimals={decimals} />
+            <Customized component={ScrubLayer} scrub={scrub} domain={domain} firstKey={firstTs} lastKey={lastKey} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -2623,6 +2639,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                   <span className="font-normal text-[var(--dim)]">
                     {" "}
                     · {last.fromGrade} → {last.gradeLabel ?? last.grade} {shortDateMY(last.date)}
+                    {last.origin === "history" && <>, worked out later with today's formula</>}
                     {displayGradeChangeWhy(last.why) && <> — {displayGradeChangeWhy(last.why)}</>}
                   </span>
                 ) : null;
@@ -2774,7 +2791,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
         )}
         {zt && (
           <p className="mono px-2 pt-2 text-[11px] leading-snug text-[var(--dim)]">
-            Price floors and ceilings as of {shortDate(zt.asOf)}
+            Price floors and ceilings are past turning points, not proven to hold · as of {shortDate(zt.asOf)}
             {detail.nextCatalyst && (
               <>
                 {" "}
@@ -2782,11 +2799,11 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                 {tradingDaysText(detail.nextCatalyst.date, detail.nextCatalyst.tradingDays)}
               </>
             )}
-            {zt.weeklyTrend && (
+            {zt.weeklyTrend && zt.weeklyTrend.direction !== "unknown" && (
               <>
                 {" "}
                 · Weekly trend: {zt.weeklyTrend.direction}
-                {wkEma21 != null && <> · ${fmt(wkEma21)}</>}
+                {wkEma21 != null && <> (21-week average ${fmt(wkEma21)})</>}
               </>
             )}
           </p>
@@ -2800,17 +2817,24 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           <p className="mono px-2 pt-1.5 text-[13px] font-semibold leading-snug">{downsideLine(zt)}</p>
         )}
         <div className="mono flex flex-wrap gap-x-4 gap-y-1 px-2 pt-2 text-[11px] text-[var(--dim)]">
-          {tf !== "15m" && <span style={{ color: EMA21C }}>— 21-day average</span>}
+          {/* The line is 21 of the chart's own bars, so weeks or months there. */}
+          {tf !== "15m" && <span style={{ color: EMA21C }}>— 21-{tf === "1w" ? "week" : tf === "1mo" ? "month" : "day"} average</span>}
           {tf === "15m" && <span style={{ color: VWAPC }}>┄ Today's average price</span>}
           {tf === "1w" && chartBars.some((b) => b.ema200 != null) && <span style={{ color: EMA200C }}>— 200-week average</span>}
-          {tf !== "15m" && gradeCounts.changes > 0 && <span>▭ Grade (history: uniform current-formula backfill; recent: live record)</span>}
+          {tf !== "15m" && gradeCounts.changes > 0 && (
+            <span>
+              ▭ Grade change{chartMarkers.some((m) => m.type === "GradeChange" && m.origin === "history") && <> · dashed: worked out later with today's formula</>}
+            </span>
+          )}
           {tf !== "15m" && gradeCounts.buy + gradeCounts.sell + gradeCounts.trim > 0 && (
             <>
-              <span style={{ color: ACTION_INK.buy }}>▲ Buy</span>
-              <span style={{ color: ACTION_INK.sell }}>▼ Sell</span>
-              <span style={{ color: ACTION_INK.trim }}>▼ Trim</span>
+              <span>Paper-test trades:</span>
+              {gradeCounts.buy > 0 && <span style={{ color: ACTION_INK.buy }}>▲ Buy</span>}
+              {gradeCounts.sell > 0 && <span style={{ color: ACTION_INK.sell }}>▼ Sell</span>}
+              {gradeCounts.trim > 0 && <span style={{ color: ACTION_INK.trim }}>▼ Trim</span>}
             </>
           )}
+          {tf !== "15m" && <span>H, L: turning highs and lows, ↑↓ against the one before</span>}
         </div>
       </div>
 
@@ -2837,7 +2861,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             [
               ["Business", detail.analyst.reasons.fund],
               ["Value", detail.analyst.reasons.value],
-              ["Vs peers", detail.analyst.reasons.rot],
+              ["Strength", detail.analyst.reasons.rot],
               [
                 "Earnings",
                 detail.analyst.reasons.sentDate
@@ -2872,21 +2896,21 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             >
               {tappedMarker.type === "GradeChange"
                 ? `${tappedMarker.origin === "desk" ? "Desk grade" : "Grade"} ${tappedMarker.fromGrade ? `${tappedMarker.fromGrade} → ` : "→ "}${tappedMarker.gradeLabel ?? tappedMarker.grade ?? ""}`
-                : tappedMarker.type === "Buy"
-                  ? "▲ Buy"
-                  : tappedMarker.type === "Trim"
-                    ? "▼ Trim"
-                    : "▼ Sell"}
+                : `Paper test: ${tappedMarker.type === "Buy" ? "▲ Buy" : tappedMarker.type === "Trim" ? "▼ Trim" : "▼ Sell"}`}
             </div>
             <button type="button" onClick={() => setTappedMarker(null)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-base" aria-label="Close grade marker detail">
               ✕
             </button>
           </div>
           <div className="mono text-sm text-[var(--dim)]">
-            {dateLabel(tappedMarker.date)} · close ${fmt(tappedMarker.price)}
+            {dateLabel(tappedMarker.date)}
+            {tappedMarker.price > 0 && <> · close ${fmt(tappedMarker.price)}</>}
             {tappedMarker.anchored ? " · before daily bars" : ""}
             {tappedMarker.type !== "GradeChange" && tappedMarker.grade != null ? ` · grade ${tappedMarker.grade}` : ""}
           </div>
+          {tappedMarker.origin === "history" && (
+            <p className="mono mt-2 text-sm">Worked out later with today's formula, not a grade given that day.</p>
+          )}
           {tappedMarker.type === "GradeChange" && displayGradeChangeWhy(tappedMarker.why) && (
             <p className="mono mt-2 text-sm">
               <span className="font-bold">Why</span> <span className="text-[var(--dim)]">—</span>{" "}
@@ -2942,10 +2966,10 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
               <>
                 {metricValue != null ? multFmt(metricValue) : "—"} {valGroup.metricLabel.replace(/^Price vs /, "")}
                 {valGroup.metric === "bank" && <> · book {snap.priceBook != null ? multFmt(snap.priceBook) : "—"}</>}
-                {valGroup.id === "memory" && snap.evEbitda != null && <> · operating profit {multFmt(snap.evEbitda)}</>}
+                {valGroup.id === "memory" && snap.evEbitda != null && <> · {multFmt(snap.evEbitda)} operating profit</>}
                 {valGroup.median != null && (
                   <>
-                    {" "}· {valGroup.anchorLabel ? valGroup.anchorLabel.replace(/ middle value$/, " middle").toLowerCase() : "peer middle"} {multFmt(valGroup.median)}
+                    {" "}· {valGroup.anchorLabel ? valGroup.anchorLabel.replace(/ middle value$/, " middle").toLowerCase() : "group middle"} {multFmt(valGroup.median)}
                     {vsMedianPct != null && (
                       <span style={{ color: vsMedianPct < 0 ? UP : vsMedianPct > 0 ? DOWN : "var(--dim)" }}>
                         {" "}({vsMedianPct < 0 ? "−" : "+"}{Math.abs(Math.round(vsMedianPct))}%)
@@ -3017,7 +3041,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           <p className="mono mx-4 mt-1.5 text-[11px] leading-snug text-[var(--dim)]">
             {valGroup?.anchorLabel
               ? `${valGroup.anchorLabel} (only 2 in group)`
-              : `Peer middle of ${peerBars.filter((b) => b.ticker !== "Median" && b.ticker !== "Anchor").map((b) => b.ticker).join(", ")}`}
+              : `Group middle of ${peerBars.filter((b) => b.ticker !== "Median" && b.ticker !== "Anchor").map((b) => b.ticker).join(", ")}`}
           </p>
         </>
       )}
@@ -3372,6 +3396,15 @@ function brokenCloseLine(strip: DecisionStripData): string | null {
   return `Closed at $${fmt(b.close)}, below the $${fmt(b.lo)}–$${fmt(b.hi)} price floor — information only, no trim`;
 }
 
+// Why the chip says trim, and what stands behind it. Zones failed their
+// placebo tests (#39, #40) and no test covers this trim, so it says so,
+// as the buy pill does ("WAIT · Not proven").
+function trimWhy(strip: DecisionStripData): string | null {
+  const z = strip.strength;
+  if (strip.classification !== "TRIM_INTO_STRENGTH" || !z) return null;
+  return `Price is ${z.state === "inside" ? "in" : "above"} its ceiling $${fmt(z.lo)}–$${fmt(z.hi)} · not proven: no test shows that trimming here helps`;
+}
+
 function DecisionStrip({ strip }: { strip: DecisionStripData }) {
   const chip = decisionChipOf(strip.classification);
   const readMs = strip.priceAt ? Date.parse(strip.priceAt) : NaN;
@@ -3390,8 +3423,9 @@ function DecisionStrip({ strip }: { strip: DecisionStripData }) {
         </span>
       )}
       <span className="text-[var(--dim)]">
-        Usual 1-day range ${fmt(strip.rangeLow)}–${fmt(strip.rangeHigh)}
+        Usual daily swing ${fmt(strip.atr14)} ({((strip.atr14 / strip.price) * 100).toFixed(1)}%)
       </span>
+      {trimWhy(strip) && <span className="block w-full text-[12px] font-semibold text-[var(--dim)]">{trimWhy(strip)}</span>}
       {brokenCloseLine(strip) && (
         <span className="block w-full text-[12px] font-semibold text-[var(--dim)]">{brokenCloseLine(strip)}</span>
       )}
@@ -3409,7 +3443,7 @@ function analystLabel(a: NonNullable<DecisionStripData["analyst"]>): string {
     return `SELL PUTS INSTEAD: ${a.best.expiryDays}-day puts, strike ${Math.abs(a.best.strikeDistPct)}% below price, on ${a.best.sleevePct}% of the position${score}`;
   const dist = a.distToTriggerPp != null && a.distToTriggerPp > 0 ? `needs to rise ${a.distToTriggerPp.toFixed(1)}% more above its price floor` : "far enough above its price floor";
   const ret = a.ret5Pct != null ? ` · ${a.ret5Pct >= 0 ? "+" : ""}${a.ret5Pct.toFixed(1)}% in 5 days` : "";
-  return `Put-conversion watch · ${dist}${ret}${score}`;
+  return `Sell-puts-instead watch · ${dist}${ret}${score}`;
 }
 function AnalystLine({ strip }: { strip: DecisionStripData }) {
   const a = strip.analyst;
@@ -3468,6 +3502,7 @@ function DecisionChip({ strip }: { strip: DecisionStripData }) {
           → {strip.transfer.dest} {strip.transfer.pct}%
         </span>
       )}
+      {strip.classification === "TRIM_INTO_STRENGTH" && <span className="text-[11px] text-[var(--dim)]">Not proven</span>}
       {brokenCloseLine(strip) && (
         <span className="w-full text-[11px] font-semibold text-[var(--dim)]">{brokenCloseLine(strip)}</span>
       )}
@@ -3651,8 +3686,8 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
           const dist = !sup
             ? null
             : sup.state === "inside"
-              ? `at its price floor $${fmt(sup.lo)}–${fmt(sup.hi)}`
-              : `price floor $${fmt(sup.lo)}–${fmt(sup.hi)} · ${strip?.distPct != null ? `${strip.distPct.toFixed(1)}% away` : ""}${strip?.distAtr != null ? ` (${strip.distAtr.toFixed(1)} usual daily moves)` : ""}`;
+              ? `in its price floor $${fmt(sup.lo)}–${fmt(sup.hi)}`
+              : `price floor $${fmt(sup.lo)}–${fmt(sup.hi)} · ${strip?.distPct != null ? `${strip.distPct.toFixed(1)}% ${sup.state === "below" ? "above the price: it fell through" : "below the price"}` : ""}${strip?.distAtr != null && strip.distAtr >= 0.05 ? ` (${strip.distAtr.toFixed(1)}× its usual daily swing)` : ""}`;
           return (
             <button
               key={ticker}
@@ -3823,7 +3858,7 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
 // Grade crossings a grading-RULE change caused (today.ruleChanges)
 // are merged into the change chips and labelled "rule change", so
 // they never read as market upgrades.
-function TodayPanel({ today }: { today: Today }) {
+function TodayPanel({ today, asOf }: { today: Today; asOf: string | null }) {
   // Grade-change chips, with rule-change crossings merged in and
   // labelled (never as bare market upgrades). Regime/position lines
   // are gone from here (2026-12-13 dedup): regime lives on the #72
@@ -3852,9 +3887,11 @@ function TodayPanel({ today }: { today: Today }) {
       data-board-section="today"
       className="order-3 rounded-2xl bg-[var(--surface)] p-4"
       style={{ border: "1.5px solid var(--accent)", boxShadow: "0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent)" }}
-      aria-label="Today — grade changes"
+      aria-label="Latest grade changes"
     >
-      <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Today</div>
+      {/* Dated, never "Today": these are the last run's changes, and they
+          stayed under "Today" the next day and over a weekend. */}
+      <div className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Grade changes{asOf ? ` · ${monDay(asOf)}` : ""}</div>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {chips.map((c) => (
           <span
@@ -3918,7 +3955,10 @@ function ActionQueue({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => void
           >
             <VerbChip verb={r.verb} />
             <span className="text-[17px] font-bold">{r.ticker}</span>
-            <span className="mono text-[15px] font-bold">{r.detail}</span>
+            <span className="mono text-[15px] font-bold">
+              {r.detail}
+              {r.kind === "strength_trim" && r.verb === "TRIM" && <span className="font-normal text-[var(--dim)]"> · not proven</span>}
+            </span>
             <span className="ml-auto self-center text-lg text-[var(--dim)]" aria-hidden="true">›</span>
           </button>
         ))}
@@ -4638,6 +4678,7 @@ function DashboardBoard() {
   // while the board below it showed the live −0.3%).
   const qqqLp = qqq ? livePriceOf(qqq) : null;
   const vixyLp = vixy ? livePriceOf(vixy) : null;
+  const guardDates = (dash?.majorEvents ?? []).filter((m) => m.guardEvent && m.eventDate >= ET_KEY_FMT.format(new Date()));
   const state = marketState();
 
   return (
@@ -4731,7 +4772,7 @@ function DashboardBoard() {
         {dash && <PositionsPanel dash={dash} byTicker={byTicker} onOpen={openTicker} />}
         {dash && <ConvertCard dash={dash} onOpen={openTicker} />}
         {dash && <BestBuysPanel dash={dash} byTicker={byTicker} onOpen={openTicker} />}
-        {dash && <TodayPanel today={dash.today} />}
+        {dash && <TodayPanel today={dash.today} asOf={dash.desk?.deskAsOf ?? null} />}
         {dash && <ActionQueue dash={dash} onOpen={openTicker} />}
         {/* Rotation donut paired with Catalysts (2026-12-13: donut
             card alone left the right 5/6 of its row blank on
@@ -4750,6 +4791,17 @@ function DashboardBoard() {
           <section data-board-section="catalysts" className="min-w-0 flex-1 rounded-2xl bg-[var(--surface)] p-4" aria-label="Upcoming events">
             <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Upcoming events</h2>
             <div className="mt-2 grid gap-1.5 lg:grid-cols-2">
+              {/* The event that holds back buys leads the list (the chip law
+                  was missing here while its window was open). */}
+              {guardDates.map((m) => (
+                <div key={m.label} className="flex gap-2 rounded-lg bg-[var(--surface2)] px-2.5 py-1.5">
+                  <div className="mono w-20 shrink-0 text-sm font-bold text-[var(--dim)]">{dateLabel(m.eventDate)}</div>
+                  <div className="text-sm leading-snug">
+                    <span className="mono font-bold">{m.label.split(" — ")[0]}</span>
+                    <span className="text-[var(--dim)]"> · wait to buy until this passes</span>
+                  </div>
+                </div>
+              ))}
               {dash.catalystTimeline.slice(0, 6).map((c, i) => (
                 <div
                   key={`${c.date}-${c.label}-${i}`}
@@ -4765,7 +4817,7 @@ function DashboardBoard() {
                   </div>
                 </div>
               ))}
-              {dash.catalystTimeline.length === 0 && <p className="text-sm text-[var(--dim)]">None confirmed</p>}
+              {dash.catalystTimeline.length + guardDates.length === 0 && <p className="text-sm text-[var(--dim)]">None confirmed</p>}
             </div>
             {dash.catalysts.length > 0 && (
               <>

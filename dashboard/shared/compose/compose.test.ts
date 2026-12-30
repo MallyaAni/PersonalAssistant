@@ -59,6 +59,7 @@ import {
   resolveMarkerBars,
   seededSettings,
   chartDomain,
+  axisLabel,
   niceTicks,
   repairPeriodTail,
   resolveRegularPrice,
@@ -1880,4 +1881,9 @@ describe("market holidays (2026-12-30)", () => {
     expect(bases).toEqual({ changeBase: 100, lastCompletedClose: 103 });
     expect(nextNyseSession("2026-12-31")).toBe("2027-01-04");
   });
+});
+
+test("axis labels print the tick's own value (212.50 read 213)", () => {
+  expect(niceTicks([205, 219]).map(axisLabel)).toEqual(["205", "207.5", "210", "212.5", "215", "217.5"]);
+  expect(axisLabel(12.25)).toBe("12.25");
 });
