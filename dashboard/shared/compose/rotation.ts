@@ -161,12 +161,85 @@ function armInForce(riskDoc: RiskTransferDoc | null, today: string): boolean {
   if (!riskDoc?.asOf || !/^\d{4}-\d{2}-\d{2}$/.test(riskDoc.asOf)) return false;
   return today >= riskDoc.asOf && today <= nextNyseSession(riskDoc.asOf);
 }
+
+// Destinations OFF until Test #143 passes (Ani delegated the call,
+// 2026-12-29 evening; canonical engine commit a91af449): Test #144
+// showed both destination rules fail vs holding (at-support
+// -0.15pp, breakout -0.61pp, unseen 2010-2014), so no destination
+// is named at all — not even at a price floor, not after the
+// catalyst guard lifts — until the grade evidence itself (Test
+// #143, split-corrected, memory removed) passes through the
+// branch + backtest gate. The engine stops arming destinations;
+// this gate keeps a stale arm in the state file from rendering as
+// a Move beside the engine note's Hold. Re-enable by flipping
+// this constant only on a passed gate + Ani approval. Callers
+// never pass destinationsOff; tests pass false to keep the
+// transfer mechanics (pill/queue/extension gate) covered.
+export const DESTINATIONS_OFF_UNTIL_TEST_143 = true;
+
+// Destination eligibility on the board (Ani's best-call delegation,
+// 2026-12-29, after Claude's review):
+//   - Catalyst guard: while a guard event is armed (chip law
+//     through Mon Jan 4, 2027), NO rotation destination may be
+//     named as a buy — the same WAIT Best Buys shows. A transfer
+//     is a buy of the destination, so the guard holds it whole.
+//   - Breakout destinations are OFF until a registered backtest
+//     passes: only a destination AT a price floor (last close
+//     inside a support/inside zone, or within 0.5 ATR above its
+//     top — the strip's proximity band) may be named. The engine
+//     picks destinations "at support or breaking out", so a
+//     destination the zones file cannot verify at a floor is the
+//     untested breakout kind — or unverifiable, and missing data
+//     is never permission. Either way it holds, with the reason
+//     named on the pill (heldTransferReason), never silently.
+export interface TransferGateOpts {
+  guardActive?: boolean;
+  zonesFile?: { tickers: Map<string, ZonesFileEntry> } | null;
+  destinationsOff?: boolean;
+}
+export function destinationAtPriceFloor(
+  dest: string,
+  zonesFile: TransferGateOpts["zonesFile"],
+): boolean {
+  const entry = zonesFile?.tickers.get(dest.toUpperCase());
+  if (!entry || !(entry.last_close > 0)) return false;
+  const atr = entry.atr14 && entry.atr14 > 0 ? entry.atr14 : 0;
+  const close = entry.last_close;
+  return [...entry.support_zones, ...entry.inside_zone].some(
+    (z) => close >= z.lo && close <= z.hi + 0.5 * atr,
+  );
+}
 export function liveRiskTransfers(
   riskDoc: RiskTransferDoc | null,
   today: string,
+  opts: TransferGateOpts = {},
 ): RiskTransferDoc["transfers"] {
   if (!armInForce(riskDoc, today)) return [];
-  return (riskDoc?.transfers ?? []).filter((t) => t.dest !== "CASH");
+  if (opts.destinationsOff ?? DESTINATIONS_OFF_UNTIL_TEST_143) return [];
+  if (opts.guardActive) return [];
+  return (riskDoc?.transfers ?? []).filter(
+    (t) => t.dest !== "CASH" && destinationAtPriceFloor(t.dest, opts.zonesFile),
+  );
+}
+// Why an in-force arm is being held instead of named, for the
+// status pill — one honest hold line, never a silent disappearance.
+// Null when nothing is held (no arm, expired arm, or every
+// destination arm is live).
+export function heldTransferReason(
+  riskDoc: RiskTransferDoc | null,
+  today: string,
+  opts: TransferGateOpts = {},
+): "guard" | "destinations-off" | "breakout" | "cash" | null {
+  if (!armInForce(riskDoc, today)) return null;
+  const transfers = riskDoc?.transfers ?? [];
+  if (transfers.length === 0) return null;
+  if (opts.guardActive) return "guard";
+  if ((opts.destinationsOff ?? DESTINATIONS_OFF_UNTIL_TEST_143) && transfers.some((t) => t.dest !== "CASH"))
+    return "destinations-off";
+  if (transfers.some((t) => t.dest !== "CASH" && !destinationAtPriceFloor(t.dest, opts.zonesFile)))
+    return "breakout";
+  if (transfers.some((t) => t.dest === "CASH")) return "cash";
+  return null;
 }
 export function cashArmInForce(riskDoc: RiskTransferDoc | null, today: string): boolean {
   return armInForce(riskDoc, today) && (riskDoc?.transfers ?? []).some((t) => t.dest === "CASH");
@@ -199,6 +272,7 @@ export function buildRotation(args: {
   zonesFile: { tickers: Map<string, ZonesFileEntry> } | null;
   riskDoc: RiskTransferDoc | null;
   track: StrategyTrack | null;
+  guardActive?: boolean;
   now?: Date;
 }): Rotation | null {
   if (args.positions.size === 0) return null;
@@ -277,7 +351,7 @@ export function buildRotation(args: {
     scope: "individual" as const,
     segments,
     total: r2(total),
-    transfers: liveRiskTransfers(args.riskDoc, todayET(args.now ?? new Date())),
+    transfers: liveRiskTransfers(args.riskDoc, todayET(args.now ?? new Date()), { guardActive: args.guardActive, zonesFile: args.zonesFile }),
     basketLabel,
     asOf: args.riskDoc?.asOf ?? null,
   };

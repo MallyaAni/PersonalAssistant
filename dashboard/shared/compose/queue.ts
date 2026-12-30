@@ -2,12 +2,12 @@
 import { z } from "zod";
 import { shiftDateStr, todayET } from "./time";
 import type { DecisionStrip } from "./decision";
-import { cashArmSources, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
+import { cashArmSources, heldTransferReason, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
 import type { ZonesFileEntry } from "./zones";
 
 export const actionQueueRowSchema = z.object({
   kind: z.enum(["confirmed_trim", "transfer", "strength_trim", "destination", "vwap", "earnings"]),
-  // The verb chip text ("TRIM", "TAKE PROFIT", "ENTER", "DECIDE").
+  // The verb chip text ("TRIM", "WATCH", "ENTER", "DECIDE").
   verb: z.string(),
   ticker: z.string(),
   // The one essential number/label after the ticker ("→ ORCL 15%",
@@ -359,6 +359,10 @@ export function buildActionQueue(args: {
   positionDetails: Map<string, { kind: string | null; shares: number | null; expiry: string | null }>;
   zonesFile: { tickers: Map<string, ZonesFileEntry> } | null;
   destinationQuotes?: Map<string, DestinationQuote>;
+  // Catalyst guard armed: no destination may be named as a buy
+  // (2026-12-29) — transfers hold whole, exactly like Best Buys.
+  guardActive?: boolean;
+  destinationsOff?: boolean;
   now?: Date;
 }): ActionQueueRow[] {
   const today = todayET(args.now ?? new Date());
@@ -375,22 +379,33 @@ export function buildActionQueue(args: {
   // a trim-to-CASH arm is a hold (no eligible destination), and an
   // expired/undated arm is not an instruction — neither may print
   // TRIM, and neither hides the strip's own trim classification.
-  const liveTransfers = liveRiskTransfers(args.riskDoc, today);
+  const gateOpts = { guardActive: args.guardActive, zonesFile: args.zonesFile, destinationsOff: args.destinationsOff };
+  const liveTransfers = liveRiskTransfers(args.riskDoc, today, gateOpts);
   const transferredSources = new Set(liveTransfers.map((t) => t.source));
+  // A destination arm held by the guard or the breakout-off rule
+  // is still a pending destination decision: its source must not
+  // queue a bare strip TRIM beside the hold (one call per name).
+  const heldReason = heldTransferReason(args.riskDoc, today, gateOpts);
+  if (heldReason === "guard" || heldReason === "destinations-off" || heldReason === "breakout") {
+    for (const t of args.riskDoc?.transfers ?? [])
+      if (t.dest !== "CASH") transferredSources.add(t.source);
+  }
+
   // D5 (2026-12-29 review): a trim-to-CASH arm is the pill's "Hold —
   // no eligible destination"; the queue follows the same hold rule
   // for that source instead of printing TRIM 15% beside it.
   const holdSources = cashArmSources(args.riskDoc, today);
 
   // Strip-classified trims — the strip's own classification, verbatim,
-  // except a hold source reads HOLD (D5), never TRIM.
+  // except a hold source reads HOLD (D5), never TRIM. A
+  // confirmed-close break never queues (test #142, 2026-12-29:
+  // information only, it lost to holding) — including a stale desk
+  // snapshot still carrying the old classification.
   for (const [ticker, strip] of Object.entries(args.decisionStrips)) {
     if (transferredSources.has(ticker)) continue;
-    if (strip.classification === "TRIM_ON_CONFIRMED_CLOSE" || strip.classification === "TRIM_INTO_STRENGTH") {
+    if (strip.classification === "TRIM_INTO_STRENGTH") {
       if (holdSources.has(ticker)) {
         rows.push({ kind: "strength_trim", verb: "HOLD", ticker, detail: "· no eligible destination" });
-      } else if (strip.classification === "TRIM_ON_CONFIRMED_CLOSE") {
-        rows.push({ kind: "confirmed_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
       } else {
         rows.push({ kind: "strength_trim", verb: "TRIM", ticker, detail: `${TRIM_STEP_PCT}%` });
       }
@@ -425,11 +440,11 @@ export function buildActionQueue(args: {
   // VWAP extension fired today — INFO-ONLY since Dec 29 lead
   // decision (VWAP_TAKE_PROFIT_ENABLED=false): WATCH row, no trim
   // instruction. Shown only when the strip itself classifies a
-  // trim: WAIT, missing strip (D6), hold source (D5) suppress it.
-  const irenClass = args.decisionStrips["IREN"]?.classification;
+  // strength trim: WAIT, a confirmed-close break (test #142 info
+  // only), a missing strip (D6), and a hold source (D5) suppress it.
   if (
     args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0 &&
-    (irenClass === "TRIM_INTO_STRENGTH" || irenClass === "TRIM_ON_CONFIRMED_CLOSE") &&
+    args.decisionStrips["IREN"]?.classification === "TRIM_INTO_STRENGTH" &&
     !holdSources.has("IREN")
   ) {
     rows.push(VWAP_TAKE_PROFIT_ENABLED

@@ -739,10 +739,24 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
   const sharePts = units("dei", "EntityCommonStockSharesOutstanding", "shares")
     .filter((p) => typeof p.val === "number" && p.val > 0 && p.end)
     .map((p) => ({ endMs: Date.parse(`${p.end}T00:00:00Z`), val: p.val! }));
-  const dilutedByFrame = new Map<string, { val: number; filed: string }>();
+  // Framed weighted counts keep their FILED date: a weighted count
+  // restated as a comparative in a post-split filing is already on
+  // the post-split scale (ASC 260 retroactive adjustment — AVGO's
+  // CY2024Q2 frame reads 4.66B, filed 2025-09-10, for a quarter
+  // that ended before the 10:1 split), so the split adjustment in
+  // sharesAt must key off when the count was stated, not the
+  // period it describes. Latest filing wins per frame.
+  const dilutedByFrame = new Map<string, { val: number; filed: string; ifrs: boolean }>();
+  const setFramed = (frame: string, val: number, filed: string, ifrs: boolean) => {
+    const prev = dilutedByFrame.get(frame);
+    // us-gaap wins over IFRS; within one taxonomy the latest filing
+    // (the split-restated comparative) wins.
+    if (prev && ((ifrs && !prev.ifrs) || (ifrs === prev.ifrs && filed < prev.filed))) return;
+    dilutedByFrame.set(frame, { val, filed, ifrs });
+  };
   for (const p of units("us-gaap", "WeightedAverageNumberOfDilutedSharesOutstanding", "shares")) {
     if (p.frame && /^CY\d{4}Q[1-4]$/.test(p.frame) && typeof p.val === "number" && p.val > 0)
-      dilutedByFrame.set(p.frame, { val: p.val, filed: p.filed ?? "" });
+      setFramed(p.frame, p.val, p.filed ?? "", false);
   }
   // IFRS weighted-share frames (full-history extension): filers
   // that reported under IFRS before redomiciling carry their
@@ -750,8 +764,9 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
   // CY2024Q1 frames). Same frame key, same fallback role.
   for (const tag of ["WeightedAverageShares", "AdjustedWeightedAverageShares"]) {
     for (const p of units("ifrs-full", tag, "shares")) {
-      if (p.frame && /^CY\d{4}Q[1-4]$/.test(p.frame) && typeof p.val === "number" && p.val > 0 && !dilutedByFrame.has(p.frame))
-        dilutedByFrame.set(p.frame, { val: p.val, filed: p.filed ?? "" });
+      if (p.frame && /^CY\d{4}Q[1-4]$/.test(p.frame) && typeof p.val === "number" && p.val > 0)
+        setFramed(p.frame, p.val, p.filed ?? "", true);
+      // (ifrs=true: never overrides a us-gaap frame — see setFramed)
     }
   }
   // Duration-based weighted shares (full-history extension): a
@@ -780,12 +795,8 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
     const d = new Date(endMs);
     return `CY${d.getUTCFullYear()}Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
   };
-  // Returns the count plus its split-adjustment basis date, so the
-  // caller can bring it to the price series' scale. Cover counts:
-  // basis is the as-of (end) date. Weighted counts: basis is the
-  // FILING date -- a weighted count filed after a split is already
-  // retroactively restated, so basing it on the period end would
-  // multiply it a second time (NVDA 24.94B -> 249.4B).
+  // Returns the count plus the date it was stated as of, so the
+  // caller can split-adjust it to the price series' scale.
   const sharesAt = (endMs: number): { val: number; asOfMs: number } | null => {
     let best: { dist: number; val: number; endMs: number } | null = null;
     for (const p of sharePts) {
@@ -794,6 +805,10 @@ export async function fetchEvHistSeries(ticker: string): Promise<EvHistSeries | 
       if (!best || dist < best.dist) best = { dist, val: p.val, endMs: p.endMs };
     }
     if (best) return { val: best.val, asOfMs: best.endMs };
+    // Weighted fallbacks: as-of is the FILED date (see dilutedByFrame
+    // above) — a post-split comparative is already split-adjusted,
+    // and adjusting it again would inflate market cap by the split
+    // factor. A count filed before the split still adjusts.
     const framed = dilutedByFrame.get(frameOf(endMs));
     if (framed != null)
       return { val: framed.val, asOfMs: framed.filed ? Date.parse(`${framed.filed}T00:00:00Z`) : endMs };
@@ -1296,6 +1311,26 @@ export function r2v(v: number | null): number | null {
   return v == null || !Number.isFinite(v) || v <= 0 ? null : Math.round(v * 100) / 100;
 }
 
+// One market-cap basis (2026-12-29, Ani: "we cant get that data?").
+// IREN's share count jumped on real issuance, and the two providers
+// disagreed: the primary quote's cap implied a stale ~412.9M shares
+// ($5.83B at $14.12) while the Yahoo valuation fetch carried the
+// validated 424.36M count ($5.99B) — the count every multiple on
+// the board already uses. The data existed; the stored cap simply
+// sat on the other provider's basis, and the anchor-price early
+// returns below never reconciled it. Whenever a share count is on
+// file, the cap IS shares × price; the provider cap is only the
+// fallback for a name with no count.
+export function reconciledMarketCap(
+  sharesOutstanding: number | null,
+  price: number | null,
+  fallback: number | null,
+): number | null {
+  if (sharesOutstanding != null && sharesOutstanding > 0 && price != null && price > 0)
+    return Math.round(sharesOutstanding * price);
+  return fallback;
+}
+
 export function applyLiveValuation(rawSnap: Snapshot): Snapshot {
   // Validation gate, serve-time mirror: quarantined stored fields
   // (a pre-gate row like ASML's $31.28T net debt) are nulled BEFORE
@@ -1318,14 +1353,30 @@ export function applyLiveValuation(rawSnap: Snapshot): Snapshot {
       : gated;
   const live = snap.price;
   const base = snap.valuationBasePrice;
-  if (live == null || live <= 0 || base == null || base <= 0) return snap;
+  if (live == null || live <= 0) return snap;
+  // No anchor: multiples stay at the last refresh's values, but the
+  // cap still reconciles to the stored share count (see
+  // reconciledMarketCap) — a provider cap on a stale count never
+  // renders beside multiples computed on the current one.
+  if (base == null || base <= 0)
+    return { ...snap, marketCap: reconciledMarketCap(snap.sharesOutstanding, live, snap.marketCap) };
   if (Math.abs(live - base) / base < 0.0005) {
     // Price has not moved off the anchor — multiples already live.
-    return snap.valuationLiveAt != null ? snap : { ...snap, valuationLiveAt: snap.asOf };
+    // The cap still reconciles: at the anchor the stored provider
+    // cap can sit on a stale share count (IREN Dec 29: $5.83B
+    // stored vs 424.36M × $14.12 = $5.99B).
+    return {
+      ...snap,
+      marketCap: reconciledMarketCap(snap.sharesOutstanding, live, snap.marketCap),
+      valuationLiveAt: snap.valuationLiveAt ?? snap.asOf,
+    };
   }
   const ratio = live / base;
-  const shares = snap.sharesOutstanding ?? (snap.marketCap != null ? snap.marketCap / base : null);
-  const mcapLive = shares != null ? shares * live : snap.marketCap != null ? snap.marketCap * ratio : null;
+  const mcapLive = reconciledMarketCap(
+    snap.sharesOutstanding,
+    live,
+    snap.marketCap != null ? snap.marketCap * ratio : null,
+  );
   const evLive = mcapLive != null && snap.netDebt != null ? mcapLive + snap.netDebt : null;
   return {
     ...snap,
@@ -1375,6 +1426,12 @@ export function liveValuationPatch(payload: Record<string, unknown>, newPrice: n
   const numF = (k: string): number | null => (typeof payload[k] === "number" && Number.isFinite(payload[k] as number) ? (payload[k] as number) : null);
   let base = numF("valuationBasePrice");
   const patch: Record<string, unknown> = { valuationLiveAt: liveAtIso };
+  // The cap reconciles to the stored share count on EVERY poll,
+  // including the early returns: a provider cap struck on a stale
+  // count (IREN Dec 29 issuance) must not persist beside multiples
+  // computed on the validated count.
+  const cap = reconciledMarketCap(numF("sharesOutstanding"), newPrice, null);
+  if (cap != null) patch.marketCap = cap;
   if (base == null || base <= 0) {
     const oldPrice = numF("price");
     if (oldPrice != null && oldPrice > 0) patch.valuationBasePrice = oldPrice;
@@ -1396,8 +1453,11 @@ export function liveValuationPatch(payload: Record<string, unknown>, newPrice: n
     priceSalesForward: numF("priceSalesForward"),
   });
   const ratio = newPrice / base;
-  const shares = numF("sharesOutstanding") ?? (numF("marketCap") != null ? numF("marketCap")! / base : null);
-  const mcapLive = shares != null ? shares * newPrice : numF("marketCap") != null ? numF("marketCap")! * ratio : null;
+  const mcapLive = reconciledMarketCap(
+    numF("sharesOutstanding"),
+    newPrice,
+    numF("marketCap") != null ? numF("marketCap")! * ratio : null,
+  );
   const netDebt = clean.netDebt;
   const evLive = mcapLive != null && netDebt != null ? mcapLive + netDebt : null;
   const totalRevenue = clean.totalRevenue;

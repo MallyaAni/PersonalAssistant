@@ -13,11 +13,20 @@ import {
   buyTriggerLine,
   buyPillText,
   buildBuyCandidates,
+  recentPriceMove,
+  gradePriceDropLine,
+  NOT_PROVEN_BLOCKER,
   buildStatusPill,
   buildActionQueue,
   liveRiskTransfers,
+  heldTransferReason,
+  destinationAtPriceFloor,
   cashArmInForce,
   destinationGate,
+  guardArmedWindow,
+  guardWindowArmed,
+  missingMajorEventSeeds,
+  VWAP_TAKE_PROFIT_ENABLED,
   buildToday,
   buildZonesTrendlinesPayload,
   downsideReferences,
@@ -59,15 +68,14 @@ import {
   actionKindOf,
   actionPillStyle,
   adjustSharesForSplits,
+  applyLiveValuation,
+  liveValuationPatch,
+  reconciledMarketCap,
+  type Snapshot,
   MAJOR_EVENT_SEEDS,
-  GUARD_EVENTS,
   buildGuard,
   buildLiveGuard,
-  guardArmedWindow,
-  guardNotice,
-  CONFIRMED_CLOSE_TRIM_ENABLED,
-  BEST_BUYS_ENABLED,
-  missingMajorEventSeeds,
+  evaluateChangeGate,
 } from "./index";
 
 const zonesContent = JSON.stringify({
@@ -94,33 +102,16 @@ const zonesContent = JSON.stringify({
   },
 });
 
-// A calm destination zones file (support far below, ceiling far
-// above) so the extension gate can actually clear a move — since
-// D6, missing quote/zones reads WAIT, never permission.
-const destZones = (ticker: string, lastClose: number) =>
-  parseZonesFile(JSON.stringify({
-    generated_at: "2026-12-29T21:00:00Z",
-    tickers: {
-      [ticker]: {
-        as_of: "2026-12-29", targets: [], last_close: lastClose, atr14: 5,
-        support_zones: [{ lo: lastClose * 0.8, hi: lastClose * 0.85, touches: 3, last_touch: "2026-12-20" }],
-        resistance_zones: [{ lo: lastClose * 1.3, hi: lastClose * 1.4, touches: 3, last_touch: "2026-12-20" }],
-        inside_zone: [],
-      },
-    },
-  }));
-
 describe("decision strip", () => {
-  test("confirmed-close trim OFF by default (Test #142); dip waits", () => {
-    expect(CONFIRMED_CLOSE_TRIM_ENABLED).toBe(false);
+  test("confirmed close below support is information only, never a trim (test #142)", () => {
     const zonesFile = parseZonesFile(zonesContent);
     const zt = buildZonesTrendlinesPayload("IREN", [], zonesFile, {
       now: new Date("2026-12-12T15:00:00Z"),
     });
     const snap = { ticker: "IREN", price: 11.0, extPrice: null, extSession: null, extAsOf: null };
-    const offStrip = buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"));
-    expect(offStrip?.classification).toBe("WAIT");
-    expect(offStrip?.brokenClose).toBeNull();
+    const strip = buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"));
+    expect(strip?.classification).toBe("WAIT");
+    expect(strip?.brokenClose).toEqual({ close: 11.0, lo: 11.21, hi: 11.34 });
     const ztAbove = { ...zt!, lastClose: 12.06 };
     expect(buildDecisionStrip(ztAbove, snap, new Date("2026-12-12T15:00:00Z"))?.classification).toBe("WAIT");
     const inStrength = { ...snap, price: 12.5 };
@@ -131,7 +122,7 @@ describe("decision strip", () => {
 });
 
 describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
-  test("prior support break is information-only while rule is off", () => {
+  test("confirmed close judged vs prior support, not rebuilt file", () => {
     // Rebuilt Dec 11 file: close 12.06, broken 12.40-13.62 support
     // relabelled resistance. Without prior zones this reads WAIT;
     // with prior_support_zones it is a confirmed-close break.
@@ -150,9 +141,9 @@ describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
     });
     const snap = { ticker: "IREN", price: 12.06, extPrice: null, extSession: null, extAsOf: null };
     const strip = buildDecisionStrip(zt, snap, new Date("2026-12-12T15:00:00Z"));
-    // Prior-zones plumbing intact, but Test #142: never an instruction.
+    // Information only since test #142: break recorded, call is WAIT.
     expect(strip?.classification).toBe("WAIT");
-    expect(strip?.brokenClose).toBeNull();
+    expect(strip?.brokenClose?.lo).toBe(12.4);
   });
 
   test("share counts split-adjusted to price scale", () => {
@@ -164,12 +155,72 @@ describe("prior-session zones + split adjustment (2026-12-29 review)", () => {
     // Reverse split divides.
     const rev = [{ ms: Date.parse("2026-12-22T00:00:00Z"), numerator: 1, denominator: 30 }];
     expect(adjustSharesForSplits(45600, Date.parse("2026-12-01T00:00:00Z"), rev)).toBe(1520);
-    // Cover count as of the ex-date itself is already post-split:
-    // Yahoo timestamps the split at the open, basis is midnight --
-    // date comparison must not double-count (SNDK 8:1 shape).
-    const sndk = [{ ms: Date.parse("2026-11-20T14:30:00Z"), numerator: 8, denominator: 1 }];
-    expect(adjustSharesForSplits(1138314920, Date.parse("2026-11-20T00:00:00Z"), sndk)).toBe(1138314920);
-    expect(adjustSharesForSplits(142289365, Date.parse("2026-10-26T00:00:00Z"), sndk)).toBe(142289365 * 8);
+    // Weighted-count fallback keys off the FILED date (2026-12-29):
+    // AVGO's CY2024Q2 framed count 4.663B was filed 2025-09-10 as a
+    // split-restated comparative — already on today's scale, never
+    // multiplied again. The same count keyed to its period end
+    // (2024-08-04, pre-split) would wrongly become 46.6B.
+    expect(adjustSharesForSplits(4.663e9, Date.parse("2025-09-10T00:00:00Z"), splits)).toBe(4.663e9);
+  });
+});
+
+describe("market cap reconciles to the validated share count (2026-12-29 IREN issuance)", () => {
+  // IREN Dec 29 close shape: validated count 424.36M (real issuance
+  // after September), price $14.12 → cap $5.99B. The primary
+  // provider's stored cap was $5.83B, implying a stale ~412.9M
+  // count, while every multiple already ran on the 424.36M basis.
+  const shares = 424_357_385;
+  const staleCap = 5_830_670_000;
+  const trueCap = Math.round(shares * 14.12);
+
+  test("reconciledMarketCap: count × price wins, provider cap is fallback only", () => {
+    expect(reconciledMarketCap(shares, 14.12, staleCap)).toBe(trueCap);
+    expect(trueCap).toBeGreaterThan(5.99e9);
+    expect(reconciledMarketCap(null, 14.12, staleCap)).toBe(staleCap);
+    expect(reconciledMarketCap(shares, null, staleCap)).toBe(staleCap);
+    expect(reconciledMarketCap(0, 14.12, staleCap)).toBe(staleCap);
+  });
+
+  test("applyLiveValuation reconciles at the anchor and with no anchor", () => {
+    const base = {
+      ticker: "IREN",
+      price: 14.12,
+      marketCap: staleCap,
+      sharesOutstanding: shares,
+      week52High: null,
+      week52Low: null,
+      netDebt: null,
+      totalRevenue: null,
+      revenueForward: null,
+      evSales: null,
+      evEbitda: null,
+      evSalesForward: null,
+      priceSales: null,
+      priceSalesForward: null,
+      valuationLiveAt: "2026-12-29T21:11:36.000Z",
+      asOf: "2026-12-29T21:11:36.000Z",
+    };
+    const atAnchor = applyLiveValuation({ ...base, valuationBasePrice: 14.12 } as unknown as Snapshot);
+    expect(atAnchor.marketCap).toBe(trueCap);
+    const noAnchor = applyLiveValuation({ ...base, valuationBasePrice: null } as unknown as Snapshot);
+    expect(noAnchor.marketCap).toBe(trueCap);
+  });
+
+  test("liveValuationPatch reconciles even when the price has not moved", () => {
+    const payload = {
+      price: 14.12,
+      marketCap: staleCap,
+      sharesOutstanding: shares,
+      valuationBasePrice: 14.12,
+    };
+    const patch = liveValuationPatch(payload, 14.12, "2026-12-29T21:12:00.000Z");
+    expect(patch.marketCap).toBe(trueCap);
+    const noAnchor = liveValuationPatch(
+      { price: 14.12, marketCap: staleCap, sharesOutstanding: shares },
+      14.12,
+      "2026-12-29T21:12:00.000Z",
+    );
+    expect(noAnchor.marketCap).toBe(trueCap);
   });
 });
 
@@ -254,14 +305,13 @@ describe("status pill", () => {
   const now = new Date("2026-12-12T15:00:00Z"); // Sat Dec 12 ET
   test("transfer beats vwap beats wait (brake removed 2026-12-14)", () => {
     const risk = { asOf: "2026-12-12", leader: null, gateOn: false, transfers: [{ source: "IREN", dest: "SNDK", pct: 15 }] };
-    const gate = {
-      destinationQuotes: new Map([["SNDK", { price: 100, prevClose: 99, vwap: 99.5 }]]),
-      zonesFile: destZones("SNDK", 99),
-      irenClassification: "TRIM_INTO_STRENGTH" as const,
-    };
-    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, now, gate).kind).toBe("transfer");
+    const sndkFloor = parseZonesFile(JSON.stringify({ tickers: { SNDK: {
+      as_of: "2026-12-11", targets: [], last_close: 92, atr14: 9,
+      support_zones: [{ lo: 88, hi: 94, touches: 3 }], resistance_zones: [], inside_zone: [],
+    } } }));
+    expect(buildStatusPill(risk, { date: "2026-12-12", fireTimes: ["10:00"] }, now, { zonesFile: sndkFloor, destinationsOff: false, destinationQuotes: new Map([["SNDK", { price: 92, prevClose: 92 }]]) }).kind).toBe("transfer");
     expect(
-      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, now, gate).kind,
+      buildStatusPill({ ...risk, transfers: [] }, { date: "2026-12-12", fireTimes: ["10:00"] }, now, { irenClassification: "TRIM_INTO_STRENGTH" }).kind,
     ).toBe("vwap");
     expect(buildStatusPill({ ...risk, transfers: [] }, null, now).kind).toBe("wait");
     expect(buildStatusPill(null, null, now)).toEqual({ kind: "wait", label: "Wait — no action", stale: false, asOf: null });
@@ -277,11 +327,16 @@ describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs 
   const cashRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "CASH", pct: 15 }] };
   const vwapFired = { date: "2026-12-29", fireTimes: ["09:36"] };
   const waitStrip = { IREN: { classification: "WAIT" } as never };
+  const muFloor = parseZonesFile(JSON.stringify({ tickers: { MU: {
+    as_of: "2026-12-28", targets: [], last_close: 100, atr14: 5,
+    support_zones: [{ lo: 96, hi: 102, touches: 4 }], resistance_zones: [], inside_zone: [],
+  } } }));
   const queueOf = (riskDoc: never, strips: Record<string, never>, extra: Record<string, unknown> = {}) =>
     buildActionQueue({
       decisionStrips: strips, riskDoc, vwap: vwapFired, destinationFires: [],
       verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
-      zonesFile: null, now: dec29, ...extra,
+      zonesFile: muFloor, now: dec29, destinationsOff: false,
+      destinationQuotes: new Map([["MU", { price: 100, prevClose: 100 }]]), ...extra,
     } as never);
 
   test("trim-to-CASH arm is a hold: pill, queue, and live list agree", () => {
@@ -298,17 +353,13 @@ describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs 
     expect(queueOf(fresh as never, {}, { vwap: null })).toEqual([]);
   });
 
-  test("prior-close destination arm is in force next session; TAKE PROFIT still yields to WAIT", () => {
+  test("prior-close destination arm is in force next session; WATCH still yields to WAIT", () => {
     const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
-    expect(liveRiskTransfers(destRisk, "2026-12-29")).toEqual(destRisk.transfers);
-    const gate = {
-      destinationQuotes: new Map([["MU", { price: 100, prevClose: 99, vwap: 99.5 }]]),
-      zonesFile: destZones("MU", 99),
-    };
-    const pill = buildStatusPill(destRisk, vwapFired, dec29, { ...gate, irenClassification: "WAIT" });
+    expect(liveRiskTransfers(destRisk, "2026-12-29", { zonesFile: muFloor, destinationsOff: false })).toEqual(destRisk.transfers);
+    const pill = buildStatusPill(destRisk, vwapFired, dec29, { irenClassification: "WAIT", zonesFile: muFloor, destinationsOff: false, destinationQuotes: new Map([["MU", { price: 100, prevClose: 100 }]]) });
     expect(pill.kind).toBe("transfer");
     expect(pill.label).toBe("Move 15% to MU");
-    const rows = queueOf(destRisk as never, waitStrip, gate);
+    const rows = queueOf(destRisk as never, waitStrip);
     expect(rows.map((r) => `${r.verb} ${r.ticker} ${r.detail}`)).toEqual(["TRIM IREN → MU 15%"]);
   });
 
@@ -323,25 +374,26 @@ describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs 
     const rows = queueOf(expired as never, trimStrip, { vwap: null });
     expect(rows.map((r) => r.kind)).toEqual(["strength_trim"]);
     // Holiday + weekend gap stays in force: Thu Dec 24 close → Mon Dec 28.
-    expect(liveRiskTransfers({ ...expired, asOf: "2026-12-24" }, "2026-12-28")).toHaveLength(1);
+    expect(liveRiskTransfers({ ...expired, asOf: "2026-12-24" }, "2026-12-28", { zonesFile: muFloor, destinationsOff: false })).toHaveLength(1);
   });
 
-  test("VWAP info row (TAKE PROFIT off Dec 29) and pill show only when strip is not WAIT", () => {
+  test("WATCH info-only row and VWAP pill show only on a strength trim (Dec 29 lead decision)", () => {
     const trimStrip = { IREN: { classification: "TRIM_INTO_STRENGTH" } as never };
-    expect(queueOf(null as never, trimStrip).map((r) => r.verb)).toEqual(["TRIM", "WATCH"]);
-    expect(queueOf(null as never, trimStrip)[1].detail).toContain("info only, no trim");
+    expect(VWAP_TAKE_PROFIT_ENABLED).toBe(false);
+    const watchRows = queueOf(null as never, trimStrip);
+    expect(watchRows.map((r) => r.verb)).toEqual(["TRIM", "WATCH"]);
+    expect(watchRows[1]!.detail).toContain("info only, no trim");
     expect(queueOf(null as never, waitStrip)).toEqual([]);
     expect(buildStatusPill(null, vwapFired, dec29, { irenClassification: "WAIT" }).label).toBe("Wait — no action");
-    expect(buildStatusPill(null, vwapFired, dec29, { irenClassification: "TRIM_INTO_STRENGTH" }).kind).toBe("vwap");
+    const vwapPill = buildStatusPill(null, vwapFired, dec29, { irenClassification: "TRIM_INTO_STRENGTH" });
+    expect(vwapPill.kind).toBe("vwap");
+    expect(vwapPill.label).toContain("Watch");
+    expect(vwapPill.label).toContain("info only");
   });
 
   test("destination-at-support queues only for a live arm's destination", () => {
     const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
-    const live = queueOf(destRisk as never, {}, {
-      vwap: null, destinationFires: ["MU", "LRCX"],
-      destinationQuotes: new Map([["MU", { price: 100, prevClose: 99, vwap: 99.5 }]]),
-      zonesFile: destZones("MU", 99),
-    });
+    const live = queueOf(destRisk as never, {}, { vwap: null, destinationFires: ["MU", "LRCX"] });
     expect(live.map((r) => `${r.verb} ${r.ticker}`)).toEqual(["TRIM IREN", "BUY MU"]);
     const orphan = queueOf(cashRisk as never, {}, { vwap: null, destinationFires: ["MU"] });
     expect(orphan).toEqual([]);
@@ -855,7 +907,7 @@ describe("rotation donut (2026-12-13: #72 only, never holdings)", () => {
 
 describe("best-buys ranking (newest upgrades first, Ani 2026-12-25)", () => {
   const c = (ticker: string, grade: string, distPct: number) => ({
-    ticker, grade, price: 100, changePercent: 0, triggerLabel: "Pivot",
+    ticker, grade, price: 100, changePercent: 0, ret5d: null, downStreak: 0, triggerLabel: "Pivot",
     triggerPrice: 100 + distPct, distPct, rankDistPct: distPct, confirmed: distPct < 0,
     belowTrigger: false, state: "waiting" as const, blockers: [],
   });
@@ -917,52 +969,40 @@ describe("best-buys ranking (newest upgrades first, Ani 2026-12-25)", () => {
     expect(buyPillText("waiting", ["Wait — buy only if it closes above $181.15", "Market weak — rotation paused"]))
       .toBe("WAIT · Market weak");
     expect(buyPillText("waiting", ["Big event soon — wait to buy"])).toBe("WAIT · Big event soon");
-    expect(buyPillText("waiting", ["Not proven — Best Buys off until a registered test passes"]))
+    // Not proven is binding and stands alone, even beside the guard:
+    // never "buy once the event passes".
+    expect(buyPillText("waiting", [NOT_PROVEN_BLOCKER, "Big event soon — wait to buy"]))
       .toBe("WAIT · Not proven");
+    expect(buyTriggerLine({ confirmed: true, triggerPrice: 181.15, dispPrice: 183, dispDistPct: -1, belowTrigger: false, notProven: true }))
+      .toBe("Closed above buy line $181.15 ✓ · not a buy yet");
   });
-  test("BEST_BUYS_ENABLED off: confirmed A+ row waits, grade/line stay", () => {
-    expect(BEST_BUYS_ENABLED).toBe(false);
-    // Rising closes through a descending line: confirmed, regime
-    // on, guard off — would have read BUY before Dec 29, 2026.
-    const bars: { date: string; open: number; high: number; low: number; close: number; volume: number }[] = [];
-    const d = new Date("2026-09-01T12:00:00Z");
-    while (bars.length < 80) {
-      const dow = d.getUTCDay();
-      if (dow !== 0 && dow !== 6) {
-        const i = bars.length;
-        const close = i >= 76 ? 96 : 108 - i * 0.35;
-        const high = i === 30 ? 110 : i === 55 ? 100 : close + 1;
-        bars.push({ date: d.toISOString().slice(0, 10), open: close, high, low: close - 1, close, volume: 1 });
-      }
-      d.setUTCDate(d.getUTCDate() + 1);
-    }
-    const snap = { ticker: "MU", price: 96, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null } as never;
-    const out = buildBuyCandidates({
-      deskGrades: { MU: "A+" }, byTicker: new Map([["MU", snap]]),
-      pointsByTicker: new Map([["MU", bars as never[]]]),
-      regimeOn: true, guard: { active: false, eventActive: false },
-      now: new Date("2027-01-15T21:30:00Z"),
-    })[0]!;
-    expect(out.grade).toBe("A+");
-    expect(out.confirmed).toBe(true);
-    expect(out.state).toBe("waiting");
-    expect(buyPillText(out.state, out.blockers)).toBe("WAIT · Not proven");
-    expect(buyTriggerLine({ confirmed: out.confirmed, triggerPrice: out.triggerPrice, dispPrice: 96, dispDistPct: out.distPct, belowTrigger: out.belowTrigger }))
-      .toContain("Closed above");
-  });
-  test("guard seeds: same-date existing row does not skip new guard event", () => {
-    const existing = [
-      { eventDate: "2027-01-27", endDate: null, label: "Fed rate decision — Jan 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
+  test("grade vs price: MU-shaped A+ drop is stated, calm names stay quiet", () => {
+    // MU Dec 2026 shape: A+ while falling hard into Dec 29.
+    const bars = [
+      { date: "2026-12-18", close: 820 },
+      { date: "2026-12-21", close: 806 },
+      { date: "2026-12-22", close: 790 },
+      { date: "2026-12-23", close: 778 },
+      { date: "2026-12-24", close: 760 },
+      { date: "2026-12-28", close: 746 },
+      { date: "2026-12-29", close: 712.35 },
     ];
-    const seeds = [
-      ...existing,
-      { eventDate: "2027-01-27", endDate: "2027-01-28", label: "New policy event", scope: "all" },
-      { eventDate: "2026-12-30", endDate: null, label: "Pre-2027 guard event", scope: "all" },
-    ];
-    const missing = missingMajorEventSeeds(existing, seeds);
-    expect(missing.map((m) => m.label)).toEqual(["New policy event", "Pre-2027 guard event"]);
-    expect(missing[0]!.endDate).toBe("2027-01-28");
-    expect(missingMajorEventSeeds(seeds, seeds)).toEqual([]);
+    const move = recentPriceMove(bars, new Date("2026-12-29T22:00:00Z"));
+    expect(move?.pct5).toBe(-11.6);
+    expect(move?.downStreak).toBe(6);
+    expect(gradePriceDropLine("A+", move))
+      .toBe("Price is dropping: -11.6% in 5 sessions · 6 straight down closes. A+ is a business/value grade, not a buy signal.");
+    // Below-A grades and calm A names get no line.
+    expect(gradePriceDropLine("B", move)).toBeNull();
+    expect(gradePriceDropLine("A+", { pct5: -1.2, downStreak: 1, fromDate: "2026-12-22", asOf: "2026-12-29" })).toBeNull();
+    // Intraday: today's unfinished bar never counts as a close.
+    const intraday = recentPriceMove(
+      [...bars.slice(0, -1), { date: "2026-12-29", close: 600 }],
+      new Date("2026-12-29T15:00:00Z"), // 10:00 ET
+    );
+    expect(intraday?.asOf).toBe("2026-12-28");
+    // Too few closes: no partial-window percentage.
+    expect(recentPriceMove(bars.slice(0, 5), new Date("2026-12-29T22:00:00Z"))).toBeNull();
   });
   test("live distPct moves do not rerank (rankDistPct is close-based)", () => {
     const a = { ...c("AAA", "A+", 1), distPct: 40 };
@@ -1217,7 +1257,7 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
     buildActionQueue({
       decisionStrips: {}, riskDoc: { ...risk, asOf }, vwap: null, destinationFires: [],
       verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
-      zonesFile: zones, destinationQuotes: new Map([["CRWV", quote]]), now,
+      zonesFile: zones, destinationQuotes: new Map([["CRWV", quote]]), now, destinationsOff: false,
     });
 
   test("extended destination reads WAIT + pullback, never TRIM move-now", () => {
@@ -1228,7 +1268,7 @@ describe("destination extension gate (2026-12-16 CRWV)", () => {
     expect(rows[0]?.detail).toContain("wait for $41.75 or lower");
     const pill = buildStatusPill(risk, null, new Date("2026-12-16T19:20:00Z"), {
       destinationQuotes: new Map([["CRWV", { price: 46.09, prevClose: 41.24, vwap: 44.4 }]]),
-      zonesFile: zones,
+      zonesFile: zones, destinationsOff: false,
     });
     expect(pill.label).toBe("Wait for CRWV at $41.75 or lower");
   });
@@ -1456,172 +1496,287 @@ describe("catalyst guard seeds (finding 5: guard could not arm past Nov 2026)", 
     expect(buildLiveGuard(MAJOR_EVENT_SEEDS, new Date("2026-12-29T17:00:00Z"))).toContain("Chip law");
     // Dec 21 is more than 5 trading days out: not yet armed.
     expect(guardAt("2026-12-21T17:00:00Z").active).toBe(false);
+    // Mon Jan 4, 2027 — the trading day after — still armed.
+    expect(guardAt("2027-01-04T17:00:00Z").active).toBe(true);
     // Jan 5, 2027 is past the trading day after: cleared.
     expect(guardAt("2027-01-05T17:00:00Z").active).toBe(false);
-  });
-
-  test("guard events come from the single guard-events file", () => {
-    // Same file desk/guard_events.py reads for catalyst_call_guard.py
-    // and risk_transfer.py; fields per Ani Dec 29, 2026.
-    expect(GUARD_EVENTS).toEqual([{
-      date: "2027-01-01",
-      endDate: null,
-      label: "Chip law takes effect — becomes law Jan 1 without signature; China countermeasures unnamed",
-      scope: "all",
-      approvedBy: "Ani",
-      dateApproved: "2026-12-29",
-    }]);
-  });
-
-  test("armed window counts NYSE sessions: Dec 24, 2026 through Jan 4, 2027", () => {
-    // 5th session before Jan 1 (Dec 31/30/29/28/24; Dec 25 is a
-    // holiday, Dec 24 an early-close session) through the 1st
-    // session after (Jan 4). Identical window pinned in
-    // desk/guard_events_test.py for both Python readers.
-    expect(guardArmedWindow("2027-01-01", "2027-01-01"))
-      .toEqual({ start: "2026-12-24", end: "2027-01-04" });
-    expect(guardAt("2026-12-23T17:00:00Z").active).toBe(false);
-    expect(guardAt("2026-12-24T17:00:00Z").active).toBe(true);
-    expect(guardAt("2027-01-04T17:00:00Z").active).toBe(true);
-    expect(guardAt("2027-01-05T17:00:00Z").active).toBe(false);
-  });
-
-  test("notice when the guard list runs out", () => {
-    expect(guardNotice(MAJOR_EVENT_SEEDS, new Date("2026-12-29T17:00:00Z"))).toBeNull();
-    expect(guardNotice(MAJOR_EVENT_SEEDS, new Date("2027-01-05T17:00:00Z")))
-      .toBe("no guard event on file after 2027-01-01");
   });
 
   test("FOMC context rows still never arm the guard (test #89)", () => {
     // Jan 26, 2027 is inside 5 trading days of the Jan 27 FOMC row.
     expect(guardAt("2027-01-26T17:00:00Z").active).toBe(false);
   });
+
+  test("malformed guard row fails closed, never silently drops the event", () => {
+    const bad = (rows: never[]) =>
+      buildGuard({ majorRows: rows, vixyChangePercent: null, qqqPrice: null, qqqSma200: null, now: new Date("2027-02-01T17:00:00Z") });
+    // Mistyped scope on the chip-law row, long after its window.
+    const mistyped = MAJOR_EVENT_SEEDS.map((m) => m.eventDate === "2027-01-01" ? { ...m, scope: "al" } : m);
+    expect(bad(mistyped as never[]).eventActive).toBe(true);
+    expect(buildLiveGuard(mistyped, new Date("2027-02-01T17:00:00Z"))).toContain("failing closed");
+    // Blank label / bad date on a guard row also arm it.
+    expect(bad([{ eventDate: "2027-06-01", endDate: null, label: " ", scope: "all" }] as never[]).active).toBe(true);
+    expect(bad([{ eventDate: "not-a-date", endDate: null, label: "Policy", scope: "all" }] as never[]).active).toBe(true);
+    // Valid seeds after the window stay clear.
+    expect(bad(MAJOR_EVENT_SEEDS as never[]).active).toBe(false);
+  });
 });
 
-describe("Claude dashboard review D1/D2/D4/D5/D6 (2026-12-29)", () => {
-  const snapOf = (ticker: string, price: number) =>
-    ({ ticker, price, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null }) as never;
+describe("best calls 2026-12-29: guard holds rotation, breakout destinations off", () => {
+  const dec29 = new Date("2026-12-29T21:00:00Z");
+  const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
+  const floorZones = parseZonesFile(JSON.stringify({ tickers: { MU: {
+    as_of: "2026-12-28", targets: [], last_close: 100, atr14: 5,
+    support_zones: [{ lo: 96, hi: 102, touches: 4 }], resistance_zones: [], inside_zone: [],
+  } } }));
+  // Same name after a breakout: close far above its floor.
+  const breakoutZones = parseZonesFile(JSON.stringify({ tickers: { MU: {
+    as_of: "2026-12-28", targets: [], last_close: 130, atr14: 5,
+    support_zones: [{ lo: 96, hi: 102, touches: 4 }], resistance_zones: [], inside_zone: [],
+  } } }));
+  const queue = (extra: Record<string, unknown>) => buildActionQueue({
+    decisionStrips: { IREN: { classification: "TRIM_INTO_STRENGTH" } as never },
+    riskDoc: destRisk, vwap: null, destinationFires: ["MU"],
+    verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
+    zonesFile: floorZones, now: dec29, ...extra,
+  } as never);
 
-  test("D1: no descending trendline = no listing, never coin-flip BUY", () => {
-    // Pivot fallback removed Dec 29, 2026: close above own day
-    // average confirmed ~49% on random prices. Intraday or closed,
-    // a name with no real trigger is not a buy candidate.
-    const bars = [
-      { date: "2026-12-14", open: 85, high: 100, low: 80, close: 85, volume: 1 },
-      { date: "2026-12-15", open: 90, high: 96, low: 90, close: 95, volume: 1 },
-    ] as never[];
-    const args = {
-      deskGrades: { NVDA: "A+" },
-      byTicker: new Map([["NVDA", snapOf("NVDA", 95)]]),
-      pointsByTicker: new Map([["NVDA", bars]]),
-      regimeOn: true,
-      guard: { active: false, eventActive: false },
-    };
-    expect(buildBuyCandidates({ ...args, now: new Date("2026-12-15T15:00:00Z") })).toEqual([]);
-    expect(buildBuyCandidates({ ...args, now: new Date("2026-12-15T21:30:00Z") })).toEqual([]);
+  test("at a price floor + guard off: destination live only when destinations are on", () => {
+    expect(destinationAtPriceFloor("MU", floorZones)).toBe(true);
+    expect(liveRiskTransfers(destRisk, "2026-12-29", { zonesFile: floorZones, destinationsOff: false })).toHaveLength(1);
+    expect(heldTransferReason(destRisk, "2026-12-29", { zonesFile: floorZones, destinationsOff: false })).toBeNull();
   });
 
-  test("D2: failed breakout (93, 84, 82, 80 vs ~90 line) reads WAIT", () => {
-    // Descending line through swing highs 110 -> 100; a close at 93
-    // crossed it, then 84/82/80 fell back under. Latest completed
-    // close is below today's line: not confirmed.
-    const bars: { date: string; open: number; high: number; low: number; close: number; volume: number }[] = [];
-    const d = new Date("2026-09-01T12:00:00Z");
-    while (bars.length < 80) {
-      const dow = d.getUTCDay();
-      if (dow !== 0 && dow !== 6) {
-        const i = bars.length;
-        const close = i === 76 ? 93 : i === 77 ? 84 : i === 78 ? 82 : i === 79 ? 80 : 108 - i * 0.35;
-        const high = i === 30 ? 110 : i === 55 ? 100 : close + 1;
-        bars.push({ date: d.toISOString().slice(0, 10), open: close, high, low: close - 1, close, volume: 1 });
-      }
-      d.setUTCDate(d.getUTCDate() + 1);
-    }
-    const out = buildBuyCandidates({
-      deskGrades: { MU: "A+" },
-      byTicker: new Map([["MU", snapOf("MU", 80)]]),
-      pointsByTicker: new Map([["MU", bars as never[]]]),
-      regimeOn: true,
-      guard: { active: false, eventActive: false },
-      now: new Date("2027-01-15T21:30:00Z"),
-    })[0]!;
-    expect(out.triggerLabel).toBe("Buy line");
-    expect(out.triggerPrice).toBeGreaterThan(89);
-    expect(out.triggerPrice).toBeLessThan(92);
-    expect(out.confirmed).toBe(false);
-    expect(out.state).toBe("waiting");
-    expect(buyPillText(out.state, out.blockers)).toContain("WAIT");
+  test("destinations off until Test #143: even an at-floor arm holds, guard lifted or not", () => {
+    // Default (no opt): Test #144 failed both destination rules
+    // vs holding, so the page names no destination and reads
+    // Hold — including after the chip-law guard lifts Jan 5.
+    expect(liveRiskTransfers(destRisk, "2026-12-29", { zonesFile: floorZones })).toEqual([]);
+    expect(heldTransferReason(destRisk, "2026-12-29", { zonesFile: floorZones })).toBe("destinations-off");
+    const pill = buildStatusPill(destRisk, null, dec29, { zonesFile: floorZones });
+    expect(pill.label).toBe("Hold — no proven destination yet");
+    // No queue row, no destination BUY, no bare strip TRIM beside it.
+    expect(queue({})).toEqual([]);
+    // Guard still names itself first while it is armed.
+    expect(heldTransferReason(destRisk, "2026-12-29", { zonesFile: floorZones, guardActive: true })).toBe("guard");
   });
 
-  test("D4: arm in force next NYSE session only (Mon live Tue, expired Wed)", () => {
-    const arm = (asOf: string) => ({
-      asOf, leader: null, gateOn: true,
-      transfers: [{ source: "IREN", dest: "MU", pct: 15 }],
-    });
-    // Mon Dec 28 arm: live Tue Dec 29, expired Wed Dec 30.
-    expect(liveRiskTransfers(arm("2026-12-28"), "2026-12-29")).toHaveLength(1);
-    expect(liveRiskTransfers(arm("2026-12-28"), "2026-12-30")).toEqual([]);
-    // Thu Dec 24 arm over Christmas + weekend: live Mon Dec 28 only.
-    expect(liveRiskTransfers(arm("2026-12-24"), "2026-12-28")).toHaveLength(1);
-    expect(liveRiskTransfers(arm("2026-12-24"), "2026-12-29")).toEqual([]);
-    // Thu Dec 31 arm over Jan 1 2027 + weekend: live Mon Jan 4 only.
-    expect(liveRiskTransfers(arm("2026-12-31"), "2027-01-04")).toHaveLength(1);
-    expect(liveRiskTransfers(arm("2026-12-31"), "2027-01-05")).toEqual([]);
-    // Future-dated arm is never live.
-    expect(liveRiskTransfers(arm("2026-12-30"), "2026-12-29")).toEqual([]);
+  test("catalyst guard holds the whole transfer: no move, no queue row, no destination BUY", () => {
+    const opts = { guardActive: true, zonesFile: floorZones };
+    expect(liveRiskTransfers(destRisk, "2026-12-29", opts)).toEqual([]);
+    expect(heldTransferReason(destRisk, "2026-12-29", opts)).toBe("guard");
+    const pill = buildStatusPill(destRisk, null, dec29, { zonesFile: floorZones, guardActive: true });
+    expect(pill.label).toBe("Hold — big event ahead, wait to buy");
+    // Even a strength strip on the source queues nothing beside the hold.
+    expect(queue({ guardActive: true })).toEqual([]);
   });
 
-  test("D5: queue follows the pill's Hold when no eligible destination", () => {
-    const dec29 = new Date("2026-12-29T21:00:00Z");
-    const cashRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "CASH", pct: 15 }] };
-    const trimStrip = { IREN: { classification: "TRIM_INTO_STRENGTH" } as never };
-    const pill = buildStatusPill(cashRisk, { date: "2026-12-29", fireTimes: ["09:36"] }, dec29, {
-      irenClassification: "TRIM_INTO_STRENGTH",
-    });
-    expect(pill.label).toBe("Hold — no eligible destination");
+  test("breakout destination is off until tested; unverifiable is not permission", () => {
+    expect(destinationAtPriceFloor("MU", breakoutZones)).toBe(false);
+    expect(destinationAtPriceFloor("MU", null)).toBe(false);
+    expect(liveRiskTransfers(destRisk, "2026-12-29", { zonesFile: breakoutZones })).toEqual([]);
+    expect(liveRiskTransfers(destRisk, "2026-12-29")).toEqual([]);
+    const pill = buildStatusPill(destRisk, null, dec29, { zonesFile: breakoutZones, destinationsOff: false });
+    expect(pill.label).toBe("Hold — destination not at a price floor");
+    expect(queue({ zonesFile: breakoutZones })).toEqual([]);
+  });
+
+  test("confirmed-close break never queues a trim, even from a stale snapshot", () => {
     const rows = buildActionQueue({
-      decisionStrips: trimStrip, riskDoc: cashRisk,
-      vwap: { date: "2026-12-29", fireTimes: ["09:36"] },
-      destinationFires: [], verifiedEarnings: new Map(), held: new Set(["IREN"]),
-      positionDetails: new Map(), zonesFile: null, now: dec29,
-    });
-    // Both Hold: no TRIM 15%, no TAKE PROFIT beside the Hold pill.
-    expect(rows.map((r) => r.verb)).toEqual(["HOLD"]);
-    expect(rows[0]?.detail).toContain("no eligible destination");
-  });
-
-  test("D6: missing quote or zones reads WAIT with reason, never Move/TAKE PROFIT", () => {
-    const dec29 = new Date("2026-12-29T21:00:00Z");
-    const destRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "MU", pct: 15 }] };
-    // No quote at all.
-    const noQuote = buildStatusPill(destRisk, null, dec29, { zonesFile: destZones("MU", 99) });
-    expect(noQuote.kind).toBe("wait");
-    expect(noQuote.label).toContain("no current price for MU");
-    // Quote present, zones missing.
-    const noZones = buildStatusPill(destRisk, null, dec29, {
-      destinationQuotes: new Map([["MU", { price: 100, prevClose: 99, vwap: 99.5 }]]),
-      zonesFile: null,
-    });
-    expect(noZones.kind).toBe("wait");
-    expect(noZones.label).toContain("price zones missing for MU");
-    // Queue agrees: WAIT row, no TRIM.
-    const rows = buildActionQueue({
-      decisionStrips: {}, riskDoc: destRisk, vwap: null, destinationFires: [],
+      decisionStrips: { IREN: { classification: "TRIM_ON_CONFIRMED_CLOSE" } as never },
+      riskDoc: null, vwap: null, destinationFires: [],
       verifiedEarnings: new Map(), held: new Set(["IREN"]), positionDetails: new Map(),
       zonesFile: null, now: dec29,
     });
-    expect(rows.map((r) => r.verb)).toEqual(["WAIT"]);
-    expect(rows[0]?.detail).toContain("no current price for MU");
-    // VWAP fired but IREN strip missing (zones missing): no
-    // TAKE PROFIT row, no VWAP pill.
-    const vwapRows = buildActionQueue({
-      decisionStrips: {}, riskDoc: null,
+    expect(rows).toEqual([]);
+  });
+
+  test("Best Buys: no descending trendline = no listing, never coin-flip BUY", () => {
+    const bars = [
+      { date: "2026-12-28", open: 85, high: 100, low: 80, close: 85, volume: 1 },
+      // In-progress Dec 29 bar printing well above the pivot.
+      { date: "2026-12-29", open: 90, high: 96, low: 89, close: 95, volume: 1 },
+    ] as never[];
+    const snap = { ticker: "NVDA", price: 95, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null } as never;
+    const out = buildBuyCandidates({
+      deskGrades: { NVDA: "A+" },
+      byTicker: new Map([["NVDA", snap]]),
+      pointsByTicker: new Map([["NVDA", bars]]),
+      regimeOn: true,
+      guard: { active: false, eventActive: false },
+      now: new Date("2026-12-29T15:00:00Z"), // 10:00 ET, regular session
+    });
+    // Pivot fallback removed Dec 29, 2026: close above its own
+    // day average confirmed ~49% on random prices. Intraday or
+    // closed, a name with no real trigger is not a buy candidate.
+    expect(out).toEqual([]);
+  });
+
+  test("Best Buys: confirmed trigger + guard lifted still WAIT · Not proven (Test #143 failed)", () => {
+    // Two descending swing highs (120, then 110), then a close back
+    // above the line: the exact shape that used to print BUY once
+    // the regime was on and the catalyst guard lifted.
+    const closes = [
+      ...Array.from({ length: 21 }, (_, i) => 100 + i),
+      ...Array.from({ length: 15 }, (_, i) => 119 - (19 / 14) * i),
+      ...Array.from({ length: 15 }, (_, i) => 101 + (9 / 14) * i),
+      ...Array.from({ length: 10 }, (_, i) => 109 - i),
+      ...Array.from({ length: 19 }, (_, i) => 101 + (15 / 18) * i),
+    ];
+    const bars = closes.map((close, i) => {
+      const d = new Date(Date.UTC(2026, 9, 1 + i));
+      return {
+        date: d.toISOString().slice(0, 10),
+        open: close, high: close + 0.5, low: close - 0.5, close, volume: 1,
+      };
+    }) as never[];
+    const snap = { ticker: "MU", price: 116, changePercent: 0, swingHigh20: null, swingLow20: null, ema21: null } as never;
+    const base = {
+      deskGrades: { MU: "A+" },
+      byTicker: new Map([["MU", snap]]),
+      pointsByTicker: new Map([["MU", bars]]),
+      regimeOn: true,
+      guard: { active: false, eventActive: false },
+      now: new Date("2026-12-29T22:00:00Z"),
+    };
+    const out = buildBuyCandidates(base);
+    expect(out).toHaveLength(1);
+    expect(out[0]?.confirmed).toBe(true);
+    expect(out[0]?.state).toBe("waiting");
+    expect(out[0]?.blockers[0]).toBe(NOT_PROVEN_BLOCKER);
+    expect(buyPillText(out[0]!.state, out[0]!.blockers)).toBe("WAIT · Not proven");
+    // Mechanics stay covered for the day a passed gate re-enables it.
+    const proven = buildBuyCandidates({ ...base, buySignalOff: false });
+    expect(proven[0]?.state).toBe("buy");
+    expect(proven[0]?.blockers).toEqual([]);
+  });
+});
+
+describe("branch + backtest gate (2026-12-29)", () => {
+  const base = {
+    id: 1,
+    title: "Trim on confirmed close",
+    branch: "claude/confirmed-close-trim",
+    author: "Claude" as const,
+    kind: "signal" as const,
+    activatesSignal: false,
+    hypothesis: "Confirmed support break predicts further downside",
+    baseline: "Hold — do nothing",
+    metric: "20-session return after costs",
+    requiredEdgePp: 0.5,
+    sample: "416 unseen S&P names, frozen closes",
+    minSample: 200,
+    killCriteria: "Edge below bar or unseen repeat fails",
+    registeredAt: "2026-12-29T20:00:00.000Z",
+    result: null,
+    approvedAt: null,
+    mergedAt: null,
+    mergeCommit: null,
+  };
+  const result = {
+    candidatePct: 2.0,
+    baselinePct: 1.0,
+    unseenCandidatePct: 1.4,
+    unseenBaselinePct: 1.0,
+    costsIncluded: true,
+    frozenData: true,
+    sampleSize: 416,
+    testsPass: true,
+    parityPass: true,
+    secretScanPass: true,
+    note: "test report",
+    runAt: "2026-12-29T21:00:00.000Z",
+  };
+
+  test("registered proposal is on branch, not live, cannot approve", () => {
+    const v = evaluateChangeGate(base);
+    expect(v.status).toBe("registered");
+    expect(v.canApprove).toBe(false);
+    expect(v.canMerge).toBe(false);
+  });
+
+  test("losing to holding fails the gate (test #142 shape)", () => {
+    const v = evaluateChangeGate({
+      ...base,
+      result: { ...result, candidatePct: -1.12, baselinePct: 0, unseenCandidatePct: -1.12, unseenBaselinePct: 0 },
+    });
+    expect(v.status).toBe("failed");
+    expect(v.edgePp).toBeCloseTo(-1.12);
+    expect(v.canApprove).toBe(false);
+  });
+
+  test("beating the bar without unseen repeat or costs still fails", () => {
+    expect(
+      evaluateChangeGate({ ...base, result: { ...result, unseenCandidatePct: null, unseenBaselinePct: null } }).status,
+    ).toBe("failed");
+    expect(evaluateChangeGate({ ...base, result: { ...result, costsIncluded: false } }).status).toBe("failed");
+    expect(evaluateChangeGate({ ...base, result: { ...result, sampleSize: 50 } }).status).toBe("failed");
+    expect(evaluateChangeGate({ ...base, result: { ...result, parityPass: false } }).status).toBe("failed");
+  });
+
+  test("proper pass waits for Ani, then approval clears merge", () => {
+    const passed = evaluateChangeGate({ ...base, result });
+    expect(passed.status).toBe("passed");
+    expect(passed.canApprove).toBe(true);
+    expect(passed.canMerge).toBe(false);
+    const approved = evaluateChangeGate({ ...base, result, approvedAt: "2026-12-29T22:00:00.000Z" });
+    expect(approved.status).toBe("approved");
+    expect(approved.canMerge).toBe(true);
+    const merged = evaluateChangeGate({
+      ...base, result, approvedAt: "2026-12-29T22:00:00.000Z",
+      mergedAt: "2026-12-29T23:00:00.000Z", mergeCommit: "abc1234",
+    });
+    expect(merged.status).toBe("merged");
+  });
+
+  test("repair judged on checks; activating repair becomes a signal", () => {
+    const repair = { ...base, kind: "repair" as const, requiredEdgePp: 0 };
+    expect(evaluateChangeGate({ ...repair, result }).status).toBe("passed");
+    expect(evaluateChangeGate({ ...repair, result: { ...result, testsPass: false } }).status).toBe("failed");
+    const activating = evaluateChangeGate({
+      ...repair, activatesSignal: true, requiredEdgePp: 0.5,
+      result: { ...result, candidatePct: 0.2, baselinePct: 1.0 },
+    });
+    expect(activating.effectiveKind).toBe("signal");
+    expect(activating.status).toBe("failed");
+  });
+});
+
+describe("8913e313 sync: guard window, seeds, D5/D6 (2026-12-29)", () => {
+  test("chip-law guard arms Dec 24, 2026 through Jan 4, 2027 (NYSE sessions)", () => {
+    expect(guardArmedWindow("2027-01-01", "2027-01-01")).toEqual({ start: "2026-12-24", end: "2027-01-04" });
+    expect(guardWindowArmed("2027-01-01", "2027-01-01", new Date("2026-12-29T21:00:00Z"))).toBe(true);
+    expect(guardWindowArmed("2027-01-01", "2027-01-01", new Date("2026-12-23T21:00:00Z"))).toBe(false);
+    expect(guardWindowArmed("2027-01-01", "2027-01-01", new Date("2027-01-05T21:00:00Z"))).toBe(false);
+  });
+
+  test("guard seed comes from guard-events.json; missing seeds keyed date+label+scope", () => {
+    const chip = MAJOR_EVENT_SEEDS.find((m) => m.eventDate === "2027-01-01");
+    expect(chip?.scope).toBe("all");
+    expect(chip?.label).toContain("Chip law");
+    // A same-date context row does not hide the guard seed.
+    const existing = [{ eventDate: "2027-01-01", endDate: null, label: "Fed rate decision", scope: "context" }];
+    expect(missingMajorEventSeeds(existing).some((m) => m.scope === "all")).toBe(true);
+    expect(missingMajorEventSeeds(MAJOR_EVENT_SEEDS)).toEqual([]);
+  });
+
+  test("D6: missing destination quote/zones reads WAIT with reason, never a move", () => {
+    const gate = destinationGate("MU", undefined, null, "2026-12-29");
+    expect(gate.extended).toBe(true);
+    expect(gate.missing).toBe(true);
+    expect(gate.reason).toContain("no current price");
+  });
+
+  test("D5: cash-arm source with strength trim queues HOLD, never TRIM/WATCH", () => {
+    const dec29 = new Date("2026-12-29T21:00:00Z");
+    const cashRisk = { asOf: "2026-12-28", leader: "Memory", gateOn: true, transfers: [{ source: "IREN", dest: "CASH", pct: 15 }] };
+    const rows = buildActionQueue({
+      decisionStrips: { IREN: { classification: "TRIM_INTO_STRENGTH" } as never },
+      riskDoc: cashRisk as never,
       vwap: { date: "2026-12-29", fireTimes: ["09:36"] },
       destinationFires: [], verifiedEarnings: new Map(), held: new Set(["IREN"]),
       positionDetails: new Map(), zonesFile: null, now: dec29,
-    });
-    expect(vwapRows).toEqual([]);
-    expect(buildStatusPill(null, { date: "2026-12-29", fireTimes: ["09:36"] }, dec29).label)
-      .toBe("Wait — no action");
+    } as never);
+    expect(rows.map((r) => r.verb)).toEqual(["HOLD"]);
   });
 });

@@ -2,7 +2,7 @@
 // Cached data renders instantly; Refresh updates prices in place.
 // Green/red are reserved for direction and status only.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 Bar,
@@ -26,7 +26,7 @@ import {
 } from "./api";
 import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
 import { buildRotationDonut } from "./compose/rotation";
-import { buyPillText, buyTriggerLine, lastUpgradeDates, rankBuyCandidates } from "./compose/buy-candidates";
+import { buyPillText, buyTriggerLine, gradePriceDropLine, lastUpgradeDates, rankBuyCandidates, recentPriceMove } from "./compose/buy-candidates";
 import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
 import { displayGradeChangeWhy } from "./compose/desk-doc";
@@ -2640,6 +2640,19 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             )}
           </p>
         )}
+        {(() => {
+          // Grade vs price, stated plainly (MU A+ while dropping,
+          // 2026-12-29): a high business/value grade can sit on a
+          // falling price, and the header must say so instead of
+          // letting A+ read as "buy / stops falling". Completed
+          // closes only; calm names render nothing.
+          const line = gradePriceDropLine(detail.desk?.grade, recentPriceMove(detail.bars));
+          return line ? (
+            <p className="mono mt-2 rounded-xl bg-[var(--surface2)] px-3 py-2 text-sm font-semibold leading-snug" role="status">
+              <span style={{ color: DOWN }}>Price check —</span> {line.replace(/^Price is dropping: /, "")}
+            </p>
+          ) : null;
+        })()}
         {/* Position, up with the price where a decision reads it —
             it used to exist only inside the editor at the bottom,
             stated twice on the page (2026-11-26 simplification).
@@ -3367,8 +3380,8 @@ function livePriceOf(snap: Snap): LivePrice | null {
 // ranges, touch counts, quality and the price's position against
 // them are drawn ON the chart as labelled bands against the live
 // price line, so they are no longer repeated here in words. The
-// computation is unchanged — TRIM ON CONFIRMED CLOSE still comes
-// only from a regular-session close server-side; an aged price (an
+// computation is unchanged — a confirmed-close break is stated as
+// information only since test #142 (2026-12-29), never a trim; an aged price (an
 // overnight read older than ~40 min in the live session) mutes the
 // strip as before — visual only, never a word.
 // ---------------------------------------------------------------------------
@@ -3376,14 +3389,24 @@ function livePriceOf(snap: Snap): LivePrice | null {
 // and the board chip (Ani, 2026-12-25 action colors: TRIM orange,
 // WAIT yellow — see compose/action-colors.ts).
 function decisionChipOf(classification: DecisionStripData["classification"]): { label: string; bg: string; fg: string } {
+  // A confirmed-close break is information only since test #142
+  // (2026-12-29) — even a stale snapshot carrying the old
+  // classification renders WAIT, with the break stated as context
+  // beside the chip (brokenCloseLine), never as a trim call.
   const label =
-    classification === "TRIM_ON_CONFIRMED_CLOSE"
-      ? "TRIM — CLOSE CONFIRMED THE BREAK"
-      : classification === "TRIM_INTO_STRENGTH"
-        ? "TRIM INTO STRENGTH"
-        : "WAIT";
+    classification === "TRIM_INTO_STRENGTH"
+      ? "TRIM INTO STRENGTH"
+      : "WAIT";
   const style = actionPillStyle(label);
   return { label, bg: style.background, fg: style.color };
+}
+
+// The confirmed-close break, stated plainly as information: what
+// closed where. No verb, no instruction — the chip carries the call.
+function brokenCloseLine(strip: DecisionStripData): string | null {
+  const b = strip.brokenClose;
+  if (!b) return null;
+  return `Closed at $${fmt(b.close)}, below the $${fmt(b.lo)}–$${fmt(b.hi)} price floor — information only, no trim`;
 }
 
 function DecisionStrip({ strip }: { strip: DecisionStripData }) {
@@ -3406,6 +3429,9 @@ function DecisionStrip({ strip }: { strip: DecisionStripData }) {
       <span className="text-[var(--dim)]">
         Usual 1-day range ${fmt(strip.rangeLow)}–${fmt(strip.rangeHigh)}
       </span>
+      {brokenCloseLine(strip) && (
+        <span className="block w-full text-[12px] font-semibold text-[var(--dim)]">{brokenCloseLine(strip)}</span>
+      )}
       <AnalystLine strip={strip} />
     </div>
   );
@@ -3478,6 +3504,9 @@ function DecisionChip({ strip }: { strip: DecisionStripData }) {
         <span style={{ color: ACTION_INK.trim }}>
           → {strip.transfer.dest} {strip.transfer.pct}%
         </span>
+      )}
+      {brokenCloseLine(strip) && (
+        <span className="w-full text-[11px] font-semibold text-[var(--dim)]">{brokenCloseLine(strip)}</span>
       )}
     </span>
   );
@@ -3621,8 +3650,8 @@ function RotationPanel({ dash, onOpen }: { dash: Dash; onOpen: (t: string) => vo
 // readable in <5s: ticker + Desk grade, live price + day %, the
 // decision chip (classification + armed transfer), and distance to
 // the operative support zone in ATR and % (or "in support" with the
-// zone). Order: actionable first (confirmed-close trim, strength
-// trim, armed transfer), then closest to support (distAtr asc), then
+// zone). Order: actionable first (strength trim, armed transfer),
+// then closest to support (distAtr asc), then
 // ticker. Aged overnight reads mute exactly as elsewhere.
 // ---------------------------------------------------------------------------
 function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<string, Snap>; onOpen: (t: string) => void }) {
@@ -3632,10 +3661,12 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
   const rows = (dash.positions ?? [])
     .map((pos) => ({ ticker: pos.ticker, pos, strip: dash.decisionStrips[pos.ticker] ?? null }))
     .sort((a, b) => {
+      // Actionable first: strength trim, armed transfer. A
+      // confirmed-close break is information only (test #142) and
+      // never outranks a real action.
       const rank = (x: typeof a) =>
-        x.strip?.classification === "TRIM_ON_CONFIRMED_CLOSE" ? 0
-        : x.strip?.classification === "TRIM_INTO_STRENGTH" ? 1
-        : x.strip?.transfer ? 2 : 3;
+        x.strip?.classification === "TRIM_INTO_STRENGTH" ? 0
+        : x.strip?.transfer ? 1 : 2;
       return rank(a) - rank(b)
         || (a.strip?.distAtr ?? Infinity) - (b.strip?.distAtr ?? Infinity)
         || a.ticker.localeCompare(b.ticker);
@@ -3705,8 +3736,12 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
 // |distance to trigger|, catalyst proximity). Top 5 by default so
 // mobile needs no deep scroll; "All N" expands. Row = rank, ticker
 // + grade, upgrade date when recorded, price + day %, trigger +
-// signed distance (✓ = confirmed on a close), BUY or the first
-// blocker, and a near earnings catalyst (≤14d) when dated.
+// signed distance (✓ = confirmed on a close), the blocker pill, a
+// material 5-session price drop when the grade and price disagree,
+// and a near earnings catalyst (≤14d) when dated. Since Test #143
+// failed (2026-12-29) the pill is always WAIT · Not proven — the
+// panel is an A/A+ watchlist, not a buy list, until the rule passes
+// a registered backtest.
 // Candidates are never donut slices — the donut above is #72
 // allocation only.
 // ---------------------------------------------------------------------------
@@ -3725,6 +3760,9 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
         <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Best buys</h2>
         {dash.desk?.deskAsOf && <span className="mono text-xs font-semibold text-[var(--dim)]">Grades as of {monDay(dash.desk.deskAsOf)}</span>}
       </div>
+      <p className="mono mt-1 text-[12px] font-semibold leading-snug text-[var(--dim)]">
+        A/A+ is a business/value grade, not a buy signal. No BUY until this rule passes a backtest.
+      </p>
       <div className="mt-2 divide-y divide-[var(--border)]">
         {shown.map((c, i) => {
           const days = catalystDays.get(c.ticker);
@@ -3759,9 +3797,14 @@ function BestBuysPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<s
                   <span className="ml-1.5 text-[13px]" style={{ color: UP }}>{c.grade}</span>
                 </span>
                 <span className="mono mt-0.5 block text-[12px] font-semibold text-[var(--dim)]">
-                  {upgraded ? `upgraded ${monDay(upgraded)} · ` : ""}{buyTriggerLine({ confirmed: c.confirmed, triggerPrice: c.triggerPrice, dispPrice, dispDistPct, belowTrigger: dispBelow })}
+                  {upgraded ? `upgraded ${monDay(upgraded)} · ` : ""}{buyTriggerLine({ confirmed: c.confirmed, triggerPrice: c.triggerPrice, dispPrice, dispDistPct, belowTrigger: dispBelow, notProven: c.blockers.some((b) => b.startsWith("Not proven")) })}
                   {days != null && days <= 14 && erDate ? ` · earnings ${monDay(erDate)} (${days} day${days === 1 ? "" : "s"})` : ""}
                 </span>
+                {c.ret5d != null && (c.ret5d <= -5 || c.downStreak >= 3) && (
+                  <span className="mono mt-0.5 block text-[12px] font-bold" style={{ color: DOWN }}>
+                    Price dropping: {c.ret5d.toFixed(1)}% in 5 sessions{c.downStreak >= 2 ? ` · ${c.downStreak} straight down closes` : ""}
+                  </span>
+                )}
               </span>
               <span className={`mono shrink-0 text-right ${lp?.aged ? "opacity-55" : ""}`}>
                 <span className="block text-base font-bold">${fmt(dispPrice)}</span>
@@ -4006,8 +4049,379 @@ const TIER_LABELS: Record<number, string> = {
 // ---------------------------------------------------------------------------
 // App
 // ---------------------------------------------------------------------------
+// Branch + backtest gate (Ani, 2026-12-29): Claude proposes changes,
+// Buddy applies them on a claude/<topic> branch, and nothing merges
+// to live until it beats its dumb baseline properly — after costs, on
+// frozen data, repeated on unseen data — and Ani approves. The panel
+// is the control plane; the server enforces the same order, so a
+// failed backtest cannot be approved from here or anywhere else.
+type GateProposal = import("./api").ChangeProposalRow;
+
+const GATE_STATUS_STYLE: Record<GateProposal["verdict"]["status"], { label: string; bg: string; fg: string }> = {
+  registered: { label: "ON BRANCH", bg: "#f2c94c", fg: "#1a1400" },
+  failed: { label: "FAILED — NO MERGE", bg: "#c92a2a", fg: "#fff" },
+  passed: { label: "PASSED — NEEDS YOUR OK", bg: "#2fbf71", fg: "#04150a" },
+  approved: { label: "APPROVED — CLEAR TO MERGE", bg: "#2fbf71", fg: "#04150a" },
+  merged: { label: "LIVE", bg: "var(--surface2)", fg: "var(--text)" },
+};
+
+function gateInputCls() {
+  return "min-h-11 w-full rounded-lg bg-[var(--surface2)] px-3 py-2 text-base text-[var(--text)]";
+}
+
+function GateField({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[13px] font-semibold text-[var(--dim)]">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function RegisterChangeForm({ onDone }: { onDone: () => void }) {
+  const api = useDashboardApi();
+  const queryClient = useQueryClient();
+  const [error, setError] = useState<string | null>(null);
+  const [form, setForm] = useState({
+    title: "",
+    branch: "claude/",
+    author: "Claude" as "Claude" | "Buddy",
+    kind: "signal" as "repair" | "signal" | "doctrine",
+    activatesSignal: false,
+    hypothesis: "",
+    baseline: "",
+    metric: "",
+    requiredEdgePp: "",
+    sample: "",
+    minSample: "",
+    killCriteria: "",
+  });
+  const set = (k: keyof typeof form, v: string | boolean) => setForm((f) => ({ ...f, [k]: v }));
+  const mut = useMutation({
+    mutationFn: () =>
+      api.registerChangeProposal({
+        title: form.title,
+        branch: form.branch.trim(),
+        author: form.author,
+        kind: form.kind,
+        activatesSignal: form.activatesSignal,
+        hypothesis: form.hypothesis,
+        baseline: form.baseline,
+        metric: form.metric,
+        requiredEdgePp: Number(form.requiredEdgePp),
+        sample: form.sample,
+        minSample: Number(form.minSample),
+        killCriteria: form.killCriteria,
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["change-gate"] });
+      onDone();
+    },
+    onError: (e) => setError(e instanceof Error ? e.message : "Could not register."),
+  });
+  const submit = () => {
+    if (!form.title.trim() || !form.hypothesis.trim() || !form.baseline.trim() || !form.metric.trim() || !form.sample.trim() || !form.killCriteria.trim()) {
+      setError("Fill every field — the bar, baseline and kill criteria lock before the backtest runs.");
+      return;
+    }
+    if (!/^(claude|buddy)\/[a-z0-9][a-z0-9-]*$/.test(form.branch.trim())) {
+      setError("Branch must look like claude/<topic> (lowercase, hyphens).");
+      return;
+    }
+    const edge = Number(form.requiredEdgePp);
+    const minSample = Number(form.minSample);
+    if (!Number.isFinite(edge) || edge < 0 || !Number.isInteger(minSample) || minSample < 1) {
+      setError("Required edge must be a number (pp) and minimum sample a whole number of 1 or more.");
+      return;
+    }
+    if ((form.kind !== "repair" || form.activatesSignal) && edge <= 0) {
+      setError("A signal change must beat the baseline by more than 0pp. Set the bar now, before the run.");
+      return;
+    }
+    setError(null);
+    mut.mutate();
+  };
+  return (
+    <div className="mt-3 space-y-3">
+      <GateField label="What is changing">
+        <input aria-label="Change title" className={gateInputCls()} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Trim on confirmed close below support" />
+      </GateField>
+      <div className="grid grid-cols-2 gap-3">
+        <GateField label="Branch (never live directly)">
+          <input aria-label="Branch name" className={gateInputCls()} value={form.branch} onChange={(e) => set("branch", e.target.value)} />
+        </GateField>
+        <GateField label="Proposed by">
+          <select aria-label="Proposed by" className={gateInputCls()} value={form.author} onChange={(e) => set("author", e.target.value)}>
+            <option value="Claude">Claude</option>
+            <option value="Buddy">Buddy</option>
+          </select>
+        </GateField>
+        <GateField label="Kind">
+          <select aria-label="Change kind" className={gateInputCls()} value={form.kind} onChange={(e) => set("kind", e.target.value)}>
+            <option value="signal">New signal / rule</option>
+            <option value="repair">Bug fix (repair)</option>
+            <option value="doctrine">Doctrine change</option>
+          </select>
+        </GateField>
+        <GateField label="Must beat baseline by (pp)">
+          <input aria-label="Required edge in percentage points" className={gateInputCls()} type="number" step="any" min="0" value={form.requiredEdgePp} onChange={(e) => set("requiredEdgePp", e.target.value)} placeholder="e.g. 1.0" />
+        </GateField>
+      </div>
+      {form.kind === "repair" && (
+        <label className="flex min-h-11 items-center gap-2 text-sm">
+          <input type="checkbox" checked={form.activatesSignal} onChange={(e) => set("activatesSignal", e.target.checked)} />
+          This fix makes a dormant signal fire for the first time (then it needs a backtest like a new signal)
+        </label>
+      )}
+      <GateField label="Hypothesis — what should happen and why">
+        <textarea aria-label="Hypothesis" className={gateInputCls()} rows={2} value={form.hypothesis} onChange={(e) => set("hypothesis", e.target.value)} />
+      </GateField>
+      <GateField label="Dumb baseline it must beat">
+        <input aria-label="Dumb baseline" className={gateInputCls()} value={form.baseline} onChange={(e) => set("baseline", e.target.value)} placeholder="e.g. Hold — do nothing" />
+      </GateField>
+      <div className="grid grid-cols-2 gap-3">
+        <GateField label="Metric">
+          <input aria-label="Metric" className={gateInputCls()} value={form.metric} onChange={(e) => set("metric", e.target.value)} placeholder="e.g. 20-session return after costs" />
+        </GateField>
+        <GateField label="Minimum sample size">
+          <input aria-label="Minimum sample size" className={gateInputCls()} type="number" step="1" min="1" value={form.minSample} onChange={(e) => set("minSample", e.target.value)} placeholder="e.g. 200" />
+        </GateField>
+      </div>
+      <GateField label="Sample — which names / dates, frozen how">
+        <input aria-label="Sample" className={gateInputCls()} value={form.sample} onChange={(e) => set("sample", e.target.value)} />
+      </GateField>
+      <GateField label="Kill criteria — what result kills it">
+        <textarea aria-label="Kill criteria" className={gateInputCls()} rows={2} value={form.killCriteria} onChange={(e) => set("killCriteria", e.target.value)} />
+      </GateField>
+      {error && <p className="text-sm font-semibold" style={{ color: DOWN }}>{error}</p>}
+      <button type="button" onClick={submit} disabled={mut.isPending} className="min-h-11 rounded-full px-5 text-sm font-bold text-black disabled:opacity-60" style={{ background: AMBER }} aria-label="Register branch change">
+        {mut.isPending ? "Registering…" : "Register — lock the bar"}
+      </button>
+    </div>
+  );
+}
+
+function RecordResultForm({ proposal, onDone }: { proposal: GateProposal; onDone: () => void }) {
+  const api = useDashboardApi();
+  const queryClient = useQueryClient();
+  const [error, setError] = useState<string | null>(null);
+  const [f, setF] = useState({
+    candidatePct: "", baselinePct: "", unseenCandidatePct: "", unseenBaselinePct: "",
+    sampleSize: "", note: "",
+    costsIncluded: false, frozenData: false, testsPass: false, parityPass: false, secretScanPass: false,
+  });
+  const set = (k: keyof typeof f, v: string | boolean) => setF((s) => ({ ...s, [k]: v }));
+  const num = (v: string) => (v.trim() === "" ? null : Number(v));
+  const mut = useMutation({
+    mutationFn: () =>
+      api.recordBacktestResult({
+        id: proposal.id,
+        candidatePct: Number(f.candidatePct),
+        baselinePct: Number(f.baselinePct),
+        unseenCandidatePct: num(f.unseenCandidatePct),
+        unseenBaselinePct: num(f.unseenBaselinePct),
+        costsIncluded: f.costsIncluded,
+        frozenData: f.frozenData,
+        sampleSize: Number(f.sampleSize),
+        testsPass: f.testsPass,
+        parityPass: f.parityPass,
+        secretScanPass: f.secretScanPass,
+        note: f.note,
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["change-gate"] });
+      onDone();
+    },
+    onError: (e) => setError(e instanceof Error ? e.message : "Could not record the result."),
+  });
+  const submit = () => {
+    if (num(f.candidatePct) == null || num(f.baselinePct) == null || num(f.sampleSize) == null) {
+      setError("Candidate %, baseline % and sample size are required — one result, recorded once.");
+      return;
+    }
+    setError(null);
+    mut.mutate();
+  };
+  const check = (k: "costsIncluded" | "frozenData" | "testsPass" | "parityPass" | "secretScanPass", label: string) => (
+    <label className="flex min-h-11 items-center gap-2 text-sm">
+      <input type="checkbox" checked={f[k]} onChange={(e) => set(k, e.target.checked)} aria-label={label} />
+      {label}
+    </label>
+  );
+  return (
+    <div className="mt-3 space-y-3">
+      <div className="grid grid-cols-2 gap-3">
+        <GateField label="Branch result %">
+          <input aria-label="Candidate result percent" className={gateInputCls()} type="number" step="any" value={f.candidatePct} onChange={(e) => set("candidatePct", e.target.value)} />
+        </GateField>
+        <GateField label="Dumb baseline %">
+          <input aria-label="Baseline result percent" className={gateInputCls()} type="number" step="any" value={f.baselinePct} onChange={(e) => set("baselinePct", e.target.value)} />
+        </GateField>
+        <GateField label="Unseen data: branch %">
+          <input aria-label="Unseen candidate percent" className={gateInputCls()} type="number" step="any" value={f.unseenCandidatePct} onChange={(e) => set("unseenCandidatePct", e.target.value)} placeholder="blank = not run (fails gate)" />
+        </GateField>
+        <GateField label="Unseen data: baseline %">
+          <input aria-label="Unseen baseline percent" className={gateInputCls()} type="number" step="any" value={f.unseenBaselinePct} onChange={(e) => set("unseenBaselinePct", e.target.value)} />
+        </GateField>
+        <GateField label="Sample size (n)">
+          <input aria-label="Sample size" className={gateInputCls()} type="number" step="1" min="0" value={f.sampleSize} onChange={(e) => set("sampleSize", e.target.value)} />
+        </GateField>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2">
+        {check("costsIncluded", "Costs included")}
+        {check("frozenData", "Frozen point-in-time data")}
+        {check("testsPass", "Tests pass")}
+        {check("parityPass", "Dashboard and desk match")}
+        {check("secretScanPass", "Secret scan passes")}
+      </div>
+      <GateField label="Note — where the full report lives">
+        <input aria-label="Result note" className={gateInputCls()} value={f.note} onChange={(e) => set("note", e.target.value)} />
+      </GateField>
+      {error && <p className="text-sm font-semibold" style={{ color: DOWN }}>{error}</p>}
+      <button type="button" onClick={submit} disabled={mut.isPending} className="min-h-11 rounded-full px-5 text-sm font-bold text-black disabled:opacity-60" style={{ background: AMBER }} aria-label={`Record backtest result for ${proposal.title}`}>
+        {mut.isPending ? "Recording…" : "Record result — once, no re-runs"}
+      </button>
+    </div>
+  );
+}
+
+function GateProposalCard({ proposal }: { proposal: GateProposal }) {
+  const api = useDashboardApi();
+  const queryClient = useQueryClient();
+  const [showResult, setShowResult] = useState(false);
+  const [commit, setCommit] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const v = proposal.verdict;
+  const style = GATE_STATUS_STYLE[v.status];
+  const invalidate = () => void queryClient.invalidateQueries({ queryKey: ["change-gate"] });
+  const approveMut = useMutation({
+    mutationFn: () => api.approveChangeProposal({ id: proposal.id }),
+    onSuccess: invalidate,
+    onError: (e) => setError(e instanceof Error ? e.message : "Could not approve."),
+  });
+  const mergeMut = useMutation({
+    mutationFn: () => api.markChangeMerged({ id: proposal.id, mergeCommit: commit.trim() }),
+    onSuccess: invalidate,
+    onError: (e) => setError(e instanceof Error ? e.message : "Could not record the merge."),
+  });
+  return (
+    <article className="rounded-xl bg-[var(--surface2)] p-3" aria-label={`Branch change ${proposal.title}`}>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: style.bg, color: style.fg }}>{style.label}</span>
+        <span className="mono text-[13px] text-[var(--dim)]">{proposal.branch}</span>
+        <span className="text-[13px] text-[var(--dim)]">
+          {proposal.author} · {v.effectiveKind === "repair" ? "bug fix" : v.effectiveKind}
+          {proposal.kind === "repair" && proposal.activatesSignal ? " (activates a signal)" : ""}
+        </span>
+      </div>
+      <h3 className="mt-1.5 text-base font-bold leading-snug">{proposal.title}</h3>
+      <p className="mt-0.5 text-sm font-semibold">{v.headline}</p>
+      <dl className="mt-2 space-y-1 text-sm leading-snug">
+        <div><dt className="inline font-semibold text-[var(--dim)]">Hypothesis: </dt><dd className="inline">{proposal.hypothesis}</dd></div>
+        <div><dt className="inline font-semibold text-[var(--dim)]">Must beat: </dt><dd className="inline">{proposal.baseline} by {proposal.requiredEdgePp}pp on {proposal.metric}</dd></div>
+        <div><dt className="inline font-semibold text-[var(--dim)]">Sample: </dt><dd className="inline">{proposal.sample} (n ≥ {proposal.minSample})</dd></div>
+        <div><dt className="inline font-semibold text-[var(--dim)]">Kills it: </dt><dd className="inline">{proposal.killCriteria}</dd></div>
+        {proposal.result?.note && (
+          <div><dt className="inline font-semibold text-[var(--dim)]">Result note: </dt><dd className="inline">{proposal.result.note}</dd></div>
+        )}
+      </dl>
+      <ul className="mt-2 space-y-1 text-sm">
+        {v.checks.map((c) => (
+          <li key={c.label} className="flex gap-2">
+            <span aria-hidden="true" style={{ color: c.ok === true ? UP : c.ok === false ? DOWN : "var(--dim)" }}>
+              {c.ok === true ? "✓" : c.ok === false ? "✗" : "·"}
+            </span>
+            <span>
+              {c.label} <span className="text-[var(--dim)]">— {c.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {error && <p className="mt-2 text-sm font-semibold" style={{ color: DOWN }}>{error}</p>}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {v.status === "registered" && (
+          <button type="button" onClick={() => setShowResult((s) => !s)} className="min-h-11 rounded-full bg-[var(--surface)] px-4 text-sm font-bold" aria-label={`Record backtest for ${proposal.title}`} aria-expanded={showResult}>
+            {showResult ? "Hide result form" : "Record backtest result"}
+          </button>
+        )}
+        {v.canApprove && (
+          <button type="button" onClick={() => approveMut.mutate()} disabled={approveMut.isPending} className="min-h-11 rounded-full px-4 text-sm font-bold disabled:opacity-60" style={{ background: UP, color: "#04150a" }} aria-label={`Approve ${proposal.title} to go live`}>
+            {approveMut.isPending ? "Approving…" : "Approve to go live"}
+          </button>
+        )}
+        {v.canMerge && (
+          <>
+            <input aria-label="Merge commit hash" className="min-h-11 w-44 rounded-full bg-[var(--surface)] px-4 text-sm" placeholder="merge commit" value={commit} onChange={(e) => setCommit(e.target.value)} />
+            <button
+              type="button"
+              disabled={mergeMut.isPending}
+              onClick={() => {
+                if (!/^[0-9a-f]{7,40}$/i.test(commit.trim())) {
+                  setError("Paste the merge commit hash (7+ hex characters) after merging the branch to live.");
+                  return;
+                }
+                setError(null);
+                mergeMut.mutate();
+              }}
+              className="min-h-11 rounded-full px-4 text-sm font-bold text-black disabled:opacity-60"
+              style={{ background: AMBER }}
+              aria-label={`Mark ${proposal.title} merged to live`}
+            >
+              {mergeMut.isPending ? "Recording…" : "Mark merged to live"}
+            </button>
+          </>
+        )}
+      </div>
+      {showResult && v.status === "registered" && (
+        <RecordResultForm proposal={proposal} onDone={() => setShowResult(false)} />
+      )}
+    </article>
+  );
+}
+
+function ChangeGatePanel() {
+  const api = useDashboardApi();
+  const [showRegister, setShowRegister] = useState(false);
+  const gateQ = useQuery({
+    queryKey: ["change-gate"],
+    queryFn: () => api.getChangeGate({}),
+    refetchInterval: 60_000,
+  });
+  const proposals = gateQ.data?.proposals ?? [];
+  const open = proposals.filter((p) => p.verdict.status !== "merged" && p.verdict.status !== "failed");
+  const closed = proposals.filter((p) => p.verdict.status === "merged" || p.verdict.status === "failed");
+  return (
+    <section data-board-section="change-gate" className="order-6 rounded-2xl bg-[var(--surface)] p-4" aria-label="Branch changes and backtest gate">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--dim)]">Branch changes — backtest before live</h2>
+        <button type="button" onClick={() => setShowRegister((s) => !s)} className="min-h-11 rounded-full bg-[var(--surface2)] px-4 text-sm font-bold" aria-label="Register a branch change" aria-expanded={showRegister}>
+          {showRegister ? "Hide form" : "Register branch change"}
+        </button>
+      </div>
+      <p className="mt-1.5 text-sm leading-snug text-[var(--dim)]">
+        Claude proposes, Buddy builds it on a <span className="mono">claude/…</span> branch. Nothing merges to live until it
+        beats its dumb baseline by the pre-registered bar — after costs, on frozen data, repeated on unseen data — with
+        tests, dashboard/desk parity and the secret scan green, and your approval. A failed backtest stays failed:
+        retesting means a new registration, the bar never moves after the numbers are seen.
+      </p>
+      {showRegister && <RegisterChangeForm onDone={() => setShowRegister(false)} />}
+      {gateQ.isPending && <p className="mt-3 text-sm text-[var(--dim)]">Loading…</p>}
+      {gateQ.isError && <p className="mt-3 text-sm font-semibold" style={{ color: DOWN }}>Could not load branch changes.</p>}
+      {gateQ.data && proposals.length === 0 && (
+        <p className="mt-3 text-sm text-[var(--dim)]">No branch changes registered yet. The first Claude proposal gets registered here before its backtest runs.</p>
+      )}
+      <div className="mt-3 space-y-3">
+        {[...open, ...closed].map((p) => (
+          <GateProposalCard key={p.id} proposal={p} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function DashboardBoard() {
   const api = useDashboardApi();
+  const { capabilities } = useDashboardRuntime();
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<string | null>(null);
   const [deepLink] = useState(parseDeepLink);
@@ -4422,6 +4836,10 @@ function DashboardBoard() {
             content on the board (2026-11-25). QQQ appears here only
             as the labelled risk-off benchmark leg. */}
         {/* Strategy summary card removed (Ani 2026-12-13: tracker not needed on board; data/jobs keep running, donut conveys rotation). */}
+
+        {/* Branch + backtest gate — artifact control plane only;
+            the static desk hides it like the settings editor. */}
+        {capabilities.editableSettings && <ChangeGatePanel />}
 
         {/* Grades — the DeepMatter Desk's grades only (reference) */}
         {dash?.desk && <DeskGradesSection desk={dash.desk} onOpen={openTicker} />}

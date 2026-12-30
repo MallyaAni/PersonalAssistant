@@ -197,7 +197,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
   // risk doc at render time, never the stored transfers map, so a
   // snapshot published before the fix still renders one call.
   const liveTransfers = new Map(
-    liveRiskTransfers(inputs.riskDoc, todayET(now)).map((t) => [t.source, { dest: t.dest, pct: t.pct }]),
+    liveRiskTransfers(inputs.riskDoc, todayET(now), { guardActive: guard.eventActive, zonesFile }).map((t) => [t.source, { dest: t.dest, pct: t.pct }]),
   );
   const decisionStrips: DashboardData["decisionStrips"] = {};
   for (const ticker of held) {
@@ -212,8 +212,9 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
     if (strip) {
       const transfer = liveTransfers.get(ticker);
       // D11/D3 regression (Dec 29, 2026): recompose must carry the
-      // delta analyst (put-conversion) state through; buildDecisionStrip
-      // sets analyst null and the stored strip is the source.
+      // delta analyst (put-conversion) state through;
+      // buildDecisionStrip sets analyst null and the stored strip
+      // is the source.
       const analyst = dash.decisionStrips?.[ticker]?.analyst ?? null;
       decisionStrips[ticker] = { ...strip, analyst, ...(transfer ? { transfer } : {}) };
     }
@@ -222,7 +223,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
   // rows, VWAP from the snapshot / live-session refresh.
   const storedQuotes = new Map(inputs.destinationQuotes ?? []);
   const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
-  for (const t of liveRiskTransfers(inputs.riskDoc, todayET(now))) {
+  for (const t of liveRiskTransfers(inputs.riskDoc, todayET(now), { guardActive: guard.eventActive, zonesFile })) {
     const row = byTicker.get(t.dest);
     destinationQuotes.set(t.dest, {
       price: row?.price ?? storedQuotes.get(t.dest)?.price ?? null,
@@ -244,6 +245,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       // fallback only when the track stance is unknown.
       regimeOn: regimeOnOf(dash.strategyTrack) ?? inputs.regimeOn,
       guard,
+      now,
     }),
     decisionStrips,
     // Regime line re-derived through shared buildToday so it can
@@ -262,12 +264,14 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       zonesFile,
       riskDoc: inputs.riskDoc,
       track: dash.strategyTrack,
+      guardActive: guard.eventActive,
       now,
     }),
     statusPill: buildStatusPill(inputs.riskDoc, inputs.vwapState, now, {
       destinationQuotes,
       zonesFile,
       irenClassification: decisionStrips["IREN"]?.classification ?? null,
+      guardActive: guard.eventActive,
     }),
     catalystTimeline: buildCatalystTimeline(inputs.verifiedFull, inputs.macroCal, now),
     actionQueue: buildActionQueue({
@@ -280,6 +284,7 @@ function recompose(snap: DeskSnapshot, dash: DashboardData): DashboardData {
       positionDetails: new Map(inputs.positionDetails),
       zonesFile,
       destinationQuotes,
+      guardActive: guard.eventActive,
       now,
     }),
     sourcesCheckedAt: now.toISOString(),
@@ -315,7 +320,11 @@ async function refreshLivePrices(): Promise<{ updated: number; failed: string[];
   }
   dash.refreshedAt = body.generated_at;
   // Destination VWAP refresh for the extension gate (2026-12-16).
-  for (const t of liveRiskTransfers(snap.composeInputs.riskDoc, todayET())) {
+  const refreshGuard = buildGuard({
+    majorRows: snap.composeInputs.majorRows,
+    vixyChangePercent: null, qqqPrice: null, qqqSma200: null,
+  });
+  for (const t of liveRiskTransfers(snap.composeInputs.riskDoc, todayET(), { guardActive: refreshGuard.eventActive, zonesFile: zonesFileOf(snap) })) {
     try {
       const live = await deskApi.getLiveSession({ ticker: t.dest });
       if (live.vwap != null) {
@@ -479,7 +488,10 @@ export const deskApi: DashboardApi = {
     );
     const held = new Set(inputs.heldTickers);
     let decisionStrip = held.has(ticker) ? buildDecisionStrip(zonesTrendlines, snapshotRow, now) : null;
-    const transfer = liveRiskTransfers(inputs.riskDoc, todayET(now)).find((t) => t.source === ticker);
+    const transfer = liveRiskTransfers(inputs.riskDoc, todayET(now), {
+      guardActive: buildLiveGuard(inputs.majorRows, now) != null,
+      zonesFile: zonesFileOf(snap),
+    }).find((t) => t.source === ticker);
     if (decisionStrip && transfer) decisionStrip = { ...decisionStrip, transfer: { dest: transfer.dest, pct: transfer.pct } };
 
     const settings = dash.settings.find((s) => s.ticker === ticker) ?? null;
@@ -672,6 +684,24 @@ export const deskApi: DashboardApi = {
 
   async updateSettings() {
     throw new Error("DeepMatter desk is read-only; edit levels in the stock dashboard");
+  },
+
+  // Branch + backtest gate is artifact-only (approvals cannot live on
+  // a static snapshot); the panel is hidden on the desk.
+  async getChangeGate() {
+    return { proposals: [] };
+  },
+  async registerChangeProposal(): Promise<{ id: number }> {
+    throw new Error("DeepMatter desk is read-only; register branch changes in the stock dashboard");
+  },
+  async recordBacktestResult(): Promise<{ ok: true; status: string; headline: string }> {
+    throw new Error("DeepMatter desk is read-only; record backtests in the stock dashboard");
+  },
+  async approveChangeProposal(): Promise<{ ok: true }> {
+    throw new Error("DeepMatter desk is read-only; approve in the stock dashboard");
+  },
+  async markChangeMerged(): Promise<{ ok: true }> {
+    throw new Error("DeepMatter desk is read-only; record merges in the stock dashboard");
   },
 
   async refreshDashboard() {

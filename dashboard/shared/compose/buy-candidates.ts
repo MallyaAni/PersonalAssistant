@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Bar, Snapshot } from "./snapshot";
 import { fmt } from "./technicals";
 import { computeZonesTrendlines, trendlineValueAtDate } from "./zones-compute";
-import { lastCompletedSessionDate } from "./time";
+import { extSessionOf, lastCompletedSessionDate, todayET } from "./time";
 
 
 // Buy candidates for the board's action list (Ani's rule, 2026-11-13):
@@ -11,15 +11,23 @@ import { lastCompletedSessionDate } from "./time";
 // graded below A never appear here (they stay watch/avoid context in
 // the grades section). Each candidate carries its price-structure
 // trigger — the name's descending trendline (the live system's entry
-// method) or, when no trendline is active, its calculated pivot —
-// evaluated from the name's own stored daily bars with the same
-// zones/trendlines computation the chart uses. `confirmed` means the
-// trigger has confirmed ON A CLOSE (a daily close above the line /
-// pivot). A candidate reads state "buy" only when its trigger is
-// confirmed, the #72 regime is RISK-ON and the catalyst guard is
-// off; otherwise it is "waiting" and `blockers` names exactly what
-// it is waiting on, terse. Blockers are ONLY those three — an
-// unconfirmed trigger, regime off, guard on. Earnings are context
+// method) — evaluated from the name's own stored daily bars with the
+// same zones/trendlines computation the chart uses. `confirmed`
+// means the trigger has confirmed ON A CLOSE (a daily close above
+// the line). No descending trendline = no real trigger: the old
+// calculated-pivot fallback was the name's own day average, so
+// "close above it" was a coin flip (~49% on random prices) yet
+// could read BUY (removed 2026-12-29). No invented trigger: a
+// name with no line is simply not listed. The BUY state itself is
+// OFF until the grade/trigger rule passes a registered backtest:
+// Test #143 failed on 2026-12-29 (split-corrected, memory removed;
+// Claude independently recomputed the rows and agreed), so an A/A+
+// letter plus a confirmed trigger is not evidence enough to print
+// BUY. Every candidate therefore reads "waiting" with the
+// not-proven blocker first, even after the catalyst guard lifts.
+// Re-enable only through the branch + backtest gate + Ani approval
+// (flip BUY_SIGNAL_OFF_UNTIL_PROVEN; tests pass buySignalOff:false
+// to keep the old mechanics covered). Earnings are context
 // only and NEVER block or fail a Buy (Ani's rule, 2026-11-11): a
 // candidate's own earnings date appears in the earnings strip and
 // the detail view, never in this list.
@@ -30,11 +38,23 @@ import { lastCompletedSessionDate } from "./time";
 // The dashboard grades nothing and invents no
 // trigger: a name with no snapshot or no computable trigger is
 // simply not listed.
+export const BUY_SIGNAL_OFF_UNTIL_PROVEN = true;
+// Canonical mirror name (parity-check.py pins this exact line):
+// Best Buys BUY is OFF until a pre-registered test passes.
+export const BEST_BUYS_ENABLED = false;
+export const NOT_PROVEN_BLOCKER = "Not proven — this buy rule has not passed its backtest";
+
 export const buyCandidateSchema = z.object({
   ticker: z.string(),
   grade: z.string(),
   price: z.number(),
   changePercent: z.number().nullable(),
+  // Recent completed-close price move, so a high grade never hides
+  // a falling price (MU A+ while dropping, 2026-12-29): % over the
+  // last 5 sessions and the current run of straight down closes.
+  // Null/0 when the stored bars cannot prove them.
+  ret5d: z.number().nullable(),
+  downStreak: z.number().int().nonnegative(),
   triggerLabel: z.string(),
   triggerPrice: z.number(),
   distPct: z.number(),
@@ -56,16 +76,60 @@ export const buyCandidateSchema = z.object({
 
 export type BuyCandidate = z.infer<typeof buyCandidateSchema>;
 
-// Best Buys BUY is OFF (Dec 29, 2026): Test #143 FAIL — A/A+ vs
-// B/C spread -0.05pp outside memory, split-corrected; Tests
-// #54/#128: A/A+ breakout win rate 32% vs B/C 52%. The list stays
-// as information (grades + closed-above line), but no row may read
-// BUY: every row is waiting with a "Not proven" blocker, pill
-// "WAIT · Not proven". Re-enable only on a pre-registered pass.
-export const BEST_BUYS_ENABLED = false;
+export interface RecentPriceMove {
+  /** % change from the close 5 sessions ago to the last completed close. */
+  pct5: number;
+  /** Consecutive completed closes each lower than the prior close. */
+  downStreak: number;
+  fromDate: string;
+  asOf: string;
+}
+
+// Recent price move from COMPLETED daily closes only. During the
+// regular session today's in-progress bar is excluded, so the read
+// can never move intraday or call an unfinished bar a down close.
+// Returns null unless at least 6 valid closes exist (5 sessions of
+// change need both endpoints) — no partial-window percentages.
+export function recentPriceMove(
+  bars: readonly { date: string; close: number | null }[],
+  now: Date = new Date(),
+): RecentPriceMove | null {
+  const completed =
+    extSessionOf(now) === "regular" ? bars.filter((b) => b.date < todayET(now)) : bars;
+  const closes = completed
+    .filter((b): b is { date: string; close: number } => b.close != null && Number.isFinite(b.close) && b.close > 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (closes.length < 6) return null;
+  const last = closes[closes.length - 1]!;
+  const from = closes[closes.length - 6]!;
+  let downStreak = 0;
+  for (let i = closes.length - 1; i > 0; i--) {
+    if (closes[i]!.close < closes[i - 1]!.close) downStreak++;
+    else break;
+  }
+  return {
+    pct5: Math.round(((last.close / from.close) - 1) * 1000) / 10,
+    downStreak,
+    fromDate: from.date,
+    asOf: last.date,
+  };
+}
+
+// The one plain line that keeps a high grade honest against a
+// falling price. Null when the drop is not material, so calm names
+// get no extra noise. Thresholds are display-only, never a signal.
+export function gradePriceDropLine(
+  grade: string | null | undefined,
+  move: RecentPriceMove | null,
+): string | null {
+  if ((grade !== "A" && grade !== "A+") || !move) return null;
+  if (move.pct5 > -5 && move.downStreak < 3) return null;
+  const streak = move.downStreak >= 2 ? ` · ${move.downStreak} straight down closes` : "";
+  return `Price is dropping: ${move.pct5.toFixed(1)}% in 5 sessions${streak}. ${grade} is a business/value grade, not a buy signal.`;
+}
 
 // Buy-candidate composition (one code path): Desk A/A+ only, trigger
-// from the name's descending trendline or calculated pivot over its
+// from the name's descending trendline over its
 // own bars, blockers exactly as the artifact composes them.
 export function buildBuyCandidates(args: {
   deskGrades: Record<string, string> | null;
@@ -74,12 +138,10 @@ export function buildBuyCandidates(args: {
   regimeOn: boolean;
   guard: { active: boolean; eventActive: boolean };
   now?: Date;
+  // Test-only escape hatch for the pre-#143 mechanics; no caller
+  // passes it. Default is the live gate above.
+  buySignalOff?: boolean;
 }): BuyCandidate[] {
-  // D1 (2026-12-29 review): an unfinished bar is not a close. Drop
-  // every bar after the last completed session before computing the
-  // trigger, so an intraday print above the line reads "needs a
-  // close above", never confirmed.
-  const completedCutoff = lastCompletedSessionDate(args.now ?? new Date());
   const panelRowTickers = new Set(["IREN", "QQQ"]);
   const aNames = args.deskGrades
     ? Object.entries(args.deskGrades)
@@ -91,7 +153,15 @@ export function buildBuyCandidates(args: {
   for (const c of aNames) {
     const snap = args.byTicker.get(c.ticker);
     if (!snap || snap.price == null) continue;
-    const points = (args.pointsByTicker.get(c.ticker) ?? []).filter((p) => p.date <= completedCutoff);
+    const rawPoints = args.pointsByTicker.get(c.ticker) ?? [];
+    // Completed bars only (2026-12-29, D1): drop every bar after
+    // the last completed session before computing the trigger, so
+    // an intraday print above the line reads "needs a close
+    // above", never confirmed — and the ranking distance never
+    // moves on an unfinished bar. Closes decide.
+    const now = args.now ?? new Date();
+    const completedCutoff = lastCompletedSessionDate(now);
+    const points = rawPoints.filter((pt) => pt.date <= completedCutoff);
     if (points.length === 0) continue;
     const zt = computeZonesTrendlines(points);
     const lastBar = points[points.length - 1]!;
@@ -103,23 +173,18 @@ export function buildBuyCandidates(args: {
     if (desc && zt) {
       triggerLabel = "Buy line";
       triggerPrice = Math.round(trendlineValueAtDate(desc, zt.asOf) * 100) / 100;
-      // D2: a breakout that has since failed (latest completed close
-      // back under today's line) is not confirmed, however long ago
-      // a close first crossed it.
-      confirmed = desc.broken && lastClose > triggerPrice;
+      confirmed = desc.broken;
     }
-    // No descending trendline = no real trigger (Dec 29, 2026):
-    // the old pivot fallback was the name's own day average, so
-    // "close above it" was a coin flip (~49% on random prices)
-    // yet could read BUY. No invented trigger: not listed.
     if (triggerLabel == null || triggerPrice == null) continue;
     const blockers: string[] = [];
-    if (!BEST_BUYS_ENABLED) blockers.push("Not proven — Best Buys off until a registered test passes");
+    if (args.buySignalOff ?? BUY_SIGNAL_OFF_UNTIL_PROVEN) blockers.push(NOT_PROVEN_BLOCKER);
     if (!confirmed) blockers.push(`Wait — buy only if it closes above $${fmt(triggerPrice)}`);
     if (!args.regimeOn) blockers.push("Market weak — rotation paused");
     if (args.guard.eventActive) blockers.push("Big event soon — wait to buy");
+    const move = recentPriceMove(points, now);
     out.push({
       ticker: c.ticker, grade: c.grade, price: snap.price, changePercent: snap.changePercent,
+      ret5d: move?.pct5 ?? null, downStreak: move?.downStreak ?? 0,
       triggerLabel, triggerPrice,
       distPct: Math.round(((triggerPrice - snap.price) / snap.price) * 1000) / 10,
       rankDistPct: Math.round(((triggerPrice - lastClose) / lastClose) * 1000) / 10,
@@ -203,7 +268,7 @@ export function rankBuyCandidates(
 // Best-buys row wording (Ani, 2026-12-25: "weird text below them
 // saying buy line etc" / "the wording must be more clear"): the row
 // states the level and what must happen, in plain words — no
-// trigger-type label ("Buy line" / "Middle price line" stay in the
+// trigger-type label ("Buy line" stays in the
 // composed data and ticker detail, never on the row). Display only.
 export function buyTriggerLine(args: {
   confirmed: boolean;
@@ -211,8 +276,20 @@ export function buyTriggerLine(args: {
   dispPrice: number;
   dispDistPct: number;
   belowTrigger: boolean;
+  // While the buy rule is unproven the level is information only:
+  // the row must not imply that crossing it becomes a buy.
+  notProven?: boolean;
 }): string {
   const level = `$${fmt(args.triggerPrice)}`;
+  if (args.notProven) {
+    if (args.confirmed) {
+      return `Closed above buy line ${level} ✓${args.belowTrigger ? " · now back below it" : ""} · not a buy yet`;
+    }
+    if (args.dispPrice > args.triggerPrice) {
+      return `Above buy line ${level} intraday · not a buy yet`;
+    }
+    return `Buy line ${level} · ${Math.abs(args.dispDistPct).toFixed(1)}% away · not a buy yet`;
+  }
   if (args.confirmed) {
     return `Closed above ${level} ✓${args.belowTrigger ? " · now back below it" : ""}`;
   }
@@ -222,16 +299,19 @@ export function buyTriggerLine(args: {
   return `Needs close above ${level} · ${Math.abs(args.dispDistPct).toFixed(1)}% away`;
 }
 
-// Right-hand pill: BUY (only while BEST_BUYS_ENABLED), or WAIT
-// plus the non-trigger blockers in
+// Right-hand pill: BUY, or WAIT plus the non-trigger blockers in
 // short plain form. The trigger condition itself is stated once, in
 // the row's sub-line (buyTriggerLine) — the pill never repeats it.
+// The not-proven blocker is the binding reason and stands alone:
+// "WAIT · Not proven" even when the guard/market also block, so the
+// row can never read as "buy once the event passes".
 export function buyPillText(state: "buy" | "waiting", blockers: string[]): string {
+  if (blockers.some((b) => b.startsWith("Not proven"))) return "WAIT · Not proven";
   if (state === "buy") return "BUY";
   const short = blockers
     .filter((b) => !/^Wait — buy only if it closes above/.test(b))
     .map((b) =>
-      b.startsWith("Not proven") ? "Not proven" : b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event soon") ? "Big event soon" : b,
+      b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event soon") ? "Big event soon" : b,
     );
   return ["WAIT", ...short].join(" · ");
 }

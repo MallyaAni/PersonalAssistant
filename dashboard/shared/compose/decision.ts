@@ -7,13 +7,6 @@ import { analystStateSchema } from "./delta";
 
 export const DECISION_PROXIMITY_ATR = 0.5;
 
-// Test #142 (Claude, 2026-12-29): confirmed-close trim loses to
-// holding (-1.12pp/20 sessions after costs, fires 18% of stock-days).
-// OFF by default: a broken close never renders as a trim instruction
-// (strip reads WAIT / strength only). Prior-zones plumbing stays.
-// Re-enable only on a pre-registered test that beats holding.
-export const CONFIRMED_CLOSE_TRIM_ENABLED = false;
-
 export type DecisionZone = { lo: number; hi: number; touches: number };
 export function decisionQuality(touches: number): "fragile" | "developing" | "established" {
   // trim_context.quality_label: <=1 fragile, <3 developing, else established.
@@ -21,6 +14,9 @@ export function decisionQuality(touches: number): "fragile" | "developing" | "es
 }
 
 export const decisionStripSchema = z.object({
+  // TRIM_ON_CONFIRMED_CLOSE stays in the enum only so a desk
+  // snapshot published before test #142 still parses; buildDecisionStrip
+  // never emits it (confirmed-close break = information only).
   classification: z.enum(["WAIT", "TRIM_INTO_STRENGTH", "TRIM_ON_CONFIRMED_CLOSE"]),
   // The price every number below was computed from, with the session
   // it belongs to and that print's own time (null in the regular
@@ -62,8 +58,12 @@ export const decisionStripSchema = z.object({
   // ATR-scaled 1-day expected range around the live price.
   rangeLow: z.number(),
   rangeHigh: z.number(),
-  // Set only when the classification is TRIM_ON_CONFIRMED_CLOSE: the
-  // regular close that broke the zone and the zone it closed below.
+  // Information only (2026-12-29, test #142): the regular close that
+  // closed below the prior session's support zone, and that zone.
+  // A confirmed-close break is NEVER a trim instruction — the rule
+  // lost to holding (−1.12pp/20 sessions after costs, 416 unseen
+  // names) — so this rides beside a WAIT (or a strength trim the
+  // live price earns on its own) as context, never as the call.
   brokenClose: z.object({ close: z.number(), lo: z.number(), hi: z.number() }).nullable(),
   // The risk-transfer mechanism's LIVE armed step for this name
   // (Ani, 2026-12-06; live-only since the 2026-12-29 conflicting-
@@ -174,7 +174,8 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
         ? "below"
         : "above";
 
-  // TRIM_ON_CONFIRMED_CLOSE — off the last regular CLOSE only
+  // Confirmed-close break, INFORMATION ONLY since test #142
+  // (2026-12-29): off the last regular CLOSE only
   // (zt.lastClose, the zones payload's verified close — a completed
   // session's close by construction, never an in-progress bar: see
   // buildZonesTrendlinesPayload / lastCompletedDailyBar): the close
@@ -201,10 +202,14 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
   // trim. A price that has actually REACHED the strength zone
   // (inside / beyond it) is a different state — the sanctioned
   // execution — and outranks the proximity gate.
+  // Test #142 (2026-12-29): the confirmed-close trim lost to
+  // holding, so a broken close no longer classifies as a trim at
+  // all — it is recorded in brokenClose as information and the
+  // call stays WAIT unless the live price has reached strength,
+  // which is a separate, sanctioned execution. A narrower break
+  // rule may return only through the branch + backtest gate.
   let classification: DecisionStrip["classification"];
-  if (brokenClose && CONFIRMED_CLOSE_TRIM_ENABLED) {
-    classification = "TRIM_ON_CONFIRMED_CLOSE";
-  } else if (strengthZone && (strengthState === "inside" || strengthState === "above")) {
+  if (strengthZone && (strengthState === "inside" || strengthState === "above")) {
     classification = "TRIM_INTO_STRENGTH";
   } else {
     // Everything else is WAIT: inside a support zone
@@ -240,7 +245,7 @@ export function buildDecisionStrip(zt: ZonesTrendlinesPayload | null, snap: Pric
     strength: strengthZone && strengthState ? pub(strengthZone, strengthState) : null,
     rangeLow: r2(p - atr),
     rangeHigh: r2(p + atr),
-    brokenClose: classification === "TRIM_ON_CONFIRMED_CLOSE" ? brokenClose : null,
+    brokenClose,
     // Attached by getDashboard from the risk-transfer state file;
     // the strip computation itself never knows about transfers.
     transfer: null,

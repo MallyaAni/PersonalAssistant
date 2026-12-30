@@ -145,6 +145,19 @@ export const hybrid33TrackSnapshots = sqliteTable("hybrid33_track_snapshots", {
   fetchedAt: integer("fetched_at", { mode: "timestamp_ms" }).notNull(),
 });
 
+// Branch + backtest gate (2026-12-29): every proposed live-system
+// change from Claude/Buddy, pre-registered before its backtest runs
+// (payload is a JSON ChangeProposal minus id). A proposal merges to
+// live only after evaluateChangeGate passes and Ani approves; the
+// actions enforce that order, the row is the record.
+export const changeProposals = sqliteTable("change_proposals", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  branch: text("branch").notNull(),
+  payload: text("payload").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+});
+
 export const refreshLog = sqliteTable("refresh_log", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   at: integer("at", { mode: "timestamp_ms" }).notNull(),

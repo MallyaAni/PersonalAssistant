@@ -16,6 +16,8 @@ export type DashboardData = ApiResponse<ActionClient<typeof Actions>, "getDashbo
 export type TickerDetail = ApiResponse<ActionClient<typeof Actions>, "getTickerDetail">;
 export type IntradayData = ApiResponse<ActionClient<typeof Actions>, "getIntraday">;
 export type LiveSessionData = ApiResponse<ActionClient<typeof Actions>, "getLiveSession">;
+export type ChangeGateData = ApiResponse<ActionClient<typeof Actions>, "getChangeGate">;
+export type ChangeProposalRow = ChangeGateData["proposals"][number];
 
 export interface DashboardApi {
   getDashboard(args: Record<string, never>): Promise<DashboardData>;
@@ -45,6 +47,40 @@ export interface DashboardApi {
     refreshedAt: string;
     deskCapturedAt: string | null;
   }>;
+  // Branch + backtest gate (2026-12-29). The artifact is the control
+  // plane (register / record / approve / merge); the static desk is
+  // read-only and hides the panel, like the settings editor.
+  getChangeGate(args: Record<string, never>): Promise<ChangeGateData>;
+  registerChangeProposal(args: {
+    title: string;
+    branch: string;
+    author: "Claude" | "Buddy";
+    kind: "repair" | "signal" | "doctrine";
+    activatesSignal: boolean;
+    hypothesis: string;
+    baseline: string;
+    metric: string;
+    requiredEdgePp: number;
+    sample: string;
+    minSample: number;
+    killCriteria: string;
+  }): Promise<{ id: number }>;
+  recordBacktestResult(args: {
+    id: number;
+    candidatePct: number;
+    baselinePct: number;
+    unseenCandidatePct: number | null;
+    unseenBaselinePct: number | null;
+    costsIncluded: boolean;
+    frozenData: boolean;
+    sampleSize: number;
+    testsPass: boolean;
+    parityPass: boolean;
+    secretScanPass: boolean;
+    note: string;
+  }): Promise<{ ok: true; status: string; headline: string }>;
+  approveChangeProposal(args: { id: number }): Promise<{ ok: true }>;
+  markChangeMerged(args: { id: number; mergeCommit: string }): Promise<{ ok: true }>;
 }
 
 export interface DashboardCapabilities {

@@ -1,7 +1,7 @@
 // Status pill composition, shared verbatim.
 import { z } from "zod";
 import { todayET } from "./time";
-import { cashArmInForce, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
+import { heldTransferReason, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
 import { destinationGate, type DestinationQuote } from "./queue";
 import type { ZonesFileEntry } from "./zones";
 
@@ -71,11 +71,16 @@ export function buildStatusPill(
     destinationQuotes?: Map<string, DestinationQuote>;
     zonesFile?: { tickers: Map<string, ZonesFileEntry> } | null;
     irenClassification?: "WAIT" | "TRIM_INTO_STRENGTH" | "TRIM_ON_CONFIRMED_CLOSE" | null;
+    // Catalyst guard armed (2026-12-29): rotation destinations
+    // hold whole, same WAIT as Best Buys — pill names the hold.
+    guardActive?: boolean;
+    destinationsOff?: boolean;
   },
 ): StatusPill {
   const today = todayET(now);
   const stale = riskDoc != null && (riskDoc.asOf == null || riskDoc.asOf < today);
-  const first = liveRiskTransfers(riskDoc, today)[0] ?? null;
+  const gateOpts = { guardActive: gateInputs?.guardActive, zonesFile: gateInputs?.zonesFile, destinationsOff: gateInputs?.destinationsOff };
+  const first = liveRiskTransfers(riskDoc, today, gateOpts)[0] ?? null;
   if (riskDoc && first) {
     // Destination extension gate (2026-12-16): extended destination
     // reads WAIT, never an unconditional move-now arrow.
@@ -93,19 +98,32 @@ export function buildStatusPill(
     }
     return { kind: "transfer", label: `Move ${first.pct}% to ${first.dest}`, stale, asOf: riskDoc.asOf };
   }
-  // No eligible destination is a hold, not a move to cash.
-  if (cashArmInForce(riskDoc, today)) {
+  // A held arm names its hold, never a silent disappearance:
+  // guard window, breakout destination (off until tested), or no
+  // eligible destination — all holds, none a move to cash.
+  const held = heldTransferReason(riskDoc, today, gateOpts);
+  if (held === "guard") {
+    return { kind: "wait", label: "Hold — big event ahead, wait to buy", stale, asOf: riskDoc?.asOf ?? null };
+  }
+  if (held === "destinations-off") {
+    return { kind: "wait", label: "Hold — no proven destination yet", stale, asOf: riskDoc?.asOf ?? null };
+  }
+  if (held === "breakout") {
+    return { kind: "wait", label: "Hold — destination not at a price floor", stale, asOf: riskDoc?.asOf ?? null };
+  }
+  if (held === "cash") {
     return { kind: "wait", label: "Hold — no eligible destination", stale, asOf: riskDoc?.asOf ?? null };
   }
   // D6: the VWAP state shows only when IREN's strip itself
-  // classifies a trim — WAIT or a missing strip (zones missing)
-  // reads Wait, never a take-profit pill on absent data.
+  // classifies a strength trim — WAIT, a confirmed-close break
+  // (test #142 info only), or a missing strip (zones missing)
+  // reads Wait, never a take-profit pill on absent data. Info-only
+  // since the Dec 29 lead decision: WATCH wording, no trim call.
   if (
     vwap && vwap.date === today && vwap.fireTimes.length > 0 &&
-    (gateInputs?.irenClassification === "TRIM_INTO_STRENGTH" ||
-      gateInputs?.irenClassification === "TRIM_ON_CONFIRMED_CLOSE")
+    gateInputs?.irenClassification === "TRIM_INTO_STRENGTH"
   ) {
-    return { kind: "vwap", label: `Stretched above average price · ${vwap.fireTimes[0]}`, stale: false, asOf: null };
+    return { kind: "vwap", label: `Watch — stretched above average price, info only · ${vwap.fireTimes[0]}`, stale: false, asOf: null };
   }
   return { kind: "wait", label: "Wait — no action", stale, asOf: riskDoc?.asOf ?? null };
 }
@@ -116,9 +134,8 @@ export function buildStatusPill(
 // is the signal). Rows come exclusively from live action states the
 // board already reads on this same per-serve path — no new
 // computations, no invented states:
-//   1. confirmed-close trim — a held name whose decision strip (the
-//      strip computed above, verbatim) classifies
-//      TRIM_ON_CONFIRMED_CLOSE: "TRIM <T> 15%".
+//   1. (retired 2026-12-29, test #142) confirmed-close break is
+//      information only and never queues a trim.
 //   2. armed transfer — risk-transfer-state.json's LIVE transfers
 //      only (liveRiskTransfers: real destination, in force):
 //      "TRIM <SRC> → <DEST> <pct>%". A trim-to-CASH arm (no eligible
@@ -133,10 +150,11 @@ export function buildStatusPill(
 //      support". An unreadable hook state removes this row type
 //      silently.
 //   5. VWAP extension — the iren-vwap-fade-alerts hook fired today
-//      (the same state the status pill reads): "TAKE PROFIT IREN ·
-//      VWAP ext", only on the session day it fired and only while
-//      IREN's decision strip is not WAIT (2026-12-29: one call per
-//      name — no TAKE PROFIT row beside a WAIT strip).
+//      (the same state the status pill reads): "WATCH IREN ·
+//      stretched above today's average price — info only, no trim"
+//      (Dec 29 lead decision: legacy TAKE PROFIT is info-only),
+//      only on the session day it fired and only while IREN's
+//      decision strip classifies a strength trim.
 //   6. earnings eve — a held, non-excluded name whose COMPANY-
 //      VERIFIED earnings date (earnings_verified.json — the only
 //      dates the earnings-eve checker may use) is the next trading
@@ -145,7 +163,7 @@ export function buildStatusPill(
 //      holdings, share positions worth under $1,000 at the zones
 //      file's last close, and sold puts expiring more than 12 months
 //      out never queue.
-// Priority: confirmed-close trim > armed transfer > strength trim >
+// Priority: armed transfer > strength trim >
 // destination at support > VWAP extension > earnings eve. Capped at
 // 5 rows. Any source file missing/unreadable removes only its row
 // type — the queue is simply shorter, or empty (and then the client

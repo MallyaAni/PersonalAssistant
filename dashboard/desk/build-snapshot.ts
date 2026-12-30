@@ -230,8 +230,13 @@ const riskDoc = riskContent ? parseRiskTransferDoc(riskContent) : null;
 // Live arms only (2026-12-29): trim-to-CASH is a hold, expired/
 // undated is not an instruction — strips and the stored compose
 // inputs carry nothing else, so no surface can print "→ CASH".
+const guardAtBuild = buildGuard({
+  majorRows: MAJOR_EVENT_SEEDS,
+  vixyChangePercent: null, qqqPrice: null, qqqSma200: null, now,
+});
 const transfers = new Map(
-  liveRiskTransfers(riskDoc, todayET(now)).map((t) => [t.source, { dest: t.dest, pct: t.pct }]),
+  liveRiskTransfers(riskDoc, todayET(now), { guardActive: guardAtBuild.eventActive, zonesFile })
+    .map((t) => [t.source, { dest: t.dest, pct: t.pct }]),
 );
 const vwapContent = await readOptional(join(homedir(), "hooks/state/iren-vwap-fade-alerts.json"));
 const vwapState = vwapContent ? parseVwapHookState(vwapContent) : null;
@@ -616,6 +621,7 @@ const buyCandidates = buildBuyCandidates({
   pointsByTicker,
   regimeOn,
   guard,
+  now,
 });
 
 // Decision strips: held names the board carries (universe + zones).
@@ -632,12 +638,12 @@ for (const ticker of held) {
   }
 }
 
-const rotation = buildRotation({ positions, cash, byTicker, zonesFile, riskDoc, track: strategyTrack, now });
+const rotation = buildRotation({ positions, cash, byTicker, zonesFile, riskDoc, track: strategyTrack, guardActive: guard.eventActive, now });
 const qqqSma200 = byTicker.get("QQQ")?.sma200 ?? null;
 // Destination extension gate inputs (2026-12-16) — same gate the
 // artifact runs per serve.
 const destinationQuotes = new Map<string, { price: number | null; prevClose: number | null; vwap: number | null }>();
-for (const t of liveRiskTransfers(riskDoc, todayET(now))) {
+for (const t of liveRiskTransfers(riskDoc, todayET(now), { guardActive: guard.eventActive, zonesFile })) {
   if (destinationQuotes.has(t.dest)) continue;
   const snap = byTicker.get(t.dest);
   const vwap = sessionVwap(await fetchYahooIntraday(t.dest, "1m", "1d").catch(() => []), todayET(now));
@@ -647,11 +653,13 @@ const statusPill = buildStatusPill(riskDoc, vwapState, now, {
   destinationQuotes,
   zonesFile,
   irenClassification: decisionStrips["IREN"]?.classification ?? null,
+  guardActive: guard.eventActive,
 });
 const catalystTimeline = buildCatalystTimeline(verifiedFull, macroCal, now);
 const actionQueue = buildActionQueue({
   decisionStrips, riskDoc, vwap: vwapState, destinationFires,
-  verifiedEarnings, held, positionDetails, zonesFile, destinationQuotes, now,
+  verifiedEarnings, held, positionDetails, zonesFile, destinationQuotes,
+  guardActive: guard.eventActive, now,
 });
 const earnings = mergeEarnings({
   earnRows,
@@ -717,10 +725,14 @@ for (const ticker of ALL_TICKERS) {
     sleeveMarkers: enrichSleeveMarkers(markerDoc?.markersByTicker[ticker] ?? [], historyDoc?.actionsByTicker[ticker] ?? []),
     // Historical grade-change chips, same rule as the artifact:
     // before the Desk baseline for tracked names, every date for
-    // merged names the tracker never carried.
+    // merged names the tracker never carried. Ticker passed so
+    // documented legacy whys annotate here exactly as the artifact
+    // server does (2026-12-29 parity fix — the artifact call gained
+    // the arg Dec 25, this builder never did).
     historyMarkers: deriveHistoryGradeChanges(
       historyDoc?.actionsByTicker[ticker] ?? [],
       desk?.tracked == null || desk.tracked.includes(ticker) ? DESK_BASELINE_DATE : undefined,
+      ticker,
     ),
   };
 }

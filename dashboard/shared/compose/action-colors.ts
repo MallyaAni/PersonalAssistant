@@ -18,6 +18,8 @@
 //   HOLD  neutral surface/dim (theme vars) — deliberately NOT green,
 //         so Hold never reads as Buy at a glance
 //   DECIDE (earnings-eve queue verb) is a wait-family state: yellow.
+//   WATCH (VWAP fade, info-only since Dec 29, 2026) is neutral
+//   Hold styling — never trim orange, it is not an instruction.
 export type ActionKind = "buy" | "wait" | "sell" | "trim" | "hold";
 
 export const ACTION_COLORS: Record<ActionKind, { background: string; color: string }> = {

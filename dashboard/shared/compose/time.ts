@@ -23,6 +23,7 @@ export function shiftDateStr(dateStr: string, days: number): string {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+// The next NYSE session strictly after dateStr.
 export function nextNyseSession(dateStr: string): string {
   let cur = shiftDateStr(dateStr, 1);
   for (let i = 0; i < 14 && !isNyseSession(cur); i++) cur = shiftDateStr(cur, 1);

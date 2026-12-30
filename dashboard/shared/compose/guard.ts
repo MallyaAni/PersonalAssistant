@@ -84,10 +84,6 @@ export const MAJOR_EVENT_SEEDS: MajorEventRow[] = [
   { eventDate: "2027-10-27", endDate: null, label: "Fed rate decision — Oct 26–27 meeting, Chair Warsh, no forward guidance; uncertain outcome, direction unknown", scope: "context" },
 ];
 
-// Once every guard event's armed window has passed, the list has
-// run out and surfaces say so instead of silently never arming
-// again (same wording in desk/guard_events.py). Null while any
-// guard window is open or still ahead.
 // Seeds the live DB is missing, keyed by date+label+scope — NOT
 // date alone (Dec 29, 2026 gap: ensureSeeds skipped a new guard
 // event whenever ANY row already carried that date, e.g. an FOMC
@@ -102,6 +98,10 @@ export function missingMajorEventSeeds(
   return seeds.filter((s) => !have.has(key(s)));
 }
 
+// Once every guard event's armed window has passed, the list has
+// run out and surfaces say so instead of silently never arming
+// again (same wording in desk/guard_events.py). Null while any
+// guard window is open or still ahead.
 export function guardNotice(majorRows: MajorEventRow[], now: Date = new Date()): string | null {
   if (GUARD_FILE_ERROR) return `guard on, no new buys — guard events file invalid: ${GUARD_FILE_ERROR}`;
   const today = todayET(now);
@@ -119,6 +119,26 @@ export function buildMajorEvents(rows: MajorEventRow[], now: Date = new Date()) 
     .sort((a, b) => a.daysAway - b.daysAway);
 }
 
+// Fail closed on a malformed guard row (2026-12-29, mirroring
+// canonical guard.ts GUARD_FILE_ERROR / desk/guard_events.py): a
+// mistyped scope, blank label, or bad date on a guard-intended row
+// arms the guard in every reader, never silently drops the event.
+// Context rows (FOMC) stay context; an unknown scope is malformed,
+// not context.
+export function guardRowError(rows: MajorEventRow[]): string | null {
+  for (const m of rows) {
+    if (m.scope !== "all" && m.scope !== "context")
+      return `guard event scope must be 'all' or 'context', got ${String(m.scope)}`;
+    if (m.scope !== "all") continue;
+    if (!m.label?.trim()) return "guard event missing label";
+    for (const v of [m.eventDate, m.endDate]) {
+      if (v != null && Number.isNaN(Date.parse(v))) return "guard event bad date";
+    }
+    if (!m.eventDate) return "guard event missing date";
+  }
+  return null;
+}
+
 export function buildGuard(args: {
   majorRows: MajorEventRow[];
   vixyChangePercent: number | null;
@@ -127,11 +147,14 @@ export function buildGuard(args: {
   now?: Date;
 }): { active: boolean; eventActive: boolean; reasons: string[] } {
   const now = args.now ?? new Date();
-  const guardReasons: string[] = [];
   if (GUARD_FILE_ERROR) {
-    guardReasons.push(`Guard events file invalid — failing closed, wait to buy (${GUARD_FILE_ERROR})`);
-    return { active: true, eventActive: true, reasons: guardReasons };
+    return { active: true, eventActive: true, reasons: [`Guard events file invalid — failing closed, wait to buy (${GUARD_FILE_ERROR})`] };
   }
+  const rowError = guardRowError(args.majorRows);
+  if (rowError) {
+    return { active: true, eventActive: true, reasons: [`Guard events invalid — failing closed, wait to buy (${rowError})`] };
+  }
+  const guardReasons: string[] = [];
   let guardEventActive = false;
   for (const m of args.majorRows) {
     if (!isGuardEvent(m)) continue;
@@ -148,6 +171,8 @@ export function buildGuard(args: {
 
 export function buildLiveGuard(majorRows: MajorEventRow[], now: Date = new Date()): string | null {
   if (GUARD_FILE_ERROR) return `Guard events file invalid — failing closed (${GUARD_FILE_ERROR})`;
+  const rowError = guardRowError(majorRows);
+  if (rowError) return `Guard events invalid — failing closed (${rowError})`;
   const eventReasons: string[] = [];
   for (const m of majorRows) {
     if (!isGuardEvent(m)) continue;

@@ -103,10 +103,10 @@ export function computeZonesTrendlines(points: Bar[]): {
     // (p1 + slope × calendar days) the chart's endpoints and labels
     // use; the chart renders the line as straight segments through
     // its two anchor points (see the client TrendlinesLayer note).
-    let broken = false;
-    let breakDate: string | null = null;
     const lineAt = (date: string) =>
       p1[1] + slopePerDay * Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${p1[0]}T12:00:00Z`)) / 86400000);
+    let broken = false;
+    let breakDate: string | null = null;
     for (const bar of bars) {
       if (bar.date <= p2[0] || bar.close == null) continue;
       const lineVal = lineAt(bar.date);
