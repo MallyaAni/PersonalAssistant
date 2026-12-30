@@ -6,5 +6,9 @@
  "desk/share_basis.py": "8e0a7ce66efb3fd958f4ebe711d0aa69e05b4be56cba064c2f9629c1bbe2b9d6",
  "test-143-registration.md": "d233dd7d487556068102c1da5a776e7ae519d50efce269785d9daff967f4fc6d",
  "test-143/build_grade_letters.py": "69b8f4ab88c036b721b3ba0a9a64ffca2509e22a3e5473a139e509f807c0d120",
- "test-143/grade-letters.json": "a47ebabb88b6b41f84e0336ffb0d1a411d30cb50ecf6a85aa95539a64ac4a509"
+ "test-143/grade-letters.json": "a47ebabb88b6b41f84e0336ffb0d1a411d30cb50ecf6a85aa95539a64ac4a509",
+ "test-143/run_test_143.py": "bd5b0527f6f17eb2e2f53d590f03d5ee897550933992c69437a7250ec0510159",
+ "test-143/results.json": "5d4cbd1e1bd9b891e3e2109f9faf8acd0731e17949f82d217463fd8448d42328",
+ "test-143/rows.csv": "1c9de3375c184d8a7d9a0109085d08fb9e5c18c482400f1a925a1923160d80b5",
+ "test-143/SUMMARY.md": "2b4a2da5047fa6fbbe54da9f11719ae94f971d87cf520a06f4042a687dfdd37f"
 }
