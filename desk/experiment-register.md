@@ -1094,12 +1094,14 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
-### #145 — Cheapness, share issuance and profitability on ungraded companies (REGISTERED 2026-12-29, not yet scored)
+### #145 — Cheapness, share issuance and profitability on ungraded companies (registered 2026-12-29; stage 1 run same day)
 
 - **Question:** on US companies the system never graded or showed, do a ranked value score (idea 1), low share issuance (idea 2) and profitability with value held equal (idea 5) rank 20-session returns by at least 0.30pp after costs?
 - **Protocol:** registration `test-145-registration.md`; builder, scorer, self-test and signal hash locked in `test-145/hashes.json` before any idea met a return. Two stages, one scorer: stage 1 (public archive, 70 dates, Aug 2011 to Feb 2017) can only CLOSE an idea; stage 2 (69 dates, Apr 2017 to Sep 2022, SEC data sets plus prices that keep delisted companies) is pulled only for ideas still open; verdict on all 139 dates.
 - **Bars:** t at least 2.4 and above 99.2% of 1,000 worthless scores, 0.30pp after cost, both stages positive, positive matched on size and momentum, positive without any one industry, useful side works. Predicted chance of a pass: value 8%, share count 18%, profitability 14%.
-- **Status: LOCKED, no result.** Nothing live. Each outcome leads only to a proposal to Ani.
+- **Stage 1 result (70 dates, about 920 companies a date, after cost, points per 20 sessions):** value −0.14 (t −0.71, 90% −0.45 to +0.18) **CLOSED**; profitability −0.13 (t −0.88, 90% −0.38 to +0.12) **CLOSED**; share count +0.20 (t +1.21, 90% −0.07 to +0.48) **OPEN**. Recomputed with separate code, same numbers.
+- **Status: NOTHING LIVE. Grade formula stays frozen.** Proposal for the next formula version, Ani's call: value weight 3 to 0. Share count is parked: stage 2 would need about +0.44 to pass (about 1 in 10) and prices that keep delisted companies, which cost money. No data pull now.
+- **Files:** test-145-registration.md, test-145/SUMMARY-STAGE-1.md, test-145/build_archive.py, score.py, selftest.py, check_lookahead.py, recheck.py, results-stage-1.json, dates-stage-1.csv, hashes.json.
 
 ### #142 — Confirmed-close support trim vs holding (registered + run 2026-12-29 by Claude, stage 1 only)
 
