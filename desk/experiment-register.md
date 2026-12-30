@@ -1112,6 +1112,7 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 
 - **Result: BOTH FAIL.** At-support destinations −0.15pp and breakout destinations −0.61pp vs holding (20 sessions, after costs as reported by Claude). Neither rule beats the dumb baseline (hold).
 - **Status: NOT LIVE.** Breakout destinations stay OFF permanently pending new evidence (new pre-registered test on unseen data). All destinations Hold until Test #143 passes (Buddy decision, Ani delegated, Dec 29, 2026): grade was the only remaining reason to name a destination, and the old record has A/A+ outside memory trailing B/C by 2.6pp. No destination named; triggered names read Hold.
+- **Correction Dec 29, 2026 (Claude's error):** dollar volume used split-adjusted share counts with raw prices, letting later splitters into the list early. Corrected: at-support **−0.19pp**, breakout **−0.82pp**; both still fail every leg. Confirmed with separate code. Details in test-144/SUMMARY.md.
 - **Update Dec 29, 2026:** #143 has since FAILED, so the Hold no longer waits on it. It lifts only when a registered rule passes on unseen data.
 - **Files:** test-144-registration.md, test-144/SUMMARY.md, test-144/run.py, test-144/results.json, test-144/seen.txt.
 

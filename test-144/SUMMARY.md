@@ -3,8 +3,24 @@
 Registration: ../test-144-registration.md, frozen 2026-12-29 23:35:46 UTC
 before any return was computed.
 sha256 registration 170feba05ae32d4cb943ae151dc2690f51e547724bbc45865634e08360335f26
-sha256 run.py 177b8fecfc173b6ca7740f05ecc4019b8c5354e69b04ba891b8c9fa2669142fa
+sha256 run.py 177b8fecfc173b6ca7740f05ecc4019b8c5354e69b04ba891b8c9fa2669142fa (first run, before the correction)
 Run once, by Claude.
+
+## Correction (2026-12-29, 21:40 ET): my volume error, same verdict
+
+The list needs $20M of daily trading. I multiplied the raw price by a volume
+that the source had already adjusted for later splits, so stocks that split
+later entered the list too early. Fixed in `run.py` (one line), rerun once,
+and confirmed with separate code (-0.189 and -0.821).
+
+| Against the list, 20 sessions | First run | Corrected |
+|---|---|---|
+| A: at support | -0.15 | **-0.19** (95% -0.46 to +0.06) |
+| B: breakout | -0.61 | **-0.82** (95% -1.26 to -0.43) |
+| Stocks | 1,111 | 1,081 |
+
+Both arms still fail every leg. The table below is the first run, kept in
+`results-first-run.json`; `results.json` holds the corrected run.
 
 ## Verdict: FAIL, both arms. Kill criteria met.
 Breakouts stay off and this formulation is closed. Being at support is

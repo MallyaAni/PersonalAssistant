@@ -1,0 +1,102 @@
+{
+ "prices_sha256": [
+  "563d418f04733ffb2c9a30297013853e21073b06d95f508db439491f00360936",
+  "c90e15fccf83cae43f601a4c98a88b85e912e9d10c40c93fcf2fdf0eb0aff667",
+  "43358d4994353f6641115951314d7a32a80046881a46ed2ef7c926c0ba897a4e"
+ ],
+ "names": 1111,
+ "signal_window": [
+  "2010-01-04",
+  "2014-01-31"
+ ],
+ "sessions": 1027,
+ "list_size_median": 200,
+ "counts": {
+  "A": {
+   "picks": 31893,
+   "dates": 1027,
+   "share_of_list_pct": 13.4
+  },
+  "B": {
+   "picks": 16142,
+   "dates": 977,
+   "share_of_list_pct": 6.8
+  },
+  "A_line": {
+   "picks": 75340,
+   "dates": 1027,
+   "share_of_list_pct": 31.7
+  },
+  "B_line": {
+   "picks": 12474,
+   "dates": 979,
+   "share_of_list_pct": 5.2
+  }
+ },
+ "arms": {
+  "A": {
+   "picks": 31893,
+   "dates": 1027,
+   "excess_pp": -0.151,
+   "ci95_block": [
+    -0.43,
+    0.1
+   ],
+   "beats_shifted_pct": 59.6,
+   "shifted_mean_pp": -0.244,
+   "one_line_rule_pp": -0.122,
+   "first_half_pp": 0.107,
+   "second_half_pp": -0.41,
+   "legs": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL",
+   "report_only": {
+    "plus5_excess_pp": -0.068,
+    "plain_return_pct": 0.77,
+    "list_return_pct": 0.92,
+    "market_up_pp": -0.356,
+    "market_down_pp": 0.215,
+    "market_down_dates": 368,
+    "engine_single_pick": {
+     "dates": 1027,
+     "mean_excess_pp": 0.149,
+     "median_excess_pp": -0.435,
+     "beats_list_pct": 48.1
+    }
+   }
+  },
+  "B": {
+   "picks": 16142,
+   "dates": 977,
+   "excess_pp": -0.613,
+   "ci95_block": [
+    -0.93,
+    -0.31
+   ],
+   "beats_shifted_pct": 9.2,
+   "shifted_mean_pp": -0.047,
+   "one_line_rule_pp": -0.354,
+   "first_half_pp": -0.73,
+   "second_half_pp": -0.503,
+   "legs": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdict": "FAIL",
+   "report_only": {
+    "plus5_excess_pp": -0.184,
+    "plain_return_pct": 0.21,
+    "list_return_pct": 0.92,
+    "market_up_pp": -0.444,
+    "market_down_pp": -0.932,
+    "market_down_dates": 339
+   }
+  }
+ }
+}

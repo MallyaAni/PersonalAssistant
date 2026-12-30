@@ -96,7 +96,7 @@ def main():
             continue
         pc = np.r_[np.nan, c[:-1]]
         atr = pd.Series(np.maximum(h - l, np.maximum(abs(h - pc), abs(l - pc)))).rolling(14).mean().values
-        dv = pd.Series(g.close.values * g.volume.values).rolling(20).median().values
+        dv = pd.Series(g.close.values * g.volume.values / scale).rolling(20).median().values
         ok = (g.close.values >= 5) & (dv >= 20e6) & (atr / c >= 0.03) & (np.arange(len(g)) >= WARM)
         ix = np.array([pos[x] for x in g.date.values]); ok &= g.date.values <= LAST_SIGNAL
         if not ok.any():
