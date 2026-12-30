@@ -1094,6 +1094,12 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #151 — Grade changes on companies the system never graded (REGISTERED 2026-12-29, not yet scored)
+
+- **Question:** after the live formula (without tone and rotation, which do not exist there) lifts a company into A, does it beat one that dropped out of A over the next 20 sessions?
+- **Protocol:** registration `test-151-registration.md`; code and the hash of every letter locked in `test-151/hashes.json` before any letter met a return. 69 dates (Sep 2011 to Feb 2017), 1,762 moves into A and 1,794 out. These dates were used in #145, so this run can only CLOSE the idea. Why the home-board backfill cannot answer it: `desk/grade-backfill-assessment-2026-12-29.md`.
+- **Status: LOCKED, no result.** Nothing live.
+
 ### #146 — Size holdings by risk instead of by dollars (REGISTERED 2026-12-29, not yet scored)
 
 - **Question:** does sizing each holding by the inverse of its 60-session swing make bad months smaller than holding, and earn more than the dumb way to get the same bad months, selling a slice of everything?

@@ -1,0 +1,25 @@
+{
+ "locked_utc": "2026-12-30T03:21:06Z",
+ "state": "no letter joined to a return yet",
+ "sha256": {
+  "test-151-registration.md": "3f59b5f05a1afb3494ccdc54fccb22efb50ae0b4fb11044739afed1341a40e2f",
+  "test-151/grade_changes.py": "8629fb0b65c62961733eddd5a3671cbd85a7c15a3cd37033c48b0c2c2972c8b2",
+  "test-151/selftest.py": "6c68858c314cf7bc3d60172c265e47da54af301ac55dacc45cc56cbb68585a3c",
+  "test-151/check_lookahead.py": "3a5a435d48afbd325519cc1ab733f425dc65d848fdd17e83d8c5dfb7e4e343d2",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/score.py": "2d803c56c4ac56bf410dc9b3deb308c6412963b1b1bcbeaae6c80181e170836b",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9"
+ },
+ "letters": {
+  "what": "sha256 of the unpacked letters.csv.gz",
+  "sha256": "ef9a97f24170c6601e6ba1f07641debe3103af407dc3faecd675a5a8ca80acce",
+  "up": 1762,
+  "down": 1794,
+  "dates": 69
+ },
+ "returns": {
+  "what": "unpacked rows.csv.gz of Test #145 stage 1",
+  "sha256": "015aff98d2bedd147bcd45a5763291fb8e6d6fe159b0b9c868f4b182c12f8363"
+ }
+}
