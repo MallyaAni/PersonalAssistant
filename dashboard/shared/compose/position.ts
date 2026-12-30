@@ -75,7 +75,7 @@ export function buildPositionHeaders(
   }
   const inv = rows.map((r) => {
     const sw = swings.get(r.ticker) ?? null;
-    return r.kind === "shares" && r.value != null && r.value >= 1000 && sw != null && sw > 0 ? 1 / sw : null; // sub-$1k excluded (2026-12-06 reporting rule)
+    return r.ticker !== "IRE" && r.kind === "shares" && r.value != null && r.value >= 1000 // IRE folds into IREN; counting both double-counts one bet && sw != null && sw > 0 ? 1 / sw : null; // sub-$1k excluded (2026-12-06 reporting rule)
   });
   const invSum = inv.reduce((a: number, x) => a + (x ?? 0), 0);
   rows.forEach((r, i) => {
