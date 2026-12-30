@@ -473,6 +473,15 @@ chk("MAIN_CELL_TRIM_ENABLED = False" in _mc_src,
     "main-cell trim switch not OFF in scripts/main_cell_trim_alerts.py")
 chk("Stretch info" in _mc_src and "no trim" in _mc_src,
     "main-cell info-only wording missing")
+# VWAP_TAKE_PROFIT_ENABLED mirror (Dec 29 lead decision): legacy
+# IREN VWAP fade TAKE PROFIT info-only, same #136 rationale.
+_q_src = open(f"{ROOT}/dashboard/shared/compose/queue.ts").read()
+chk("export const VWAP_TAKE_PROFIT_ENABLED = false;" in _q_src,
+    "VWAP take-profit switch not OFF in compose queue.ts")
+chk("info only, no trim" in _q_src, "VWAP info-only wording missing in queue")
+_hk = open(f"{ROOT}/ops/hooks/iren-vwap-fade-alerts.json").read()
+chk("INFO-ONLY" in _hk and "Profit-take window: trim" not in _hk,
+    "VWAP hook definition still carries profit-take instruction")
 for _c in buy:
     _weak = "Market weak — rotation paused" in (_c.get("blockers") or [])
     chk(_weak == (not _regime_on),

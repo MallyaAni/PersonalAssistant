@@ -130,3 +130,21 @@ beats holding. No code change in this branch for this item.
 - UTC-5 clock also fixed in test-137/run.py and test-138/run.py
   (ZoneInfo America/New_York); results not rerun — daily-bar
   date keys, EDT timestamps could shift a date boundary.
+
+## 7. Legacy IREN VWAP fade TAKE PROFIT to INFO-ONLY (lead decision)
+
+- Same rationale as §6: clock-fixed Test #136 rerun pooled +5
+  trim+rebuy -0.159pp, BULL -0.458pp — stretch-trim edge gone.
+  The legacy +3% VWAP-extension hook (Dec 6 adoption) carried the
+  same trim-into-strength instruction on weaker evidence.
+- `VWAP_TAKE_PROFIT_ENABLED=False` in
+  `dashboard/shared/compose/queue.ts`: queue row reads WATCH
+  "info only, no trim"; status pill already read "Stretched
+  above average price". Hook scripts (live `-2` incl. Dec 28
+  trend-change branch, unchanged) + hook definition prompt:
+  "Stretch info ... Lean: hold, no trim ... logging only",
+  `info_only=true` in payload. Detection, dedupe, downside
+  stretch/reclaim, forward logging unchanged.
+- Parity-check pins switch + wording + hook definition.
+  Re-enable only on a pre-registered retest beating holding
+  after costs.

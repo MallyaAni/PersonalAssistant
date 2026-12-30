@@ -21,6 +21,13 @@ export type ActionQueueRow = z.infer<typeof actionQueueRowSchema>;
 // no armed transfer names its own step for the name.
 export const TRIM_STEP_PCT = 15;
 
+// Lead decision Dec 29, 2026: legacy IREN VWAP fade TAKE PROFIT is
+// INFO-ONLY, same rationale as main-cell (#136 clock-fixed rerun
+// pooled +5 negative, BULL negative). Detection/logging continue;
+// queue row reads WATCH info, never a trim instruction. Re-enable
+// only on a pre-registered retest beating holding after costs.
+export const VWAP_TAKE_PROFIT_ENABLED = false;
+
 // Destination extension gate (Ani, 2026-12-16: "why does it ask to
 // move to CRWV when its already up" — CRWV +12% in 2 sessions,
 // +3.8% above VWAP, while the Now queue printed an unconditional
@@ -415,18 +422,19 @@ export function buildActionQueue(args: {
       rows.push({ kind: "destination", verb: "BUY", ticker: dest, detail: "· at a price floor" });
     }
   }
-  // VWAP extension fired today — the hook's ticker is IREN by
-  // construction (iren-vwap-fade-alerts). TAKE PROFIT only when the
-  // strip itself classifies a trim: WAIT, a missing strip (zones
-  // missing — D6), and a hold source (D5) all suppress it. One call
-  // per name across pill, queue, and strip.
+  // VWAP extension fired today — INFO-ONLY since Dec 29 lead
+  // decision (VWAP_TAKE_PROFIT_ENABLED=false): WATCH row, no trim
+  // instruction. Shown only when the strip itself classifies a
+  // trim: WAIT, missing strip (D6), hold source (D5) suppress it.
   const irenClass = args.decisionStrips["IREN"]?.classification;
   if (
     args.vwap && args.vwap.date === today && args.vwap.fireTimes.length > 0 &&
     (irenClass === "TRIM_INTO_STRENGTH" || irenClass === "TRIM_ON_CONFIRMED_CLOSE") &&
     !holdSources.has("IREN")
   ) {
-    rows.push({ kind: "vwap", verb: "TAKE PROFIT", ticker: "IREN", detail: "· stretched above today's average price" });
+    rows.push(VWAP_TAKE_PROFIT_ENABLED
+      ? { kind: "vwap", verb: "TAKE PROFIT", ticker: "IREN", detail: "· stretched above today's average price" }
+      : { kind: "vwap", verb: "WATCH", ticker: "IREN", detail: "· stretched above today's average price — info only, no trim" });
   }
   // Earnings eve: verified date IS the next trading day, held, and
   // not excluded under the checker's own rules.

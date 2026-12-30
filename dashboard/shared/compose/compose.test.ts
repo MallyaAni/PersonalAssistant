@@ -326,9 +326,10 @@ describe("conflicting signals (2026-12-29: Move to CASH + TRIM + TAKE PROFIT vs 
     expect(liveRiskTransfers({ ...expired, asOf: "2026-12-24" }, "2026-12-28")).toHaveLength(1);
   });
 
-  test("TAKE PROFIT and the VWAP pill show only when the strip is not WAIT", () => {
+  test("VWAP info row (TAKE PROFIT off Dec 29) and pill show only when strip is not WAIT", () => {
     const trimStrip = { IREN: { classification: "TRIM_INTO_STRENGTH" } as never };
-    expect(queueOf(null as never, trimStrip).map((r) => r.verb)).toEqual(["TRIM", "TAKE PROFIT"]);
+    expect(queueOf(null as never, trimStrip).map((r) => r.verb)).toEqual(["TRIM", "WATCH"]);
+    expect(queueOf(null as never, trimStrip)[1].detail).toContain("info only, no trim");
     expect(queueOf(null as never, waitStrip)).toEqual([]);
     expect(buildStatusPill(null, vwapFired, dec29, { irenClassification: "WAIT" }).label).toBe("Wait — no action");
     expect(buildStatusPill(null, vwapFired, dec29, { irenClassification: "TRIM_INTO_STRENGTH" }).kind).toBe("vwap");
