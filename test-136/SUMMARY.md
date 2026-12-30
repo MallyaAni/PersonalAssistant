@@ -74,3 +74,18 @@ FP50 miss70. Per-name hourly unreliable; do not size up on these.
 - Forward live log remains the deciding sample; hourly history
   cannot validate 1m rebuy execution.
 Files: run.py, results.json, results-ext25/35.json, reliability.py/json.
+
+## Clock repair rerun (2026-12-29, ZoneInfo America/New_York) — WEAKER
+Fixed UTC-5 mis-timed every EDT hourly bar Mar-Nov 2024-2026.
+Rerun: 126/129 loaded, 720 sessions 2024-02-01..2026-12-29.
+Live cell (contango): n543/228d (was 337/152d), fade>=1% 62.6%,
+median -1.35%; close trim+rebuy -0.008pp/43.5% (was +0.011/44.8%);
++5 trim+rebuy -0.159pp/52.5% (was +0.015/60.8%, n537),
+trim-cash -0.142/50.8%. Pooled +5 edge is GONE/negative.
+Regimes +5 trim+rebuy: RECOVERY +0.325/67.2% (n64),
+CORRECTION -0.011/55.7% (n106), SIDEWAYS +0.197/55.9% (n93),
+BULL -0.458/47.2% (n250), BEAR -0.374 (n24).
+Backwardation ungated close -0.259/28.3% (n219): contango gate
+still separates at close. Intraday fade remains; holding the
+trimmed sleeve 5d pooled does not pay. Live alert NOT switched
+off by this rerun — reported for Ani/lead decision.

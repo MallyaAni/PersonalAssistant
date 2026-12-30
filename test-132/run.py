@@ -2,7 +2,8 @@
 """Test #132 VWAP x trend. Pre-registered ../test-132-registration.md.
 Shadow/backtest only; no live change. Grades = lookahead proxy."""
 import json, urllib.request, datetime, statistics, collections, os, math
-ET = datetime.timezone(datetime.timedelta(hours=-5))
+from zoneinfo import ZoneInfo
+ET = ZoneInfo("America/New_York")  # DST-correct; fixed UTC-5 dropped pre-Nov sessions (Claude Dec 29)
 GOAL = "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
 BASKETS = {"builders":"IREN CRWV NBIS APLD CIFR WULF CORZ".split(),
  "memory":"MU SNDK WDC STX DRAM".split(),

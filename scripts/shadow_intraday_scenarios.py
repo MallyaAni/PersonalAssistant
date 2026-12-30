@@ -41,7 +41,8 @@ readable, missing data is null, never invented.
 import argparse, collections, datetime, json, math, os, statistics, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-ET = datetime.timezone(datetime.timedelta(hours=-5))
+from zoneinfo import ZoneInfo
+ET = ZoneInfo("America/New_York")  # DST-correct; fixed UTC-5 dropped pre-Nov sessions (Claude Dec 29)
 GOAL = "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
 DEFAULT_LOG = "/home/hatch/hooks/state/shadow-intraday-scenarios.jsonl"
 BASKETS = {

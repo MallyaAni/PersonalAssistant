@@ -85,3 +85,14 @@ up, 1m ext>=3% (or rv>=0.5 with raw>=2%), support>=1ATR away,
 contango + VIX ROC5 down preferred, NOT backwardation, NOT Friday
 weekly-reversal. Rebuy strict compression ext<=0.5% holding, else
 stay trimmed. Shadow first per #131 bars.
+
+## Clock repair rerun (2026-12-29, ZoneInfo America/New_York)
+Fixed UTC-5 dropped/mis-timed EDT sessions. Rerun window also shifted
+(Yahoo 60d to Dec 29 vs Dec 18), so not a pure clock diff.
+Main cell raw3: n382 (was 266), close trim-cash +0.034pp/56.5%,
+trim+rebuy +0.037/62.6%; +5 trim-cash +0.710/72.9% (n373),
+trim+rebuy +0.348/77.5%. Contango +5 tc +0.936/78.0% (n291);
+backwardation -0.093/54.9% (n82) — gate still separates.
+Live-rule exact: n184 (was 149), fade>=1% 69.7%, median -1.73%;
+close trim+rebuy +0.047pp/61.4%; +5 trim+rebuy +0.487/82.6%
+(n178), trim-cash +1.115/81.5%. Evidence direction unchanged.

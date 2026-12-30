@@ -3,7 +3,8 @@
 Shadow/backtest only; no live rule change. Yahoo 5m 60d + daily 1y.
 Current grades = lookahead proxy, labeled in output."""
 import json, urllib.request, datetime, statistics, collections, os, sys
-ET = datetime.timezone(datetime.timedelta(hours=-5))
+from zoneinfo import ZoneInfo
+ET = ZoneInfo("America/New_York")  # DST-correct; fixed UTC-5 dropped pre-Nov sessions (Claude Dec 29)
 GOAL = "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files"
 BASKETS = {
  "builders": "IREN CRWV NBIS APLD CIFR WULF CORZ".split(),

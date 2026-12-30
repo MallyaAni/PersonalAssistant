@@ -454,11 +454,24 @@ _regime_on = None if _risk_off is None else not _risk_off
 chk((snap.get("composeInputs") or {}).get("regimeOn") == bool(_regime_on),
     f"composeInputs.regimeOn {(snap.get('composeInputs') or {}).get('regimeOn')} != derived {bool(_regime_on)} (regime={_regime})")
 _guard_event = bool((dash.get("guard") or {}).get("eventActive"))
+# BEST_BUYS_ENABLED mirror (Dec 29, 2026, Test #143 fail): compose
+# source is the switch of record; while off every row waits with the
+# "Not proven" blocker (pill "WAIT · Not proven"), even confirmed +
+# regime-on + guard-clear. Parity must expect that, or a guard lift
+# would force undoing the off switch to pass deploy (Claude Dec 29).
+import re as _re
+_bb_src = open(f"{ROOT}/dashboard/shared/compose/buy-candidates.ts").read()
+_bb_m = _re.search(r"export const BEST_BUYS_ENABLED = (true|false);", _bb_src)
+chk(_bb_m is not None, "BEST_BUYS_ENABLED not found in compose buy-candidates.ts")
+_best_buys_on = bool(_bb_m) and _bb_m.group(1) == "true"
 for _c in buy:
     _weak = "Market weak — rotation paused" in (_c.get("blockers") or [])
     chk(_weak == (not _regime_on),
         f"buy candidate {_c['ticker']} market-weak blocker={_weak} but regime_on={_regime_on}")
-    _exp_state = "buy" if (_c.get("confirmed") and _regime_on and not _guard_event) else "waiting"
+    _not_proven = any(str(b).startswith("Not proven") for b in (_c.get("blockers") or []))
+    chk(_not_proven == (not _best_buys_on),
+        f"buy candidate {_c['ticker']} Not-proven blocker={_not_proven} but BEST_BUYS_ENABLED={_best_buys_on}")
+    _exp_state = "buy" if (_best_buys_on and _c.get("confirmed") and _regime_on and not _guard_event) else "waiting"
     chk(_c.get("state") == _exp_state,
         f"buy candidate {_c['ticker']} state {_c.get('state')} != {_exp_state}")
 _today_line = (dash.get("today") or {}).get("regimeLine") or ""
