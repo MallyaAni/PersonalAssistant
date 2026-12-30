@@ -2414,9 +2414,13 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
       ? (metricValue / valGroup.median - 1) * 100
       : null;
   const histLabel = histWindowLabel(snap.evHistQuarters);
-  const fwdVsHistPct =
-    snap.evSalesForward != null && snap.evHistAvg != null && snap.evHistAvg > 0
-      ? ((snap.evSalesForward - snap.evHistAvg) / snap.evHistAvg) * 100
+  // Its own average is on past-year sales, so today's multiple beside it
+  // is too. Set against the next-year multiple, IREN read about 55% below
+  // its own past while it stood at four times it (2.4× and 21.5× against
+  // an average near 5.3×, the November figures kept in compose/snapshot).
+  const nowVsHistPct =
+    snap.evSales != null && snap.evHistAvg != null && snap.evHistAvg > 0
+      ? (snap.evSales / snap.evHistAvg - 1) * 100
       : null;
   // Fair-value range (peer-median + own-history EV/S anchors) only
   // where EV/Fwd Sales is the metric — the neoclouds. Everywhere
@@ -2971,24 +2975,25 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                   <>
                     {" "}· {valGroup.anchorLabel ? valGroup.anchorLabel.replace(/ middle value$/, " middle").toLowerCase() : "group middle"} {multFmt(valGroup.median)}
                     {vsMedianPct != null && (
-                      <span style={{ color: vsMedianPct < 0 ? UP : vsMedianPct > 0 ? DOWN : "var(--dim)" }}>
+                      <span className="text-[var(--dim)]">
                         {" "}({vsMedianPct < 0 ? "−" : "+"}{Math.abs(Math.round(vsMedianPct))}%)
                       </span>
                     )}
                   </>
                 )}
-                {valGroup.metric === "evSalesForward" && snap.evHistAvg != null && (
+                {valGroup.metric === "evSalesForward" && snap.evHistAvg != null && nowVsHistPct != null && (
                   <>
-                    {" "}· {histLabel} avg {multFmt(snap.evHistAvg)}
-                    {fwdVsHistPct != null && (
-                      <span style={{ color: fwdVsHistPct < 0 ? UP : fwdVsHistPct > 0 ? DOWN : "var(--dim)" }}>
-                        {" "}({fwdVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(fwdVsHistPct))}%)
-                      </span>
-                    )}
+                    {" "}· {multFmt(snap.evSales)} past-year sales, its {histLabel} average {multFmt(snap.evHistAvg)}
+                    <span className="text-[var(--dim)]">
+                      {" "}({nowVsHistPct < 0 ? "−" : "+"}{Math.abs(Math.round(nowVsHistPct))}%)
+                    </span>
                   </>
                 )}
                 {fv.low != null && fv.high != null && (
-                  <> · fair ${fmt(fv.low, 0)}–${fmt(fv.high, 0)}</>
+                  <>
+                    {" "}· priced like {fv.peer != null && fv.hist != null ? "its group or its own past" : fv.peer != null ? "its group" : "its own past"}: ${fmt(fv.low, 0)}
+                    {fmt(fv.high, 0) !== fmt(fv.low, 0) && <>–${fmt(fv.high, 0)}</>}
+                  </>
                 )}
               </>
             ) : (
@@ -2999,7 +3004,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             <p className="mono mx-4 mt-1 text-[11px] leading-snug text-[var(--dim)]">
               {valGroup.note ? `${valGroup.note} · ` : ""}
               {valGroup.metric === "evSalesForward"
-                ? "Estimates: Yahoo · history: SEC · fair: peers + own history"
+                ? "Estimates: Yahoo · history: SEC · not a forecast: cheap stocks did no better in test #145"
                 : valGroup.metric === "evEbitda"
                   ? "Past-year profit via Yahoo, incl. debt"
                   : "Estimates: Yahoo"}
@@ -3262,8 +3267,10 @@ function multFmt(v: number | null): string {
 // NTM consensus revenue, implied price = (implied EV − net debt) ÷
 // shares outstanding. The peer leg's anchor is the peer group's
 // median EV / fwd sales (NTM); the history leg's anchor is the
-// name's own historical average EV/S, applied to the same NTM
-// revenue (the label says so). A leg is null when any input is
+// name's own historical average EV/S, applied to its
+// PAST-YEAR revenue, the basis that average was measured on
+// (2026-12-30: on next-year revenue it priced a fast grower far
+// above its own history). A leg is null when any input is
 // missing or the implied price is not positive — the range then
 // rests on the surviving leg alone, and with no legs it is n/a,
 // never a swapped-in different-basis figure. Display math only:
@@ -3272,6 +3279,7 @@ function multFmt(v: number | null): string {
 function fairValueOf(
   s: {
     revenueForward: number | null;
+    totalRevenue: number | null;
     netDebt: number | null;
     sharesOutstanding: number | null;
     marketCap: number | null;
@@ -3281,15 +3289,15 @@ function fairValueOf(
   group: PeerGroup | null,
 ): { peer: number | null; hist: number | null; low: number | null; high: number | null } {
   const shares = s.sharesOutstanding ?? (s.marketCap != null && s.price != null && s.price > 0 ? s.marketCap / s.price : null);
-  const implied = (mult: number | null): number | null => {
+  const implied = (mult: number | null, revenue: number | null): number | null => {
     if (mult == null || mult <= 0) return null;
-    if (s.revenueForward == null || s.revenueForward <= 0) return null;
+    if (revenue == null || revenue <= 0) return null;
     if (s.netDebt == null || shares == null || shares <= 0) return null;
-    const v = (mult * s.revenueForward - s.netDebt) / shares;
+    const v = (mult * revenue - s.netDebt) / shares;
     return v > 0 ? Math.round(v * 100) / 100 : null;
   };
-  const peer = implied(group?.medianEvSalesForward ?? null);
-  const hist = implied(s.evHistAvg);
+  const peer = implied(group?.medianEvSalesForward ?? null, s.revenueForward);
+  const hist = implied(s.evHistAvg, s.totalRevenue);
   const legs = [peer, hist].filter((v): v is number => v != null);
   return {
     peer,
