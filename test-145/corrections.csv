@@ -1,0 +1,39 @@
+date,ticker,split,ret,why
+2011-11-01,ITT,0.5,0,1-for-2 reverse split with Xylem and Exelis spun off; archive shows -79%
+2011-12-21,EXPE,0.5,0,1-for-2 reverse split with TripAdvisor spun off; archive shows -34%
+2013-05-01,TMUS,0.5,0,1-for-2 reverse split and cash payment in the MetroPCS merger; archive shows -16%
+2013-09-30,LDOS,0.25,0,1-for-4 reverse split with SAIC spun off; archive shows +15%
+2014-08-21,EPD,1,close,2-for-1 split entered a day early
+2014-08-22,EPD,2,close,2-for-1 split
+2014-10-20,SSE,1,close,adjustment of 10 with no split
+2015-04-27,WIN,0.16667,0,1-for-6 reverse split with CS&L spun off; archive shows +314%
+2015-06-02,PPL,1,0,Talen spun off
+2015-06-18,CF,5,close,5-for-1 split not adjusted
+2015-06-29,GCI,0.5,0,ticker passes from Tegna to the new Gannett
+2015-07-02,LBTYA,1,0,LiLAC shares distributed
+2015-08-18,VTR,1,0,Care Capital spun off
+2015-11-02,NRF,0.5,0,1-for-2 reverse split with NorthStar Europe spun off
+2015-11-10,DRI,1,0,Four Corners spun off
+2015-11-30,CSC,1,0,CSRA spun off; archive shows +70%
+2016-02-04,GRA,1,0,GCP spun off
+2016-03-04,MTW,1,0,Manitowoc Foodservice spun off
+2016-04-04,AWI,1,0,Armstrong Flooring spun off
+2016-04-08,UA,2,close,class C stock dividend works as a 2-for-1 split
+2016-04-18,LMCA,1,0,recapitalised into three tracking stocks
+2016-05-02,CYH,1,0,Quorum spun off
+2016-05-13,HOT,1,0,vacation-ownership arm spun off
+2016-05-18,CHTR,0.9042,close,0.9042 new share for each old one
+2016-07-01,HTZ,0.2,0,ticker passes to the new Hertz at one share for five
+2016-07-05,DHR,1,0,Fortive spun off
+2016-10-03,APD,1,0,Versum spun off
+2016-10-03,RRD,0.33333,0,1-for-3 reverse split with two spin-offs; archive shows +51%
+2016-10-07,CUZ,1,0,Parkway spun off
+2016-11-01,AA,0.33333,0,ticker passes from Arconic to the new Alcoa
+2016-11-10,CAG,1,0,Lamb Weston spun off
+2016-12-02,EVHC,0.334,close,0.334 new share for each old one; archive shows +210%
+2016-12-07,UA,1,0,ticker passes from class A to class C
+2017-01-03,XRX,1,0,Conduent spun off
+2017-01-05,HLT,0.33333,keep,1-for-3 reverse split
+2017-01-30,VAR,1,0,Varex spun off
+2017-02-01,CTXS,1,0,GoTo spun off
+2017-02-02,BIIB,1,0,Bioverativ spun off

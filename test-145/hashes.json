@@ -1,0 +1,24 @@
+{
+ "locked_utc": "2026-12-30T02:17:55Z",
+ "state": "no idea joined to a return yet",
+ "sha256": {
+  "test-145-registration.md": "b38f354f7d975928559525c68e38caad6f856eaae853b16d84399ff6fa68aa70",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/score.py": "2d803c56c4ac56bf410dc9b3deb308c6412963b1b1bcbeaae6c80181e170836b",
+  "test-145/selftest.py": "231d0d9e9474499efd65264fec39036167ff6d339daeed759d6640cdafa4181a",
+  "test-145/check_lookahead.py": "6ba14ed2851c1ecd807bf8d31b17991c439483f6bc1c4b4aad3ed9bb06d00029",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79"
+ },
+ "stage_1_signals": {
+  "what": "sha256 of the unpacked signals.csv.gz from: build_archive.py signals",
+  "sha256": "9bbece563897341a2a9cd331d64ee5e4417d0c903e1230d04bf93126ed84a044",
+  "rows": 64680,
+  "dates": 70,
+  "companies": 1708
+ },
+ "sources": {
+  "github.com/eliangcs/pystock-data": "79fd5f4d805c8b45768225fe2a7c7eb1e5bd8cba",
+  "github.com/janlukasschroeder/cik-mapping": "e72e0752276bc994887b8ba958729ebad9329c59"
+ }
+}
