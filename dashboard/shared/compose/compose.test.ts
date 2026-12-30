@@ -62,6 +62,10 @@ import {
   niceTicks,
   repairPeriodTail,
   resolveRegularPrice,
+  dailySeriesBases,
+  extSessionOf,
+  tradingDaysUntil,
+  nextNyseSession,
   parseGradesFile,
   buildAnalyst,
   ACTION_COLORS,
@@ -1311,12 +1315,24 @@ describe("resolveRegularPrice (2026-12-16 CLS parity failure)", () => {
     expect(r.completedDate).toBe("2026-12-16");
   });
 
-  test("weekend: completed bar close beats drifting provider print", () => {
+  // Wed evening, the series complete: the bar's close is the price.
+  // (Dated Sat Dec 19 until 2026-12-30, with Thursday's and Friday's
+  // bars missing: that is a lagging series, covered below.)
+  test("closed market: completed bar close beats drifting provider print", () => {
     const r = resolveRegularPrice({
       points: clsBars, quotePrice: 230.41, zonesEntry: staleZones,
-      now: new Date("2026-12-19T17:00:00Z"), // Sat 12:00 ET
+      now: new Date("2026-12-17T03:00:00Z"), // Wed 22:00 ET
     });
     expect(r.price).toBe(229.98);
+  });
+
+  test("a quiet day's close shows the same evening, not the day before's", () => {
+    // Day +0.3%, today's bar not stored yet, 16:30 ET.
+    const points = clsBars.slice(0, 2);
+    const now = new Date("2026-12-16T21:30:00Z");
+    const r = resolveRegularPrice({ points, quotePrice: 204.03, now });
+    expect(r.price).toBe(204.03);
+    expect(dailySeriesBases(points, r.price, now)?.changeBase).toBe(203.42);
   });
 
   test("regular session: live quote wins, completed is prior bar", () => {
@@ -1827,5 +1843,41 @@ describe("8913e313 sync: guard window, seeds, D5/D6 (2026-12-29)", () => {
     expect(h.CCC!.equalRiskPct).toBeNull();
     // One stock without a swing would skew the rest: show nothing.
     expect(buildPositionHeaders(holdings, closes, new Map([["AAA", 0.02]])).AAA!.equalRiskPct).toBeNull();
+  });
+});
+
+describe("market holidays (2026-12-30)", () => {
+  const at = (iso: string) => extSessionOf(new Date(iso));
+  test("New Year's Day is closed all day, and no overnight session runs into it", () => {
+    expect(at("2027-01-01T01:30:00Z")).toBe("closed"); // Thu Dec 31, 20:30 ET
+    expect(at("2027-01-01T13:00:00Z")).toBe("closed"); // Fri 08:00
+    expect(at("2027-01-01T15:00:00Z")).toBe("closed"); // Fri 10:00
+    expect(at("2027-01-01T22:00:00Z")).toBe("closed"); // Fri 17:00
+    expect(at("2027-01-04T01:30:00Z")).toBe("overnight"); // Sun 20:30, Monday trades
+    expect(at("2027-01-19T01:30:00Z")).toBe("overnight"); // holiday Monday 20:30, Tuesday trades
+  });
+  test("ordinary days are unchanged", () => {
+    expect(at("2026-12-30T07:00:00Z")).toBe("overnight");
+    expect(at("2026-12-30T13:00:00Z")).toBe("pre");
+    expect(at("2026-12-30T19:00:00Z")).toBe("regular");
+    expect(at("2026-12-30T22:00:00Z")).toBe("post");
+    expect(at("2026-12-31T01:30:00Z")).toBe("overnight");
+    expect(at("2026-12-19T01:30:00Z")).toBe("closed"); // Friday night
+    expect(at("2026-12-19T17:00:00Z")).toBe("closed"); // Saturday
+  });
+  test("trading days skip the holiday", () => {
+    const now = new Date("2026-12-30T19:00:00Z");
+    expect(tradingDaysUntil("2026-12-31", now)).toBe(1);
+    expect(tradingDaysUntil("2027-01-01", now)).toBe(1); // one session left before it
+    expect(tradingDaysUntil("2027-01-04", now)).toBe(2);
+    expect(tradingDaysUntil("2027-01-13", now)).toBe(9); // read 10 before
+    expect(tradingDaysUntil("2026-12-24", now)).toBe(-3); // Dec 29, 28 and 24
+  });
+  test("the session before Monday is Thursday when Friday is a holiday", () => {
+    const bar = (date: string, close: number) => ({ date, open: close, high: close, low: close, close, volume: 1 }) as never;
+    const points = [bar("2026-12-30", 100), bar("2026-12-31", 103)];
+    const bases = dailySeriesBases(points, 103, new Date("2027-01-04T07:00:00Z"));
+    expect(bases).toEqual({ changeBase: 100, lastCompletedClose: 103 });
+    expect(nextNyseSession("2026-12-31")).toBe("2027-01-04");
   });
 });

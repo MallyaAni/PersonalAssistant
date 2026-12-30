@@ -40,10 +40,9 @@ export function lastCompletedSessionDate(now: Date = new Date()): string {
   for (let i = 0; i < 14 && !isNyseSession(cur); i++) cur = shiftDateStr(cur, -1);
   return cur;
 }
-// Trading days (Mon–Fri) from today ET to dateStr: positive when the
-// date is ahead, negative when past, 0 when today. Used for catalyst
-// distance display; the guard window itself counts NYSE sessions
-// (guardArmedWindow below), never weekdays or calendar days.
+// NYSE sessions after today ET up to and including dateStr: positive
+// ahead, negative when past, 0 when today. A holiday is never counted
+// (2026-12-30: Jan 1 read "in 2 trading days" with one session left).
 export function tradingDaysUntil(dateStr: string, now: Date = new Date()): number {
   const today = todayET(now);
   if (dateStr === today) return 0;
@@ -52,8 +51,7 @@ export function tradingDaysUntil(dateStr: string, now: Date = new Date()): numbe
   let cur = today;
   for (let i = 0; i < 3700 && cur !== dateStr; i++) {
     cur = shiftDateStr(cur, step);
-    const dow = new Date(`${cur}T12:00:00Z`).getUTCDay();
-    if (dow !== 0 && dow !== 6) count += step;
+    if (isNyseSession(cur)) count += step;
   }
   return count;
 }
@@ -136,16 +134,16 @@ export function etParts(d: Date): { wd: string; minutes: number; key: string } {
 }
 
 // The ET session in progress at `d`. Overnight sessions run
-// 20:00–04:00 ET starting Sunday–Thursday evenings (Blue Ocean);
-// Friday night and the weekend are closed.
+// 20:00–04:00 ET and belong to the next morning's trading day (Blue
+// Ocean), so none runs into a Saturday or an NYSE holiday. On a holiday
+// every part of the day is closed (2026-12-30: weekdays alone called
+// New Year's Day "Open" and its stale prices live).
 export function extSessionOf(d: Date): ExtSession {
-  const { wd, minutes: t } = etParts(d);
-  const weekday = wd !== "Sat" && wd !== "Sun";
-  if (weekday && t >= 570 && t < 960) return "regular";
-  if (weekday && t >= 240 && t < 570) return "pre";
-  if (weekday && t >= 960 && t < 1200) return "post";
-  if ((wd === "Sun" || wd === "Mon" || wd === "Tue" || wd === "Wed" || wd === "Thu") && t >= 1200) return "overnight";
-  if (weekday && t < 240) return "overnight";
-  return "closed";
+  const { minutes: t, key } = etParts(d);
+  if (t >= 1200) return isNyseSession(shiftDateStr(key, 1)) ? "overnight" : "closed";
+  if (!isNyseSession(key)) return "closed";
+  if (t < 240) return "overnight";
+  if (t < 570) return "pre";
+  if (t < 960) return "regular";
+  return "post";
 }
-

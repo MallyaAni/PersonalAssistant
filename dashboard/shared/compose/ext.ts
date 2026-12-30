@@ -1,5 +1,5 @@
 // Extended-hours + day-change base, shared verbatim.
-import { ET_DATE_FMT, etParts, extSessionOf } from "./time";
+import { ET_DATE_FMT, etParts, extSessionOf, isNyseSession, lastCompletedSessionDate, shiftDateStr } from "./time";
 import type { ExtSession } from "./types";
 import type { Bar } from "./snapshot";
 import { getYahooAuth, yahooApi, YAHOO_UA } from "./yahoo";
@@ -402,12 +402,11 @@ export function resolveExtQuote(
 // computation (under two usable bars where a prior bar is needed);
 // callers then keep their previous fallback rather than invent one.
 // ---------------------------------------------------------------------------
-export function prevWeekdayKey(dateKey: string): string {
-  const d = new Date(`${dateKey}T12:00:00Z`);
-  do {
-    d.setUTCDate(d.getUTCDate() - 1);
-  } while (d.getUTCDay() === 0 || d.getUTCDay() === 6);
-  return d.toISOString().slice(0, 10);
+export function prevSessionKey(dateKey: string): string {
+  let cur = dateKey;
+  do cur = shiftDateStr(cur, -1);
+  while (!isNyseSession(cur));
+  return cur;
 }
 
 export function dailySeriesBases(
@@ -420,7 +419,7 @@ export function dailySeriesBases(
   const last = bars[bars.length - 1]!;
   const prev = bars.length >= 2 ? bars[bars.length - 2]! : null;
   const session = extSessionOf(now);
-  const { key: todayKey, minutes: t, wd } = etParts(now);
+  const { key: todayKey, minutes: t } = etParts(now);
   // regBarIdx — which stored bar the regular price belongs to.
   // bars.length is virtual: the price's session completed after the
   // series' last bar, so the fresh regular price IS that session's
@@ -435,14 +434,14 @@ export function dailySeriesBases(
   } else if (session === "post") {
     regBarIdx = last.date >= todayKey ? bars.length - 1 : bars.length;
   } else if (t >= 1200) {
-    // Overnight, evening start: on a weekday the regular session
-    // completed today; on Sunday the last completed session is the
-    // series' last bar (Friday).
-    regBarIdx = wd === "Sun" ? bars.length - 1 : last.date >= todayKey ? bars.length - 1 : bars.length;
+    // Overnight, evening start: on a trading day the regular session
+    // completed today; on a Sunday or a holiday the last completed
+    // session is the series' last bar.
+    regBarIdx = !isNyseSession(todayKey) || last.date >= todayKey ? bars.length - 1 : bars.length;
   } else {
     // Overnight, morning continuation: the last completed session
-    // is the previous weekday's.
-    regBarIdx = last.date >= prevWeekdayKey(todayKey) ? bars.length - 1 : bars.length;
+    // is the previous trading day's.
+    regBarIdx = last.date >= prevSessionKey(todayKey) ? bars.length - 1 : bars.length;
   }
   let changeBase: number;
   let lastCompletedClose: number;
@@ -535,16 +534,11 @@ export function resolveRegularPrice(args: {
   }
   if (completed) {
     // Bar series lags a completed session (evening poll, bar not yet
-    // stored): a materially different fresh quote is that close.
-    if (quote != null && Math.abs(quote / completed.close - 1) > 0.005) {
-      const { key: todayKey, minutes: t, wd } = etParts(now);
-      const session = extSessionOf(now);
-      const expected =
-        session === "post" || (session === "overnight" && t >= 1200 && wd !== "Sun")
-          ? todayKey
-          : prevWeekdayKey(todayKey);
-      if (completed.date < expected) return { price: quote, source: "live-quote", ...base };
-    }
+    // stored): the fresh quote is that session's close, however small
+    // the move (2026-12-30: under 0.5% the board kept the day-before
+    // close and read 0.0% until the evening refresh).
+    if (quote != null && completed.date < lastCompletedSessionDate(now))
+      return { price: quote, source: "live-quote", ...base };
     return { price: completed.close, source: "completed-bar", ...base };
   }
   if (quote != null) return { price: quote, source: "live-quote", ...base };

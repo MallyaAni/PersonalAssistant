@@ -31,6 +31,7 @@ import { chartDomain, niceTicks } from "./compose/chart";
 import { downsideLine, downsideReferences } from "./compose/zones";
 import { displayGradeChangeWhy } from "./compose/desk-doc";
 import { ACTION_COLORS, ACTION_INK, actionKindOf, actionPillStyle } from "./compose/action-colors";
+import { etParts, extSessionOf, isNyseSession } from "./compose/time";
 
 type Dash = DashboardData;
 type Snap = Dash["snapshots"][number];
@@ -163,34 +164,26 @@ function shortDateMY(yyyyMmDd: string): string {
   const mon = new Intl.DateTimeFormat("en-US", { month: "short" }).format(d);
   return `${mon} ${d.getDate()} '${String(d.getFullYear()).slice(2)}`;
 }
+// The market's state by the shared clock (NYSE holidays are closed all
+// day), so the badge, the polls and the prices can never disagree.
+const MARKET_STATE = { regular: "Open", pre: "Pre-market", post: "After hours", overnight: "Overnight", closed: "Closed" } as const;
 function marketState(): string {
-  const now = new Date();
-  const et = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
-  const wd = et.find((p) => p.type === "weekday")?.value ?? "";
-  const hh = Number(et.find((p) => p.type === "hour")?.value ?? 0) % 24;
-  const mm = Number(et.find((p) => p.type === "minute")?.value ?? 0);
-  const t = hh * 60 + mm;
-  const weekday = wd !== "Sat" && wd !== "Sun";
-  if (weekday && t >= 570 && t < 960) return "Open";
-  if (weekday && t >= 240 && t < 570) return "Pre-market";
-  if (weekday && t >= 960 && t < 1200) return "After hours";
-  // Overnight session (20:00–04:00 ET) starts Sunday–Thursday
-  // evenings and runs into the next morning; Friday night and the
-  // rest of the weekend are closed.
-  if ((wd === "Sun" || wd === "Mon" || wd === "Tue" || wd === "Wed" || wd === "Thu") && t >= 1200) return "Overnight";
-  if (weekday && t < 240) return "Overnight";
-  return "Closed";
+  return MARKET_STATE[extSessionOf(new Date())];
 }
-// The ET clock as parts (weekday flag + minutes since midnight), for
+// The ET clock as parts (trading-day flag + minutes since midnight), for
 // the closing-window banner: the last ~15 minutes of the regular
 // session are the decision moment, when a level in play stops being
 // a touch and becomes a close.
-function etNowParts(): { weekday: boolean; minutes: number } {
-  const et = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
-  const wd = et.find((p) => p.type === "weekday")?.value ?? "";
-  const hh = Number(et.find((p) => p.type === "hour")?.value ?? 0) % 24;
-  const mm = Number(et.find((p) => p.type === "minute")?.value ?? 0);
-  return { weekday: wd !== "Sat" && wd !== "Sun", minutes: hh * 60 + mm };
+function etNowParts(): { tradingDay: boolean; minutes: number } {
+  const { key, minutes } = etParts(new Date());
+  return { tradingDay: isNyseSession(key), minutes };
+}
+// "in 3 trading days"; for a date the market is closed, the sessions left
+// before it ("Jan 1 · 1 trading day left before it").
+function tradingDaysText(date: string, n: number): string {
+  if (n === 0) return isNyseSession(date) ? "today" : "no trading day left before it";
+  const days = `${n} trading day${n === 1 ? "" : "s"}`;
+  return isNyseSession(date) ? `in ${days}` : `${days} left before it`;
 }
 function dirColor(n: number | null | undefined): string {
   if (n == null || n === 0) return "var(--dim)";
@@ -1006,7 +999,7 @@ function clampChartWindow(len: number, future: number, s: number, e: number): { 
 
 // Future slot dates for the daily-family chart, stepping forward on
 // the timeframe's own cadence from the last real bar: trading days
-// (weekends skipped) for daily, +7d weekly, +1 month monthly, so
+// (weekends and holidays skipped) for daily, +7d weekly, +1 month monthly, so
 // the future whitespace sits on the timeframe's own time axis.
 function futureBarDates(lastDate: string, tf: TF, count: number): string[] {
   const out: string[] = [];
@@ -1019,7 +1012,7 @@ function futureBarDates(lastDate: string, tf: TF, count: number): string[] {
     } else {
       do {
         d.setUTCDate(d.getUTCDate() + 1);
-      } while (d.getUTCDay() === 0 || d.getUTCDay() === 6);
+      } while (!isNyseSession(d.toISOString().slice(0, 10)));
     }
     out.push(d.toISOString().slice(0, 10));
   }
@@ -2570,8 +2563,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // touch is not a close; this exists for the minutes when a touch
   // can become one.
   const cw = (() => {
-    const { weekday, minutes } = etNowParts();
-    if (!weekday || minutes < 945 || minutes >= 960 || !edges || snap.price == null) return null;
+    const { tradingDay, minutes } = etNowParts();
+    if (!tradingDay || minutes < 945 || minutes >= 960 || !edges || snap.price == null) return null;
     const price = snap.price;
     // In play = inside a zone, beyond its far edge, or within 2% of
     // its near edge — the same reach the old verdict lines used.
@@ -2789,7 +2782,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
               <>
                 {" "}
                 · {detail.nextCatalyst.label.split(" — ")[0]} {shortDate(detail.nextCatalyst.date)} ·{" "}
-                {detail.nextCatalyst.tradingDays === 0 ? "today" : `in ${detail.nextCatalyst.tradingDays} trading days`}
+                {tradingDaysText(detail.nextCatalyst.date, detail.nextCatalyst.tradingDays)}
               </>
             )}
             {zt.weeklyTrend && (
@@ -4562,8 +4555,8 @@ function DashboardBoard() {
   useEffect(() => {
     let id: number | undefined;
     const schedule = () => {
-      const { weekday, minutes } = etNowParts();
-      const gradeWindow = weekday && minutes >= 955 && minutes < 995; // 15:55–16:35 ET
+      const { tradingDay, minutes } = etNowParts();
+      const gradeWindow = tradingDay && minutes >= 955 && minutes < 995; // 15:55–16:35 ET
       id = window.setTimeout(tick, gradeWindow ? 20_000 : 180_000);
     };
     const tick = () => {

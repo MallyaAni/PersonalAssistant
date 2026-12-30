@@ -1,6 +1,6 @@
 // Action queue + catalyst timeline composition, shared verbatim.
 import { z } from "zod";
-import { shiftDateStr, todayET } from "./time";
+import { nextNyseSession, shiftDateStr, todayET } from "./time";
 import type { DecisionStrip } from "./decision";
 import { cashArmSources, heldTransferReason, liveRiskTransfers, type RiskTransferDoc } from "./rotation";
 import type { ZonesFileEntry } from "./zones";
@@ -95,21 +95,6 @@ export function destinationGate(
     reasons.push(`leaves the Nasdaq-100 ${removal.slice(5).replace("-", "/")} — forced selling ahead`);
   }
   return { extended: reasons.length > 0, reason: reasons[0] ?? null, pullback };
-}
-
-// Next trading day (Mon–Fri) after dateStr (YYYY-MM-DD). The
-// earnings-eve checker's holiday table lives in market-calendar.sh,
-// which the server cannot run; weekday stepping is the checker's
-// own first gate and a holiday falling on the candidate day only
-// ever delays a print's eve, never invents one.
-export function nextTradingDayStr(dateStr: string): string {
-  let cur = shiftDateStr(dateStr, 1);
-  for (let i = 0; i < 7; i++) {
-    const dow = new Date(`${cur}T12:00:00Z`).getUTCDay();
-    if (dow !== 0 && dow !== 6) return cur;
-    cur = shiftDateStr(cur, 1);
-  }
-  return cur;
 }
 
 // dateStr + N calendar months, day clamped to the target month's
@@ -454,7 +439,7 @@ export function buildActionQueue(args: {
   // Earnings eve: verified date IS the next trading day, held, and
   // not excluded under the checker's own rules.
   if (args.verifiedEarnings.size > 0) {
-    const eve = nextTradingDayStr(today);
+    const eve = nextNyseSession(today);
     const longPutHorizon = addMonthsStr(today, 12);
     for (const ticker of args.held) {
       const dates = args.verifiedEarnings.get(ticker);
