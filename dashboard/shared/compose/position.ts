@@ -1,3 +1,5 @@
+import { lastCompletedSessionDate } from "./time";
+
 // Position header math — ONE source: current-holdings.json
 // position_details (shares/contracts) + recorded cost bases below.
 // Never seeded/DB settings: a stale settings row once showed IRE's
@@ -25,13 +27,35 @@ export interface PositionHeader {
   value: number | null;
   bookValue: number;
   pctBook: number | null;
-  // Test #146 equal-risk size (info only, no trim rule): weight if
-  // each share holding carried equal risk (1/swing, swing=ATR14/close
-  // proxy supplied by caller), and the share count that weight implies
-  // at the same book value. Null when swing/book/close unavailable.
+  // Test #146 equal-risk size, information only, no trim rule. Both
+  // are shares of the same base, the stocks held: what each would be
+  // at equal risk (1 / dailySwing) and what it is now. A leveraged
+  // fund counts inside the stock it follows, at its multiple. Null
+  // for all when any held stock has no swing.
   equalRiskPct: number | null;
-  equalRiskShares: number | null;
+  equalRiskNowPct: number | null;
 }
+
+// The measure Test #146 used and passed with: standard deviation of
+// daily log returns over the last 60 completed sessions. Null with
+// fewer than 50. ATR14 is a different, shorter measure: not tested.
+export function dailySwing(
+  bars: readonly { date: string; close: number | null }[],
+  now: Date = new Date(),
+): number | null {
+  const cutoff = lastCompletedSessionDate(now);
+  const closes = bars
+    .filter((b) => b.date <= cutoff && b.close != null && b.close > 0)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-61)
+    .map((b) => b.close!);
+  const moves = closes.slice(1).map((c, i) => Math.log(c / closes[i]!));
+  if (moves.length < 50) return null;
+  const mean = moves.reduce((a, x) => a + x, 0) / moves.length;
+  return Math.sqrt(moves.reduce((a, x) => a + (x - mean) ** 2, 0) / (moves.length - 1));
+}
+
+const FOLLOWS: Record<string, { stock: string; times: number }> = { IRE: { stock: "IREN", times: 2 } };
 export const POSITION_COSTS: Record<string, number> = {
   IREN: (8000 * ((8405 * 22.46 + 3595 * 11.5586) / 12000) + 109 * 19.97) / 8109,
   SNDK: 82.85,
@@ -65,7 +89,7 @@ export function buildPositionHeaders(
       // vs credit is not a return — pctVsCost stays null (2026-12-16).
       pctVsCost: avgCost && close != null && p.kind === "shares" ? (close / avgCost - 1) * 100 : null,
       value: shares != null && close != null ? shares * close : null,
-      bookValue: 0, pctBook: null, equalRiskPct: null, equalRiskShares: null,
+      bookValue: 0, pctBook: null, equalRiskPct: null, equalRiskNowPct: null,
     });
   }
   const book = rows.reduce((a, r) => a + (r.value ?? 0), 0);
@@ -73,19 +97,28 @@ export function buildPositionHeaders(
     r.bookValue = book;
     r.pctBook = r.value != null && book > 0 ? (r.value / book) * 100 : null;
   }
-  const inv = rows.map((r) => {
-    const sw = swings.get(r.ticker) ?? null;
-    // IRE folds into IREN (counting both double-counts one bet); sub-$1k excluded.
-    return r.ticker !== "IRE" && r.kind === "shares" && r.value != null && r.value >= 1000 && sw != null && sw > 0 ? 1 / sw : null;
-  });
-  const invSum = inv.reduce((a: number, x) => a + (x ?? 0), 0);
-  const eqBook = rows.reduce((a, r, i) => a + (inv[i] != null ? (r.value ?? 0) : 0), 0);
-  rows.forEach((r, i) => {
-    if (inv[i] != null && invSum > 0 && eqBook > 0) {
-      r.equalRiskPct = (inv[i]! / invSum) * 100;
-      r.equalRiskShares = r.close != null && r.close > 0 ? Math.round((eqBook * r.equalRiskPct) / 100 / r.close) : null;
+  const atWork = new Map<string, number>();
+  for (const r of rows) {
+    if (r.kind !== "shares" || r.value == null || r.value < 1000) continue;
+    const f = FOLLOWS[r.ticker];
+    const t = f?.stock ?? r.ticker;
+    atWork.set(t, (atWork.get(t) ?? 0) + r.value * (f?.times ?? 1));
+  }
+  const calm = new Map<string, number>();
+  for (const t of atWork.keys()) {
+    const s = swings.get(t);
+    if (s != null && s > 0) calm.set(t, 1 / s);
+  }
+  if (atWork.size >= 2 && calm.size === atWork.size) {
+    const total = [...atWork.values()].reduce((a, x) => a + x, 0);
+    const calmTotal = [...calm.values()].reduce((a, x) => a + x, 0);
+    for (const r of rows) {
+      const c = calm.get(r.ticker);
+      if (c == null || r.kind !== "shares") continue;
+      r.equalRiskPct = (c / calmTotal) * 100;
+      r.equalRiskNowPct = (atWork.get(r.ticker)! / total) * 100;
     }
-  });
+  }
   return Object.fromEntries(rows.map((r) => [r.ticker, r]));
 }
 

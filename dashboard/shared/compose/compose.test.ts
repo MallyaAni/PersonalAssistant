@@ -2,7 +2,7 @@
 // exact code, so these fixtures pin both surfaces at once.
 // Run: bun test shared/compose/compose.test.ts (from dashboard/)
 import { describe, expect, test } from "bun:test";
-import { buildPositionHeaders } from "./position";
+import { buildPositionHeaders, dailySwing } from "./position";
 import {
   buildCatalystTimeline,
   buildDecisionStrip,
@@ -1803,18 +1803,29 @@ describe("8913e313 sync: guard window, seeds, D5/D6 (2026-12-29)", () => {
     expect(rows.map((r) => r.verb)).toEqual(["HOLD"]);
   });
 
-  test("#146 equal-risk size: calmer name gets larger weight, info only", () => {
+  test("#146 equal-risk size: the tested swing, one base, leveraged fund inside its stock", () => {
+    // 60-session standard deviation of daily log returns, completed closes only.
+    const day = (k: number) => new Date(Date.UTC(2026, 6, 1) + k * 864e5).toISOString().slice(0, 10);
+    const bars = Array.from({ length: 90 }, (_, k) => ({ date: day(k), close: 100 * Math.exp(k % 2 ? 0.03 : 0) }));
+    const late = new Date("2026-12-29T22:00:00Z");
+    expect(dailySwing(bars, late)!).toBeCloseTo(0.03 * Math.sqrt(60 / 59), 6);
+    expect(dailySwing(bars.slice(0, 50), late)).toBeNull();
+    expect(dailySwing([...bars, { date: "2099-01-01", close: 1 }], late)).toBeCloseTo(dailySwing(bars, late)!, 9);
+
     const holdings = JSON.stringify({ position_details: {
-      AAA: { kind: "shares", shares: 100 }, BBB: { kind: "shares", shares: 100 },
+      AAA: { kind: "shares", shares: 100 }, IREN: { kind: "shares", shares: 100 }, IRE: { kind: "shares", shares: 100 },
       CCC: { kind: "short_puts", contracts: 1 },
     }});
-    const h = buildPositionHeaders(holdings, new Map([["AAA", 10], ["BBB", 10], ["CCC", 10]]),
-      new Map([["AAA", 0.02], ["BBB", 0.04], ["CCC", 0.01]]));
-    expect(h.AAA!.equalRiskPct).toBeCloseTo(66.667, 2);
-    expect(h.BBB!.equalRiskPct).toBeCloseTo(33.333, 2);
-    expect(h.AAA!.equalRiskShares).toBe(133);
+    const closes = new Map([["AAA", 20], ["IREN", 20], ["IRE", 10], ["CCC", 10]]);
+    const h = buildPositionHeaders(holdings, closes, new Map([["AAA", 0.02], ["IREN", 0.06]]));
+    expect(h.AAA!.equalRiskPct).toBeCloseTo(75, 6);
+    expect(h.IREN!.equalRiskPct).toBeCloseTo(25, 6);
+    // Now: AAA 2,000 of 6,000; IREN 2,000 plus IRE 1,000 at 2x.
+    expect(h.AAA!.equalRiskNowPct).toBeCloseTo(100 / 3, 6);
+    expect(h.IREN!.equalRiskNowPct).toBeCloseTo(200 / 3, 6);
+    expect(h.IRE!.equalRiskPct).toBeNull();
     expect(h.CCC!.equalRiskPct).toBeNull();
-    const noSwing = buildPositionHeaders(holdings, new Map([["AAA", 10], ["BBB", 10]]));
-    expect(noSwing.AAA!.equalRiskPct).toBeNull();
+    // One stock without a swing would skew the rest: show nothing.
+    expect(buildPositionHeaders(holdings, closes, new Map([["AAA", 0.02]])).AAA!.equalRiskPct).toBeNull();
   });
 });

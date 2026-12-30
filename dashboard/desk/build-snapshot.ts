@@ -80,6 +80,7 @@ import {
   parseVerifiedEarningsFull,
   parseVwapHookState,
   buildPositionHeaders,
+  dailySwing,
   buildPositionsList,
   parseZonesFile,
   pickToneRecord,
@@ -600,7 +601,11 @@ for (const h of holdings) {
   }
 }
 // Position headers from holdings file ONLY (2026-12-13 conflation fix).
-const positionHeaders = buildPositionHeaders(holdingsContent, new Map(holdings.map((h) => [String(h["ticker"]), (h["close"] as number | null) ?? null])), new Map(holdings.map((h) => { const t = String(h["ticker"]); const atr = zonesRaw.tickers[t]?.["atr14"] as number | undefined; const c = h["close"] as number | null; return [t, atr && c ? atr / c : null] as [string, number | null]; })));
+const positionHeaders = buildPositionHeaders(
+  holdingsContent,
+  new Map(holdings.map((h) => [String(h["ticker"]), (h["close"] as number | null) ?? null])),
+  new Map(holdings.map((h) => [String(h["ticker"]), dailySwing(charts.get(String(h["ticker"]))?.points ?? [], now)])),
+);
 const irenSettings = settings.find((s) => s.ticker === "IREN") ?? null;
 
 const guard = buildGuard({

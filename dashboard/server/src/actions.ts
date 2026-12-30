@@ -162,6 +162,7 @@ import {
   buildNextCatalyst,
   buildPeerGroups,
   buildPositionHeaders,
+  dailySwing,
   buildPositionsList,
   buildScenarioSim,
   buildTechnicals,
@@ -2476,8 +2477,13 @@ export const Actions = {
       try {
         const hres = await ctx.executePrivileged(privileged.readCurrentHoldings, {});
         if (hres.found && hres.content) {
+          const swings = new Map(await Promise.all(
+            [...parseHeldTickers(hres.content)].map(
+              async (t) => [t, dailySwing((await loadRawPayload(ctx, t))?.points ?? [])] as [string, number | null],
+            ),
+          ));
           positionHeader =
-            buildPositionHeaders(hres.content, new Map(allSnaps.map((x) => [x.ticker, x.price])), new Map(allSnaps.map((x) => { const z = zonesFile?.tickers.get(x.ticker); return [x.ticker, z?.atr14 && x.price ? z.atr14 / x.price : null] as [string, number | null]; })))[ticker] ?? null;
+            buildPositionHeaders(hres.content, new Map(allSnaps.map((x) => [x.ticker, x.price])), swings)[ticker] ?? null;
           if (ticker === "IREN") ireShares = parseHoldingsPositions(hres.content).shares.get("IRE") ?? null;
           if (parseHeldTickers(hres.content).has(ticker)) {
             decisionStrip = buildDecisionStrip(zonesTrendlines, snap);
