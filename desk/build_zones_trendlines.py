@@ -323,6 +323,14 @@ def finalize_zone(c, atr, recount_bars, tol, field):
     if last is None:  # recount bars never entered the band: keep provenance
         touches = len(c["members"])
         last = max(d for _, d in c["members"])
+    # A ceiling's top never sits above the highest price ever traded
+    # (Ani, 2026-12-30: PLTR drew $214.74 over a $212.94 all-time high).
+    # The width above is drawing room, not a price anyone paid, so it is
+    # cut back after the visits are counted: same zones, same counts, only
+    # the top moves. Floors are NOT cut: a floor's low edge is the line
+    # risk_transfer calls a break, so moving it would change a rule.
+    if field == "high":
+        hi = min(hi, max(b["high"] for b in recount_bars))
     return {"lo": round(lo, 2), "hi": round(hi, 2),
             "touches": touches, "last_touch": last}
 

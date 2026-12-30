@@ -77,4 +77,20 @@ fresh = {"IREN": entry("2026-12-29", 14.12, SUP)}
 bzt.attach_prior_support_zones(fresh, None, None)
 check("fresh empty prior", fresh["IREN"]["prior_support_zones"] == [])
 
+# 6. A ceiling never tops the highest price ever traded (2026-12-30: PLTR
+#    drew $214.74 over its $212.94 high). Only the top moves.
+high_bars = [{"date": f"2026-10-{d:02d}", "high": h, "low": h - 9}
+             for d, h in ((12, 206.0), (13, 209.0), (14, 212.94), (15, 210.0))]
+peak = {"lo": 212.94, "hi": 212.94, "members": [(212.94, "2026-10-14")]}
+z = bzt.finalize_zone(peak, 7.2, high_bars, 1.8, "high")
+check("ceiling top is the highest price traded", z["hi"] == 212.94)
+check("its bottom and its count stay", (z["lo"], z["touches"]) == (211.14, 1))
+under = {"lo": 206.0, "hi": 206.0, "members": [(206.0, "2026-10-12")]}
+check("a ceiling with room below the high keeps its width",
+      bzt.finalize_zone(under, 7.2, high_bars, 1.8, "high")["hi"] == 207.8)
+floor = {"lo": 197.0, "hi": 197.0, "members": [(197.0, "2026-10-12")]}
+z = bzt.finalize_zone(floor, 7.2, high_bars, 1.8, "low")
+check("floors are untouched (their low edge is a rule's break line)",
+      (z["lo"], z["hi"]) == (195.2, 198.8))
+
 print("all pass")
