@@ -1,0 +1,10 @@
+{
+ "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/grades_completed_history_deepseek.json": "bb3c4fa6c92e94f44ab2882d5a9d140e75987534ae6c27196ff61593acc1d096",
+ "/home/hatch/workspace/goals/daily-end-of-day-stock-analysis/files/grade-bucket-live-prices.csv": "df9d761e5de1aaebb7e8446cf4e6b46efecbf168550236d3430b7718f8a45c57",
+ "desk/h3_paper_update.py": "4926e52b7e90e282af77628c95303ea7d407001200fa22b6a11bf94a418322ad",
+ "desk/completed_grades.py": "e24c11cc89b611b917211ceba1cead7a6e98135a764878149c2877f453eb6a13",
+ "desk/share_basis.py": "8e0a7ce66efb3fd958f4ebe711d0aa69e05b4be56cba064c2f9629c1bbe2b9d6",
+ "test-143-registration.md": "d233dd7d487556068102c1da5a776e7ae519d50efce269785d9daff967f4fc6d",
+ "test-143/build_grade_letters.py": "69b8f4ab88c036b721b3ba0a9a64ffca2509e22a3e5473a139e509f807c0d120",
+ "test-143/grade-letters.json": "a47ebabb88b6b41f84e0336ffb0d1a411d30cb50ecf6a85aa95539a64ac4a509"
+}
