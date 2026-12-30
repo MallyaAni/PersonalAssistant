@@ -130,8 +130,8 @@ describe("desk charts carry the dashboard's bars", () => {
     g.fetch = async () => ({ ok: true, json: async () => ({ bars15, bars1 }) });
     const { deskApi } = await import("./desk-api");
     const r = await deskApi.getIntraday({ ticker: "NVDA" } as never);
-    expect(r.bars.map((b) => b.close)).toEqual([100, 102]);
-    expect(r.bars.map((b) => b.vwap)).toEqual([100, 110]); // the 09:45 minute belongs to the second bar
+    expect(r.bars.map((b: { close: number | null }) => b.close)).toEqual([100, 102]);
+    expect(r.bars.map((b: { vwap: number | null }) => b.vwap)).toEqual([100, 110]); // the 09:45 minute belongs to the second bar
   });
 
   test("detail page: weekly bars start in 2021, and the put-conversion watch stays on the strip", async () => {

@@ -2831,15 +2831,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           header; never a second grade display. */}
       {detail.analyst && (
         <div className="mx-4 mt-3 space-y-1" aria-label={`Why ${snap.ticker} has this grade`}>
-          {detail.analyst.action && (
-            <p className="mono text-[13px] leading-snug">
-              <span className="font-bold">Action</span> <span className="text-[var(--dim)]">—</span>{" "}
-              <span className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={actionPillStyle(detail.analyst.action)}>
-                {detail.analyst.action}
-              </span>{" "}
-              (graded by holdings)
-            </p>
-          )}
+          {/* No Buy/Sell pill for a fund (2026-12-30): it only restated a
+              grade change, and the buy rule behind it failed test #143. */}
           {(
             [
               ["Business", detail.analyst.reasons.fund],
@@ -3291,24 +3284,6 @@ function histWindowLabel(quarters: number | null): string {
   return `${Number.isInteger(yrs) ? yrs.toFixed(0) : yrs}-year`;
 }
 
-function statusFor(snap: Snap, levels: Level[]): { dot: string; word: string } {
-  // The pivot word is used ONLY when a real pivot level is on file —
-  // never for the 9 EMA (Ani's doctrine: EMAs are context, never
-  // decision levels; the EMA-as-pivot mislabel was flagged in the
-  // 2026-11-25 audit). Without a pivot level the status reads off the
-  // grounded references that exist: saved supports, else the 20-day
-  // swing low / high from the name's own bars.
-  const pivot = levels.find((l) => l.kind === "pivot")?.price ?? null;
-  const supports = levels.filter((l) => l.kind === "support").map((l) => l.price);
-  const lowestSupport = supports.length ? Math.min(...supports) : snap.swingLow20;
-  if (snap.price != null && lowestSupport != null && snap.price < lowestSupport) return { dot: DOWN, word: "Below its price floor — weak" };
-  if (snap.price != null && pivot != null) {
-    return snap.price >= pivot ? { dot: UP, word: "Above the middle price line — recovering" } : { dot: AMBER, word: "Below the middle price line" };
-  }
-  if (snap.price != null && snap.swingHigh20 != null && snap.price >= snap.swingHigh20) return { dot: UP, word: "Above 20-day high" };
-  return { dot: AMBER, word: "In range" };
-}
-
 // ---------------------------------------------------------------------------
 // The ONE price (Ani, 2026-12-06: "i dont want to see wording like
 // premarket or overnight. the price should always be the live
@@ -3515,10 +3490,9 @@ function DecisionChip({ strip }: { strip: DecisionStripData }) {
 type StatusPillData = Dash["statusPill"];
 
 function StatusPill({ pill }: { pill: StatusPillData }) {
-  const style: { background: string; color: string } =
-    pill.kind === "transfer" || pill.kind === "vwap"
-      ? ACTION_COLORS.trim
-      : ACTION_COLORS.wait;
+  // The pill's own word picks the color, as on every other pill: "Hold"
+  // and "Watch" are neutral, only "Move" is trim orange (2026-12-30).
+  const style = actionPillStyle(pill.label);
   return (
     <div className="flex justify-center" role="status" aria-label={`Status: ${pill.label}${pill.stale && pill.asOf ? `, as of ${monDay(pill.asOf)}` : ""}`}>
       <span
@@ -4635,7 +4609,6 @@ function DashboardBoard() {
   }, [queryClient]);
 
   const byTicker = useMemo(() => new Map((dash?.snapshots ?? []).map((s) => [s.ticker, s])), [dash]);
-  const settingsBy = useMemo(() => new Map((dash?.settings ?? []).map((s) => [s.ticker, s])), [dash]);
   const filtered = useMemo(() => {
     let list = dash?.snapshots ?? [];
     if (tierFilter > 0) list = list.filter((s) => s.tier === tierFilter);
@@ -4659,7 +4632,6 @@ function DashboardBoard() {
 
   const qqq = byTicker.get("QQQ");
   const vixy = byTicker.get("VIXY");
-  const vixRef = settingsBy.get("VIX")?.levels[0]?.price ?? null;
   // The header quotes the same ONE live price as every card and
   // watchlist row (livePriceOf) — never the stored regular close
   // (2026-12-08 audit: the header printed QQQ +0.9% off the close
@@ -4688,10 +4660,8 @@ function DashboardBoard() {
             <span className="text-[11px] font-normal text-[var(--dim)]">market benchmark</span>
           </span>
           <span className={`mono whitespace-nowrap text-sm font-semibold${vixyLp?.aged ? " opacity-55" : ""}`}>
-            VIXY <span style={{ color: dirColor(vixyLp?.pctVsPrev) }}>{vixyLp ? fmt(vixyLp.price) : "—"}</span>
-            {vixRef != null && (
-              <span className="text-[11px] font-normal text-[var(--dim)]"> · fear index reference {fmt(vixRef, 1)}</span>
-            )}
+            VIXY <span style={{ color: dirColor(vixyLp?.pctVsPrev) }}>{vixyLp ? pct(vixyLp.pctVsPrev) : "—"}</span>{" "}
+            <span className="text-[11px] font-normal text-[var(--dim)]">fear index fund</span>
           </span>
           <button
             type="button"
@@ -4869,7 +4839,9 @@ function DashboardBoard() {
                 </button>
               ))}
             </div>
-            {[2, 3, 4, 5, 6]
+            {/* IREN and QQQ lead the board, so they have no group here, but a
+                search for them must still find them (it drew an empty list). */}
+            {(search.trim() ? [1, 2, 3, 4, 5, 6] : [2, 3, 4, 5, 6])
               .filter((t) => tierFilter === 0 || tierFilter === t)
               .map((t) => {
                 const rows = filtered.filter((s) => s.tier === t);
@@ -4879,7 +4851,6 @@ function DashboardBoard() {
                     <div className="px-1 text-xs font-bold uppercase tracking-wide text-[var(--dim)]">{TIER_LABELS[t]}</div>
                     <div className="mt-1.5 space-y-1.5">
                       {rows.map((s) => {
-                        const st = statusFor(s, settingsBy.get(s.ticker)?.levels ?? []);
                         const strip = dash.decisionStrips[s.ticker] ?? null;
                         const lp = livePriceOf(s);
                         // Every graded name carries its grade on its row
@@ -4895,7 +4866,6 @@ function DashboardBoard() {
                             className="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-[var(--surface)] px-3 py-2 text-left"
                             aria-label={`Open ${s.ticker} chart${grade ? `, grade ${grade}` : ""}`}
                           >
-                            <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: st.dot }} aria-hidden="true" />
                             <span className="mono w-[4.5rem] shrink-0 text-base font-bold">
                               {s.ticker}
                               {grade && (
