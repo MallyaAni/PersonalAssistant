@@ -26,3 +26,6 @@ tests/test-102/cache/
 dashboard/node_modules
 dashboard/desk/.tsbuildinfo.desk
 desk-live/bundle.generated.js
+
+# Personal trade/account analysis — never commit
+desk/trade-history-2026-analysis.md
