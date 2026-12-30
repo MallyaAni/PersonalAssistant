@@ -64,8 +64,10 @@ for tick, p in exp_hold.items():
             chk(x.get(f) == p.get(f), f"holding {tick}.{f} mismatch")
 # Position headers (2026-12-13 conflation fix): recompute shares/avg/%/
 # value/%book per held ticker from holdings + zones close; costs mirror
-# compose/position.ts POSITION_COSTS.
-COSTS = {"IREN": (8000*((8405*22.46+3595*11.5586)/12000)+109*19.97)/8109, "SNDK": 82.85, "IRE": 69800/45600, "AVAV": 145.98, "ASTS": 27880/3000}
+# private holdings avg_cost (2026-12-29: purchase prices moved out of
+# the public repo into current-holdings.json position_details).
+COSTS = {t: p["avg_cost"] for t, p in (h.get("position_details") or {}).items()
+         if isinstance(p, dict) and isinstance(p.get("avg_cost"), (int, float))}
 ph = snap.get("positionHeaders") or {}
 chk(set(ph) == set(exp_hold), f"positionHeaders set {sorted(ph)} != {sorted(exp_hold)}")
 _book = sum(p["shares"] * exp_close(t) for t, p in exp_hold.items()
@@ -74,7 +76,7 @@ for tick, p in exp_hold.items():
     x = ph.get(tick, {}); close = exp_close(tick)
     chk(x.get("shares") == p.get("shares"), f"header {tick}.shares {x.get('shares')} != {p.get('shares')}")
     chk(x.get("contracts") == p.get("contracts"), f"header {tick}.contracts mismatch")
-    # Mirror position.ts POSITION_COSTS[ticker] ?? null: a holding with no
+    # Mirror position.ts avg_cost ?? null: a holding with no
     # recorded cost base (e.g. IREN_PUT, credit unconfirmed 2026-12-15)
     # must show avgCost null, never an invented number.
     if tick in COSTS:
@@ -312,11 +314,14 @@ chk([x["ticker"] for x in settings] == ["IREN", "QQQ", "VIX", "SNDK"],
     f"settings must be seeded rows only, got {[x['ticker'] for x in settings]}")
 _smap = {x["ticker"]: x for x in settings}
 chk(abs(_smap.get("IREN", {}).get("entryPrice", 0) - COSTS["IREN"]) < 1e-9, "IREN entryPrice != blended avg cost")
-chk(_smap.get("SNDK", {}).get("entryPrice") == 82.85, "SNDK entryPrice != 82.85 (Dec 15 lot)")
+chk(_smap.get("SNDK", {}).get("entryPrice") == COSTS.get("SNDK"), "SNDK entryPrice != holdings avg_cost")
 chk(_smap.get("QQQ", {}).get("shares") is None, "QQQ settings shares must be null (not held)")
 chk(_smap.get("IREN", {}).get("shares") == exp_hold.get("IREN", {}).get("shares"), "IREN settings shares mismatch")
 _today = dash.get("today") or {}
-chk("8,514" not in (_today.get("positionLine") or "") and "Dec 15 sale" in (_today.get("positionLine") or ""), "today.positionLine stale/missing Dec 15 note")
+_exp_line = f"IREN {exp_hold['IREN']['shares']:,} shares" if exp_hold.get("IREN", {}).get("shares") else None
+_note = (_smap.get("IREN", {}).get("note") or "").strip()
+if _note and _exp_line: _exp_line += " · " + _note
+chk(_today.get("positionLine") == _exp_line, f"today.positionLine {_today.get('positionLine')!r} != {_exp_line!r}")
 chk(dash.get("ireShares") == exp_hold.get("IRE", {}).get("shares"), "ireShares mismatch")
 peer_groups = dash.get("peerGroups") or []
 # 17 groups since the 2026-12-15 valuation audit split (EDA, software,
