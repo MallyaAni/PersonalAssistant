@@ -1094,25 +1094,40 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
-### #152 — Entries built from several conditions, on ungraded companies (REGISTERED 2026-12-29, not yet scored)
+### #152 — Entries built from several conditions, on ungraded companies (registered + run 2026-12-29)
 
 - **Question:** does a level touch plus trend, plus a reclaim, or with market, grade and volume as well, beat putting the same share of money in at the open? Replaces #147 and #150 as the test of record: 54 falling days on board names can kill an entry rule, not pass one.
 - **Protocol:** registration `test-152-registration.md`; code and the hash of every trade locked in `test-152/hashes.json` before any trade's return was read. Daily bars, 1,803 sessions (Jan 2010 to Mar 2017), about 900 ungraded companies a day. Three arms carry a bar: level+trend, level+trend+reclaim, all six.
 - **Bars (per arm):** 0.20pp a trade over 5 sessions, overlap-corrected t at least 2.4, positive on dates used before and on fresh ones, positive in both market states, 1,000 trades.
-- **Status: LOCKED, no result.** Nothing live.
+- **RESULT: FAIL, all three.** Level + trend +0.07pp a trade (t 2.9, 354,314 trades), with reclaim +0.05 (t 2.4), all six −0.01. Level alone +0.02. Trend helps and is probably real, but it is a third of the 0.20 bar: about $7 per $10,000 bought. Recomputed with separate code, same numbers.
+- **Status: NOTHING LIVE.** No entry rule is shown as a buy; a planned buy is simply bought. Arms closed. Files: test-152-registration.md, test-152/SUMMARY.md, entries.py, recheck.py, results.json, dates.csv.
 
-### #151 — Grade changes on companies the system never graded (REGISTERED 2026-12-29, not yet scored)
+### #151 — Grade changes on companies the system never graded (registered + run 2026-12-29)
 
 - **Question:** after the live formula (without tone and rotation, which do not exist there) lifts a company into A, does it beat one that dropped out of A over the next 20 sessions?
 - **Protocol:** registration `test-151-registration.md`; code and the hash of every letter locked in `test-151/hashes.json` before any letter met a return. 69 dates (Sep 2011 to Feb 2017), 1,762 moves into A and 1,794 out. These dates were used in #145, so this run can only CLOSE the idea. Why the home-board backfill cannot answer it: `desk/grade-backfill-assessment-2026-12-29.md`.
-- **Status: LOCKED, no result.** Nothing live.
+- **RESULT: CLOSED.** Upgrades minus downgrades −0.45pp after cost (t −1.6), upgrades against the list −0.39, A minus C +0.10 (t 0.6). Recomputed with separate code, same numbers.
+- **Status:** grade changes are not shown as buy or sell signals; chart chips stay as history. Files: test-151-registration.md, test-151/SUMMARY.md, grade_changes.py, letters.csv.gz, results.json.
 
-### #146 — Size holdings by risk instead of by dollars (REGISTERED 2026-12-29, not yet scored)
+### #146 — Size holdings by risk instead of by dollars (registered + run 2026-12-29)
 
 - **Question:** does sizing each holding by the inverse of its 60-session swing make bad months smaller than holding, and earn more than the dumb way to get the same bad months, selling a slice of everything?
 - **Protocol:** registration `test-146-registration.md`; code and the hash of every decision locked in `test-146/hashes.json` before any return after a decision was read. 97 dates (Jul 2009 to Mar 2017), 1,000 random 8-stock baskets a date from ungraded companies, 20-session windows, 0.10pp cost.
 - **Bars:** worst 5% of windows at least 8% smaller; no more than 0.10pp below hold; extra over the dumb slice with its 95% range above zero; both halves of dates; 5 and 12 names, uneven starts, two halves of companies. PASS / RISK ONLY / FAIL. Predicted: 25% / 60% / 15%.
-- **Status: LOCKED, no result.** Nothing live.
+- **RESULT: PASS, all five bars.** Worst 5% of windows −10.55 against −11.73 (10% smaller, 95% 8% to 13%), average return unchanged (+1.27 against +1.28), +0.11pp over the dumb slice (95% +0.03 to +0.21). On the wilder half of the list, closest to the home names, only 5% smaller and +0.06, not proven. Recomputed with separate code and fresh baskets: ratio 0.894, extra +0.113.
+- **Status: NOTHING LIVE. Proposal to Ani:** show an equal-risk size next to each holding as information and use it to size new purchases. No trim rule; that needs a repeat on later dates. Files: test-146-registration.md, test-146/SUMMARY.md, equal_risk.py, recheck.py, results.json, dates.csv.
+
+### #150 — Conjunction entry vs level alone, 54 board days (Buddy, run 2026-12-29)
+
+- **RESULT: FAIL, all four conjunctions** (confirmed by Claude). Level alone does not stand either: see #147. Superseded by #152.
+
+### #149 — Insider cluster buying on ungraded companies (Buddy, run 2026-12-29)
+
+- **RESULT: CLOSED.** −1.29pp per 60 sessions, t −1.74, 23 cohorts, 549 flagged. Confirmed by Claude from the rows.
+
+### #147 — Intraday entry timing, 54 board days (Buddy, run 2026-12-29)
+
+- **RESULT: level entry NOT PROVEN (Claude's review; registered bars said PASS).** +1.17pp against all the money at the open, but the board was falling and the rule was half in cash. Against the same share of money at the open: +0.28pp, t 0.9. VWAP and 9/21 waits failed. Details: test-147/CLAUDE-CHECK.md. Superseded by #152.
 
 ### #145 — Cheapness, share issuance and profitability on ungraded companies (registered 2026-12-29; stage 1 run same day)
 
