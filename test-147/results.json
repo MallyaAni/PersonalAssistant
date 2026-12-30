@@ -1,0 +1,39 @@
+{
+ "test": 147,
+ "rows": 3510,
+ "dates": 54,
+ "tickers": 65,
+ "open_ret_pp": -1.827,
+ "arms": [
+  {
+   "arm": "vwap",
+   "n_rows": 3510,
+   "n_dates": 54,
+   "fill_rate": 97.4,
+   "diff_pp": 0.161,
+   "t_clustered": 1.98,
+   "entry_improvement_pp_filled": 0.204,
+   "verdict": "FAIL/kill"
+  },
+  {
+   "arm": "ema",
+   "n_rows": 3510,
+   "n_dates": 54,
+   "fill_rate": 79.9,
+   "diff_pp": 0.223,
+   "t_clustered": 0.95,
+   "entry_improvement_pp_filled": -0.451,
+   "verdict": "FAIL/kill"
+  },
+  {
+   "arm": "level",
+   "n_rows": 3510,
+   "n_dates": 54,
+   "fill_rate": 51.2,
+   "diff_pp": 1.174,
+   "t_clustered": 3.7,
+   "entry_improvement_pp_filled": 1.079,
+   "verdict": "PASS"
+  }
+ ]
+}
