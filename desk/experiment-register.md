@@ -1094,6 +1094,13 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #152 — Entries built from several conditions, on ungraded companies (REGISTERED 2026-12-29, not yet scored)
+
+- **Question:** does a level touch plus trend, plus a reclaim, or with market, grade and volume as well, beat putting the same share of money in at the open? Replaces #147 and #150 as the test of record: 54 falling days on board names can kill an entry rule, not pass one.
+- **Protocol:** registration `test-152-registration.md`; code and the hash of every trade locked in `test-152/hashes.json` before any trade's return was read. Daily bars, 1,803 sessions (Jan 2010 to Mar 2017), about 900 ungraded companies a day. Three arms carry a bar: level+trend, level+trend+reclaim, all six.
+- **Bars (per arm):** 0.20pp a trade over 5 sessions, overlap-corrected t at least 2.4, positive on dates used before and on fresh ones, positive in both market states, 1,000 trades.
+- **Status: LOCKED, no result.** Nothing live.
+
 ### #151 — Grade changes on companies the system never graded (REGISTERED 2026-12-29, not yet scored)
 
 - **Question:** after the live formula (without tone and rotation, which do not exist there) lifts a company into A, does it beat one that dropped out of A over the next 20 sessions?

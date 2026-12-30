@@ -1,0 +1,17 @@
+{
+ "locked_utc": "2026-12-30T03:28:56Z",
+ "state": "no trade's return has been read",
+ "sha256": {
+  "test-152-registration.md": "ad5f4a1f1cc3eebeb792faff2ac6dc0130de56c873c1e53c5101ce2d7abbd362",
+  "test-152/entries.py": "597fc3a79c6e1c4eab82a8c1355a384bd81b23c08876dc9e669ae7a660dc908c",
+  "test-152/selftest.py": "d7a16bd77e9bce581cd017e95fc336c8e457dddf723f36eb69c321e220637455",
+  "test-151/letters.csv.gz": "b6e169dca285fa3d24a58d98bbbadec5e7a41c027f7f3c0ef2aa6ef0b698a6a3",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9"
+ },
+ "trades": {
+  "what": "printed by: entries.py trades",
+  "sha256": "22fea4fc2f38e6471422d99ae505b1d60b030a1668c35282a47e5e469e538e24"
+ }
+}
