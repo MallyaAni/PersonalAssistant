@@ -1094,6 +1094,13 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #153 — Sizing by risk after 2017 (A), and linked stocks as one holding (B) (REGISTERED 2026-12-29, not yet scored)
+
+- **Question:** does the equal-risk rule of #146 hold from April 2017 to December 2026, and does counting stocks that move together as one holding cut bad months further?
+- **Protocol:** registration `test-153-registration.md`; code, names and stage 1 decisions locked in `test-153/hashes.json` before any later price was pulled. Stage 1 (archive, B only) can close B. Stage 2 (Yahoo, free, 1,347 names fixed as of March 2017, pulled by Buddy) decides both. Missing failed companies work against both rules, so a pass counts and a failure is "not proven".
+- **Bars:** A, the five bars of #146 on later dates alone. B, worst 5% of windows at least 5% smaller than rule A's, extra over the dumb slice with its 95% range above zero, both halves, two groups, uneven starts. Predicted: A 55%, B 15%.
+- **Status: LOCKED, no result.** Nothing live.
+
 ### #152 — Entries built from several conditions, on ungraded companies (registered + run 2026-12-29)
 
 - **Question:** does a level touch plus trend, plus a reclaim, or with market, grade and volume as well, beat putting the same share of money in at the open? Replaces #147 and #150 as the test of record: 54 falling days on board names can kill an entry rule, not pass one.

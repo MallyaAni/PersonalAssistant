@@ -1,0 +1,21 @@
+{
+ "locked_utc": "2026-12-30T04:07:40Z",
+ "state": "no return of idea B read; no price after March 2017 pulled",
+ "sha256": {
+  "test-153-registration.md": "6800fb26ed16ba3d4974fa8c3059474352322cb3937e793580bee3ad259ccbb9",
+  "test-153/shared_risk.py": "db92cc6c0a8103d06a2eebf2beaf7c92bfcf93bc5ea8fbf9eb3b1e621d9ff5ae",
+  "test-153/selftest.py": "12de085e2c60ccd3972f7a09b9bf9c46cdc7f7d4264867a061d73a73de06ad6e",
+  "test-153/check_lookahead.py": "1469f107822f7f1c2b57f0d490eaf780c5035853e61c287a8831ec9a0a03ccaa",
+  "test-153/pull_prices.py": "db64d828c13f7479d1a9dc4b5b71d873d1f68ea2e79ba0a66cbeffed81a8fce9",
+  "test-153/names.txt": "6342b58cf885b62dfba00994b888ddb48a1b97e7c2e22d03cdecd947a59226ec",
+  "test-146/equal_risk.py": "6041d83ae67de5bedc7338ec8dae58381a4fe29c640a67065e19c978014eaeb2",
+  "test-146/corrections.csv": "1b62bc38f9a9ccb96ae9951ed9b7bddab8a351a39d3a800c383f2beccca54317",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9"
+ },
+ "stage_1_decisions": {
+  "what": "printed by: shared_risk.py plan",
+  "sha256": "11740d56a6cb2d5ae6465a598d1e088139da1bdfc0c362e4636fb3af29bdb917"
+ }
+}
