@@ -33,7 +33,7 @@ Each run:
    - A trade that CLOSES or reduces a recorded position → update the holdings entry to closed/reduced with the fill price and date.
    - A trade already recorded from Ani's own report with price "pending" → fill in the confirmed price and clear the pending note.
    - Append every reconciled trade to executions-ledger.csv (and the .md summary if the run already maintains it).
-   - Dad's account …8958 eConfirms never reach this mailbox — absence of a …8958 confirm proves nothing; do not change …8958 entries from Gmail silence.
+   - Dad's account …xxxx eConfirms never reach this mailbox — absence of a …xxxx confirm proves nothing; do not change …xxxx entries from Gmail silence.
 4. Advance the watermark to the newest processed message id and save it.
 5. REPORTING: if any position was opened, closed, reduced, or newly discovered, send Ani ONE short message in the main chat naming the change (position, action, price) — a position change is actionable because it changes what his alerts and notes cover. If nothing changed, send nothing.
 6. Never trade, never touch Schwab, never archive or delete the eConfirm emails in this job (the morning cleanup archives them only AFTER this reconciliation has read them — if an eConfirm is still unread by this job, leave it in the inbox).

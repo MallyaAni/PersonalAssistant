@@ -2,6 +2,7 @@
 // exact code, so these fixtures pin both surfaces at once.
 // Run: bun test shared/compose/compose.test.ts (from dashboard/)
 import { describe, expect, test } from "bun:test";
+import { buildPositionHeaders } from "./position";
 import {
   buildCatalystTimeline,
   buildDecisionStrip,
@@ -1800,5 +1801,20 @@ describe("8913e313 sync: guard window, seeds, D5/D6 (2026-12-29)", () => {
       positionDetails: new Map(), zonesFile: null, now: dec29,
     } as never);
     expect(rows.map((r) => r.verb)).toEqual(["HOLD"]);
+  });
+
+  test("#146 equal-risk size: calmer name gets larger weight, info only", () => {
+    const holdings = JSON.stringify({ position_details: {
+      AAA: { kind: "shares", shares: 100 }, BBB: { kind: "shares", shares: 100 },
+      CCC: { kind: "short_puts", contracts: 1 },
+    }});
+    const h = buildPositionHeaders(holdings, new Map([["AAA", 10], ["BBB", 10], ["CCC", 10]]),
+      new Map([["AAA", 0.02], ["BBB", 0.04], ["CCC", 0.01]]));
+    expect(h.AAA!.equalRiskPct).toBeCloseTo(66.667, 2);
+    expect(h.BBB!.equalRiskPct).toBeCloseTo(33.333, 2);
+    expect(h.AAA!.equalRiskShares).toBe(133);
+    expect(h.CCC!.equalRiskPct).toBeNull();
+    const noSwing = buildPositionHeaders(holdings, new Map([["AAA", 10], ["BBB", 10]]));
+    expect(noSwing.AAA!.equalRiskPct).toBeNull();
   });
 });

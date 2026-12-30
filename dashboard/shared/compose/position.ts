@@ -25,6 +25,12 @@ export interface PositionHeader {
   value: number | null;
   bookValue: number;
   pctBook: number | null;
+  // Test #146 equal-risk size (info only, no trim rule): weight if
+  // each share holding carried equal risk (1/swing, swing=ATR14/close
+  // proxy supplied by caller), and the share count that weight implies
+  // at the same book value. Null when swing/book/close unavailable.
+  equalRiskPct: number | null;
+  equalRiskShares: number | null;
 }
 export const POSITION_COSTS: Record<string, number> = {
   IREN: (8000 * ((8405 * 22.46 + 3595 * 11.5586) / 12000) + 109 * 19.97) / 8109,
@@ -36,6 +42,7 @@ export const POSITION_COSTS: Record<string, number> = {
 export function buildPositionHeaders(
   holdingsContent: string,
   closes: Map<string, number | null>,
+  swings: Map<string, number | null> = new Map(),
 ): Record<string, PositionHeader> {
   let details: Record<string, Record<string, unknown>> = {};
   try {
@@ -58,7 +65,7 @@ export function buildPositionHeaders(
       // vs credit is not a return — pctVsCost stays null (2026-12-16).
       pctVsCost: avgCost && close != null && p.kind === "shares" ? (close / avgCost - 1) * 100 : null,
       value: shares != null && close != null ? shares * close : null,
-      bookValue: 0, pctBook: null,
+      bookValue: 0, pctBook: null, equalRiskPct: null, equalRiskShares: null,
     });
   }
   const book = rows.reduce((a, r) => a + (r.value ?? 0), 0);
@@ -66,6 +73,17 @@ export function buildPositionHeaders(
     r.bookValue = book;
     r.pctBook = r.value != null && book > 0 ? (r.value / book) * 100 : null;
   }
+  const inv = rows.map((r) => {
+    const sw = swings.get(r.ticker) ?? null;
+    return r.kind === "shares" && r.value != null && r.value >= 1000 && sw != null && sw > 0 ? 1 / sw : null; // sub-$1k excluded (2026-12-06 reporting rule)
+  });
+  const invSum = inv.reduce((a: number, x) => a + (x ?? 0), 0);
+  rows.forEach((r, i) => {
+    if (inv[i] != null && invSum > 0 && book > 0) {
+      r.equalRiskPct = (inv[i]! / invSum) * 100;
+      r.equalRiskShares = r.close != null && r.close > 0 ? Math.round((book * r.equalRiskPct) / 100 / r.close) : null;
+    }
+  });
   return Object.fromEntries(rows.map((r) => [r.ticker, r]));
 }
 

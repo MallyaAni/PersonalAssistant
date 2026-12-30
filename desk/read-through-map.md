@@ -39,7 +39,7 @@ position opens or closes.
 - **RKLB / space complex** — sector sentiment only; weak read-through,
   never a decision input.
 
-## QQQ (dad's Rollover …8958: 400 sh + undeployed cash)
+## QQQ (dad's Rollover …xxxx: 400 sh + undeployed cash)
 - **Megacap earnings (MSFT, AAPL, NVDA, GOOGL, META)** — the index is
   top-heavy; the pre-market §2 hyperscaler gap check already covers
   this. FOMC / macro per the standing catalyst rules.

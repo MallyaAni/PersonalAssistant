@@ -2661,7 +2661,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             IRE is folded under its non-leveraged reference name and
             has no detail view of its own. */}
         {(() => {
-          const ph = (detail as { positionHeader?: { shares: number | null; contracts: number | null; strike: number | null; expiry: string | null; avgCost: number | null; bookValue: number } | null }).positionHeader;
+          const ph = (detail as { positionHeader?: { shares: number | null; contracts: number | null; strike: number | null; expiry: string | null; avgCost: number | null; bookValue: number; equalRiskPct?: number | null; equalRiskShares?: number | null } | null }).positionHeader;
           if (ph && lp != null && (ph.shares != null || ph.contracts != null)) {
             const val = ph.shares != null ? ph.shares * lp.price : null;
             return (
@@ -2671,7 +2671,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                   <span className="ml-2 rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--dim)]">IRE {detail.ireShares.toLocaleString("en-US")} shares</span>
                 )}
                 {ph.avgCost != null && <span className="font-normal text-[var(--dim)]"> · {ph.contracts != null ? `credit $${fmt(ph.avgCost)} per share` : `average cost $${fmt(ph.avgCost)} · ${pct((lp.price / ph.avgCost - 1) * 100)}`}</span>}
-                {val != null && <> · ${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}{ph.bookValue > 0 && <span className="font-normal text-[var(--dim)]"> · {fmt((val / ph.bookValue) * 100, 1)}% of account value</span>}</>}
+                {val != null && <> · ${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}{ph.bookValue > 0 && <span className="font-normal text-[var(--dim)]"> · {fmt((val / ph.bookValue) * 100, 1)}% of account value</span>}{ph.equalRiskPct != null && <span className="font-normal text-[var(--dim)]"> · equal-risk size {fmt(ph.equalRiskPct, 1)}%{ph.equalRiskShares != null ? ` (~${ph.equalRiskShares.toLocaleString()} shares)` : ""}, info only</span>}</>}
               </p>
             );
           }

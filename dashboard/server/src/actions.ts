@@ -1898,6 +1898,8 @@ export const Actions = {
           value: z.number().nullable(),
           bookValue: z.number(),
           pctBook: z.number().nullable(),
+          equalRiskPct: z.number().nullable(),
+          equalRiskShares: z.number().nullable(),
         })
         .nullable(),
     }),
@@ -2475,7 +2477,7 @@ export const Actions = {
         const hres = await ctx.executePrivileged(privileged.readCurrentHoldings, {});
         if (hres.found && hres.content) {
           positionHeader =
-            buildPositionHeaders(hres.content, new Map(allSnaps.map((x) => [x.ticker, x.price])))[ticker] ?? null;
+            buildPositionHeaders(hres.content, new Map(allSnaps.map((x) => [x.ticker, x.price])), new Map(allSnaps.map((x) => { const z = zonesFile?.tickers.get(x.ticker); return [x.ticker, z?.atr14 && x.price ? z.atr14 / x.price : null] as [string, number | null]; })))[ticker] ?? null;
           if (ticker === "IREN") ireShares = parseHoldingsPositions(hres.content).shares.get("IRE") ?? null;
           if (parseHeldTickers(hres.content).has(ticker)) {
             decisionStrip = buildDecisionStrip(zonesTrendlines, snap);

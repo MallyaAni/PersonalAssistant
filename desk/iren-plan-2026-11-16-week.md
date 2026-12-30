@@ -4,7 +4,7 @@ _Written Sun Nov 15 evening from the standing rules and Friday's verified positi
 _Levels corrected 2026-11-18 per files/level-audit-2026-11-18.md: every level in this plan is a zone with provenance, a dated printed extreme, a rolling computed pivot, or her basis — no bare frozen singles._
 
 ## Position (verified Nov 13 evening, Plaid)
-- 10,109 IREN common: 10,000 in Schwab Individual (margin, …5855) @ $22.46 blended basis + 109 in HSA
+- 10,109 IREN common: 10,000 in Schwab Individual (margin, …xxxx) @ $22.46 blended basis + 109 in HSA
 - IRAs hold no common — 45,000 sh of IRE (2× IREN ETF) instead; a common sale does **not** exit IREN exposure
 - Short puts still open: IREN Jan-2029 $25 ×4,000
 - ~$325.6K cash across accounts
