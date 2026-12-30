@@ -1,5 +1,9 @@
 # Test #143 — Grade evidence split-corrected, memory removed, board-relative
 
+> Checked independently on Dec 29, 2026: the numbers below are confirmed.
+> The A+ result is one stock, APLD (82% of the total), and should not be
+> read as "A+ separates". See `CLAUDE-CHECK.md`.
+
 **Verdict: FAIL.** "Grade A or better" is not a proven reason to name a
 rotation destination. Destinations stay Hold. No live change from this
 result alone; adoption/rejection of any doctrine change is Ani's.

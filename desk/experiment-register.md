@@ -1101,10 +1101,19 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars:** t at least 2.4 and above 99.2% of 1,000 worthless scores, 0.30pp after cost, both stages positive, positive matched on size and momentum, positive without any one industry, useful side works. Predicted chance of a pass: value 8%, share count 18%, profitability 14%.
 - **Status: LOCKED, no result.** Nothing live. Each outcome leads only to a proposal to Ani.
 
+### #142 — Confirmed-close support trim vs holding (registered + run 2026-12-29 by Claude, stage 1 only)
+
+- **Question:** does selling 15% after a confirmed close below support beat holding for 20 sessions?
+- **RESULT: FAIL, both arms.** 416 S&P 500 names never used in a house test, 2014-02-10 to 2018-01-08, after 0.10% cost: as committed −1.12pp vs holding (75,127 signals, 95% −1.94 to −0.26); only above the 21-day EMA −0.93pp (38,643 signals).
+- **Status: OFF** (`CONFIRMED_CLOSE_TRIM_ENABLED = False`). A break of support is information, not an instruction.
+- **Files:** test-142-registration.md, test-142/SUMMARY.md, test-142/run.py, test-142/results-stage1.json.
+
 ### #144 — Destination rules: at-support vs breakout (run 2026-12-29, Claude verification)
 
 - **Result: BOTH FAIL.** At-support destinations −0.15pp and breakout destinations −0.61pp vs holding (20 sessions, after costs as reported by Claude). Neither rule beats the dumb baseline (hold).
 - **Status: NOT LIVE.** Breakout destinations stay OFF permanently pending new evidence (new pre-registered test on unseen data). All destinations Hold until Test #143 passes (Buddy decision, Ani delegated, Dec 29, 2026): grade was the only remaining reason to name a destination, and the old record has A/A+ outside memory trailing B/C by 2.6pp. No destination named; triggered names read Hold.
+- **Update Dec 29, 2026:** #143 has since FAILED, so the Hold no longer waits on it. It lifts only when a registered rule passes on unseen data.
+- **Files:** test-144-registration.md, test-144/SUMMARY.md, test-144/run.py, test-144/results.json, test-144/seen.txt.
 
 ### #143 — Grade evidence: split-corrected, memory removed, board-relative (registered + run 2026-12-29)
 
@@ -1112,3 +1121,4 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Protocol:** registration `test-143-registration.md` committed alone (7d7c7409); grade letters committed before scoring (ce0953b5); one run; machinery validation reproduced #141 exactly in-run. Disclosed incident: first run printed verdict/primary, then crashed on the vol-split print (index misalignment); that leg repaired, rerun verified identical primary/buckets/verdict.
 - **RESULT: FAIL (1 of 5 bar legs).** 53 resets, 2,563 rows. Primary per-reset A/A+ minus B/C board-relative spread net 0.10% cost: **−0.05pp, t −0.05**, positive 45% of resets, label-shuffle 53rd percentile. Buckets board-relative: A+ +3.31pp (n=107), A −0.91pp (346), B −0.75pp (435), C +0.17pp (1,675) — not monotonic, A trails B/C. Halves +0.78/−0.85pp; shifts −5 −0.77pp / +5 +0.15pp (primary loses to +5); stress 0.25% −0.20pp. Regime/vol splits flip sign.
 - **Status: NOT LIVE, destinations stay Hold.** A-grade destination naming remains unproven. A+ separation persists outside memory, but an A+-only rule is a new formulation needing its own registration on unseen data — not promoted from this run. Row-level `test-143/rows.csv` for Claude recompute; report `test-143/SUMMARY.md`.
+- **Independent check (Claude, Dec 29, 2026): numbers confirmed, FAIL stands.** Every figure in results.json that rows.csv can support was recomputed with separate code (`test-143/claude_check.py`). **Read the A+ line with this:** 82% of A+'s total comes from APLD (12 of 107 rows), 42% from one row (2023-04-25). Without APLD, A+ minus the rest is +1.03pp, t 1.10, first half −0.10pp. It is one stock, not a separation. Details and what was not checked: `test-143/CLAUDE-CHECK.md`.

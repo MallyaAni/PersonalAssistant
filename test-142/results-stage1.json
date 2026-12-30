@@ -1,0 +1,138 @@
+{
+ "bars_sha256": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf",
+ "names": 416,
+ "signal_window": [
+  "2014-02-10",
+  "2018-01-08"
+ ],
+ "sessions": 986,
+ "counts": {
+  "A": {
+   "events": 75127,
+   "dates": 986,
+   "share_of_name_days_pct": 18.32,
+   "per_name_per_year": 46.2
+  },
+  "B": {
+   "events": 38643,
+   "dates": 974,
+   "share_of_name_days_pct": 9.42,
+   "per_name_per_year": 23.7
+  },
+  "low20": {
+   "events": 21119,
+   "dates": 950,
+   "share_of_name_days_pct": 5.15,
+   "per_name_per_year": 13.0
+  },
+  "low20_ema": {
+   "events": 2490,
+   "dates": 625,
+   "share_of_name_days_pct": 0.61,
+   "per_name_per_year": 1.5
+  },
+  "A_already_below_ema21_pct": 48.6
+ },
+ "arms": {
+  "A": {
+   "events": 75127,
+   "dates": 986,
+   "mean_benefit_pp": -1.116,
+   "ci95_block": [
+    -1.94,
+    -0.26
+   ],
+   "win_pct": 42.1,
+   "worst_decile_pp": -9.43,
+   "shifted_mean_pp": -0.894,
+   "beats_shifted_pct": 0.8,
+   "one_line_rule_pp": -1.398,
+   "one_line_rule_events": 21119,
+   "first_half_pp": -0.319,
+   "second_half_pp": -1.889,
+   "legs": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "verdict": "FAIL",
+   "report_only": {
+    "plus5_pp": -0.42,
+    "plus5_beats_shifted_pct": 1.8,
+    "atr_units": -0.511,
+    "atr3pct_names_pp": -2.018,
+    "atr3pct_events": 9980,
+    "atr3pct_dates": 910,
+    "market_above_200d_pp": -1.152,
+    "market_below_200d_pp": -0.957,
+    "market_below_events": 14012,
+    "position_path": {
+     "rule": {
+      "mean_end_value": 1.043,
+      "median_worst_drawdown_pct": -5.1
+     },
+     "hold": {
+      "mean_end_value": 1.476,
+      "median_worst_drawdown_pct": -32.5
+     },
+     "same_average_amount": {
+      "mean_end_value": 1.027,
+      "median_worst_drawdown_pct": -2.2
+     }
+    },
+    "median_share_of_position_left_pct": 0.0
+   }
+  },
+  "B": {
+   "events": 38643,
+   "dates": 974,
+   "mean_benefit_pp": -0.926,
+   "ci95_block": [
+    -1.6,
+    -0.23
+   ],
+   "win_pct": 42.9,
+   "worst_decile_pp": -8.74,
+   "shifted_mean_pp": -0.881,
+   "beats_shifted_pct": 43.9,
+   "one_line_rule_pp": -1.692,
+   "one_line_rule_events": 2490,
+   "first_half_pp": 0.01,
+   "second_half_pp": -1.692,
+   "legs": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "verdict": "FAIL",
+   "report_only": {
+    "plus5_pp": -0.313,
+    "plus5_beats_shifted_pct": 46.5,
+    "atr_units": -0.439,
+    "atr3pct_names_pp": -1.593,
+    "atr3pct_events": 3907,
+    "atr3pct_dates": 759,
+    "market_above_200d_pp": -0.962,
+    "market_below_200d_pp": -0.721,
+    "market_below_events": 5663,
+    "position_path": {
+     "rule": {
+      "mean_end_value": 1.068,
+      "median_worst_drawdown_pct": -6.2
+     },
+     "hold": {
+      "mean_end_value": 1.476,
+      "median_worst_drawdown_pct": -32.5
+     },
+     "same_average_amount": {
+      "mean_end_value": 1.045,
+      "median_worst_drawdown_pct": -3.5
+     }
+    },
+    "median_share_of_position_left_pct": 0.0
+   }
+  }
+ }
+}

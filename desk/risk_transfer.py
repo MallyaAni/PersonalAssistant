@@ -83,8 +83,9 @@ BEST_BUYS_ENABLED = False
 # Test #144 destination rules both FAIL (at-support -0.15pp,
 # breakout -0.61pp vs holding); grade was the only remaining reason
 # to name a destination and the old record has A/A+ outside memory
-# trailing B/C by 2.6pp. No destination is named until Test #143
-# passes. Triggered names read Hold, never TRIM-to-cash.
+# trailing B/C by 2.6pp. Test #143 then FAILED too (A/A+ minus B/C
+# -0.05pp, t -0.05). No destination is named until a registered rule
+# passes on unseen data. Triggered names read Hold, never TRIM-to-cash.
 DESTINATIONS_ENABLED = False
 PRIOR_ZONES_MAX_AGE_DAYS = 7       # stale prior zones never fire
 DEST_CAP_PCT_OF_EQUITY = 0.35      # destination total-position cap
@@ -859,7 +860,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         if verbose:
             lines.append("  Destination candidates suppressed — "
                          + ("guard on, no new buys." if guard["armed"]
-                            else "destinations Hold until Test #143 passes."))
+                            else "on Hold, no rule has passed its test."))
     elif verbose:
         lines.append("  Destination candidates (grade A/A+ shown in full; "
                      "others summarised):")
@@ -949,7 +950,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
         src_close = float(src_entry["last_close"])
         if chosen is None:
             why = ("guard on, no new buys" if guard["armed"]
-                   else "destinations Hold until Test #143 passes"
+                   else "on Hold, no rule has passed its test"
                    if not DESTINATIONS_ENABLED
                    else "no eligible destination")
             blocks.append(
@@ -967,7 +968,7 @@ def evaluate(as_of=None, dry_run=False, verbose=False):
                            None, 0.0, None, None, rs_n,
                            ("guard on, no new buys — no destination named"
                             if guard["armed"]
-                            else "destinations Hold until Test #143 passes — Hold"
+                            else "on Hold, no rule has passed its test — no destination named"
                             if not DESTINATIONS_ENABLED
                             else "no eligible destination — Hold"),
                            dry_run)
@@ -1135,7 +1136,7 @@ def _dest_label(t, guard=None):
     # not even CASH, which reads as an instruction to sell to cash.
     if guard and guard.get("armed"):
         return "no destination (guard on, no new buys)"
-    return "no destination (destinations Hold until Test #143 passes)"
+    return "no destination (on Hold, no rule has passed its test)"
 
 
 def _state_summary(state):
