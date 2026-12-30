@@ -580,7 +580,8 @@ const byTicker = new Map(snapshots.map((s) => [s.ticker, s]));
 const irenShares = holdings.find((h) => h["ticker"] === "IREN")?.["shares"] as number | undefined;
 const sndkShares = holdings.find((h) => h["ticker"] === "SNDK")?.["shares"] as number | undefined;
 const ireShares = (holdings.find((h) => h["ticker"] === "IRE")?.["shares"] as number | undefined) ?? null;
-const settings = seededSettings({ irenShares: irenShares ?? null, sndkShares: sndkShares ?? null });
+const avgCostOf = (t: string) => { try { const v = JSON.parse(holdingsContent).position_details?.[t]?.avg_cost; return typeof v === "number" ? v : null; } catch { return null; } };
+const settings = seededSettings({ irenShares: irenShares ?? null, sndkShares: sndkShares ?? null, irenEntryPrice: avgCostOf("IREN"), sndkEntryPrice: avgCostOf("SNDK") });
 // Legacy rows/holdings closes: the last completed bar close when it
 // is at least as current as the zones file, same resolution as the
 // snapshot price above — never a stale zones close (2026-12-16).

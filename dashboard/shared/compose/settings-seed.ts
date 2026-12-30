@@ -18,27 +18,19 @@ export const QQQ_SUPPORT_ZONE: Level = { label: "Price floor — Nov 5, 2026 low
 export const QQQ_BEAR_ZONE: Level = { label: "Lower price floor · tested 6 times", price: 591.33, priceHi: 610.15, kind: "support" };
 
 
-// Seeded settings rows (one code path): the artifact DB seeds IREN /
-// QQQ / VIX on first run and SNDK later; share counts for held names
-// come from current-holdings.json (the file of record), entry prices
-// are Ani's recorded cost bases (IREN $19.2046 avg-cost blended
-// after the Dec 14 buy; SNDK $82.85 Dec 15 re-entry lot — see
-// position.ts). AVAV (1 sh) and IRE never appear
-// as settings rows — IRE is a tag on IREN, AVAV is never shown.
-export const IREN_ENTRY_PRICE = (8000 * ((8405 * 22.46 + 3595 * 11.5586) / 12000) + 109 * 19.97) / 8109;
-export const SNDK_ENTRY_PRICE = 82.85;
-export const IREN_SETTINGS_NOTE =
-  "8,000 Individual + 109 HSA after Dec 14 buy of 3,595 @ ~$11.56 and Dec 15 sale of 4,000 · average cost ~$19.20 · IRAs hold 45,600 IRE (2× fund), no common shares · nearest price floor $11.21–$11.34 (tested 8 times, Dec 14) · $21 first sell target";
-export const IREN_SETTINGS_NOTE_UNTIL = "2026-12-31";
+// Seeded settings rows: share counts and entry prices come from the
+// private holdings file via args — never hardcoded in this repo.
+export const IREN_SETTINGS_NOTE = null;
+export const IREN_SETTINGS_NOTE_UNTIL = null;
 
-export function seededSettings(args: { irenShares: number | null; sndkShares: number | null }): Settings[] {
+export function seededSettings(args: { irenShares: number | null; sndkShares: number | null; irenEntryPrice?: number | null; sndkEntryPrice?: number | null }): Settings[] {
   return [
     {
       ticker: "IREN",
       shares: args.irenShares,
-      entryPrice: IREN_ENTRY_PRICE,
+      entryPrice: args.irenEntryPrice ?? null,
       levels: [
-        { label: "Break-even — your average cost", price: IREN_ENTRY_PRICE, kind: "breakeven" },
+        ...(args.irenEntryPrice != null ? [{ label: "Break-even — your average cost", price: args.irenEntryPrice, kind: "breakeven" as const }] : []),
         { label: "Price floor — Nov 5, 2026 low · tested once (weak)", price: 17.16, kind: "support" },
         IREN_SUPPORT_ZONE,
       ],
@@ -67,7 +59,7 @@ export function seededSettings(args: { irenShares: number | null; sndkShares: nu
     {
       ticker: "SNDK",
       shares: args.sndkShares,
-      entryPrice: SNDK_ENTRY_PRICE,
+      entryPrice: args.sndkEntryPrice ?? null,
       levels: [],
       note: null,
       noteUntil: null,

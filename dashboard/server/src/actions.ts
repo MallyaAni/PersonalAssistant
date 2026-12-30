@@ -142,8 +142,6 @@ import {
   QQQ_SUPPORT_ZONE,
   QQQ_BEAR_ZONE,
   missingMajorEventSeeds,
-  SNDK_ENTRY_PRICE,
-  IREN_ENTRY_PRICE,
   IREN_SETTINGS_NOTE,
   IREN_SETTINGS_NOTE_UNTIL,
   actionableLevelsFor,
@@ -786,6 +784,8 @@ async function syncFileSourcesIfStale(ctx: Ctx, includeMarkers: boolean): Promis
 }
 
 async function ensureSeeds(ctx: Ctx) {
+  const SNDK_ENTRY_PRICE: number | null = null;
+  const IREN_ENTRY_PRICE: number | null = null;
   const db = ctx.db<typeof schema>();
   const existing = await db.select().from(schema.tickerSettings);
   if (existing.length === 0) {
@@ -1095,7 +1095,7 @@ async function ensureSeeds(ctx: Ctx) {
   // SNDK cost basis (eConfirm-confirmed $94.3867, Dec 8 2026): fill
   // only while entryPrice is still null — never overwrite an edit.
   const sndkEntry = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "SNDK")))[0];
-  if (sndkEntry && sndkEntry.entryPrice == null) {
+  if (sndkEntry && sndkEntry.entryPrice == null && SNDK_ENTRY_PRICE != null) {
     await db.update(schema.tickerSettings).set({ entryPrice: SNDK_ENTRY_PRICE }).where(eq(schema.tickerSettings.ticker, "SNDK"));
   }
   // Dec 16, 2026 audit corrections (fingerprint-guarded, land once):
@@ -1105,13 +1105,13 @@ async function ensureSeeds(ctx: Ctx) {
   // the Dec 14 buy + Dec 15 sale. QQQ 400 sh is not held (Dad's
   // Rollover 100% cash since Dec 1) yet rendered "You hold 400 sh".
   const sndkDec = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "SNDK")))[0];
-  if (sndkDec && sndkDec.entryPrice != null && near(sndkDec.entryPrice, 94.3867)) {
+  if (sndkDec && sndkDec.entryPrice != null && SNDK_ENTRY_PRICE != null && near(sndkDec.entryPrice, 94.3867)) {
     await db.update(schema.tickerSettings)
       .set({ entryPrice: SNDK_ENTRY_PRICE, shares: sndkDec.shares === 600 ? 700 : sndkDec.shares })
       .where(eq(schema.tickerSettings.ticker, "SNDK"));
   }
   const irenDec = (await db.select().from(schema.tickerSettings).where(eq(schema.tickerSettings.ticker, "IREN")))[0];
-  if (irenDec && irenDec.entryPrice != null && near(irenDec.entryPrice, 22.46)) {
+  if (irenDec && irenDec.entryPrice != null && IREN_ENTRY_PRICE != null && near(irenDec.entryPrice, 22.46)) {
     const lv = parseLevels(irenDec.levels).map((l) =>
       l.kind === "breakeven" && near(l.price, 22.46)
         ? { ...l, label: "Break-even — his avg cost", price: IREN_ENTRY_PRICE }
@@ -1900,7 +1900,7 @@ export const Actions = {
           bookValue: z.number(),
           pctBook: z.number().nullable(),
           equalRiskPct: z.number().nullable(),
-          equalRiskShares: z.number().nullable(),
+          equalRiskNowPct: z.number().nullable(),
         })
         .nullable(),
     }),

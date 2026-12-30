@@ -1,19 +1,8 @@
 import { lastCompletedSessionDate } from "./time";
 
 // Position header math — ONE source: current-holdings.json
-// position_details (shares/contracts) + recorded cost bases below.
-// Never seeded/DB settings: a stale settings row once showed IRE's
-// 45,600 sh on IREN and a wrong SNDK avg (2026-12-13). Cost bases:
-// IREN avg-cost blended Dec 16, 2026: Individual 8,405 @ $22.46
-// (Plaid Nov 25) + 3,595 @ $11.5586 (Dec 14 eConfirm) = 12,000 @
-// $19.1941; Dec 15 sale of 4,000 leaves 8,000 at that average
-// (avg-cost relief; fill price does not change per-share average),
-// plus 109 HSA @ $19.97. SNDK $82.85: the Dec 15 re-entry lot
-// (700 sh, Ani-reported; prior 600 @ $94.3867 sold Dec 14 — that
-// basis is retired and must never display again). IRE ~$69,800 /
-// 45,600; AVAV $145.98;
-// ASTS short puts ~$27,880 credit / 30 contracts.
-// cost bases recorded below (Plaid/eConfirm).
+// position_details (shares/contracts/avg_cost, private file).
+// Purchase prices/share counts never live in this public repo.
 export interface PositionHeader {
   ticker: string;
   kind: string;
@@ -56,13 +45,6 @@ export function dailySwing(
 }
 
 const FOLLOWS: Record<string, { stock: string; times: number }> = { IRE: { stock: "IREN", times: 2 } };
-export const POSITION_COSTS: Record<string, number> = {
-  IREN: (8000 * ((8405 * 22.46 + 3595 * 11.5586) / 12000) + 109 * 19.97) / 8109,
-  SNDK: 82.85,
-  IRE: 69800 / 45600,
-  AVAV: 145.98,
-  ASTS: 27880 / 3000,
-};
 export function buildPositionHeaders(
   holdingsContent: string,
   closes: Map<string, number | null>,
@@ -77,7 +59,7 @@ export function buildPositionHeaders(
     if (ticker.startsWith("_") || p.kind === "none") continue;
     const shares = typeof p.shares === "number" ? p.shares : null;
     const close = closes.get(ticker) ?? null;
-    const avgCost = POSITION_COSTS[ticker] ?? null;
+    const avgCost = typeof p.avg_cost === "number" ? p.avg_cost : null;
     rows.push({
       ticker, kind: String(p.kind ?? ""),
       shares,
