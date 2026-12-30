@@ -25,6 +25,7 @@ def cohorts(rows):
 def series(rows,cost=COST,extra=(),drop_best=False):
     out=[]; best=None
     for day,d in cohorts(rows):
+        if d.ret60.notna().sum()<50: continue
         e=matched(d,extra); dd=d.loc[e.index]
         flag=dd.insiders>=2
         if flag.sum()<1: continue
@@ -41,22 +42,26 @@ def main():
     # best flagged stock-cohort overall, for bar 6
     contrib=[]
     for day,d in cohorts(rows):
+        if d.ret60.notna().sum()<50: continue
         e=matched(d); dd=d.loc[e.index]; f=dd.insiders>=2
         if f.sum(): contrib.append((day,e[f].idxmax(),float(e[f].max())))
     bday=max(contrib,key=lambda z:z[2])[0]
     s2=[]
     for day,d in cohorts(rows):
+        if d.ret60.notna().sum()<50: continue
         e=matched(d); dd=d.loc[e.index]; f=dd.insiders>=2
         if not f.sum(): continue
         vals=e[f]
         if day==bday and len(vals)>1: vals=vals.drop(vals.idxmax())
         s2.append(float(vals.mean()-e.mean()-COST))
     rng=np.random.default_rng(149); noise=[]
+    pre=[]
+    for day,d in cohorts(rows):
+        if d.ret60.notna().sum()<50: continue
+        e=matched(d); dd=d.loc[e.index]; k=int((dd.insiders>=2).sum())
+        if k: pre.append((e.to_numpy(),k))
     for _ in range(1000):
-        vals=[]
-        for day,d in cohorts(rows):
-            e=matched(d); dd=d.loc[e.index]; k=int((dd.insiders>=2).sum())
-            if k: vals.append(float(e.iloc[rng.choice(len(e),k,replace=False)].mean()-e.mean()-COST))
+        vals=[float(v[rng.choice(len(v),k,replace=False)].mean()-v.mean()-COST) for v,k in pre]
         noise.append(stat(vals)["t"])
     cut=len(net)//2
     r.update(flagged_per_cohort=float(np.mean([x[2] for x in s])),
