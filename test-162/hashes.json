@@ -1,0 +1,20 @@
+{
+ "locked_utc": "2026-12-31T05:13:27Z",
+ "state": "locked before QQQ was scored; no share, switch or result of the rule has been computed on any day after 1998",
+ "sha256": {
+  "test-162-registration.md": "bc9eac54f533fb92afbbced26fe480c3bed26b98dfa58063c74d4db25802facd",
+  "test-162/market_dial.py": "78d2f1c71b405400cd20707b8f0e563a8c2edb9c078726048ab8412f20ba2453",
+  "test-162/pull_world.py": "129512b9af0920a0b5e38a51fc063c0a24c05f38697064965eb58f9091d25a8f",
+  "test-162/pack_data.py": "6df541562b90e6f1b82d588d4e483245f46b5c56aa49a045300cac05d0f72158",
+  "test-162/explore.py": "fea5d78bd2e0593cc73da6ed83f8892bd20e541080b3a00b7f6e8ed5941a37c8",
+  "test-162/analysis.md": "cae23b4c484953871a645f57f81863b07b8f45f797e29fa36f476948a822851a",
+  "test-162/analysis-rules.md": "e48986d18a4184bd5e53ecf01ae2cd7caca0e1baac55fe8052216521e2de706a",
+  "test-162/old-market.csv.gz": "6ffc8f3664c14981ea3b4a7de9c3fbd1e7841836a89bfabdd6ce54f5747dd97b",
+  "test-162/qqq.csv.gz": "2aa9c966b9c22e021f75f0f4be566babd8230d2a4fc5eb0c5a33aaa4a190ec75",
+  "test-162/bills.csv": "c988412d1627a408b4d6eb601ad808e8f82f39e60167c3fcca683c82e7d26074"
+ },
+ "predicted": {
+  "part A": 0.35,
+  "both parts": 0.25
+ }
+}

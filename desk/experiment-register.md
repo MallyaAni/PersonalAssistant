@@ -1094,6 +1094,23 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #163 — Is the dial's edge luck? The same rule on 14 markets abroad (registered + locked 2026-12-31, Claude; WAITING, Buddy pulls and runs, about five minutes)
+
+- **Question:** does the rule of #162, nothing changed, beat holding in 14 markets nobody here has looked at (Japan, Britain, Germany, France, Canada, Hong Kong, South Korea, Taiwan, Australia, Switzerland, Netherlands, Singapore, Spain, Italy)?
+- **Why:** #162 missed only its luck bar. That is settled by new data, not by a softer bar. QQQ is not asked again, and the luck bar goes up from 97.5% to 99%.
+- **Bars, all four:** ahead of holding in 70% of the markets; ahead of a steady share with the same swing in 70%; average gain above 99% of copies on wrong days; the years before 2000 alone also ahead.
+- **Power:** worlds without the pattern pass in 0 of 200, with half its old strength in 85%, with its full strength in 96%. **Predicted:** 45%.
+- **Pass:** goes to Ani for a yes or no with the weak points of #162. **Any miss:** the dial is closed for good. No waiting period. **Status: LOCKED, no price pulled, nothing live.** Files: test-163-registration.md, test-163/.
+
+### #162 — How much of the market to own (registered, locked + run 2026-12-31, Claude; follows #160 and the open end of #83)
+
+- **Question:** does owning 1.5 times the market while QQQ is above its 200-day average, and half of it while below, beat holding QQQ after costs? 1% band, decided at the close, done at the next one, bill rate plus 1.5% on what is borrowed.
+- **Why:** the best grade of #160 names the better of two stocks 50.6 times out of 100. The jumpy group's whole gain came from the best 5% of names a month. On old years a model aimed at them found twice as many as chance, and twice as many of the worst 5%, so that idea is closed (test-162/analysis.md).
+- **Chosen on 1885 to 1998 only, rules written beforehand:** above the average the market made 11.0% a year above bills with a swing of 13.6%, below it -1.3% with 20.9%. The rule made 7.8% a year against 5.1% for holding, ahead in six of six 19-year blocks, falls no deeper in five of six.
+- **RESULT on QQQ, January 2000 to December 2026: NOT A PASS, five of six bars.** 10.8% a year against 8.3% for holding, deepest fall 75% against 83%, ahead of a steady share with the same swing by 2.4 a year, all four neighbours ahead. **Missed: luck, above 95.0% of copies on wrong days, 97.5% needed.** Confirmed with separate code (94.8%, t 1.5).
+- **Weak points:** 2009 to 2017 lost 2.1 a year to QQQ; its lead of March 2009 came back only in June 2022; since 2009 the extra came from borrowing, not timing (+1.0 against holding, -1.9 against a steady share).
+- **Status: CLOSED on QQQ, nothing live.** No other average, band or share on these years. Part B was not run; the markets abroad became #163 with a higher bar. Predicted 35%. Files: test-162-registration.md, test-162/SUMMARY.md.
+
 ### #161 — Can a model be trained for the market it is in? (registered, locked + run 2026-12-30, Claude; asked for by Ani)
 
 - **Question:** #158 worked to 2020 and then failed. Does training for the market of the day do better: shorter memory, recent weeks counting more, a model for each state, retraining each quarter, learning from similar days, switching off after a bad year?
@@ -1101,14 +1118,18 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **RESULT, one look at April 2017 to November 2026, bar +0.30 at t 3.0 because the years were already known to be bad for #158: NOT A PASS.** Own model by the 200-day average +0.26 (t 1.1), from 2021 -0.21; no better than plain on the same days (+0.02, t 0.2). Whole list +0.10. Shown without a bar: last three years only -0.31, from 2021 -0.43; half after one year -0.12. Confirmed with separate code.
 - **Rule kept:** learn from every year, the market's state as an input, a new model each January, a stop rule agreed before the first trade. **Status: CLOSED for these price inputs, nothing live.** Files: test-161-registration.md, test-161/SUMMARY.md.
 
-### #160 — Grades from raw company figures, simple and learned, with and without price (registered 2026-12-30, Claude; approved by Ani; held for a data analysis the same evening, then locked; WAITING for one download, Buddy runs)
+### #160 — Grades from raw company figures, simple and learned, with and without price (registered 2026-12-30, Claude; approved by Ani; held for a data analysis, locked, run once by Buddy the same night; recomputed by Claude 2026-12-31)
 
 - **Question:** in years none of them saw, does the grade put the whole list in the right order (evidence), and does the best fifth of the jumpiest third beat holding that group after costs (money)? Asked of three grades: **simple** (six groups of raw figures averaged, nothing learned), **learned** (trees on the same 22 figures, trained again each January), **full** (learned plus the price and market half of #158). No votes, no letters, no tone.
 - **Analysis first (test-160/analysis.md), old years only, rules written beforehand.** Data sound, no leak (a deliberate one was caught at once). Of 31 candidate inputs two stand beyond t 3 and 12 change sign between the halves. Of 300 pairs none beyond t 3. Sector-neutral, size-neutral and other forms did not help. Learning did no better than averaging. Renewing every 60 sessions instead of 20 cuts trading from 81% to 45% per 20 sessions at the same result before costs.
 - **Old years, 2013 to February 2017, jumpiest third after costs:** simple +0.41 (t 1.6), learned +0.40 (t 1.7), full +0.44 (t 1.7), today's formula +0.11 (t 0.5). None would pass its own bars there. The new inputs are no better than the first twelve on a like-for-like check (-0.07, t -0.7).
 - **Unseen:** April 2017 to November 2026, no company figure read yet. **Bars:** evidence with t 2.5, t 3.0 for full (order on returns without sector, market, size and swing); money +0.30 per 20 sessions after costs, above zero in both periods and beyond market exposure, above 97.5% of worthless picks, better than today's formula; learned and full also better than simple. The bar was split because a rehearsal showed that t 2.5 on the best fifth alone would need +0.72 points. All passed: the simplest such grade goes to Ani. Only evidence passed: it may replace the letter as information. **Kill:** no evidence.
 - **The board cannot judge a grade.** It was picked knowing who won. On companies the system never graded, picking a board that way makes a learned grade's order negative and lifts today's formula. So the letter follows the result on the wide list.
-- **Predicted:** all bars simple 6%, learned 4%, full 3%; evidence alone about one in eight for simple and learned. **Status: LOCKED, nothing live.** Files: test-160-registration.md, test-160/.
+- **Predicted:** all bars simple 6%, learned 4%, full 3%; evidence alone about one in eight for simple and learned.
+- **RESULT: NOT A PASS, information only.** Order in the whole list: simple +0.0098 (t 1.7, missed), learned +0.0123 (t 2.6, met), full +0.0188 (t 3.5, met), today's formula +0.0030 (t 0.4). Money in the jumpiest third after costs, bar +0.30: simple +0.19, learned -0.17, full -0.04. The group made 14.2% a year, QQQ 19%.
+- **Recomputed with separate code from the saved rows (test-160/recompute.py):** same verdict, orders +0.0098 / +0.0127 / +0.0191, money +0.19 / -0.16 / -0.04. The learned grade's evidence is thin: t 2.57 in the run, 2.4 in the recheck, 2.6 in the recompute, bar 2.5.
+- **Why no money:** the best grade names the better of two stocks 50.6 times out of 100. The group's whole gain comes from the best 5% of names, and the new grades hold fewer of them than chance (3.2% to 4.5% against 5.2%).
+- **Status: CLOSED for buying, nothing live.** Simple closed. By the registration the learned grade may replace the letter as information, Ani's decision. Claude's advice: leave the letter alone, 50.4 against 50.1 out of 100 is no visible gain. Files: test-160-registration.md, test-160/.
 
 ### #159 — When to buy during the day: a small model on five-minute bars since 2016 (registered + locked 2026-12-30, Claude; WAITING for a free data account, Ani's yes)
 

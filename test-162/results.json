@@ -1,0 +1,246 @@
+{
+ "whole": {
+  "rule": 10.755426446440971,
+  "hold": 8.288173157696969,
+  "beyond_holding": 2.4672532887440024,
+  "steady_share": 1.0396653830272684,
+  "beyond_steady": 2.4342768919922406,
+  "fall": 74.5884006220824,
+  "fall_holding": 82.99973474337587,
+  "sharpe": 0.4361254575074843,
+  "sharpe_holding": 0.3577341298555384,
+  "owned": 1.2335002946375957,
+  "switches": 87,
+  "days": 6788
+ },
+ "parts": {
+  "2000 to 2008": {
+   "rule": -7.0770501551220875,
+   "hold": -11.749610061314517,
+   "beyond_holding": 4.672559906192429,
+   "steady_share": 0.9213086011359283,
+   "beyond_steady": 3.1840384783027584,
+   "fall": 74.5884006220824,
+   "fall_holding": 82.99973474337587,
+   "sharpe": -0.1512110994703863,
+   "sharpe_holding": -0.2586284068501392,
+   "owned": 1.0430844012372957,
+   "switches": 37,
+   "days": 2263
+  },
+  "2009 to 2017": {
+   "rule": 19.28256093381705,
+   "hold": 21.41201857017541,
+   "beyond_holding": -2.12945763635836,
+   "steady_share": 1.2290687737131796,
+   "beyond_steady": -6.587777156677372,
+   "fall": 28.994615870941786,
+   "fall_holding": 18.28571987182729,
+   "sharpe": 0.9067456698262902,
+   "sharpe_holding": 1.1679874715754623,
+   "owned": 1.355187637969095,
+   "switches": 31,
+   "days": 2265
+  },
+  "2018 to 2026": {
+   "rule": 22.581530380547974,
+   "hold": 18.51486261132811,
+   "beyond_holding": 4.066667769219865,
+   "steady_share": 1.162767723328137,
+   "beyond_steady": 2.2404742861233338,
+   "fall": 34.665826313773806,
+   "fall_holding": 35.11883917521895,
+   "sharpe": 0.7720147169763939,
+   "sharpe_holding": 0.7140088447462315,
+   "owned": 1.302212389380531,
+   "switches": 19,
+   "days": 2260
+  }
+ },
+ "since_second_part": {
+  "rule": 20.91897327685356,
+  "hold": 19.95629497546134,
+  "beyond_holding": 0.96267830139222,
+  "steady_share": 1.1866219945631435,
+  "beyond_steady": -1.8848584934987684,
+  "fall": 34.66582631377383,
+  "fall_holding": 35.118839175219165,
+  "sharpe": 0.824946681991332,
+  "sharpe_holding": 0.8970676164027676,
+  "owned": 1.328729281767956,
+  "switches": 50,
+  "days": 4525
+ },
+ "neighbours": {
+  "150 days, band 1%": 2.5994982573847913,
+  "250 days, band 1%": 3.186947712019027,
+  "200 days, band 0%": 2.4294757939009095,
+  "200 days, band 2%": 2.556062585759838
+ },
+ "place_among_wrong_days": 0.95,
+ "bars": {
+  "money: at least 2 points a year beyond holding": true,
+  "money: ahead in two of three parts, the last one among them": true,
+  "not just borrowing: ahead of a steady share with the same swing, whole time and two of three parts": true,
+  "not luck: above 97.5% of copies on wrong days": false,
+  "fall: no deeper than holding, and at most 5 points deeper since the second part": true,
+  "neighbours: three of four ahead of holding": true
+ },
+ "pass": false,
+ "by_year": {
+  "2000": [
+   -33.5,
+   -36.1
+  ],
+  "2001": [
+   -22.2,
+   -33.3
+  ],
+  "2002": [
+   -22.8,
+   -37.4
+  ],
+  "2003": [
+   56.5,
+   49.6
+  ],
+  "2004": [
+   5.2,
+   9.5
+  ],
+  "2005": [
+   -6.4,
+   1.2
+  ],
+  "2006": [
+   7.1,
+   6.8
+  ],
+  "2007": [
+   24.0,
+   18.7
+  ],
+  "2008": [
+   -36.7,
+   -41.9
+  ],
+  "2009": [
+   55.6,
+   53.8
+  ],
+  "2010": [
+   10.9,
+   20.3
+  ],
+  "2011": [
+   -14.7,
+   3.7
+  ],
+  "2012": [
+   16.5,
+   18.0
+  ],
+  "2013": [
+   53.4,
+   36.6
+  ],
+  "2014": [
+   27.5,
+   18.7
+  ],
+  "2015": [
+   2.6,
+   9.6
+  ],
+  "2016": [
+   -5.7,
+   7.1
+  ],
+  "2017": [
+   50.3,
+   32.7
+  ],
+  "2018": [
+   2.6,
+   -0.1
+  ],
+  "2019": [
+   40.1,
+   39.0
+  ],
+  "2020": [
+   52.5,
+   48.4
+  ],
+  "2021": [
+   41.0,
+   27.4
+  ],
+  "2022": [
+   -25.6,
+   -32.6
+  ],
+  "2023": [
+   69.9,
+   54.9
+  ],
+  "2024": [
+   34.6,
+   25.6
+  ],
+  "2025": [
+   18.2,
+   20.8
+  ],
+  "2026": [
+   0.0,
+   10.4
+  ]
+ },
+ "information": {
+  "costs doubled": 2.109911983292621,
+  "borrowing at bills plus 3%": 1.8598278132466302,
+  "never borrow: 1 above, 0.5 below": {
+   "rule": 9.08,
+   "hold": 8.29,
+   "beyond_holding": 0.79,
+   "steady_share": 0.75,
+   "beyond_steady": 1.69,
+   "fall": 64.74,
+   "fall_holding": 83.0,
+   "sharpe": 0.44,
+   "sharpe_holding": 0.36,
+   "owned": 0.87,
+   "switches": 87,
+   "days": 6788
+  },
+  "never sell: 1.5 above, 1 below": {
+   "rule": 9.95,
+   "hold": 8.29,
+   "beyond_holding": 1.66,
+   "steady_share": 1.23,
+   "beyond_steady": 1.65,
+   "fall": 87.75,
+   "fall_holding": 83.0,
+   "sharpe": 0.39,
+   "sharpe_holding": 0.36,
+   "owned": 1.37,
+   "switches": 87,
+   "days": 6788
+  },
+  "1 above, nothing below": {
+   "rule": 8.73,
+   "hold": 8.29,
+   "beyond_holding": 0.45,
+   "steady_share": 0.64,
+   "beyond_steady": 1.86,
+   "fall": 41.99,
+   "fall_holding": 83.0,
+   "sharpe": 0.46,
+   "sharpe_holding": 0.36,
+   "owned": 0.73,
+   "switches": 87,
+   "days": 6788
+  }
+ }
+}

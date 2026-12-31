@@ -1,0 +1,14 @@
+{
+ "locked_utc": "2026-12-31T05:20:32Z",
+ "state": "locked before any price of these markets was read",
+ "sha256": {
+  "test-163-registration.md": "8436c64105b00df269e9c914a92fa73387ee6e7170095df0262e4077ede7508a",
+  "test-163/world_check.py": "58deeec7047ea851ca62d0933fb1e10273d9487cd0a98ae13034d230d2686670",
+  "test-162/market_dial.py": "78d2f1c71b405400cd20707b8f0e563a8c2edb9c078726048ab8412f20ba2453",
+  "test-162/pull_world.py": "129512b9af0920a0b5e38a51fc063c0a24c05f38697064965eb58f9091d25a8f"
+ },
+ "predicted": {
+  "all bars": 0.45
+ },
+ "rule_from": "test-162/market_dial.py"
+}

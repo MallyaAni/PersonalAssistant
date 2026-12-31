@@ -1,0 +1,28 @@
+320988 rows, 486 weekly dates, 2017-04-03 to 2026-11-24
+1. THE VERDICT AGAIN
+  order, whole list, simple   +0.0098 (t 1.7) | to 2020 -0.0054 | from 2021 +0.0195
+  order, whole list, learned  +0.0127 (t 2.6) | to 2020 +0.0060 | from 2021 +0.0169
+  order, whole list, full     +0.0191 (t 3.6) | to 2020 +0.0170 | from 2021 +0.0204
+  order, whole list, formula  +0.0029 (t 0.4) | to 2020 -0.0142 | from 2021 +0.0137
+  money, jumpiest third, simple   +0.19 points per 20 sessions after costs (t 1.0) | to 2020 +0.01 | from 2021 +0.30 | 17.3% a year, group 14.2%
+  money, jumpiest third, learned  -0.16 points per 20 sessions after costs (t -0.8) | to 2020 +0.08 | from 2021 -0.32 | 12.3% a year, group 14.2%
+  money, jumpiest third, full     -0.04 points per 20 sessions after costs (t -0.2) | to 2020 +0.09 | from 2021 -0.12 | 14.0% a year, group 14.2%
+  money, jumpiest third, formula  +0.06 points per 20 sessions after costs (t 0.4) | to 2020 -0.35 | from 2021 +0.31 | 14.6% a year, group 14.2%
+  money, whole list, simple   +0.11 points per 20 sessions after costs (t 1.1) | to 2020 -0.07 | from 2021 +0.22 | 13.2% a year, group 11.7%
+  money, whole list, learned  +0.00 points per 20 sessions after costs (t 0.0) | to 2020 +0.03 | from 2021 -0.01 | 12.1% a year, group 11.7%
+  money, whole list, full     -0.05 points per 20 sessions after costs (t -0.3) | to 2020 +0.03 | from 2021 -0.10 | 11.4% a year, group 11.7%
+  money, whole list, formula  +0.12 points per 20 sessions after costs (t 0.8) | to 2020 -0.20 | from 2021 +0.31 | 12.5% a year, group 11.7%
+  QQQ with dividends over the same days: 19.0% a year
+2. WHY THE ORDER MADE NO MONEY
+  simple   names the better of two stocks 50.3 times out of 100
+  learned  names the better of two stocks 50.4 times out of 100
+  full     names the better of two stocks 50.6 times out of 100
+  formula  names the better of two stocks 50.1 times out of 100
+  jumpiest third: 1.32 points per 20 sessions; without the best 5% of names each week -0.17; those names made 28
+  best fifth by simple   holds 4.5% best names (chance 5.2%) and 3.4% worst names (chance 4.8%)
+  best fifth by learned  holds 3.5% best names (chance 5.2%) and 3.2% worst names (chance 4.8%)
+  best fifth by full     holds 3.2% best names (chance 5.2%) and 2.4% worst names (chance 4.8%)
+  best fifth by formula  holds 5.6% best names (chance 5.2%) and 5.2% worst names (chance 4.8%)
+  largest third by size, full grade: order +0.0279 (t 3.0), money +0.03 (t 0.2)
+  middle third by size, full grade: order +0.0170 (t 2.2), money -0.04 (t -0.2)
+  smallest third by size, full grade: order +0.0093 (t 1.2), money -0.27 (t -1.3)
