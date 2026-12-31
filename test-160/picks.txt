@@ -1,0 +1,2 @@
+jumpy: 486 dates 2017-04-03 to 2026-11-24, group 221; picks {'simple': 'daab2efdef3549f1', 'learned': 'e2da5a134381abf7', 'full': '4c4ccbf0f74c7d92', 'price': '2741aceff226673f', 'formula': '1e3e3e43ec561c80'}
+all: 486 dates 2017-04-03 to 2026-11-24, group 662; picks {'simple': '84e23db028973620', 'learned': 'f06a76d978808e54', 'full': 'd6c6370a6be33096', 'price': '809876124a40a626', 'formula': '41b4c6a0d177beba'}
