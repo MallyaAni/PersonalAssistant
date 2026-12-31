@@ -1,0 +1,7 @@
+632 weeks, 1998-06-17 to 2010-12-30, about 398 companies. 20 jumpy stocks, always in stocks, after costs
+  charts weekly   exit score:   6.0% a year, average jumpy stock  10.4% | against it  -5.9 (t -1.1), halves  -0.0 -11.8 | since April 1999:   3.2% against QQQ   0.1%, +4.1 (t +0.7) | deepest fall 72%
+  charts weekly   exit 20   :  10.7% a year, average jumpy stock  10.4% | against it  +0.4 (t +0.1), halves  +5.2  -4.4 | since April 1999:   5.3% against QQQ   0.1%, +8.0 (t +1.4) | deepest fall 80%
+  charts monthly  exit score:  10.6% a year, average jumpy stock  10.4% | against it  -1.5 (t -0.3), halves  +3.2  -6.2 | since April 1999:   6.4% against QQQ   0.1%, +7.2 (t +1.3) | deepest fall 72%
+  charts monthly  exit 20   :  11.0% a year, average jumpy stock  10.4% | against it  +0.9 (t +0.2), halves  +4.4  -2.6 | since April 1999:   5.6% against QQQ   0.1%, +8.4 (t +1.4) | deepest fall 79%
+  charts all      exit score:  10.9% a year, average jumpy stock  10.4% | against it  -1.5 (t -0.3), halves  +3.4  -6.5 | since April 1999:   6.9% against QQQ   0.1%, +7.4 (t +1.6) | deepest fall 69%
+  charts all      exit 20   :  10.9% a year, average jumpy stock  10.4% | against it  +0.8 (t +0.2), halves  +4.4  -2.9 | since April 1999:   6.5% against QQQ   0.1%, +9.3 (t +1.7) | deepest fall 76%

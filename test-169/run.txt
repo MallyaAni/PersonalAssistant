@@ -1,0 +1,113 @@
+486 weekly dates, 2017-04-03 to 2026-11-24, about 662 companies, 781 with prices before 2016
+
+A scale against letter: order (rank correlation with what followed)
+  scale, no charts against letter, 5                   +0.0017 (t +0.7) halves -0.0049 +0.0084 | as good by luck, best of all tries: 64.5%
+  scale, no charts against letter, 10                  +0.0033 (t +1.1) halves -0.0050 +0.0116 | as good by luck, best of all tries: 46.3%
+  scale, no charts against letter, 20                  +0.0057 (t +1.3) halves -0.0057 +0.0172 | as good by luck, best of all tries: 33.4%
+  scale, charts equal against letter, 5                +0.0117 (t +2.6) halves +0.0114 +0.0120 | as good by luck, best of all tries: 3.4%
+  scale, charts equal against letter, 10               +0.0138 (t +2.3) halves +0.0172 +0.0105 | as good by luck, best of all tries: 6.8%
+  scale, charts equal against letter, 20               +0.0148 (t +2.0) halves +0.0141 +0.0154 | as good by luck, best of all tries: 12.7%
+  scale, charts half against letter, 5                 +0.0151 (t +3.1) halves +0.0138 +0.0164 | as good by luck, best of all tries: 1.0%
+  scale, charts half against letter, 10                +0.0165 (t +2.6) halves +0.0151 +0.0179 | as good by luck, best of all tries: 3.8%
+  scale, charts half against letter, 20                +0.0176 (t +2.0) halves +0.0146 +0.0206 | as good by luck, best of all tries: 12.2%
+
+B timeframes: order (rank correlation with what followed)
+  charts daily, 5                                      +0.0050 (t +1.2) halves +0.0124 -0.0024 | as good by luck, best of all tries: 68.2%
+  charts daily, 10                                     +0.0040 (t +0.7) halves +0.0133 -0.0053 | as good by luck, best of all tries: 91.8%
+  charts daily, 20                                     +0.0055 (t +0.8) halves +0.0200 -0.0090 | as good by luck, best of all tries: 90.8%
+  charts weekly, 5                                     +0.0063 (t +1.4) halves +0.0026 +0.0101 | as good by luck, best of all tries: 53.3%
+  charts weekly, 10                                    +0.0073 (t +1.2) halves +0.0037 +0.0109 | as good by luck, best of all tries: 65.7%
+  charts weekly, 20                                    +0.0075 (t +0.8) halves +0.0020 +0.0130 | as good by luck, best of all tries: 87.5%
+  charts monthly, 5                                    +0.0142 (t +2.8) halves +0.0120 +0.0165 | as good by luck, best of all tries: 4.6%
+  charts monthly, 10                                   +0.0155 (t +2.3) halves +0.0137 +0.0174 | as good by luck, best of all tries: 13.6%
+  charts monthly, 20                                   +0.0172 (t +1.7) halves +0.0137 +0.0207 | as good by luck, best of all tries: 35.0%
+  charts all, 5                                        +0.0152 (t +3.0) halves +0.0155 +0.0149 | as good by luck, best of all tries: 2.9%
+  charts all, 10                                       +0.0162 (t +2.4) halves +0.0178 +0.0145 | as good by luck, best of all tries: 10.2%
+  charts all, 20                                       +0.0171 (t +1.8) halves +0.0192 +0.0150 | as good by luck, best of all tries: 31.4%
+
+C weight of the charts: order (rank correlation with what followed)
+  scale, charts equal against scale, no charts, 5      +0.0100 (t +2.0) halves +0.0163 +0.0036 | as good by luck, best of all tries: 6.3%
+  scale, charts equal against scale, no charts, 10     +0.0105 (t +1.5) halves +0.0221 -0.0011 | as good by luck, best of all tries: 15.2%
+  scale, charts equal against scale, no charts, 20     +0.0090 (t +0.9) halves +0.0198 -0.0017 | as good by luck, best of all tries: 31.6%
+  scale, charts half against scale, no charts, 5       +0.0134 (t +2.3) halves +0.0187 +0.0080 | as good by luck, best of all tries: 3.5%
+  scale, charts half against scale, no charts, 10      +0.0132 (t +1.7) halves +0.0201 +0.0063 | as good by luck, best of all tries: 10.7%
+  scale, charts half against scale, no charts, 20      +0.0119 (t +1.1) halves +0.0203 +0.0035 | as good by luck, best of all tries: 27.8%
+
+every piece, order after 5, 10 and 20 sessions
+  letter              5: -0.0002 (t -0.1) -0.003 +0.002 | 10: +0.0001 (t +0.0) -0.002 +0.002 | 20: +0.0019 (t +0.3) +0.000 +0.003
+  scale, no charts    5: +0.0015 (t +0.3) -0.008 +0.011 | 10: +0.0034 (t +0.5) -0.007 +0.013 | 20: +0.0076 (t +0.9) -0.005 +0.021
+  scale, charts equal  5: +0.0115 (t +3.0) +0.009 +0.014 | 10: +0.0139 (t +2.6) +0.016 +0.012 | 20: +0.0166 (t +2.6) +0.014 +0.019
+  scale, charts half  5: +0.0149 (t +3.3) +0.011 +0.019 | 10: +0.0166 (t +2.7) +0.014 +0.020 | 20: +0.0195 (t +2.3) +0.015 +0.024
+  scale, daily only   5: +0.0071 (t +1.7) +0.009 +0.006 | 10: +0.0085 (t +1.6) +0.015 +0.002 | 20: +0.0109 (t +1.8) +0.015 +0.006
+  scale, weekly only  5: +0.0060 (t +1.6) +0.001 +0.011 | 10: +0.0086 (t +1.7) +0.007 +0.010 | 20: +0.0114 (t +1.8) +0.005 +0.018
+  scale, monthly only  5: +0.0102 (t +2.6) +0.006 +0.015 | 10: +0.0130 (t +2.4) +0.013 +0.013 | 20: +0.0162 (t +2.4) +0.011 +0.021
+  charts all          5: +0.0152 (t +3.0) +0.016 +0.015 | 10: +0.0162 (t +2.4) +0.018 +0.015 | 20: +0.0171 (t +1.8) +0.019 +0.015
+  charts daily        5: +0.0050 (t +1.2) +0.012 -0.002 | 10: +0.0040 (t +0.7) +0.013 -0.005 | 20: +0.0055 (t +0.8) +0.020 -0.009
+  charts weekly       5: +0.0063 (t +1.4) +0.003 +0.010 | 10: +0.0073 (t +1.2) +0.004 +0.011 | 20: +0.0075 (t +0.8) +0.002 +0.013
+  charts monthly      5: +0.0142 (t +2.8) +0.012 +0.016 | 10: +0.0155 (t +2.3) +0.014 +0.017 | 20: +0.0172 (t +1.7) +0.014 +0.021
+  change, no charts   5: +0.0026 (t +0.6) -0.003 +0.008 | 10: +0.0027 (t +0.7) +0.004 +0.002 | 20: +0.0009 (t +0.3) +0.004 -0.002
+  change, charts equal  5: -0.0008 (t -0.2) -0.010 +0.008 | 10: +0.0019 (t +0.5) -0.000 +0.004 | 20: -0.0002 (t -0.1) +0.000 -0.001
+  change, charts half  5: -0.0043 (t -1.3) -0.011 +0.003 | 10: -0.0016 (t -0.5) -0.005 +0.001 | 20: -0.0004 (t -0.1) -0.006 +0.005
+  learned             5: +0.0160 (t +3.9) +0.015 +0.017 | 10: +0.0176 (t +2.9) +0.015 +0.020 | 20: +0.0204 (t +2.6) +0.015 +0.026
+  value               5: -0.0011 (t -0.2) -0.012 +0.010 | 10: +0.0004 (t +0.0) -0.013 +0.014 | 20: +0.0044 (t +0.4) -0.012 +0.021
+  fundamentals        5: +0.0125 (t +4.1) +0.015 +0.010 | 10: +0.0141 (t +3.0) +0.020 +0.009 | 20: +0.0156 (t +2.4) +0.023 +0.009
+  fading              5: +0.0112 (t +3.9) +0.013 +0.009 | 10: +0.0124 (t +2.9) +0.017 +0.008 | 20: +0.0137 (t +2.3) +0.019 +0.008
+  rotation 5          5: -0.0097 (t -1.8) -0.015 -0.004 | 10: -0.0035 (t -0.7) -0.005 -0.002 | 20: -0.0059 (t -1.3) -0.006 -0.006
+  rotation 10         5: -0.0043 (t -0.8) -0.003 -0.006 | 10: -0.0032 (t -0.6) +0.005 -0.012 | 20: -0.0039 (t -0.7) -0.002 -0.005
+  rotation 20         5: -0.0084 (t -1.6) -0.010 -0.007 | 10: -0.0084 (t -1.4) -0.010 -0.007 | 20: -0.0045 (t -0.6) -0.011 +0.002
+  rotation 60         5: -0.0024 (t -0.5) -0.001 -0.004 | 10: -0.0040 (t -0.7) +0.000 -0.008 | 20: -0.0021 (t -0.3) +0.001 -0.006
+  daily trend         5: -0.0023 (t -0.5) -0.010 +0.006 | 10: -0.0021 (t -0.3) -0.012 +0.008 | 20: -0.0038 (t -0.5) -0.017 +0.009
+  daily ema           5: -0.0066 (t -1.5) -0.014 +0.000 | 10: -0.0055 (t -1.0) -0.014 +0.003 | 20: -0.0070 (t -1.0) -0.021 +0.007
+  daily rsi           5: -0.0056 (t -1.3) -0.013 +0.002 | 10: -0.0045 (t -0.8) -0.014 +0.005 | 20: -0.0054 (t -0.7) -0.020 +0.009
+  daily support       5: -0.0055 (t -1.3) -0.010 -0.001 | 10: -0.0036 (t -0.7) -0.010 +0.002 | 20: -0.0051 (t -0.8) -0.017 +0.007
+  weekly trend        5: +0.0106 (t +2.3) +0.008 +0.014 | 10: +0.0117 (t +1.8) +0.009 +0.014 | 20: +0.0128 (t +1.4) +0.008 +0.018
+  weekly ema          5: +0.0045 (t +1.0) -0.000 +0.009 | 10: +0.0052 (t +0.9) -0.000 +0.011 | 20: +0.0051 (t +0.6) -0.002 +0.012
+  weekly rsi          5: +0.0074 (t +1.6) +0.003 +0.011 | 10: +0.0082 (t +1.3) +0.004 +0.012 | 20: +0.0092 (t +1.0) +0.003 +0.015
+  weekly support      5: +0.0010 (t +0.2) -0.001 +0.003 | 10: +0.0022 (t +0.4) +0.000 +0.004 | 20: +0.0004 (t +0.0) -0.003 +0.004
+  monthly trend       5: +0.0131 (t +2.8) +0.011 +0.016 | 10: +0.0144 (t +2.2) +0.012 +0.016 | 20: +0.0160 (t +1.7) +0.012 +0.020
+  monthly ema         5: +0.0116 (t +2.4) +0.008 +0.015 | 10: +0.0126 (t +1.9) +0.009 +0.016 | 20: +0.0138 (t +1.4) +0.008 +0.019
+  monthly rsi         5: +0.0170 (t +3.0) +0.015 +0.019 | 10: +0.0181 (t +2.3) +0.016 +0.020 | 20: +0.0197 (t +1.7) +0.016 +0.023
+  monthly support     5: +0.0123 (t +2.6) +0.012 +0.012 | 10: +0.0135 (t +2.1) +0.014 +0.013 | 20: +0.0145 (t +1.6) +0.014 +0.015
+pieces that pass on their own, corrected for all: ['learned, 5', 'fundamentals, 5', 'fading, 5']
+
+D. 1800 systems. Growth a year: {'qqq': 19.1, 'list, all': 12.4, 'list, jumpy': 14.4, 'list, large': 12.1}
+  ahead of QQQ after costs: 29; middle system -7.0 points a year. Ahead of its own list: 585, middle -1.3
+  best ten against QQQ, points a year
+  charts monthly | jumpy | 20 | 20 | equal | always    +3.3 (t +0.5) halves +4.2 +2.4 | as good by luck, best of all tries: 94.2%
+  scale, charts half | jumpy | 20 | 20 | equal | always +2.5 (t +0.4) halves -1.8 +6.8 | as good by luck, best of all tries: 95.7%
+  scale, charts half | jumpy | fifth | 10 | equal | always +2.1 (t +0.4) halves +1.4 +2.8 | as good by luck, best of all tries: 96.1%
+  scale, charts half | jumpy | fifth | 20 | equal | always +1.7 (t +0.3) halves +1.4 +2.1 | as good by luck, best of all tries: 96.8%
+  charts monthly | jumpy | 20 | 20 | calm | always     +1.7 (t +0.3) halves +2.1 +1.4 | as good by luck, best of all tries: 96.9%
+  charts monthly | jumpy | 20 | 10 | equal | always    +1.6 (t +0.3) halves +3.4 -0.2 | as good by luck, best of all tries: 97.0%
+  scale, charts half | jumpy | fifth | 5 | equal | always +1.5 (t +0.3) halves -0.4 +3.3 | as good by luck, best of all tries: 97.0%
+  scale, no charts | jumpy | 20 | 5 | equal | always   +1.9 (t +0.3) halves -0.7 +4.4 | as good by luck, best of all tries: 97.0%
+  scale, charts half | jumpy | 20 | score | equal | always +1.3 (t +0.3) halves -4.5 +7.1 | as good by luck, best of all tries: 97.1%
+  scale, no charts | jumpy | 20 | 10 | equal | always  +1.5 (t +0.2) halves -2.1 +5.1 | as good by luck, best of all tries: 97.2%
+  best ten against its own list, points a year
+  scale, no charts | all | 20 | score | equal | always +6.3 (t +2.5) halves +4.0 +8.5 | as good by luck, best of all tries: 73.9%
+  scale, no charts | all | 20 | score | calm | always  +4.7 (t +1.7) halves +2.4 +7.1 | as good by luck, best of all tries: 97.8%
+  scale, no charts | all | fifth | 20 | equal | always +2.5 (t +1.7) halves +0.8 +4.3 | as good by luck, best of all tries: 97.9%
+  scale, no charts | all | fifth | 10 | equal | always +2.6 (t +1.7) halves +1.2 +3.9 | as good by luck, best of all tries: 98.4%
+  scale, daily only | large | 20 | score | equal | always +5.2 (t +1.7) halves +3.6 +6.8 | as good by luck, best of all tries: 98.6%
+  scale, no charts | large | fifth | score | equal | always +4.1 (t +1.6) halves +1.4 +6.8 | as good by luck, best of all tries: 98.7%
+  scale, no charts | all | fifth | score | equal | always +2.5 (t +1.6) halves +0.9 +4.1 | as good by luck, best of all tries: 99.1%
+  scale, daily only | large | 20 | score | equal | uptrend +4.5 (t +1.6) halves +3.8 +5.3 | as good by luck, best of all tries: 99.2%
+  scale, charts half | jumpy | fifth | 10 | equal | always +4.7 (t +1.6) halves +5.2 +4.2 | as good by luck, best of all tries: 99.3%
+  charts weekly | all | 20 | 20 | equal | uptrend      +5.0 (t +1.6) halves +8.1 +1.9 | as good by luck, best of all tries: 99.3%
+
+E. my two systems
+  large companies, no charts: 15.6% a year, QQQ 19.1%, its list 12.1% | against QQQ -3.4 (t -0.7), halves -5.5 -1.4 | against its list +3.5 (t +1.2), halves +2.0 +5.0 | deepest fall 30%, QQQ 34%
+    MISS at least 2 points a year ahead of QQQ, t 2.24
+    MISS ahead of QQQ in both halves
+    pass ahead of its own list in both halves
+    MISS still ahead of QQQ with twice the cost
+  jumpy companies, half charts: 18.5% a year, QQQ 19.1%, its list 14.4% | against QQQ -0.4 (t -0.1), halves -2.3 +1.5 | against its list +2.2 (t +0.6), halves +1.6 +2.9 | deepest fall 35%, QQQ 34%
+    MISS at least 2 points a year ahead of QQQ, t 2.24
+    MISS ahead of QQQ in both halves
+    pass ahead of its own list in both halves
+    MISS still ahead of QQQ with twice the cost
+
+does a good past help a system? {'agreement of the places': 0.54, 'best tenth on old years, lead over its list there': 5.87, 'the same systems on the unseen years': 0.08}
+
+TEST #169, what passed: {'A': ['scale, charts half against letter, 5'], 'B': [], 'C': [], 'D': [], 'E': []}
+

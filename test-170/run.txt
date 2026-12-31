@@ -1,0 +1,70 @@
+486 weekly dates, 2017-04-03 to 2026-11-24, about 700 companies, 38 of them put back
+
+A scale against letter
+  scale, no charts against letter, 5                   +0.0014 (t +0.6) halves -0.0050 +0.0078 | as good by luck, best of all tries: 70.2%
+  scale, no charts against letter, 10                  +0.0025 (t +0.8) halves -0.0050 +0.0101 | as good by luck, best of all tries: 57.1%
+  scale, no charts against letter, 20                  +0.0045 (t +1.1) halves -0.0058 +0.0149 | as good by luck, best of all tries: 43.4%
+  scale, charts equal against letter, 5                +0.0122 (t +2.7) halves +0.0118 +0.0126 | as good by luck, best of all tries: 2.9%
+  scale, charts equal against letter, 10               +0.0136 (t +2.2) halves +0.0170 +0.0102 | as good by luck, best of all tries: 8.2%
+  scale, charts equal against letter, 20               +0.0146 (t +1.9) halves +0.0138 +0.0154 | as good by luck, best of all tries: 15.6%
+  scale, charts half against letter, 5                 +0.0155 (t +3.1) halves +0.0145 +0.0166 | as good by luck, best of all tries: 1.0%
+  scale, charts half against letter, 10                +0.0166 (t +2.5) halves +0.0154 +0.0177 | as good by luck, best of all tries: 3.9%
+  scale, charts half against letter, 20                +0.0178 (t +2.0) halves +0.0148 +0.0209 | as good by luck, best of all tries: 13.2%
+
+B timeframes
+  charts daily, 5                                      +0.0047 (t +1.1) halves +0.0119 -0.0026 | as good by luck, best of all tries: 73.6%
+  charts daily, 10                                     +0.0038 (t +0.7) halves +0.0129 -0.0053 | as good by luck, best of all tries: 94.2%
+  charts daily, 20                                     +0.0050 (t +0.7) halves +0.0197 -0.0096 | as good by luck, best of all tries: 93.8%
+  charts weekly, 5                                     +0.0070 (t +1.5) halves +0.0034 +0.0106 | as good by luck, best of all tries: 43.8%
+  charts weekly, 10                                    +0.0079 (t +1.3) halves +0.0043 +0.0115 | as good by luck, best of all tries: 60.2%
+  charts weekly, 20                                    +0.0085 (t +0.9) halves +0.0024 +0.0146 | as good by luck, best of all tries: 81.7%
+  charts monthly, 5                                    +0.0151 (t +3.0) halves +0.0128 +0.0174 | as good by luck, best of all tries: 2.9%
+  charts monthly, 10                                   +0.0164 (t +2.4) halves +0.0143 +0.0186 | as good by luck, best of all tries: 10.8%
+  charts monthly, 20                                   +0.0186 (t +1.8) halves +0.0141 +0.0231 | as good by luck, best of all tries: 28.7%
+  charts all, 5                                        +0.0160 (t +3.1) halves +0.0163 +0.0157 | as good by luck, best of all tries: 2.1%
+  charts all, 10                                       +0.0170 (t +2.5) halves +0.0183 +0.0157 | as good by luck, best of all tries: 7.7%
+  charts all, 20                                       +0.0183 (t +1.9) halves +0.0194 +0.0172 | as good by luck, best of all tries: 26.6%
+
+C weight of the charts
+  scale, charts equal against scale, no charts, 5      +0.0108 (t +2.2) halves +0.0168 +0.0048 | as good by luck, best of all tries: 4.6%
+  scale, charts equal against scale, no charts, 10     +0.0110 (t +1.6) halves +0.0220 +0.0000 | as good by luck, best of all tries: 14.3%
+  scale, charts equal against scale, no charts, 20     +0.0101 (t +1.0) halves +0.0196 +0.0005 | as good by luck, best of all tries: 28.5%
+  scale, charts half against scale, no charts, 5       +0.0141 (t +2.5) halves +0.0195 +0.0088 | as good by luck, best of all tries: 2.6%
+  scale, charts half against scale, no charts, 10      +0.0140 (t +1.8) halves +0.0204 +0.0076 | as good by luck, best of all tries: 9.0%
+  scale, charts half against scale, no charts, 20      +0.0133 (t +1.2) halves +0.0205 +0.0060 | as good by luck, best of all tries: 24.4%
+
+D. 1800 systems. Growth a year: {'qqq': 19.1, 'list, all': 13.1, 'list, jumpy': 15.7, 'list, large': 14.6}
+  ahead of QQQ after costs: 144, middle system -5.5 points a year
+  charts weekly | jumpy | 20 | score | equal | always  +7.2 (t +1.4) halves +5.7 +8.6 | as good by luck, best of all tries: 73.2%
+  charts monthly | jumpy | 20 | 10 | equal | always    +7.0 (t +1.2) halves +5.9 +8.2 | as good by luck, best of all tries: 80.0%
+  charts monthly | jumpy | 20 | 20 | equal | always    +7.2 (t +1.2) halves +5.1 +9.3 | as good by luck, best of all tries: 80.3%
+  charts weekly | jumpy | 20 | score | equal | uptrend +4.8 (t +1.1) halves +2.4 +7.2 | as good by luck, best of all tries: 84.0%
+  charts weekly | jumpy | 20 | score | calm | always   +4.5 (t +1.0) halves +4.3 +4.7 | as good by luck, best of all tries: 86.6%
+  charts monthly | jumpy | 20 | 20 | calm | always     +5.3 (t +1.0) halves +3.1 +7.6 | as good by luck, best of all tries: 87.2%
+  charts monthly | jumpy | 20 | 10 | calm | always     +5.1 (t +1.0) halves +3.6 +6.7 | as good by luck, best of all tries: 87.4%
+  charts all | jumpy | 20 | 20 | equal | always        +4.7 (t +0.8) halves +4.5 +5.0 | as good by luck, best of all tries: 90.6%
+  charts monthly | jumpy | 20 | 5 | equal | always     +4.7 (t +0.8) halves +2.6 +6.7 | as good by luck, best of all tries: 91.2%
+  charts all | jumpy | 20 | 10 | equal | always        +4.6 (t +0.8) halves +3.8 +5.3 | as good by luck, best of all tries: 92.1%
+  charts weekly | jumpy | 20 | score | calm | uptrend  +2.8 (t +0.7) halves +1.9 +3.7 | as good by luck, best of all tries: 92.4%
+  scale, charts half | jumpy | 20 | score | equal | always +3.7 (t +0.7) halves -4.6 +11.9 | as good by luck, best of all tries: 93.5%
+  charts all | jumpy | fifth | 20 | equal | always     +3.3 (t +0.7) halves +4.1 +2.5 | as good by luck, best of all tries: 93.6%
+  charts all | jumpy | fifth | 10 | equal | always     +3.2 (t +0.7) halves +3.7 +2.8 | as good by luck, best of all tries: 93.9%
+  charts monthly | jumpy | 20 | 20 | equal | uptrend   +3.5 (t +0.7) halves +1.3 +5.6 | as good by luck, best of all tries: 94.0%
+
+E. my two systems, unchanged
+  large companies, no charts: 16.0% a year, QQQ 19.1%, its list 14.6% | against QQQ -3.0 (t -0.6), halves -6.0 -0.1, before October 2022 -2.1, after -4.2 | deepest fall 30%, QQQ 34% | swing 19%, QQQ 21% | board companies held 13% | best helpers {'FCX': 0.3, 'WDC': 0.3, 'NUE': 0.2, 'C': 0.2, 'TGT': 0.2, 'MU': 0.2, 'HCA': 0.2, 'CMI': 0.1} | without the best three -3.8
+    MISS at least 4 points a year ahead of QQQ, t 2.24
+    MISS ahead of QQQ in both halves
+    MISS ahead of QQQ before October 2022 alone
+    MISS ahead of its own list in both halves
+    MISS still ahead of QQQ with twice the cost
+    MISS still ahead of QQQ without its three best companies
+  jumpy companies, half charts: 20.6% a year, QQQ 19.1%, its list 15.7% | against QQQ +1.4 (t +0.3), halves -2.7 +5.5, before October 2022 +1.6, after +1.2 | deepest fall 33%, QQQ 34% | swing 22%, QQQ 21% | board companies held 5% | best helpers {'WDC': 0.6, 'SIG': 0.5, 'THC': 0.5, 'PWR': 0.5, 'TGT': 0.4, 'DKS': 0.4, 'MUSA': 0.3, 'AN': 0.3} | without the best three -0.2
+    MISS at least 4 points a year ahead of QQQ, t 2.24
+    MISS ahead of QQQ in both halves
+    pass ahead of QQQ before October 2022 alone
+    pass ahead of its own list in both halves
+    pass still ahead of QQQ with twice the cost
+    MISS still ahead of QQQ without its three best companies
+
+TEST #170, what passed: {'A': ['scale, charts half against letter, 5'], 'B': ['charts all, 5'], 'C': [], 'D': [], 'E': []}

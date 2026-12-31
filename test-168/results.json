@@ -1,0 +1,194 @@
+{
+ "abroad": {
+  "gap": 0.004257444413335632,
+  "t": 0.14423150999334,
+  "right": 7,
+  "markets": {
+   "Japan": -0.0695,
+   "Britain": 0.0267,
+   "Germany": -0.0131,
+   "France": -0.0078,
+   "Canada": 0.0299,
+   "Hong Kong": 0.0476,
+   "South Korea": -0.005,
+   "Taiwan": 0.0501,
+   "Australia": -0.0307,
+   "Switzerland": -0.0019,
+   "Netherlands": 0.0053,
+   "Singapore": 0.0195,
+   "Spain": -0.0199,
+   "Italy": 0.0284
+  }
+ },
+ "QQQ_alone": {
+  "gap": 0.007638581127588064,
+  "t": 0.20485249051533766,
+  "right": 1,
+  "markets": {
+   "QQQ": 0.0076
+  }
+ },
+ "versions": {
+  "extra in 14 markets abroad": {
+   "whole": {
+    "rule": 20.5831491929333,
+    "hold": 19.974585946987798,
+    "beyond_holding": 0.6085632459455006,
+    "steady_share": 1.0484238364620142,
+    "beyond_steady": -0.14357685621636662,
+    "fall": 35.62955726393346,
+    "fall_holding": 35.118839175219165,
+    "return_for_risk": 0.8895618460694146,
+    "return_for_risk_holding": 0.8981969199695197
+   },
+   "halves": {
+    "2009 to 2017": {
+     "rule": 21.76424137844053,
+     "hold": 21.41131386088049,
+     "beyond_holding": 0.35292751756004037,
+     "steady_share": 1.0766188686978864,
+     "beyond_steady": -1.143247042049552,
+     "fall": 19.54284555701148,
+     "fall_holding": 18.28571987182729,
+     "return_for_risk": 1.1130804193737338,
+     "return_for_risk_holding": 1.1678673805719078
+    },
+    "2018 to 2026": {
+     "rule": 19.436926088505114,
+     "hold": 18.57651068590559,
+     "beyond_holding": 0.860415402599525,
+     "steady_share": 1.0326660512864387,
+     "beyond_steady": 0.47885229286522346,
+     "fall": 35.6295572639334,
+     "fall_holding": 35.11883917521895,
+     "return_for_risk": 0.7305834224463604,
+     "return_for_risk_holding": 0.7163908203400302
+    }
+   },
+   "twice_the_cost": -0.11426369216863108,
+   "bars": {
+    "alive abroad: t at least 2.0": false,
+    "alive abroad: right in at least 10 of 14": false,
+    "not luck: abroad above 97.5% of random calendars": false,
+    "money: at least 1 point a year ahead of QQQ after costs": false,
+    "money: ahead of QQQ in both halves": true,
+    "not just borrowing: ahead of a steady share of QQQ with the same swing": false,
+    "deepest fall at most 5 points deeper than QQQ": true,
+    "still ahead of QQQ with twice the trading cost": false
+   },
+   "pass": false
+  }
+ },
+ "place_among_random_calendars": 0.5555,
+ "pass": false,
+ "shown_only": {
+  "extra in QQQ": {
+   "whole": {
+    "rule": 22.25107501821023,
+    "hold": 19.974585946987798,
+    "beyond_holding": 2.276489071222432,
+    "steady_share": 1.13226482377122,
+    "beyond_steady": 0.2415203709633218,
+    "fall": 36.17779571234229,
+    "fall_holding": 35.118839175219165,
+    "return_for_risk": 0.898147971587336,
+    "return_for_risk_holding": 0.8981969199695197
+   },
+   "halves": {
+    "2009 to 2017": {
+     "rule": 23.018030029550896,
+     "hold": 21.41131386088049,
+     "beyond_holding": 1.6067161686704061,
+     "steady_share": 1.1309939115227625,
+     "beyond_steady": -0.9483681528125878,
+     "fall": 20.508833681673323,
+     "fall_holding": 18.28571987182729,
+     "return_for_risk": 1.1199018821742064,
+     "return_for_risk_holding": 1.1678673805719078
+    },
+    "2018 to 2026": {
+     "rule": 21.51618888715495,
+     "hold": 18.57651068590559,
+     "beyond_holding": 2.939678201249361,
+     "steady_share": 1.1329774841724898,
+     "beyond_steady": 1.4257077311465096,
+     "fall": 36.177795712342146,
+     "fall_holding": 35.11883917521895,
+     "return_for_risk": 0.7523146705259108,
+     "return_for_risk_holding": 0.7163908203400302
+    }
+   },
+   "twice_the_cost": 1.5436033089245136,
+   "bars": {
+    "alive abroad: t at least 2.0": false,
+    "alive abroad: right in at least 10 of 14": false,
+    "money: at least 1 point a year ahead of QQQ after costs": true,
+    "money: ahead of QQQ in both halves": true,
+    "not just borrowing: ahead of a steady share of QQQ with the same swing": true,
+    "deepest fall at most 5 points deeper than QQQ": true,
+    "still ahead of QQQ with twice the trading cost": true
+   },
+   "pass": false
+  }
+ },
+ "abroad 2009 to 2017": {
+  "gap": -0.004871723179895004,
+  "t": -0.13010476885431327,
+  "right": 5,
+  "markets": {
+   "Japan": -0.0611,
+   "Britain": 0.0199,
+   "Germany": -0.0573,
+   "France": -0.0385,
+   "Canada": 0.0024,
+   "Hong Kong": 0.0569,
+   "South Korea": -0.006,
+   "Taiwan": 0.1141,
+   "Australia": -0.0456,
+   "Switzerland": -0.0223,
+   "Netherlands": -0.0146,
+   "Singapore": 0.0469,
+   "Spain": -0.0551,
+   "Italy": -0.0076
+  }
+ },
+ "abroad 2018 to 2026": {
+  "gap": 0.013403744573140402,
+  "t": 0.29354077995817685,
+  "right": 9,
+  "markets": {
+   "Japan": -0.078,
+   "Britain": 0.0336,
+   "Germany": 0.0313,
+   "France": 0.0231,
+   "Canada": 0.0575,
+   "Hong Kong": 0.0384,
+   "South Korea": -0.0038,
+   "Taiwan": -0.0145,
+   "Australia": -0.0158,
+   "Switzerland": 0.0186,
+   "Netherlands": 0.0254,
+   "Singapore": -0.0079,
+   "Spain": 0.0154,
+   "Italy": 0.0645
+  }
+ },
+ "by_place": {
+  "-8": 0.082,
+  "-7": -0.043,
+  "-6": 0.003,
+  "-5": 0.03,
+  "-4": 0.021,
+  "-3": 0.04,
+  "-2": 0.045,
+  "-1": -0.068,
+  "+1": 0.167,
+  "+2": -0.031,
+  "+3": 0.036,
+  "+4": -0.013,
+  "+5": 0.02,
+  "+6": 0.017,
+  "+7": 0.081,
+  "+8": -0.005
+ }
+}

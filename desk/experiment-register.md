@@ -322,6 +322,39 @@ Notes: (1) Every variant fails G3 against both benchmarks — the family's weak 
 - **Deliverables:** script + results JSON + report in files/; verdict appended to this register and delivered to Ani. Nothing live changes on a pass without her adoption decision; paper-only throughout.
 - **RESULT (2026-11-10): FAIL — 4 of 5 legs pass; the consistency leg fails.** Fidelity gate PASS EXACT: daily panel reproduces the C5-V3 reset grades 54/54 names at all 52 resets (C5-EQ too); controls reproduce (CTRL +271.0% price-only / +270.3% costed, trade list matched; reset C5-V3 +306.0%; C5-EQ +283.8%). #49 price-only **+318.0%** (Sharpe 1.77, maxDD −21.1%; G1 +47.8 / G2 +87.9 / G3 +50.4); costed +295.4% (Sh 1.70, DD −21.7%). Legs: (i) beat C5-V3 overall **PASS** (+12.0pp); (ii) beat CTRL **PASS** (+47.0pp); (iii) beat C5-V3 in ≥2 of 3 sub-periods **FAIL** — 1 of 3 (G1 −3.6pp, G2 +14.8pp, G3 −5.3pp); (iv) Sharpe ≥ 1.24 **PASS**; (v) maxDD ≥ −35% **PASS**. Supplementary: under #48's benchmark-based amended gate #49 passes (beats SPY/QQQ overall, 2 of 3 sub-periods vs benchmarks) — recorded for transparency; the registered #49 leg (iii) is vs C5-V3 and governs. Turnover: 94 entries / 94 round trips, mean hold 9.9 sessions (vs #48: 199 trips, 4.2), exit mix **87 swing / 7 grade / 0 both**, win rate 45.7%, costed drag 22.6pp (vs 39.9pp). CRWV: reset episodes reproduce the registered figures exactly (−37.3%, worst DD −40.8%; −30.7%, worst DD −36.9%); the 7 daily episodes under the swing-exit shadow cap at ≥ −19.0% but trail #48's shadow in 6 of 7 (fast collapses gap through swing levels / bleed to the grade exit); sleeve held CRWV 0 times under both formulations. IREN: zero A/A+ days confirmed (C ×51, B ×1 at resets). **Per the multiplicity term, the price-triggered-exit line is now CLOSED** — two formulations run, both failed the unchanged bar; a new formulation requires Ani's direction. Report: `price-triggered-swing-exit-2026-11-10.md`; script `price-triggered-swing-exit-2026-11-10.py`; results `price_triggered_swing_exit_results.json`.
 
+### #171 — Piece 1: per-share growth and dilution, tested alone: level, trend, acceleration (registered, locked + run 2026-12-31, Claude; Ani's idea)
+
+- **Question:** revenue nine times higher and eight times as many shares leave the holder where he was. Does counting per share tell which stocks do better over the next 20 and 60 sessions, and is it the level, the trend or the acceleration?
+- **Verdict: the level passes all four bars of a single piece on unseen years (rough figures). Final only when Buddy's exact run agrees** (`bash test-171/run.sh`).
+- **Numbers, 486 weeks x about 700 companies, April 2017 to November 24, 2026, 60 sessions:** level order +0.034 (t 4.1, luck 0.1%), best less worst fifth +4.5 points a year (t 2.2), above zero in all ten years, best fifth after costs +2.6 against its list (t 2.7). Trend +0.013 (t 1.9) and acceleration -0.001 (t -0.3) miss. All three together pass at 60 sessions, not at 20. Letter +0.006 (t 0.7).
+- **Not a strategy:** the best fifth trails QQQ by 2.7 points a year (t -0.6). Among the jumpiest third best less worst is only +2.1 (t 0.5). CIFR, APLD, CORZ and WULF would have been turned down all the way up.
+- **Report:** `test-171/SUMMARY.md`. **Registration:** `test-171-registration.md`. **Bar for every piece:** `test-171/analysis-rules.md`.
+
+### #170 — The whole design space on the fair list (registered, locked + run 2026-12-31, Claude; repairs a flaw of every stock test since #143)
+
+- **Question:** leaving out the board's companies took the winners off the list, while QQQ kept them. Does anything of #169 beat QQQ when the 39 board companies of the 2017 list are put back by rule?
+- **RESULT: FAIL, closed.** 144 of 1,800 systems ahead of QQQ (19.1% a year), best +7.2 (t 1.4), luck alone does as well in 73% of cases. My two systems unchanged: 16.0% and 20.6% a year (t -0.6 and 0.3).
+- **Both biases measured on old years:** left-out board companies cost the average stock 0.3 points a year. Missing losers give it 3.7, and the average jumpy stock 8.6.
+- **Closest region:** 20 jumpy stocks with strong week charts, +7.2 a year since 2017, +0.4 from 2011 to 2017, worse than the average jumpy stock from 1998 to 2010. Not proven, found by looking.
+- **Files:** test-170-registration.md, test-170/.
+
+### #169 — The whole design space of the grade at once: letter or scale, chart weights, three timeframes, speed, regime, sizing, exits (registered, locked + run 2026-12-31, Claude; asked for by Ani)
+
+- **Question:** the letter is too slow. Does a continuous score know more, which weight and which timeframe of charts is best, and does any of 1,800 complete systems beat QQQ on unseen years?
+- **RESULT, information: PASS.** The scale with half its weight on charts knows more than the letter (order after 5 sessions +0.015 against 0.000, t 3.1, corrected 1.0%). Month chart strongest, day chart only as a pullback. Half before equal before
+  no charts at every horizon, not proven on its own (3.5%, needed 2.5%). The change of a score knows nothing. Value, 55% of today's weight, ranks like a coin; sales growth did best (t 4.1).
+- **RESULT, money: FAIL.** 29 of 1,800 systems ahead of QQQ, best +3.3 a year (t 0.5). My two systems 15.6% and 18.5% against 19.1%.
+- **Letter against scale in money, no bar:** among jumpy stocks the scale made 4.3 points a year more on old years (t 2.0) and 5.5 on unseen ones (t 2.2).
+- **Why the letter stands still:** it changes once in 24 weeks, and a value vote of -1 forces a C whatever else is true.
+- **Status:** scale and timeframes proposed as information, page change needs Ani's yes. Nothing live. System design: desk/system-design-2026-12-31.md. Files: test-169-registration.md, test-169/ (audit.md, SUMMARY.md).
+
+### #168 — Half as much again abroad at the turn of the month, on top of QQQ (registered, locked + run 2026-12-31, Claude; "bring something that works")
+
+- **Question:** the last two and first three sessions of a month beat all others in the US since 1885 (t 8) and in 14 of 14 markets abroad to 2008 (t 5). Do they still?
+- **RESULT: FAIL, closed.** 2009 to December 18, 2026: +0.004 usual daily moves (t 0.1), right in 7 of 14 markets. With the extra 20.6% a year against 20.0% for QQQ, less than a steady loan with the same swing. Six of eight bars missed.
+- **Dropped on old years:** the day before holidays, the winter half, short pullbacks, a bigger effect after a fall.
+- **Files:** test-168-registration.md, test-168/.
+
 ### #167 — Does Ani lead QQQ? (registered + run 2026-12-31, Buddy, private; Ani approved)
 
 - Aggregates only in repo; trade list never left Buddy's machine. Dec 2025–Dec 2026 stock/ETF, 696 FIFO closed lots, options excluded.

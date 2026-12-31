@@ -14,11 +14,13 @@ Written after #160 to #162. It replaces the order of work in offense-plan-2026-1
 | | Step | Who | State |
 |---|---|---|---|
 | 1 | **The market dial** (#162, #163, #164) | Ani, yes or no | passed abroad, weak since 2009. Page: desk/dial-proposal-2026-12-31.md |
-| 2 | **Does Ani lead QQQ?** (below) | Buddy, private, needs Ani's yes | open |
+| done | **#167** does Ani lead QQQ? (below) | Buddy, private | no lead proven |
 | 3 | **#159** entry-timing model, locked | needs a free data account, Ani's yes | open, 5% |
 | done | **#157** night earners, **#156** opening gaps | Buddy ran, Claude recomputed | both failed, closed |
 | done | **#165** a sentiment part for the grade, step 2 (free check) | Claude, Buddy to verify | stop, no data bought |
 | done | **#166** value-vote flips as a leading indicator | Claude, Buddy to verify | failed, closed. One free follow-up fixed |
+| done | **#168** the turn of the month | Claude, Buddy to verify | failed, closed |
+| done | **#169, #170** the whole design space of the grade, on two lists | Claude, Buddy to verify | better grade, no money. Decisions: system-design-2026-12-31.md |
 
 ## Step 2: does Ani lead QQQ?
 
@@ -34,4 +36,5 @@ No test in the register asks it, and Ani's own judgement is the one source no mo
 ## Closed, not to be tried again without new information
 
 Grades for buying (#142 to #147, #158, #160, #161), hunting big winners, equal-risk sizing for profit (#153), leaders after fear (#155), VWAP, EMA and level entries (#154), insider buying (#149),
-the dial on QQQ with other settings (#162), night earners (#157), opening gaps (#156), the dial on single stocks (#164), a news part for the grade (#165), flips of the value vote (#166).
+the dial on QQQ with other settings (#162), night earners (#157), opening gaps (#156), the dial on single stocks (#164), a news part for the grade (#165), flips of the value vote (#166), the turn of the month and other calendar rules (#168), every mix of value, growth, rotation and day, week and month
+charts, whatever the weights, speed, exits, sizing or regime (#169, #170).

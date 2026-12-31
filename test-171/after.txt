@@ -1,0 +1,50 @@
+1 what a stock did after its company had changed its share count over the last year. Points a year against the average stock of the same list, bought weekly, held 60 sessions, before costs
+  old years, exact, all: fewer shares (436): +2.0 (t +2.4), halves +2.6 +1.4 | up to 3% more (246): -1.5 (t -2.0), halves -1.4 -1.6 | 3% to 10% more (90): -1.8 (t -1.1), halves -3.1 -0.6 | 10% to 25% more (44): -6.4 (t -1.9), halves -12.5 -0.3 | over 25% more (33): -4.3 (t -1.3), halves -5.2 -3.4
+  old years, exact, jumpy: fewer shares (102): +3.3 (t +2.2), halves +4.7 +1.9 | up to 3% more (91): -1.6 (t -1.3), halves -0.9 -2.3 | 3% to 10% more (45): -1.0 (t -0.4), halves -1.6 -0.3 | 10% to 25% more (24): -7.4 (t -1.6), halves -17.0 +2.1 | over 25% more (18): -5.0 (t -1.0), halves -6.5 -3.6
+  unseen years, rough, all: fewer shares (290): +1.6 (t +2.4), halves +2.0 +1.3 | up to 3% more (158): -2.1 (t -3.1), halves -2.4 -1.9 | 3% to 10% more (56): -0.0 (t -0.0), halves +0.3 -0.3 | 10% to 25% more (24): -1.1 (t -0.4), halves -3.3 +1.2 | over 25% more (14): -7.7 (t -2.1), halves -9.2 -6.2
+  unseen years, rough, jumpy: fewer shares (89): +1.6 (t +1.2), halves +2.2 +1.0 | up to 3% more (56): -1.0 (t -0.8), halves -3.1 +1.1 | 3% to 10% more (27): +1.0 (t +0.3), halves +3.9 -1.8 | 10% to 25% more (12): -3.9 (t -0.9), halves -6.3 -1.5 | over 25% more (7): -8.4 (t -1.1), halves -9.5 -7.4
+
+2 order inside industries with ten companies or more (t)
+  old years: level 20: +0.0195 (t +2.6) | level 60: +0.0346 (t +3.1) | shares level 20: +0.0133 (t +1.7) | shares level 60: +0.0255 (t +2.2) | revenue level 20: +0.0091 (t +1.1) | revenue level 60: +0.0007 (t +0.1) | all three 20: +0.0180 (t +4.2) | all three 60: +0.0304 (t +4.4)
+  unseen years: level 20: +0.0158 (t +2.9) | level 60: +0.0301 (t +4.3) | shares level 20: +0.0190 (t +3.4) | shares level 60: +0.0352 (t +4.4) | revenue level 20: +0.0109 (t +2.0) | revenue level 60: +0.0128 (t +1.8) | all three 20: +0.0085 (t +1.8) | all three 60: +0.0191 (t +2.9)
+
+3 single measures in money, old years: best less worst fifth, points a year (t), worst fifth against its list (t), books of 60 sessions
+  shares level       all:  +5.5 (t +2.1),  -2.9 (t -1.6) | jumpy:  +7.9 (t +1.7),  -3.4 (t -1.2)
+  revenue level      all:  +0.9 (t +0.3),  -2.7 (t -1.0) | jumpy:  +1.6 (t +0.2),  -5.0 (t -1.2)
+  issues seldom      all:  +5.8 (t +2.1),  -4.2 (t -2.1) | jumpy:  +6.4 (t +1.3),  -3.1 (t -0.9)
+  cash flow level    all:  +6.7 (t +2.5),  -4.5 (t -2.1) | jumpy: +12.1 (t +2.6),  -7.5 (t -2.1)
+  runway level       all:  +0.2 (t +0.1),  +0.4 (t +0.3) | jumpy:  +0.2 (t +0.1),  +1.1 (t +0.3)
+  light spending     all:  +6.9 (t +2.4),  -4.7 (t -2.4) | jumpy: +12.3 (t +2.1),  -6.9 (t -1.9)
+  shares trend       all:  -0.0 (t -0.0),  -0.8 (t -0.7) | jumpy:  +1.4 (t +0.3),  -1.7 (t -0.7)
+  revenue trend      all:  +1.6 (t +0.6),  -2.6 (t -1.1) | jumpy:  +6.9 (t +1.4),  -6.4 (t -1.7)
+
+3 single measures in money, unseen years: best less worst fifth, points a year (t), worst fifth against its list (t), books of 60 sessions
+  shares level       all:  +3.9 (t +1.4),  -1.4 (t -0.8) | jumpy:  +5.2 (t +1.2),  -2.8 (t -1.0)
+  revenue level      all:  +1.9 (t +0.6),  +0.2 (t +0.1) | jumpy:  +2.2 (t +0.4),  +0.8 (t +0.3)
+  issues seldom      all:  +2.9 (t +1.4),  -2.0 (t -1.1) | jumpy:  +2.7 (t +0.6),  -0.5 (t -0.1)
+  cash flow level    all:  +2.6 (t +1.4),  -0.2 (t -0.1) | jumpy:  +2.3 (t +0.7),  -0.2 (t -0.1)
+  runway level       all:  -0.8 (t -0.6),  +1.8 (t +2.0) | jumpy:  -0.4 (t -0.1),  +2.0 (t +1.0)
+  light spending     all:  +2.2 (t +1.5),  -0.7 (t -0.6) | jumpy:  -0.8 (t -0.2),  +2.2 (t +1.0)
+  shares trend       all:  +1.2 (t +0.9),  -0.4 (t -0.4) | jumpy:  +2.3 (t +0.8),  -2.3 (t -1.4)
+  revenue trend      all:  -0.7 (t -0.3),  +0.5 (t +0.3) | jumpy:  -1.3 (t -0.3),  -0.4 (t -0.2)
+
+4 level score, best less worst fifth year by year, percent before costs
+  old years: 2011 +9 (20 weeks), 2012 +7, 2013 +16, 2014 +9, 2015 +12, 2016 -7, 2017 +2 (8 weeks)
+  unseen years: 2017 +3 (38 weeks), 2018 +1, 2019 +1, 2020 +1, 2021 +12, 2022 +11, 2023 +5, 2024 +4, 2025 +4, 2026 +4
+
+5 the missing losers: old years again, but only with companies whose prices still existed in December 2026, as on the unseen years
+  every company            level      order +0.0428 (t +3.0) | best less worst +7.9 (t +2.5) | best after costs against the list +2.3 (t +1.6) | worst against the list -5.3 (t -2.7)
+  every company            all three  order +0.0353 (t +4.3) | best less worst +6.8 (t +3.2) | best after costs against the list +2.0 (t +2.2) | worst against the list -4.3 (t -3.1)
+  only those still there   level      order +0.0291 (t +1.9) | best less worst +2.2 (t +0.9) | best after costs against the list +0.6 (t +0.5) | worst against the list -1.2 (t -0.9)
+  only those still there   all three  order +0.0248 (t +2.6) | best less worst +3.2 (t +1.8) | best after costs against the list +0.1 (t +0.2) | worst against the list -2.5 (t -2.1)
+
+6 companies of IREN's kind, all on the live board and therefore not in the test: their place among the list, 0 worst, 100 best, and what the stock did in the next 60 sessions
+  IREN: 13 weeks, no share count of a year earlier in the free figures
+  WULF: 196 weeks, with a share count 178, from 2022-01-06 on. Few new shares: place 0. Revenue per share: place 65. Next 60 sessions on average +24%, up in 59% of 170
+  CIFR: 232 weeks, with a share count 182, from 2023-04-18 on. Few new shares: place 2. Revenue per share: place 3. Next 60 sessions on average +24%, up in 55% of 174
+  APLD: 166 weeks, with a share count 161, from 2023-09-18 on. Few new shares: place 1. Revenue per share: place 73. Next 60 sessions on average +23%, up in 58% of 153
+  CORZ: 134 weeks, with a share count 134, from 2024-04-02 on. Few new shares: place 4. Revenue per share: place 67. Next 60 sessions on average +22%, up in 63% of 126
+
+7 order of the level score less order of the letter, same dates (t), and how far its places agree with those of other pieces
+  old years: 20 sessions +0.0157 (t +1.8) | 60 sessions +0.0249 (t +1.8) | agreement: letter +0.14, value +0.26, fundamentals -0.07, charts all +0.11, size +0.18, swing -0.20, beta -0.19
+  unseen years: 20 sessions +0.0155 (t +2.7) | 60 sessions +0.0286 (t +3.4) | agreement: letter +0.22, value +0.27, fundamentals -0.02, charts all +0.06, size -0.01, swing +0.02, beta +0.04

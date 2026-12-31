@@ -1,0 +1,31 @@
+2009-01-02 to 2026-12-18. Window days less other days, in units of each market's own swing
+  abroad +0.004 (t +0.14), right in 7 of 14, above 55.5% of 2000 random calendars | {'Japan': -0.0695, 'Britain': 0.0267, 'Germany': -0.0131, 'France': -0.0078, 'Canada': 0.0299, 'Hong Kong': 0.0476, 'South Korea': -0.005, 'Taiwan': 0.0501, 'Australia': -0.0307, 'Switzerland': -0.0019, 'Netherlands': 0.0053, 'Singapore': 0.0195, 'Spain': -0.0199, 'Italy': 0.0284}
+  QQQ +0.008 (t +0.20)
+
+extra in 14 markets abroad: 20.6% a year, QQQ 20.0%, ahead +0.61 | ahead of a steady 1.05 QQQ -0.14 | deepest fall 36%, QQQ 35% | return for risk 0.89, QQQ 0.90 | twice the cost -0.11
+  2009 to 2017: ahead +0.35, of a steady share -1.14
+  2018 to 2026: ahead +0.86, of a steady share +0.48
+  MISS alive abroad: t at least 2.0
+  MISS alive abroad: right in at least 10 of 14
+  MISS not luck: abroad above 97.5% of random calendars
+  MISS money: at least 1 point a year ahead of QQQ after costs
+  pass money: ahead of QQQ in both halves
+  MISS not just borrowing: ahead of a steady share of QQQ with the same swing
+  pass deepest fall at most 5 points deeper than QQQ
+  MISS still ahead of QQQ with twice the trading cost
+
+extra in QQQ, shown only: 22.3% a year, QQQ 20.0%, ahead +2.28 | ahead of a steady 1.13 QQQ +0.24 | deepest fall 36%, QQQ 35% | return for risk 0.90, QQQ 0.90 | twice the cost +1.54
+  2009 to 2017: ahead +1.61, of a steady share -0.95
+  2018 to 2026: ahead +2.94, of a steady share +1.43
+  MISS alive abroad: t at least 2.0
+  MISS alive abroad: right in at least 10 of 14
+  pass money: at least 1 point a year ahead of QQQ after costs
+  pass money: ahead of QQQ in both halves
+  pass not just borrowing: ahead of a steady share of QQQ with the same swing
+  pass deepest fall at most 5 points deeper than QQQ
+  pass still ahead of QQQ with twice the trading cost
+abroad 2009 to 2017: -0.005 (t -0.13), right in 5
+abroad 2018 to 2026: +0.013 (t +0.29), right in 9
+abroad, average return in swings by place in the month: {'-8': 0.082, '-7': -0.043, '-6': 0.003, '-5': 0.03, '-4': 0.021, '-3': 0.04, '-2': 0.045, '-1': -0.068, '+1': 0.167, '+2': -0.031, '+3': 0.036, '+4': -0.013, '+5': 0.02, '+6': 0.017, '+7': 0.081, '+8': -0.005}
+
+TEST #168: NOT A PASS. Closed.

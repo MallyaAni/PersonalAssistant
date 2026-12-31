@@ -1,0 +1,54 @@
+279 weekly dates, 2011-08-15 to 2017-02-23, about 910 companies
+order after 5, 10 and 20 sessions: average, t, first and second half
+  letter              5: +0.0033 (t +0.7) +0.012 -0.005 | 10: +0.0066 (t +1.0) +0.021 -0.007 | 20: +0.0093 (t +1.1) +0.030 -0.011
+  scale, no charts    5: +0.0057 (t +1.0) +0.015 -0.004 | 10: +0.0093 (t +1.2) +0.024 -0.005 | 20: +0.0115 (t +1.2) +0.030 -0.006
+  scale, charts equal  5: +0.0154 (t +2.9) +0.017 +0.014 | 10: +0.0163 (t +2.2) +0.018 +0.014 | 20: +0.0132 (t +1.1) +0.013 +0.014
+  scale, charts half  5: +0.0109 (t +2.1) +0.010 +0.012 | 10: +0.0123 (t +1.7) +0.013 +0.011 | 20: +0.0126 (t +1.1) +0.015 +0.010
+  scale, daily only   5: +0.0139 (t +2.8) +0.018 +0.010 | 10: +0.0162 (t +2.2) +0.023 +0.010 | 20: +0.0141 (t +1.7) +0.023 +0.005
+  scale, weekly only  5: +0.0114 (t +2.1) +0.015 +0.008 | 10: +0.0117 (t +1.6) +0.015 +0.009 | 20: +0.0088 (t +0.8) +0.006 +0.011
+  scale, monthly only  5: +0.0141 (t +2.5) +0.017 +0.012 | 10: +0.0145 (t +1.9) +0.017 +0.012 | 20: +0.0114 (t +1.0) +0.010 +0.013
+  charts all          5: +0.0089 (t +1.5) +0.002 +0.015 | 10: +0.0081 (t +1.0) +0.001 +0.015 | 20: +0.0070 (t +0.5) -0.000 +0.014
+  charts daily        5: +0.0044 (t +0.9) +0.002 +0.007 | 10: +0.0071 (t +1.0) +0.008 +0.006 | 20: +0.0083 (t +0.8) +0.019 -0.002
+  charts weekly       5: +0.0023 (t +0.4) -0.001 +0.005 | 10: -0.0000 (t -0.0) -0.006 +0.006 | 20: -0.0012 (t -0.1) -0.013 +0.010
+  charts monthly      5: +0.0075 (t +1.1) +0.003 +0.012 | 10: +0.0058 (t +0.6) -0.000 +0.012 | 20: +0.0051 (t +0.4) -0.005 +0.015
+  change, no charts   5: +0.0049 (t +1.4) +0.007 +0.003 | 10: +0.0094 (t +3.3) +0.012 +0.007 | 20: +0.0064 (t +2.1) +0.009 +0.004
+  change, charts equal  5: +0.0046 (t +1.2) +0.006 +0.004 | 10: +0.0083 (t +2.3) +0.012 +0.005 | 20: +0.0054 (t +1.5) +0.006 +0.005
+  change, charts half  5: +0.0004 (t +0.1) -0.001 +0.002 | 10: +0.0024 (t +0.6) -0.002 +0.007 | 20: +0.0054 (t +1.4) -0.000 +0.011
+  learned             5: +0.0114 (t +2.5) +0.015 +0.010 | 10: +0.0125 (t +1.9) +0.015 +0.011 | 20: +0.0129 (t +1.5) +0.015 +0.012
+  value               5: +0.0019 (t +0.3) +0.012 -0.008 | 10: +0.0057 (t +0.7) +0.022 -0.010 | 20: +0.0094 (t +0.9) +0.031 -0.012
+  fundamentals        5: +0.0061 (t +1.3) -0.002 +0.014 | 10: +0.0060 (t +0.9) -0.005 +0.017 | 20: +0.0056 (t +0.6) -0.007 +0.019
+  fading              5: +0.0059 (t +1.4) -0.001 +0.013 | 10: +0.0055 (t +0.8) -0.005 +0.015 | 20: +0.0047 (t +0.5) -0.007 +0.016
+  rotation 5          5: +0.0057 (t +1.2) +0.005 +0.006 | 10: +0.0098 (t +2.5) +0.018 +0.001 | 20: +0.0031 (t +0.6) +0.007 -0.001
+  rotation 10         5: +0.0122 (t +2.7) +0.018 +0.006 | 10: +0.0119 (t +1.9) +0.018 +0.006 | 20: +0.0032 (t +0.4) -0.001 +0.007
+  rotation 20         5: +0.0005 (t +0.1) +0.006 -0.005 | 10: +0.0001 (t +0.0) +0.005 -0.005 | 20: -0.0019 (t -0.2) -0.000 -0.003
+  rotation 60         5: -0.0003 (t -0.1) +0.002 -0.003 | 10: -0.0018 (t -0.2) +0.005 -0.009 | 20: -0.0041 (t -0.4) +0.005 -0.013
+  daily               5: -0.0044 (t -0.9) -0.002 -0.007 | 10: -0.0071 (t -1.0) -0.008 -0.006 | 20: -0.0083 (t -0.8) -0.019 +0.002
+  weekly              5: +0.0023 (t +0.4) -0.001 +0.005 | 10: -0.0000 (t -0.0) -0.006 +0.006 | 20: -0.0012 (t -0.1) -0.013 +0.010
+  monthly             5: +0.0075 (t +1.1) +0.003 +0.012 | 10: +0.0058 (t +0.6) -0.000 +0.012 | 20: +0.0051 (t +0.4) -0.005 +0.015
+
+1800 systems. QQQ 18.7% a year, the list 13.8%, its jumpiest third 8.7%, its largest third 15.1%
+ahead of QQQ after costs: 58, of the list: 924. Best t against QQQ +0.7, against the list +2.7. Luck alone: best of as many reaches 3.2 and 3.4 one time in forty
+best 15 against the list: points a year against the list (t), halves, against QQQ (t), trades a week
+  letter | large | 20 | score | calm | always                   +4.7 (t +2.7)  +4.6  +4.8 | QQQ  +1.3 (t +0.3) | 0.07
+  scale, no charts | large | 20 | 5 | equal | uptrend           +6.4 (t +2.6)  +7.1  +5.8 | QQQ  +3.0 (t +0.7) | 0.38
+  charts all | jumpy | 20 | 20 | equal | uptrend               +11.1 (t +2.6)  +1.9 +20.3 | QQQ  +3.5 (t +0.6) | 0.30
+  charts all | jumpy | 20 | score | equal | uptrend            +10.5 (t +2.6)  +6.4 +14.5 | QQQ  +2.9 (t +0.6) | 0.11
+  charts all | jumpy | 20 | 20 | calm | uptrend                +10.4 (t +2.5)  +2.1 +18.5 | QQQ  +2.8 (t +0.5) | 0.30
+  scale, no charts | large | 20 | 10 | equal | uptrend          +6.2 (t +2.5)  +7.2  +5.3 | QQQ  +2.8 (t +0.7) | 0.28
+  scale, no charts | large | 20 | 20 | equal | always           +6.0 (t +2.5)  +7.2  +4.9 | QQQ  +2.6 (t +0.6) | 0.19
+  scale, no charts | large | 20 | 20 | equal | uptrend          +6.2 (t +2.4)  +7.7  +4.7 | QQQ  +2.8 (t +0.7) | 0.19
+  scale, no charts | large | 20 | 20 | calm | always            +4.8 (t +2.3)  +5.7  +4.0 | QQQ  +1.5 (t +0.4) | 0.20
+  scale, no charts | large | 20 | 20 | calm | uptrend           +5.4 (t +2.3)  +6.2  +4.6 | QQQ  +2.0 (t +0.5) | 0.20
+  scale, monthly only | large | 20 | score | equal | uptrend    +4.4 (t +2.3)  +3.4  +5.3 | QQQ  +1.0 (t +0.3) | 0.12
+  letter | large | 20 | score | calm | uptrend                  +4.5 (t +2.3)  +4.7  +4.4 | QQQ  +1.2 (t +0.3) | 0.10
+  scale, no charts | large | 20 | 10 | equal | always           +5.4 (t +2.3)  +6.3  +4.5 | QQQ  +2.0 (t +0.5) | 0.31
+  charts all | jumpy | 20 | 10 | equal | uptrend               +10.3 (t +2.3)  -0.7 +21.1 | QQQ  +2.7 (t +0.4) | 0.42
+  charts all | jumpy | 20 | 10 | calm | uptrend                 +9.3 (t +2.2)  -0.1 +18.8 | QQQ  +1.8 (t +0.3) | 0.44
+my system by rule 3: ('letter', 'large', '20', 'score', 'calm', 'always') 
+  average against the list by score: {'letter': 0.7, 'scale, no charts': 1.8, 'scale, charts equal': 1.5, 'scale, charts half': 2.1, 'scale, daily only': -0.2, 'scale, weekly only': 1.5, 'scale, monthly only': 1.1, 'charts all': 0.7, 'charts daily': -4.3, 'charts weekly': -0.4, 'charts monthly': -0.3, 'change, no charts': -2.4, 'change, charts equal': -1.4, 'change, charts half': -1.6, 'learned': 1.7}
+  average against the list by list: {'all': -1.0, 'jumpy': 1.5, 'large': -0.4}
+  average against the list by names: {'fifth': -0.0, '20': 0.1}
+  average against the list by exit: {'5': -1.5, '10': 0.1, '20': 1.1, 'score': 1.5, 'ema': -1.0}
+  average against the list by size: {'equal': 0.1, 'calm': 0.0}
+  average against the list by regime: {'always': -1.0, 'uptrend': 1.1}
+

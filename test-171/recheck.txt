@@ -1,0 +1,14 @@
+order on the unseen years, here (t) | in results.json
+  level            20: +0.0183 (+2.82), halves +0.018 +0.019 | +0.0183 (+2.82)
+  shares level     20: +0.0185 (+2.97), halves +0.017 +0.020
+  revenue level    20: +0.0180 (+3.22), halves +0.024 +0.012
+  issues seldom    20: +0.0136 (+2.34), halves +0.014 +0.013
+  cash flow level  20: +0.0055 (+0.87), halves +0.001 +0.010
+  level            60: +0.0343 (+4.10), halves +0.031 +0.038 | +0.0343 (+4.10)
+  shares level     60: +0.0363 (+4.10), halves +0.034 +0.038
+  revenue level    60: +0.0216 (+2.73), halves +0.028 +0.015
+  issues seldom    60: +0.0268 (+3.25), halves +0.027 +0.027
+  cash flow level  60: +0.0153 (+1.99), halves +0.007 +0.023
+  level, books of 60 sessions, before costs: best less worst fifth +4.5 points a year (t +2.2)
+  level, books of 60 sessions, before costs: best fifth less list +2.9 points a year (t +3.0)
+  in results.json: best less worst +4.5 (t +2.2)

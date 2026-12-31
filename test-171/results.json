@@ -1,0 +1,566 @@
+{
+ "order": {
+  "level, 20": {
+   "value": 0.018289040312263576,
+   "t": 2.8232790826889307,
+   "halves": [
+    0.01805089324391596,
+    0.01852718738061122
+   ],
+   "p": 0.025
+  },
+  "level, 60": {
+   "value": 0.034327720831712406,
+   "t": 4.104119440095271,
+   "halves": [
+    0.030387333623822933,
+    0.03840224888072151
+   ],
+   "p": 0.0005
+  },
+  "trend, 20": {
+   "value": 0.007663242584660061,
+   "t": 1.7547266126910712,
+   "halves": [
+    0.007257822532151505,
+    0.008068662637168619
+   ],
+   "p": 0.2005
+  },
+  "trend, 60": {
+   "value": 0.012644069200655455,
+   "t": 1.947267051916493,
+   "halves": [
+    0.012796379328775974,
+    0.012486574046896806
+   ],
+   "p": 0.146
+  },
+  "acceleration, 20": {
+   "value": -0.005020138811332348,
+   "t": -1.4680101077581185,
+   "halves": [
+    -0.007552344016866415,
+    -0.002487933605798274
+   ],
+   "p": 0.99975
+  },
+  "acceleration, 60": {
+   "value": -0.0011851187780657824,
+   "t": -0.2605161294620557,
+   "halves": [
+    0.0022716664248505288,
+    -0.004759581775123926
+   ],
+   "p": 0.95175
+  },
+  "all three, 20": {
+   "value": 0.0106138855708874,
+   "t": 2.1111600555219403,
+   "halves": [
+    0.010920447700089661,
+    0.010307323441685147
+   ],
+   "p": 0.10975
+  },
+  "all three, 60": {
+   "value": 0.02246454817533766,
+   "t": 3.1852154173362353,
+   "halves": [
+    0.020392161025885848,
+    0.024607484674558033
+   ],
+   "p": 0.011
+  }
+ },
+ "money": {
+  "level, 20, all": {
+   "best less worst": 4.573572851292724,
+   "t": 2.2088236923860856,
+   "halves": [
+    3.984008212019514,
+    5.163137490565931
+   ],
+   "best after costs against list": 2.3984290460580966,
+   "t list": 2.4535333951871174,
+   "best after costs against QQQ": -2.8122631960425775,
+   "t QQQ": -0.6466481287905252,
+   "worst against list": -1.7398858085187061,
+   "t worst": -1.3231270232684402,
+   "growth of the best": 15.99628234861347,
+   "growth of the list": 13.384419794171059,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.08636074023033229
+  },
+  "level, 20, jumpy": {
+   "best less worst": 2.8629878166425202,
+   "t": 0.6151430239418834,
+   "halves": [
+    3.188233819416341,
+    2.5377418138687005
+   ],
+   "best after costs against list": 2.947951782437596,
+   "t list": 1.454722982923077,
+   "best after costs against QQQ": 1.6175544013772256,
+   "t QQQ": 0.3391337883994861,
+   "worst against list": 0.9803371918831865,
+   "t worst": 0.33513347680925354,
+   "growth of the best": 19.851164291248814,
+   "growth of the list": 16.120921586874072,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.17765338757335683
+  },
+  "level, 20, large": {
+   "best less worst": 3.8803619056187215,
+   "t": 1.5635226368510178,
+   "halves": [
+    4.516777425179478,
+    3.243946386057971
+   ],
+   "best after costs against list": 1.6375152085922187,
+   "t list": 1.3207456364421901,
+   "best after costs against QQQ": -2.968865965774226,
+   "t QQQ": -0.7352717161787203,
+   "worst against list": -1.8054561452445486,
+   "t worst": -1.1151812546683415,
+   "growth of the best": 16.474662954959648,
+   "growth of the list": 14.651241685277189,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.0867838185344365
+  },
+  "level, 60, all": {
+   "best less worst": 4.462319680658301,
+   "t": 2.1922375369187646,
+   "halves": [
+    3.426273211041883,
+    5.4983661502747205
+   ],
+   "best after costs against list": 2.550676096795508,
+   "t list": 2.666628362940643,
+   "best after costs against QQQ": -2.7045664206204263,
+   "t QQQ": -0.6328201132141333,
+   "worst against list": -1.582853320851453,
+   "t worst": -1.190367015550059,
+   "growth of the best": 16.12980694205815,
+   "growth of the list": 13.327059125009292,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.06523616271420385
+  },
+  "level, 60, jumpy": {
+   "best less worst": 2.086875693372584,
+   "t": 0.47313244046687397,
+   "halves": [
+    1.2684308738990955,
+    2.9053205128460666
+   ],
+   "best after costs against list": 2.4487571407495445,
+   "t list": 1.3002272847172764,
+   "best after costs against QQQ": 1.3732877030765076,
+   "t QQQ": 0.2866593897748386,
+   "worst against list": 0.9260179183336099,
+   "t worst": 0.32750956396294556,
+   "growth of the best": 19.67650053948799,
+   "growth of the list": 16.579469509386225,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.11193185263140078
+  },
+  "level, 60, large": {
+   "best less worst": 4.845974244302647,
+   "t": 1.9912078577696863,
+   "halves": [
+    5.639064292480523,
+    4.052884196124786
+   ],
+   "best after costs against list": 1.9045504617924174,
+   "t list": 1.5984439809676765,
+   "best after costs against QQQ": -2.6362023476749386,
+   "t QQQ": -0.6515078219352908,
+   "worst against list": -2.6200009494306746,
+   "t worst": -1.6581693328941096,
+   "growth of the best": 16.871323657497953,
+   "growth of the list": 14.709652072054721,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.06377437256056084
+  },
+  "trend, 20, all": {
+   "best less worst": 1.4938415273184535,
+   "t": 0.8324852338718808,
+   "halves": [
+    -0.45426251519593247,
+    3.4419455698328414
+   ],
+   "best after costs against list": 0.11749515504324047,
+   "t list": 0.10780062528449678,
+   "best after costs against QQQ": -5.130170352357462,
+   "t QQQ": -1.2172491308092463,
+   "worst against list": -0.530529926653006,
+   "t worst": -0.4433148665566667,
+   "growth of the best": 13.439025037918109,
+   "growth of the list": 13.368726046557464,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.16782069418826165
+  },
+  "trend, 20, jumpy": {
+   "best less worst": 6.580338339275806,
+   "t": 1.7091270001785022,
+   "halves": [
+    3.0320665235103017,
+    10.128610155041313
+   ],
+   "best after costs against list": 1.6548336449724597,
+   "t list": 0.728725871344056,
+   "best after costs against QQQ": 0.0453402555017697,
+   "t QQQ": 0.009294751436216978,
+   "worst against list": -3.7875244574535465,
+   "t worst": -1.8077629952209837,
+   "growth of the best": 17.889373698595982,
+   "growth of the list": 15.820942655768539,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.22578975144018096
+  },
+  "trend, 20, large": {
+   "best less worst": 0.0465517253177708,
+   "t": 0.020580444952784188,
+   "halves": [
+    3.0431177282289466,
+    -2.95001427759341
+   ],
+   "best after costs against list": -1.2217300319995688,
+   "t list": -0.9903824894817104,
+   "best after costs against QQQ": -5.710529100684485,
+   "t QQQ": -1.602921994936206,
+   "worst against list": -0.4050920800057817,
+   "t worst": -0.2987025109314312,
+   "growth of the best": 13.36331855782149,
+   "growth of the list": 14.783143971969343,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.17126778224203815
+  },
+  "trend, 60, all": {
+   "best less worst": 1.1011210419303166,
+   "t": 0.6304909801216005,
+   "halves": [
+    -1.5366267119808807,
+    3.7388687958415137
+   ],
+   "best after costs against list": 0.4595886708020992,
+   "t list": 0.44758432872722126,
+   "best after costs against QQQ": -4.73352419758723,
+   "t QQQ": -1.129633896223484,
+   "worst against list": -0.11259386054433805,
+   "t worst": -0.10140050471470241,
+   "growth of the best": 13.884988296054871,
+   "growth of the list": 13.42765269189366,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.10494813815117657
+  },
+  "trend, 60, jumpy": {
+   "best less worst": 4.676442202651264,
+   "t": 1.373112807233376,
+   "halves": [
+    -0.38682158721240006,
+    9.739705992514919
+   ],
+   "best after costs against list": 1.4211204336377605,
+   "t list": 0.6898188685325571,
+   "best after costs against QQQ": 0.27524405414543074,
+   "t QQQ": 0.058055911333695594,
+   "worst against list": -2.6029546915182626,
+   "t worst": -1.3513126340956352,
+   "growth of the best": 18.30055271383708,
+   "growth of the list": 16.51949628893327,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.12943794338795814
+  },
+  "trend, 60, large": {
+   "best less worst": 0.5437518968482107,
+   "t": 0.2692781496121477,
+   "halves": [
+    3.2248185333903407,
+    -2.1373147396939194
+   ],
+   "best after costs against list": -0.31156326546602114,
+   "t list": -0.25831801356301254,
+   "best after costs against QQQ": -4.7495400123549585,
+   "t QQQ": -1.3694434663492274,
+   "worst against list": -0.3262067676723513,
+   "t worst": -0.283287181405393,
+   "growth of the best": 14.46978936516334,
+   "growth of the list": 14.823734645094111,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.10498181291348684
+  },
+  "acceleration, 20, all": {
+   "best less worst": -3.4429728435777656,
+   "t": -2.13870272803902,
+   "halves": [
+    -5.123945435768548,
+    -1.7620002513869866
+   ],
+   "best after costs against list": -2.1482371292046225,
+   "t list": -2.3722544004567756,
+   "best after costs against QQQ": -7.462415491707728,
+   "t QQQ": -1.8599124351071328,
+   "worst against list": 2.211000091966053,
+   "t worst": 1.8480487343206065,
+   "growth of the best": 10.592814769173861,
+   "growth of the list": 13.281077034700338,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.181798498148007
+  },
+  "acceleration, 20, jumpy": {
+   "best less worst": -5.446512934163711,
+   "t": -1.6855221177931807,
+   "halves": [
+    -8.061963056499485,
+    -2.8310628118279326
+   ],
+   "best after costs against list": -3.5119182179844413,
+   "t list": -2.008225982378089,
+   "best after costs against QQQ": -5.17428765844946,
+   "t QQQ": -1.277845009129935,
+   "worst against list": 3.1247252563371863,
+   "t worst": 1.4662818998515224,
+   "growth of the best": 11.342235699320092,
+   "growth of the list": 15.744419413157667,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.2361369871339524
+  },
+  "acceleration, 20, large": {
+   "best less worst": -4.9815367853085215,
+   "t": -2.650114886455474,
+   "halves": [
+    -5.559494431984246,
+    -4.4035791386328045
+   ],
+   "best after costs against list": -2.4169315323810348,
+   "t list": -2.350333468870101,
+   "best after costs against QQQ": -7.203002292326391,
+   "t QQQ": -2.0347545661955384,
+   "worst against list": 3.482480876770788,
+   "t worst": 2.566158736826025,
+   "growth of the best": 11.447770905685426,
+   "growth of the list": 14.442833158692622,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.18211815919956087
+  },
+  "acceleration, 60, all": {
+   "best less worst": -1.8531212932205379,
+   "t": -1.3179841992130863,
+   "halves": [
+    -2.442404259597583,
+    -1.263838326843493
+   ],
+   "best after costs against list": -1.3365782057460862,
+   "t list": -1.834599720989289,
+   "best after costs against QQQ": -6.586806206225208,
+   "t QQQ": -1.6478623929974348,
+   "worst against list": 1.1134380063804998,
+   "t worst": 1.057103391303827,
+   "growth of the best": 11.592477189927386,
+   "growth of the list": 13.348017841484042,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.11843154379312971
+  },
+  "acceleration, 60, jumpy": {
+   "best less worst": -2.0962178801011,
+   "t": -0.6877080992021976,
+   "halves": [
+    -1.3644559621873018,
+    -2.8279797980148964
+   ],
+   "best after costs against list": -1.4734631371247089,
+   "t list": -0.921916116126878,
+   "best after costs against QQQ": -2.6952500460623035,
+   "t QQQ": -0.6728452095036914,
+   "worst against list": 1.3290683918043982,
+   "t worst": 0.7414939277804831,
+   "growth of the best": 14.405783978827893,
+   "growth of the list": 16.411915053978657,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.14014158086328865
+  },
+  "acceleration, 60, large": {
+   "best less worst": -2.1822871167807265,
+   "t": -1.3081213499450612,
+   "halves": [
+    -2.4856159715823334,
+    -1.8789582619791214
+   ],
+   "best after costs against list": -0.9643732306711498,
+   "t list": -1.0601005482230237,
+   "best after costs against QQQ": -5.709991208362418,
+   "t QQQ": -1.5797115529208619,
+   "worst against list": 1.8162352747504447,
+   "t worst": 1.5333185096848694,
+   "growth of the best": 13.169134416777686,
+   "growth of the list": 14.469873452942169,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.11871456649998516
+  },
+  "all three, 20, all": {
+   "best less worst": 2.148288780426234,
+   "t": 1.300236069066167,
+   "halves": [
+    0.11790891053538792,
+    4.178668650317077
+   ],
+   "best after costs against list": 1.1452542606378304,
+   "t list": 1.4487207316094945,
+   "best after costs against QQQ": -4.316721089712961,
+   "t QQQ": -1.038063578845177,
+   "worst against list": -0.23339702421111513,
+   "t worst": -0.21435899124808921,
+   "growth of the best": 14.401404812448728,
+   "growth of the list": 13.113406485832108,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.1527058457397585
+  },
+  "all three, 20, jumpy": {
+   "best less worst": 2.3672315438963394,
+   "t": 0.6569697749498794,
+   "halves": [
+    0.1539681039065112,
+    4.58049498388617
+   ],
+   "best after costs against list": 0.9304313983700824,
+   "t list": 0.5360291456838887,
+   "best after costs against QQQ": -0.5101968650700489,
+   "t QQQ": -0.1110468324155178,
+   "worst against list": -0.3179021967813332,
+   "t worst": -0.1447002151838605,
+   "growth of the best": 17.379475463198947,
+   "growth of the list": 15.917472126284785,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.22200357511651037
+  },
+  "all three, 20, large": {
+   "best less worst": -1.52816471632605,
+   "t": -0.6878613300818467,
+   "halves": [
+    -0.8974351246586075,
+    -2.1588943079934917
+   ],
+   "best after costs against list": -0.8351379271116955,
+   "t list": -0.6871596274887829,
+   "best after costs against QQQ": -5.454365975437923,
+   "t QQQ": -1.4509078020434134,
+   "worst against list": 1.5357563318144,
+   "t worst": 1.1023002221913185,
+   "growth of the best": 13.583110612605573,
+   "growth of the list": 14.639998266942179,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.16720823347533542
+  },
+  "all three, 60, all": {
+   "best less worst": 2.220024486753143,
+   "t": 1.363795804038446,
+   "halves": [
+    0.19124581046918407,
+    4.248803163037099
+   ],
+   "best after costs against list": 1.1656530244605148,
+   "t list": 1.5710300039632084,
+   "best after costs against QQQ": -4.331353258995544,
+   "t QQQ": -1.0530182265511958,
+   "worst against list": -0.5586474943229799,
+   "t worst": -0.5219301932593463,
+   "growth of the best": 14.40683218526824,
+   "growth of the list": 13.067695564425458,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.09835792752030721
+  },
+  "all three, 60, jumpy": {
+   "best less worst": 2.519911093676637,
+   "t": 0.797414594100641,
+   "halves": [
+    0.6338922554005422,
+    4.405929931952727
+   ],
+   "best after costs against list": 1.681612880699376,
+   "t list": 1.0480434508488712,
+   "best after costs against QQQ": 0.380528454971733,
+   "t QQQ": 0.08366226556926895,
+   "worst against list": -0.18062587133922126,
+   "t worst": -0.09210842877924119,
+   "growth of the best": 18.591194251841596,
+   "growth of the list": 16.24125796187851,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.13049063883228054
+  },
+  "all three, 60, large": {
+   "best less worst": 0.63117188556928,
+   "t": 0.2777829476957161,
+   "halves": [
+    2.3954493940341544,
+    -1.133105622895593
+   ],
+   "best after costs against list": 0.18801062943691574,
+   "t list": 0.1477034517289959,
+   "best after costs against QQQ": -4.368801579477664,
+   "t QQQ": -1.1899903082313776,
+   "worst against list": 0.08282331171696812,
+   "t worst": 0.06561607174040551,
+   "growth of the best": 14.918844758419425,
+   "growth of the list": 14.694941498921663,
+   "qqq": 19.11263565769799,
+   "traded a week": 0.10436199346446128
+  }
+ },
+ "bars": {
+  "level, 20": {
+   "knows: luck does as well in at most 2.5%": true,
+   "knows in both halves": true,
+   "pays: best fifth beats the worst in both halves": true,
+   "pays: best fifth beats the list after costs": true
+  },
+  "level, 60": {
+   "knows: luck does as well in at most 2.5%": true,
+   "knows in both halves": true,
+   "pays: best fifth beats the worst in both halves": true,
+   "pays: best fifth beats the list after costs": true
+  },
+  "trend, 20": {
+   "knows: luck does as well in at most 2.5%": false,
+   "knows in both halves": true,
+   "pays: best fifth beats the worst in both halves": false,
+   "pays: best fifth beats the list after costs": true
+  },
+  "trend, 60": {
+   "knows: luck does as well in at most 2.5%": false,
+   "knows in both halves": true,
+   "pays: best fifth beats the worst in both halves": false,
+   "pays: best fifth beats the list after costs": true
+  },
+  "acceleration, 20": {
+   "knows: luck does as well in at most 2.5%": false,
+   "knows in both halves": false,
+   "pays: best fifth beats the worst in both halves": false,
+   "pays: best fifth beats the list after costs": false
+  },
+  "acceleration, 60": {
+   "knows: luck does as well in at most 2.5%": false,
+   "knows in both halves": false,
+   "pays: best fifth beats the worst in both halves": false,
+   "pays: best fifth beats the list after costs": false
+  },
+  "all three, 20": {
+   "knows: luck does as well in at most 2.5%": false,
+   "knows in both halves": true,
+   "pays: best fifth beats the worst in both halves": true,
+   "pays: best fifth beats the list after costs": true
+  },
+  "all three, 60": {
+   "knows: luck does as well in at most 2.5%": true,
+   "knows in both halves": true,
+   "pays: best fifth beats the worst in both halves": true,
+   "pays: best fifth beats the list after costs": true
+  }
+ },
+ "groups": {},
+ "passed": [
+  "level, 20",
+  "level, 60",
+  "all three, 60"
+ ]
+}

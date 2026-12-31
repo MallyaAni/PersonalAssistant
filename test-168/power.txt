@@ -1,0 +1,16 @@
+strength 0.00 | abroad -0.001 swings a day (t -0.0), QQQ -0.003 (t -0.1) | either version passes 2%
+    extra in QQQ                 passes   2% | beyond QQQ +0.5, beyond a steady share -1.2, fall deeper by +6.3 | each bar 2%, 32%, 35%, 37%, 12%, 34%, 44%
+    extra in 14 markets abroad   passes   1% | beyond QQQ -0.4, beyond a steady share -0.8, fall deeper by +2.5 | each bar 2%, 32%, 4%, 13%, 15%, 89%, 8%
+strength 0.25 | abroad +0.027 swings a day (t +0.9), QQQ +0.011 (t +0.2) | either version passes 8%
+    extra in QQQ                 passes   4% | beyond QQQ +0.9, beyond a steady share -0.9, fall deeper by +6.1 | each bar 12%, 66%, 46%, 47%, 22%, 36%, 56%
+    extra in 14 markets abroad   passes   8% | beyond QQQ +0.2, beyond a steady share -0.2, fall deeper by +2.0 | each bar 12%, 66%, 15%, 30%, 40%, 92%, 29%
+strength 0.50 | abroad +0.054 swings a day (t +1.8), QQQ +0.024 (t +0.6) | either version passes 29%
+    extra in QQQ                 passes  10% | beyond QQQ +1.3, beyond a steady share -0.5, fall deeper by +5.8 | each bar 40%, 91%, 57%, 56%, 32%, 38%, 68%
+    extra in 14 markets abroad   passes  29% | beyond QQQ +0.8, beyond a steady share +0.4, fall deeper by +1.6 | each bar 40%, 91%, 39%, 56%, 73%, 96%, 61%
+strength 0.75 | abroad +0.082 swings a day (t +2.7), QQQ +0.038 (t +0.9) | either version passes 61%
+    extra in QQQ                 passes  16% | beyond QQQ +1.6, beyond a steady share -0.2, fall deeper by +5.6 | each bar 74%, 98%, 69%, 64%, 44%, 42%, 75%
+    extra in 14 markets abroad   passes  60% | beyond QQQ +1.4, beyond a steady share +1.0, fall deeper by +1.2 | each bar 74%, 98%, 72%, 78%, 90%, 97%, 83%
+strength 1.00 | abroad +0.110 swings a day (t +3.5), QQQ +0.052 (t +1.2) | either version passes 85%
+    extra in QQQ                 passes  26% | beyond QQQ +2.0, beyond a steady share +0.2, fall deeper by +5.3 | each bar 96%, 100%, 76%, 74%, 56%, 46%, 84%
+    extra in 14 markets abroad   passes  84% | beyond QQQ +2.1, beyond a steady share +1.7, fall deeper by +0.8 | each bar 96%, 100%, 88%, 92%, 99%, 99%, 95%
+bars in this order: alive abroad: t at least 2.0; alive abroad: right in at least 10 of 14; money: at least 1 point a year ahead of QQQ after costs; money: ahead of QQQ in both halves; not just borrowing: ahead of a steady share of QQQ with the same swing; deepest fall at most 5 points deeper than QQQ; still ahead of QQQ with twice the trading cost

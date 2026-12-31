@@ -1,0 +1,28 @@
+charts weekly, exit score, 2011 to 2017                :  18.2% a year, QQQ  18.7% | lead  +0.4 (t +0.1), halves  +2.7  -1.9 | deepest fall 32%, QQQ 15% | traded a week 0.10
+charts weekly, exit score, 2011 to 2017, survivors only:  18.3% a year, QQQ  18.7% | lead  +0.5 (t +0.1), halves  +2.6  -1.6 | deepest fall 30%, QQQ 15% | traded a week 0.10
+charts weekly, exit score, 2017 to 2026                :  26.4% a year, QQQ  19.1% | lead  +7.2 (t +1.4), halves  +5.7  +8.6 | deepest fall 37%, QQQ 34% | traded a week 0.10
+   both eras together:  +4.7 (t +1.2)
+charts weekly, exit 20, 2011 to 2017                :   9.9% a year, QQQ  18.7% | lead  -6.5 (t -1.2), halves  -7.5  -5.6 | deepest fall 33%, QQQ 15% | traded a week 0.32
+charts weekly, exit 20, 2011 to 2017, survivors only:  16.2% a year, QQQ  18.7% | lead  -1.0 (t -0.2), halves  +1.0  -3.1 | deepest fall 29%, QQQ 15% | traded a week 0.29
+charts weekly, exit 20, 2017 to 2026                :  21.8% a year, QQQ  19.1% | lead  +3.6 (t +0.6), halves  +3.2  +4.0 | deepest fall 39%, QQQ 34% | traded a week 0.29
+   both eras together:  -0.1 (t -0.0)
+charts monthly, exit score, 2011 to 2017                :  12.6% a year, QQQ  18.7% | lead  -4.0 (t -0.8), halves  -2.7  -5.3 | deepest fall 35%, QQQ 15% | traded a week 0.08
+charts monthly, exit score, 2011 to 2017, survivors only:  15.2% a year, QQQ  18.7% | lead  -2.1 (t -0.5), halves  +0.1  -4.2 | deepest fall 25%, QQQ 15% | traded a week 0.08
+charts monthly, exit score, 2017 to 2026                :  20.4% a year, QQQ  19.1% | lead  +2.5 (t +0.5), halves  +1.4  +3.6 | deepest fall 34%, QQQ 34% | traded a week 0.07
+   both eras together:  +0.1 (t +0.0)
+charts monthly, exit 20, 2011 to 2017                :   9.2% a year, QQQ  18.7% | lead  -6.9 (t -1.1), halves  -8.0  -5.7 | deepest fall 40%, QQQ 15% | traded a week 0.27
+charts monthly, exit 20, 2011 to 2017, survivors only:  14.3% a year, QQQ  18.7% | lead  -2.5 (t -0.4), halves  +0.6  -5.6 | deepest fall 36%, QQQ 15% | traded a week 0.24
+charts monthly, exit 20, 2017 to 2026                :  25.3% a year, QQQ  19.1% | lead  +7.2 (t +1.2), halves  +5.1  +9.3 | deepest fall 36%, QQQ 34% | traded a week 0.24
+   both eras together:  +2.1 (t +0.4)
+charts all, exit score, 2011 to 2017                :  17.4% a year, QQQ  18.7% | lead  +0.1 (t +0.0), halves  +4.6  -4.3 | deepest fall 32%, QQQ 15% | traded a week 0.09
+charts all, exit score, 2011 to 2017, survivors only:  18.0% a year, QQQ  18.7% | lead  +0.5 (t +0.1), halves  +2.8  -1.8 | deepest fall 23%, QQQ 15% | traded a week 0.08
+charts all, exit score, 2017 to 2026                :  19.7% a year, QQQ  19.1% | lead  +1.3 (t +0.3), halves  -1.7  +4.4 | deepest fall 43%, QQQ 34% | traded a week 0.07
+   both eras together:  +0.9 (t +0.2)
+charts all, exit 20, 2011 to 2017                :  15.9% a year, QQQ  18.7% | lead  -0.9 (t -0.1), halves  -0.8  -0.9 | deepest fall 41%, QQQ 15% | traded a week 0.34
+charts all, exit 20, 2011 to 2017, survivors only:  19.1% a year, QQQ  18.7% | lead  +1.6 (t +0.3), halves  +2.9  +0.2 | deepest fall 32%, QQQ 15% | traded a week 0.28
+charts all, exit 20, 2017 to 2026                :  22.5% a year, QQQ  19.1% | lead  +4.7 (t +0.8), halves  +4.5  +5.0 | deepest fall 40%, QQQ 34% | traded a week 0.31
+   both eras together:  +2.7 (t +0.6)
+
+charts weekly, exit score, 2017 to 2026. Lead by year: {'2017': 10, '2018': -8, '2019': -11, '2020': 35, '2021': 6, '2022': 29, '2023': -32, '2024': 9, '2025': 0, '2026': 29}
+best helpers, points a year: {'NVAX': 1.3, 'TSLA': 1.0, 'MU': 0.9, 'STX': 0.8, 'NVDA': 0.8, 'WDC': 0.7, 'GLW': 0.6, 'PACB': 0.6} | without the best three +4.1 | board companies held 15%
+twice the cost +6.7 | scores shaken by less than one place in a hundred, 40 times: lead from +2.0 to +8.0, middle +5.6

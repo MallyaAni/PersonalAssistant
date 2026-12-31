@@ -1,0 +1,15 @@
+growth a year, August 2011 to February 2017
+  list, all                        fair  14.0 | left-out board companies cost  -0.3 | seeing only survivors gives  +3.7
+  list, jumpy                      fair   9.3 | left-out board companies cost  -0.7 | seeing only survivors gives  +8.6
+  list, large                      fair  15.7 | left-out board companies cost  -0.6 | seeing only survivors gives  +0.8
+  large companies, no charts       fair  18.3 | left-out board companies cost  +1.8 | seeing only survivors gives  +1.5
+  jumpy companies, half charts     fair  22.5 | left-out board companies cost  -2.7 | seeing only survivors gives  -1.3
+  QQQ                              fair  18.7 | left-out board companies cost  +0.0 | seeing only survivors gives  +0.0
+growth a year, March 2015 to February 2017, when nobody had left the archive yet
+  list, all                        fair   6.0 | left-out board companies cost  -0.4 | seeing only survivors gives  +2.8
+  list, jumpy                      fair   2.5 | left-out board companies cost  -0.9 | seeing only survivors gives  +5.6
+  list, large                      fair   7.0 | left-out board companies cost  -0.6 | seeing only survivors gives  +1.2
+  large companies, no charts       fair  10.7 | left-out board companies cost  +0.1 | seeing only survivors gives  +1.3
+  jumpy companies, half charts     fair  17.2 | left-out board companies cost  -4.4 | seeing only survivors gives  -5.4
+  QQQ                              fair  10.8 | left-out board companies cost  +0.0 | seeing only survivors gives  +0.0
+companies a week: {'fair list': 948, "without the board's companies": 910, 'fair list, only companies alive in 2026': 566}
