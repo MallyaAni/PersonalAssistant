@@ -1,0 +1,18 @@
+{"stock_days": 1564056, "sessions": 2274, "names": 782}
+A side of the day FAIL {"open beats close by 0.02 of a range after a gap up, t 3": true, "close beats open by 0.02 after a gap down, t 3": false, "both hold in every period": true, "gap up holds in the jumpiest third": true}
+  gap up, in daily ranges              +0.0295 (t +4.0), 157302 events, 2018 to 2020 +0.035, 2021 to 2023 +0.022, 2024 to 2026 +0.031
+  gap up, in %                         +0.0598 (t +2.5), 157302 events, 2018 to 2020 +0.095, 2021 to 2023 +0.032, 2024 to 2026 +0.051
+  gap down, in daily ranges            -0.0207 (t -2.7), 151836 events, 2018 to 2020 -0.016, 2021 to 2023 -0.022, 2024 to 2026 -0.024
+  gap down, in %                       -0.0689 (t -2.9), 151836 events, 2018 to 2020 -0.078, 2021 to 2023 -0.069, 2024 to 2026 -0.059
+  gap up, jumpiest third, in %         +0.0239 (t +0.7), 48900 events, 2018 to 2020 +0.102, 2021 to 2023 -0.018, 2024 to 2026 -0.012
+  gap down, jumpiest third, in %       -0.0708 (t -1.9), 47695 events, 2018 to 2020 -0.112, 2021 to 2023 -0.087, 2024 to 2026 -0.013
+  in line, in %                        -0.0047 (t -0.2), 1254918 events, 2018 to 2020 +0.012, 2021 to 2023 -0.021, 2024 to 2026 -0.006
+  look-alikes, gap up, in %            -0.0264 (t -0.8), 17956 events, 2018 to 2020 -0.032, 2021 to 2023 -0.050, 2024 to 2026 -0.001
+  look-alikes, gap down, in %          -0.0376 (t -1.1), 16336 events, 2018 to 2020 +0.004, 2021 to 2023 -0.108, 2024 to 2026 -0.005
+B swap FAIL {"makes 0.10% a swap after costs, t 3": false, "above zero in every period": false, "above zero without its five best days": true, "above zero counting every swap once": true}
+  after cost, jumpiest third, in %     +0.0937 (t +1.6), 14181 events, 2018 to 2020 +0.216, 2021 to 2023 +0.087, 2024 to 2026 -0.003
+  after cost, whole list, in %         +0.0655 (t +2.2), 40647 events, 2018 to 2020 +0.180, 2021 to 2023 -0.029, 2024 to 2026 +0.044
+  after cost, look-alikes, in %        -0.1630 (t -2.2), 5895 events, 2018 to 2020 -0.114, 2021 to 2023 -0.204, 2024 to 2026 -0.164
+  events a year on one stock           +6.845
+  added a year on one stock, in %      +0.482
+  worst day for one swap, in %         -60.249
