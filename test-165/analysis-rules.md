@@ -64,3 +64,18 @@ Programs for Buddy, `pull_events.py` (SEC) and `pull_shorts.py` (FINRA). Lines f
 - **Stop** if question 3 misses its line.
 - **Go,** and ask Ani for about $400, if question 3 holds and at least one of the stand-in, the short-sale share or the news filings passes its exam.
 - **Otherwise: do not buy.** If the two free sources have not been run yet, that is said, and they are the only thing that could still change it.
+
+## Amendment 1, after the audit of the results days and before any return was read
+
+**The first way of finding results days failed its own audit line:** 56% right, 75% asked. Quiet results of calm companies look like any other day. So the first version is out.
+
+The question is about *strong* results days, and those can be found. About 25 ways were tried, judged only against the SEC's dates of 376 large companies. Volume and the size of the move on the
+day itself were read, nothing later. What is used now:
+
+- **Score of a session** = its volume against its own last 60 sessions and against the list's that day (logarithm), plus 0.3 for each swing the stock moved (six at most), plus the company's habit: how
+  its earlier quarters looked at the same distance from the quarter end. Earlier quarters only.
+- **It counts as a strong results day** if the best session so far had at least 2.5 times the usual volume and a move of at least two swings. Otherwise the last strong day stays and fades.
+- **Audit:** 80% right per quarter, 80% in the jumpiest third, 75% as it looked on the weekly dates at the time. The method was chosen on this same comparison, so the figures flatter a little. A strong day
+  exists for 35% of quarters. At any time about half the list has one.
+
+**No news and quiet news both count as the middle.** Where a found day is wrong, it is mostly another day with heavy news. Nothing else in these rules changes.
