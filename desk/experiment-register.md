@@ -1094,13 +1094,23 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
-### #163 — Is the dial's edge luck? The same rule on 14 markets abroad (registered + locked 2026-12-31, Claude; WAITING, Buddy pulls and runs, about five minutes)
+### #164 — How the dial could be held, and what it did lately (analysis, no verdict, 2026-12-31, Claude)
+
+- **Question:** what would a yes to the dial switch on, exactly, and what are its weak points? Rules written before the tables (test-164/analysis-rules.md). The signal itself was not touched.
+- **Lately:** 2009 to 2026 behind holding in 12 of 14 markets abroad (-1.9 a year). QQQ +0.7, all of it from borrowing (-2.1 against a steady share with the same swing). It earns inside long falls (+12.5 a year) and loses on other days (-0.7; abroad since 2009 -2.8).
+- **Real funds since 2010:** 75% QQQ and 25% TQQQ, put right when 8 points off, gave 20.0% a year against 19.5% as tested and 18.6% for QQQ, 3.6 trades a year. Left alone between changes the 1.5 grew to 1.98.
+- **Timing:** one day late costs nothing, five days late 0.6 a year on old US years. **Guard:** if every buy waited 7 sessions, 0.6; it is on only around elections and big policy dates.
+- **Taxes since 2010, 35% short and 15% long:** dial 17.4%, holding 17.5%, never sold 18.6%. **Stop:** 25% behind holding, hit in 6% of five-year stretches of a working dial.
+- **Single stocks:** on books of two jumpy stocks, old years, the dial cut the middle fall by 5 points and cost growth. It stays off stocks.
+- **Status: page for Ani's yes or no (desk/dial-proposal-2026-12-31.md). desk/dial_today.py is OFF without a private file. Nothing live.** Files: test-164/.
+
+### #163 — Is the dial's edge luck? The same rule on 14 markets abroad (registered + locked 2026-12-31, Claude; run once by Buddy the same day; recomputed by Claude)
 
 - **Question:** does the rule of #162, nothing changed, beat holding in 14 markets nobody here has looked at (Japan, Britain, Germany, France, Canada, Hong Kong, South Korea, Taiwan, Australia, Switzerland, Netherlands, Singapore, Spain, Italy)?
-- **Why:** #162 missed only its luck bar. That is settled by new data, not by a softer bar. QQQ is not asked again, and the luck bar goes up from 97.5% to 99%.
-- **Bars, all four:** ahead of holding in 70% of the markets; ahead of a steady share with the same swing in 70%; average gain above 99% of copies on wrong days; the years before 2000 alone also ahead.
-- **Power:** worlds without the pattern pass in 0 of 200, with half its old strength in 85%, with its full strength in 96%. **Predicted:** 45%.
-- **Pass:** goes to Ani for a yes or no with the weak points of #162. **Any miss:** the dial is closed for good. No waiting period. **Status: LOCKED, no price pulled, nothing live.** Files: test-163-registration.md, test-163/.
+- **RESULT: PASS, all four bars.** Ahead of holding in 12 of 14 (+1.25 a year), of a steady share with the same swing in 11 (+1.16), before 2000 alone +2.04 and +0.30, above 99.8% of copies on wrong days (bar 99%). Recomputed with separate code: every figure agrees.
+- **Fault in the locked program, repaired:** copies were moved by the same share of each market's length, not by the same number of days as registered. That gave 100%; done properly it is 99.8%.
+- **Weak point:** 2000 to 2008 +5.3 (14 of 14 ahead), 2009 to 2017 **-2.6 (0 of 14)**, 2018 to 2026 **-1.2 (5 of 14)**. The registration left out the bar "recent years ahead on their own" that #162 had. With it this would have been a miss.
+- **Status: goes to Ani for a yes or no, nothing live.** Predicted 45%. Files: test-163-registration.md, test-163/SUMMARY.md.
 
 ### #162 — How much of the market to own (registered, locked + run 2026-12-31, Claude; follows #160 and the open end of #83)
 
@@ -1155,6 +1165,7 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Design numbers:** -0.45 points per 20 sessions beyond market exposure in 2010 to 2017 (t -1.9), -0.42 in 2001 to 2008 (t -1.2). Below its own bars; long shot, 12%.
 - **Early read, July 2017 to October 2020 (locked code, public file, no verdict): -0.47, t -1.0.** Same size as both design periods, negative in all six halves (test-156/EARLY-READ.md).
 - **Bars and kill:** test-157-registration.md. Pass: a list of jumpy names not to own goes to Ani. Any miss: closed.
+- **RESULT (Buddy, 2026-12-31, commit ee75a734): FAIL.** July 2017 to December 2026: -0.15 points per 20 sessions beyond market exposure (t -0.6, bar -0.25 and 2.4), +0.05 outright. Recomputed by Claude with separate code: -0.18 (t -0.8) and +0.01. **CLOSED.**
 
 ### #156 — Trade the right side of an opening gap (registered + locked 2026-12-30, Claude; Buddy runs)
 
@@ -1162,6 +1173,7 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Data:** about 1.6 million unseen stock-days of ungraded companies, plus today's five-minute bars for C.
 - **Early read, December 2017 to November 2020 (locked code, public file, no verdict):** gap up 0.11% (t 2.3), gap down 0.08% (t 1.9), swap after cost +0.38% (t 3.6) with one -71%. **On the companies ever graded: nothing (-0.02%, t -0.3), and nothing since 2010.** A pass would not cover the board unless the board shows it too (test-156/EARLY-READ.md).
 - **Bars and kill:** test-156-registration.md. Predicted: A 65%, B 30%. No waiting period: a pass goes to Ani for a yes or no.
+- **RESULT (Buddy, 2026-12-31, commit c7911c95): A and B FAIL.** After a gap up the open beat the close by 0.030 of a daily range (t 4.0, met), after a gap down the close beat the open by 0.021 (t 2.7, bar 3, missed). Swap after cost +0.09% (t 1.6, bar 0.10% and 3), nothing left in 2024 to 2026, worst one -60%. Look-alikes of the board: negative. Recomputed by Claude from the light price file: +0.0295 (t 4.0), -0.0207 (t -2.9 or -2.7 by method), swap +0.11% (t 1.9). **CLOSED.**
 
 ### #155 — Buy the leaders when fear jumps in an uptrend (registered + run 2026-12-30, Claude)
 

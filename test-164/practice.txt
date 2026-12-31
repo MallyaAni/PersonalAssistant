@@ -1,0 +1,56 @@
+1. HOW EACH FORM DID, BY PERIOD. Points a year beyond holding | beyond a steady share with the same swing | deepest fall, points deeper than holding's | markets ahead of holding
+  1.5 above, 0.5 below (tested)
+    before 2000   abroad  +2.3 |  -0.3 |   +1 | 10 of 11        QQQ -
+    2000 to 2008  abroad  +5.3 |  +4.4 |  -10 | 14 of 14        QQQ  +4.1 |  +2.7 |   -8
+    2009 to 2017  abroad  -2.6 |  -3.0 |   +8 | 0 of 14         QQQ  -2.6 |  -7.1 |  +10
+    2018 to 2026  abroad  -1.2 |  -1.8 |   -1 | 5 of 14         QQQ  +4.1 |  +2.3 |   -0
+    2009 to 2026  abroad  -1.9 |  -2.4 |   +4 | 2 of 14         QQQ  +0.7 |  -2.1 |   -0
+  1 above, 0.5 below (no borrowing)
+    before 2000   abroad  -2.0 |  +0.3 |  -10 | 3 of 11         QQQ -
+    2000 to 2008  abroad  +4.4 |  +2.4 |  -17 | 14 of 14        QQQ  +6.9 |  +1.4 |  -18
+    2009 to 2017  abroad  -2.5 |  -1.1 |   -5 | 0 of 14         QQQ  -6.1 |  -2.9 |   -0
+    2018 to 2026  abroad  -1.7 |  -0.5 |  -10 | 2 of 14         QQQ  -0.9 |  +1.7 |  -10
+    2009 to 2026  abroad  -2.1 |  -0.8 |   -9 | 0 of 14         QQQ  -3.5 |  -0.4 |  -10
+  1.5 above, 1 below
+    before 2000   abroad  +4.4 |  +0.5 |   +8 | 11 of 11        QQQ -
+    2000 to 2008  abroad  +0.8 |  +2.1 |   +4 | 12 of 14        QQQ  -2.6 |  +1.0 |   +5
+    2009 to 2017  abroad  -0.2 |  -1.1 |   +8 | 7 of 14         QQQ  +3.6 |  -2.9 |   +6
+    2018 to 2026  abroad  +0.5 |  -0.5 |   +6 | 8 of 14         QQQ  +5.1 |  +1.9 |   +5
+    2009 to 2026  abroad  +0.1 |  -0.8 |   +8 | 7 of 14         QQQ  +4.4 |  -0.3 |   +5
+2. WHAT FOLLOWED ABOVE AND BELOW THE AVERAGE, points a year and swing
+    before 2000   abroad  above +15.6 (swing 16) | below +18.3 (swing 23) | above beat below in 5 of 11
+    2000 to 2008  abroad  above  +8.3 (swing 16) | below -14.0 (swing 31) | above beat below in 14 of 14
+    2000 to 2008  QQQ     above  +3.3 (swing 26) | below -17.2 (swing 44) | above beat below in 1 of 1
+    2009 to 2026  abroad  above  +5.5 (swing 16) | below +15.6 (swing 24) | above beat below in 1 of 14
+    2009 to 2026  QQQ     above +15.9 (swing 18) | below +42.0 (swing 33) | above beat below in 0 of 1
+3. WHERE IT EARNS: long falls (30% and more, over half a year) and all other days, points a year beyond holding
+    all 16 markets, all years    in long falls  18% of days: +12.5 | the other days: -0.7
+    14 abroad, from 2009         in long falls  12% of days: +20.5 | the other days: -2.8
+    QQQ, from 2009               in long falls   5% of days: +11.4 | the other days: +0.1
+    QQQ: the dial strays 13% a year from holding. A true edge of 2.4 points a year would show at t 2 after 125 years
+4. HOLDING IT WITH REAL FUNDS, from February 12, 2010: 75% QQQ and 25% TQQQ above, half QQQ and half bills below
+    QQQ alone 18.6% a year | as tested 19.5%, fall 35
+    put right each day           19.8% a year, fall 35 | trades a year 251.9 | owned above the average 1.50 to 1.50 on 95% of days, highest 1.50
+    put right when 5 points off  20.0% a year, fall 35 | trades a year   4.4 | owned above the average 1.46 to 1.59 on 95% of days, highest 1.60
+    put right when 8 points off  20.0% a year, fall 35 | trades a year   3.6 | owned above the average 1.45 to 1.64 on 95% of days, highest 1.66
+    only at switches             20.1% a year, fall 37 | trades a year   3.0 | owned above the average 1.50 to 1.91 on 95% of days, highest 1.98
+5. WAITING: points a year beyond holding | old US, 1885 to 1998 | 14 abroad | QQQ
+    next close, as tested                +2.7 | +1.3 | +2.0
+    all a day later                      +2.7 | +1.3 | +2.4
+    all five days later                  +2.1 | +1.4 | +3.5
+    every buy waits 7 sessions (guard)   +2.1 | +1.0 | +1.9
+    every sale waits 7 sessions          +2.1 | +1.6 | +2.9
+6. TAXES on QQQ, % a year: tested form | no borrowing | holding, sold at the end | holding, never sold. TQQQ before 2010 is made up from QQQ and the assumed costs
+    since 2000, none (retirement account)   10.6 |   8.8 |   8.2 |   8.2
+    since 2000, 24% short, 15% long          9.3 |   7.7 |   7.7 |   8.2
+    since 2000, 35% short, 15% long          9.3 |   7.7 |   7.7 |   8.2
+    since 2000, 40.8% short, 23.8% long      8.5 |   7.0 |   7.3 |   8.2
+    since 2010, none (retirement account)   20.0 |  15.4 |  18.6 |  18.6
+    since 2010, 24% short, 15% long         17.5 |  13.4 |  17.5 |  18.6
+    since 2010, 35% short, 15% long         17.4 |  13.2 |  17.5 |  18.6
+    since 2010, 40.8% short, 23.8% long     16.0 |  12.1 |  16.8 |  18.6
+7. HOW FAR BEHIND HOLDING within 5 years of a start, share of starts (one a quarter)
+    old US, swing like QQQ's   10% behind: 40%, 15% behind: 21%, 20% behind: 12%, 25% behind: 6% | ahead at the end 80% | 479 starts
+    abroad, to 2008            10% behind: 32%, 15% behind: 18%, 20% behind: 10%, 25% behind: 6% | ahead at the end 77% | 836 starts
+    abroad, from 2009          10% behind: 78%, 15% behind: 58%, 20% behind: 38%, 25% behind: 21% | ahead at the end 25% | 732 starts
+    QQQ, from 2000             10% behind: 68%, 15% behind: 45%, 20% behind: 26%, 25% behind: 7% | ahead at the end 58% | 88 starts

@@ -9,17 +9,16 @@ Written after #160 to #162. It replaces the order of work in offense-plan-2026-1
 - **The yardstick is QQQ.** The stock list grew 11.7% a year from April 2017 to December 2026, QQQ 19%. An idea that beats the list and not QQQ does not lead anything.
 - **How much of the market to own** is the best lead so far: 2.5 points a year ahead of QQQ since 2000 after costs, but luck alone does as well one time in twenty (#162). Not a pass.
 
-## Order of work
+## Order of work (updated December 31, after #163, #157 and #156)
 
-| | Step | Who, how long | Chance to pass | What it would give |
-|---|---|---|---|---|
-| 1 | **#163** the same dial on 14 markets abroad, locked | Buddy, five minutes | 45% | a rule for how much market to own, then Ani's yes or no |
-| 2 | **#157** jumpy stocks that earn overnight and lose by day, locked | Buddy, raw files of #153 | 12% | a list of names not to own |
-| 3 | **#156** the right side of an opening gap, locked | Buddy, raw files of #153 | A 65%, B 30% | a better price on trades made anyway |
-| 4 | **Does Ani lead QQQ?** (below) | Buddy, private, needs Ani's yes | open | shows whether picks, entries or exits lead or lag |
-| 5 | **#159** entry-timing model, locked | needs a free data account, Ani's yes | 5% | a better minute to buy |
+| | Step | Who | State |
+|---|---|---|---|
+| 1 | **The market dial** (#162, #163, #164) | Ani, yes or no | passed abroad, weak since 2009. Page: desk/dial-proposal-2026-12-31.md |
+| 2 | **Does Ani lead QQQ?** (below) | Buddy, private, needs Ani's yes | open |
+| 3 | **#159** entry-timing model, locked | needs a free data account, Ani's yes | open, 5% |
+| done | **#157** night earners, **#156** opening gaps | Buddy ran, Claude recomputed | both failed, closed |
 
-## Step 4: does Ani lead QQQ?
+## Step 2: does Ani lead QQQ?
 
 No test in the register asks it, and Ani's own judgement is the one source no model has. It runs only on Buddy's machine, on the private trade list.
 
@@ -33,4 +32,4 @@ No test in the register asks it, and Ani's own judgement is the one source no mo
 ## Closed, not to be tried again without new information
 
 Grades for buying (#142 to #147, #158, #160, #161), hunting big winners, equal-risk sizing for profit (#153), leaders after fear (#155), VWAP, EMA and level entries (#154), insider buying (#149),
-the dial on QQQ with other settings (#162).
+the dial on QQQ with other settings (#162), night earners (#157), opening gaps (#156), the dial on single stocks (#164).
