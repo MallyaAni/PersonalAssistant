@@ -1,0 +1,4 @@
+QQQ, 6994 days in both: agreement 0.9956, growth a year 10.32% here, 10.44% at Yahoo
+part A on Yahoo's QQQ: NOT A PASS {'whole': 2.1, '2000 to 2008': 4.1, '2009 to 2017': -2.6, '2018 to 2026': 4.1}
+SPY and the rule, growth a year: {'whole': (8.0, 10.5), '2000 to 2008': (-3.7, -7.4), '2009 to 2017': (15.2, 18.9), '2018 to 2026': (13.6, 22.5)}
+1.5 of QQQ since 2010-02-12: real funds 25.38% a year, as assumed here 25.15%. The assumed cost is not too low.
