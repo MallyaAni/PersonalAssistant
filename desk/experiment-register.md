@@ -1094,6 +1094,26 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #166 — Value-vote flips at the 70% line: a leading indicator? (registered, locked + run 2026-12-31, Claude; asked for by Ani)
+
+- **Question:** when a company's value score crosses the 70% line and its vote flips, does the price follow after 1, 3, 5, 10 or 20 sessions?
+- **Contamination, checked first:** on the board the formula was chosen with results to Nov 6 (weight 3 live) and Dec 9, 2026 (veto, technical vote). So no month of 2026 is unseen there. The test uses about 1,800 companies the system never graded.
+- **RESULT: FAIL, closed.** Up-flips less down-flips against same-move companies, daily 2011 to 2017, 1,452 up and 1,278 down: -0.04, -0.22, -0.05, -0.08, -0.09 points (none in the right direction, needed t 2.58). Weekly 2017 to 2025, 1,976 and 1,925: +0.09, 0.00, +0.09, +0.17, +0.24 (best t 1.2). An up-flip after costs is behind QQQ at every period in both.
+- **Ani's split in 2026:** January to September pointed the wrong way at all five periods, so no period was chosen. Since October 37 flips each way, +1.36 over five sessions (t 1.2).
+- **Worth knowing:** 60% of all crossings are undone within five sessions.
+- **Loose end:** votes that held three sessions, best of forty figures without a bar: +0.53 over five sessions (t 2.4) with the right control, +0.09 on 2017 to 2025, nothing against QQQ after costs. One follow-up question is fixed in the registration's addendum, for Buddy's daily data.
+- **Status:** nothing live, no change to the grade. Proposal to Ani: show how close a letter is to its line, information only. Files: test-166-registration.md, test-166/.
+
+### #165 — Three specialists, one grade: step 2, the free check (2026-12-31, Claude; Ani approved this step only)
+
+- **Question:** is it worth buying dated sentiment data (about $400 for a month, up to $400 a month if ever live) to give the grade of #160 a third part?
+- **RESULT: STOP, nothing bought.** Made-up sentiment twice as good as the two real parts lifts the money from -0.04 to +0.05 on 2017 to 2026 (bar +0.30). 0 of 300 tries reach the bar. The approved line was one in twenty. It comes into reach at four to five times their strength.
+- **Free stand-in** (strong results days, 2010 to February 2017, 358 dates, about 890 companies): order +0.006 (t 1.1), money added to the two parts -0.11 (needed +0.10). Exam not passed.
+- **Where big winners' gains sit:** 21% on the results day, 7% after it in the same month (large companies with SEC dates: 20% and 15%).
+- **Not run:** the SEC's filing times and FINRA's short-sale files, not reachable from Claude's machine. Programs and exam are ready (`test-165/run.sh sources`). They cannot turn the stop.
+- **Fault in the plan, found by the check:** bar 6 (every part pays) can hardly be passed on these years because company figures lost money there. The stop does not rest on it.
+- **Status:** closed at step 2. No real sentiment data met a return after February 2017. Files: test-165/ (SUMMARY-STEP-2.md first).
+
 ### #164 — How the dial could be held, and what it did lately (analysis, no verdict, 2026-12-31, Claude)
 
 - **Question:** what would a yes to the dial switch on, exactly, and what are its weak points? Rules written before the tables (test-164/analysis-rules.md). The signal itself was not touched.
