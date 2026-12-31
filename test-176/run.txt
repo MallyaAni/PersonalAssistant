@@ -1,0 +1,90 @@
+main list, old years. 279 weekly dates, 2011-08-15 to 2017-02-23, about 948 companies
+Order: average, t, halves
+  letter                   20 sessions +0.0097 (t +1.2) +0.031 -0.011 | 60 sessions +0.0179 (t +1.3) +0.052 -0.018 | known for 100%
+  live value               20 sessions +0.0095 (t +0.9) +0.032 -0.013 | 60 sessions +0.0233 (t +1.5) +0.054 -0.009 | known for 98%
+  broad value              20 sessions +0.0053 (t +0.4) +0.027 -0.016 | 60 sessions +0.0184 (t +0.9) +0.052 -0.016 | known for 100%
+
+the four tries: order (t), halves, luck does as well | best fifth less worst fifth before costs, points a year (t), halves | best fifth after costs against the list (t), against QQQ (t)
+  live value, 20     +0.0095 (t +0.9) +0.032 -0.013, 37.1% | +3.2 (t +0.8) +9.0 -2.6 | +1.5 (t +0.8), -2.3 (t -0.5) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+  live value, 60     +0.0233 (t +1.5) +0.054 -0.009, 17.9% | +3.2 (t +0.9) +8.2 -1.7 | +1.7 (t +0.9), -2.2 (t -0.4) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+  broad value, 20    +0.0053 (t +0.4) +0.027 -0.016, 56.9% | +2.7 (t +0.6) +8.3 -2.8 | +0.7 (t +0.3), -3.1 (t -0.7) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+  broad value, 60    +0.0184 (t +0.9) +0.052 -0.016, 38.2% | +2.7 (t +0.6) +7.3 -1.8 | +0.7 (t +0.3), -3.3 (t -0.7) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+
+by group, points a year: best less worst (t), worst against its list (t), best after costs against its list (t), against QQQ (t), growth of the best
+  live value, 20, all         +3.2 (t +0.8) |  -1.2 (t -0.6) |  +1.5 (t +0.8) |  -2.3 (t -0.5) | 15.4%
+  live value, 20, jumpy       +2.7 (t +0.4) |  -0.6 (t -0.1) |  +1.3 (t +0.4) |  -4.6 (t -0.6) | 11.1%
+  live value, 20, large       +3.9 (t +1.3) |  -1.4 (t -0.9) |  +2.2 (t +1.2) |  -0.7 (t -0.2) | 17.9%
+  live value, 60, all         +3.2 (t +0.9) |  -1.2 (t -0.6) |  +1.7 (t +0.9) |  -2.2 (t -0.4) | 15.5%
+  live value, 60, jumpy       +2.4 (t +0.3) |  +0.2 (t +0.1) |  +2.1 (t +0.6) |  -3.6 (t -0.5) | 12.3%
+  live value, 60, large       +4.5 (t +1.6) |  -1.8 (t -1.2) |  +2.5 (t +1.4) |  -0.3 (t -0.1) | 18.4%
+  broad value, 20, all        +2.7 (t +0.6) |  -1.5 (t -0.5) |  +0.7 (t +0.3) |  -3.1 (t -0.7) | 14.6%
+  broad value, 20, jumpy      -3.7 (t -0.4) |  +3.8 (t +0.6) |  -0.8 (t -0.3) |  -6.7 (t -0.9) | 9.0%
+  broad value, 20, large      +3.6 (t +0.9) |  -1.6 (t -0.7) |  +1.6 (t +0.7) |  -1.2 (t -0.3) | 17.2%
+  broad value, 60, all        +2.7 (t +0.6) |  -1.7 (t -0.6) |  +0.7 (t +0.3) |  -3.3 (t -0.7) | 14.5%
+  broad value, 60, jumpy      -2.4 (t -0.3) |  +2.7 (t +0.5) |  -0.2 (t -0.1) |  -6.1 (t -0.8) | 9.8%
+  broad value, 60, large      +2.6 (t +0.7) |  -1.3 (t -0.6) |  +1.1 (t +0.5) |  -1.7 (t -0.4) | 16.7%
+
+PIECE 3 main list, old years: DOES NOT PASS
+
+smaller companies, 2012 to 2017. 245 weekly dates, 2012-04-18 to 2017-02-23, about 981 companies
+Order: average, t, halves
+  letter                   20 sessions +0.0063 (t +0.7) +0.012 +0.001 | 60 sessions +0.0127 (t +1.1) +0.026 -0.001 | known for 100%
+  live value               20 sessions +0.0056 (t +0.5) +0.017 -0.006 | 60 sessions +0.0145 (t +1.1) +0.033 -0.005 | known for 96%
+  broad value              20 sessions +0.0032 (t +0.2) +0.014 -0.007 | 60 sessions +0.0105 (t +0.6) +0.020 +0.000 | known for 100%
+
+the four tries: order (t), halves, luck does as well | best fifth less worst fifth before costs, points a year (t), halves | best fifth after costs against the list (t), against QQQ (t)
+  live value, 20     +0.0056 (t +0.5) +0.017 -0.006, 46.9% | +4.8 (t +1.1) +7.6 +2.1 | +0.8 (t +0.4), -1.2 (t -0.2) | missed: knows: luck does as well in at most 2.5%, knows in both halves
+  live value, 60     +0.0145 (t +1.1) +0.033 -0.005, 26.8% | +4.2 (t +1.0) +6.3 +2.1 | +1.6 (t +0.9), -0.2 (t -0.0) | missed: knows: luck does as well in at most 2.5%, knows in both halves
+  broad value, 20    +0.0032 (t +0.2) +0.014 -0.007, 58.6% | +2.3 (t +0.3) +5.3 -0.7 | -1.2 (t -0.5), -3.2 (t -0.6) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves, pays: best fifth beats the list after costs
+  broad value, 60    +0.0105 (t +0.6) +0.020 +0.000, 41.5% | +1.5 (t +0.2) +4.9 -1.9 | -1.1 (t -0.5), -3.0 (t -0.5) | missed: knows: luck does as well in at most 2.5%, pays: best fifth beats the worst in both halves, pays: best fifth beats the list after costs
+
+by group, points a year: best less worst (t), worst against its list (t), best after costs against its list (t), against QQQ (t), growth of the best
+  live value, 20, all         +4.8 (t +1.1) |  -2.5 (t -0.9) |  +0.8 (t +0.4) |  -1.2 (t -0.2) | 14.5%
+  live value, 20, jumpy       +9.6 (t +1.0) |  -4.9 (t -0.8) |  +2.1 (t +0.5) |  -1.4 (t -0.2) | 12.9%
+  live value, 20, large       +2.2 (t +0.8) |  -1.0 (t -0.7) |  -0.8 (t -0.5) |  -2.1 (t -0.5) | 13.9%
+  live value, 60, all         +4.2 (t +1.0) |  -1.7 (t -0.6) |  +1.6 (t +0.9) |  -0.2 (t -0.0) | 15.7%
+  live value, 60, jumpy       +6.5 (t +0.7) |  -2.1 (t -0.4) |  +2.8 (t +0.8) |  -0.2 (t -0.0) | 14.3%
+  live value, 60, large       +2.0 (t +0.8) |  -1.1 (t -0.8) |  -0.1 (t -0.1) |  -1.3 (t -0.3) | 14.9%
+  broad value, 20, all        +2.3 (t +0.3) |  -1.8 (t -0.4) |  -1.2 (t -0.5) |  -3.2 (t -0.6) | 12.4%
+  broad value, 20, jumpy      -1.4 (t -0.1) |  +0.3 (t +0.0) |  -3.8 (t -0.7) |  -7.4 (t -1.0) | 6.4%
+  broad value, 20, large      +2.2 (t +0.6) |  -1.6 (t -0.8) |  -1.5 (t -1.0) |  -3.0 (t -0.6) | 13.1%
+  broad value, 60, all        +1.5 (t +0.2) |  -1.6 (t -0.4) |  -1.1 (t -0.5) |  -3.0 (t -0.5) | 12.7%
+  broad value, 60, jumpy      -3.2 (t -0.3) |  +1.3 (t +0.2) |  -3.5 (t -0.8) |  -6.6 (t -0.9) | 7.4%
+  broad value, 60, large      +1.6 (t +0.5) |  -1.3 (t -0.7) |  -0.8 (t -0.5) |  -2.1 (t -0.4) | 14.2%
+
+PIECE 3 smaller companies, 2012 to 2017: DOES NOT PASS
+
+main list, 2017 to 2026. 486 weekly dates, 2017-04-03 to 2026-11-24, about 700 companies
+Order: average, t, halves
+  letter                   20 sessions +0.0028 (t +0.5) +0.001 +0.005 | 60 sessions +0.0057 (t +0.7) -0.000 +0.012 | known for 100%
+  live value               20 sessions +0.0036 (t +0.4) -0.011 +0.019 | 60 sessions +0.0111 (t +0.7) -0.014 +0.037 | known for 75%
+  broad value              20 sessions -0.0046 (t -0.4) -0.027 +0.018 | 60 sessions -0.0008 (t -0.0) -0.039 +0.039 | known for 81%
+
+the four tries: order (t), halves, luck does as well | best fifth less worst fifth before costs, points a year (t), halves | best fifth after costs against the list (t), against QQQ (t)
+  live value, 20     +0.0036 (t +0.4) -0.011 +0.019, 50.8% | +4.8 (t +1.2) +0.3 +9.4 | +3.3 (t +1.7), -1.7 (t -0.3) | missed: knows: luck does as well in at most 2.5%, knows in both halves
+  live value, 60     +0.0111 (t +0.7) -0.014 +0.037, 36.0% | +4.4 (t +1.1) -0.2 +9.0 | +3.1 (t +1.6), -1.9 (t -0.4) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+  broad value, 20    -0.0046 (t -0.4) -0.027 +0.018, 78.7% | -0.4 (t -0.1) -5.6 +4.9 | +0.6 (t +0.3), -4.6 (t -0.9) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+  broad value, 60    -0.0008 (t -0.0) -0.039 +0.039, 66.2% | -0.9 (t -0.2) -7.3 +5.4 | +0.3 (t +0.1), -5.0 (t -0.9) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+
+by group, points a year: best less worst (t), worst against its list (t), best after costs against its list (t), against QQQ (t), growth of the best
+  live value, 20, all         +4.8 (t +1.2) |  -1.2 (t -0.5) |  +3.3 (t +1.7) |  -1.7 (t -0.3) | 16.9%
+  live value, 20, jumpy       +0.8 (t +0.1) |  +2.7 (t +0.6) |  +2.7 (t +0.9) |  +1.4 (t +0.2) | 18.7%
+  live value, 20, large       +1.6 (t +0.4) |  -0.9 (t -0.3) |  +0.5 (t +0.2) |  -3.8 (t -0.7) | 15.4%
+  live value, 60, all         +4.4 (t +1.1) |  -1.0 (t -0.4) |  +3.1 (t +1.6) |  -1.9 (t -0.4) | 16.8%
+  live value, 60, jumpy       +0.5 (t +0.1) |  +2.2 (t +0.5) |  +2.2 (t +0.8) |  +1.0 (t +0.2) | 18.5%
+  live value, 60, large       +1.9 (t +0.4) |  -1.0 (t -0.5) |  +0.6 (t +0.3) |  -3.6 (t -0.7) | 15.7%
+  broad value, 20, all        -0.4 (t -0.1) |  +1.4 (t +0.4) |  +0.6 (t +0.3) |  -4.6 (t -0.9) | 13.1%
+  broad value, 20, jumpy      -6.4 (t -0.9) |  +5.2 (t +1.0) |  -2.1 (t -0.8) |  -3.4 (t -0.6) | 12.8%
+  broad value, 20, large      -2.6 (t -0.5) |  +2.0 (t +0.6) |  -1.0 (t -0.4) |  -5.7 (t -1.1) | 13.1%
+  broad value, 60, all        -0.9 (t -0.2) |  +1.5 (t +0.4) |  +0.3 (t +0.1) |  -5.0 (t -0.9) | 12.8%
+  broad value, 60, jumpy      -5.5 (t -0.8) |  +4.6 (t +0.9) |  -1.5 (t -0.6) |  -2.5 (t -0.5) | 14.1%
+  broad value, 60, large      -2.4 (t -0.4) |  +1.6 (t +0.5) |  -1.1 (t -0.4) |  -5.7 (t -1.1) | 13.1%
+
+PIECE 3 main list, 2017 to 2026: DOES NOT PASS
+
+live value, 20: missed knows: luck does as well in at most 2.5%; knows in both halves
+live value, 60: missed knows: luck does as well in at most 2.5%; knows in both halves; pays: best fifth beats the worst in both halves
+broad value, 20: missed knows: luck does as well in at most 2.5%; knows in both halves; pays: best fifth beats the worst in both halves
+broad value, 60: missed knows: luck does as well in at most 2.5%; knows in both halves; pays: best fifth beats the worst in both halves
+
+PIECE 3: DOES NOT PASS

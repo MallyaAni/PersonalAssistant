@@ -248,7 +248,7 @@ def look(a):
 
 
 # ---------------------------------------------------------------- the unseen years
-LEVEL_OF_LUCK, MAIN = 0.025, ("level", "trend", "acceleration", "all three")
+LEVEL_OF_LUCK, MAIN, PIECE = 0.025, ("level", "trend", "acceleration", "all three"), "PIECE 1"
 
 
 def verdict(E, title, out):
@@ -281,7 +281,7 @@ def verdict(E, title, out):
     for n, w in v["money"].items():
         print(f"  {n:26s} {w['best less worst']:+5.1f} (t {w['t']:+.1f}) | {w['worst against list']:+5.1f} (t {w['t worst']:+.1f}) | {w['best after costs against list']:+5.1f} (t {w['t list']:+.1f}) | {w['best after costs against QQQ']:+5.1f} (t {w['t QQQ']:+.1f}) | {w['growth of the best']:.1f}%")
     v["passed"] = [n for n, b in v["bars"].items() if all(b.values())]
-    print("\nPIECE 1", title + ":", "PASSES ALONE with " + ", ".join(v["passed"]) if v["passed"] else "DOES NOT PASS")
+    print("\n" + PIECE, title + ":", "PASSES ALONE with " + ", ".join(v["passed"]) if v["passed"] else "DOES NOT PASS")
     if out:
         os.makedirs(out, exist_ok=True)
         json.dump(v, open(os.path.join(out, "results.json"), "w"), indent=1)
@@ -300,17 +300,22 @@ def run(a):
     verdict(E, "rough version, unseen years", a.out)
 
 
-def exact(a):
-    """Buddy: the same measures from the raw filings of April 2017 on. Every file is the one prepare.sh of Test #160 made."""
-    E, O = later(a)
+def raw_later(a, E):
+    """The filings of April 2017 on with past-year sums and split-free share counts, and the closes, as Test #160 read them."""
     c = np.load(a.closes)
     w, splits = E["w"], {}
     for t, day, ratio in zip(c["split_name"].astype(str), c["split_day"].astype(str), c["split_ratio"]):
         splits.setdefault(str(t), []).append((pd.Timestamp(str(day)), float(ratio)))
     closes = pd.DataFrame(c["close"], c["days"].astype(str), c["names"].astype(str)).reindex(index=w["days"], columns=w["names"]).to_numpy(float)
     d = fg.from_sec(a.filings, a.ciks)
-    F, _ = gm.raw_table(d[d.symbol.isin(set(w["names"]))], splits)
-    weekly(E, by_filing(F), closes, w["names"].astype(str))
+    return gm.raw_table(d[d.symbol.isin(set(w["names"]))], splits)[0], closes
+
+
+def exact(a):
+    """Buddy: the same measures from the raw filings of April 2017 on. Every file is the one prepare.sh of Test #160 made."""
+    E, _ = later(a)
+    F, closes = raw_later(a, E)
+    weekly(E, by_filing(F), closes, E["w"]["names"].astype(str))
     verdict(E, "exact version, unseen years", a.out)
 
 

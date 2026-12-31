@@ -2,6 +2,10 @@
 // exact code, so these fixtures pin both surfaces at once.
 // Run: bun test shared/compose/compose.test.ts (from dashboard/)
 import { describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { barAtOrNext, barEnd, foldSteps, gradeOn, gradeRank, gradeStepsByBar, layoutGradeChips, newGradeOf } from "./marker-place";
+import { parseGradeActionsHistoryFile } from "./markers";
+import { isNyseSession } from "./time";
 import { buildPositionHeaders, dailySwing } from "./position";
 import {
   buildCatalystTimeline,
@@ -714,7 +718,7 @@ describe("grade markers every timeframe", () => {
     expect(withWhy[0]!.reason).toContain("value turned negative");
     expect(markers[0]!.why).toBeNull();
   });
-  test("history grade markers: daily transitions only, new grade label, all dates", () => {
+  test("history grade markers: first grade and every change, new grade label only", () => {
     const entry = (resetDate: string, grade: string) => ({
       resetDate, grade, conviction: 1, action: "Wait" as const, actionOccupancy: "Wait" as const, resetCloseAdj: 10,
     });
@@ -724,16 +728,90 @@ describe("grade markers every timeframe", () => {
     ];
     // Optional bound still works (tests only); both surfaces pass none.
     expect(deriveHistoryGradeChanges(entries, "2026-11-11").map((m) => [m.date, m.fromGrade, m.gradeLabel]))
-      .toEqual([["2026-08-07", "A", "A+"]]);
-    // Change-only: unchanged entries never mark; label is new grade only.
+      .toEqual([["2026-08-06", null, "A"], ["2026-08-07", "A", "A+"]]);
+    // Unchanged entries never mark; label is new grade only. The first
+    // grade marks too: IREN's C of October 3, 2022 stood nowhere before.
     expect(deriveHistoryGradeChanges(entries).map((m) => [m.date, m.gradeLabel]))
-      .toEqual([["2026-08-07", "A+"], ["2026-11-24", "B"]]);
+      .toEqual([["2026-08-06", "A"], ["2026-08-07", "A+"], ["2026-11-24", "B"]]);
+    expect(deriveHistoryGradeChanges(entries)[0]!.reason).toStartWith("First grade A on 2026-08-06");
     expect(deriveHistoryGradeChanges(entries)[0]!.source).toBe("Uniform daily current-formula backfill");
     expect(deriveHistoryGradeChanges(entries)[0]!.reason).toContain("uniform daily current-formula backfill");
     // A change recorded by both draws once, as the Desk chip.
     const desk = deriveDeskTransitions([{ from: "A+", to: "B", date: "2026-11-24" }], []);
     const merged = mergeGradeMarkers([], desk, deriveHistoryGradeChanges(entries));
-    expect(merged.map((m) => [m.date, m.origin])).toEqual([["2026-08-07", "history"], ["2026-11-24", "desk"]]);
+    expect(merged.map((m) => [m.date, m.origin])).toEqual([["2026-08-06", "history"], ["2026-08-07", "history"], ["2026-11-24", "desk"]]);
+  });
+
+  const step = (date: string, grade: string, fromGrade: string | null = null) => ({ date, type: "GradeChange", grade, gradeLabel: grade, fromGrade });
+  test("a bar with several changes shows its last grade and a lower or higher one on the way", () => {
+    const shown = (before: string | null, ...g: string[]) => foldSteps(before, g.map((x) => step("2026-01-01", x))).map((s) => s.grade).join(" ");
+    expect(shown("A", "B", "C")).toBe("C"); //            falling through B: C says it
+    expect(shown("A", "C", "B")).toBe("C B"); //          the low is never swallowed
+    expect(shown("A", "C", "A")).toBe("C A"); //          a dip that was bought back
+    expect(shown("C", "A+", "B")).toBe("A+ B");
+    expect(shown("A+", "A", "A+", "A")).toBe("A"); //     nothing outside the two ends
+    expect(shown("B", "A", "C", "A+", "B")).toBe("C A+ B");
+    expect(shown(null, "C")).toBe("C");
+  });
+  test("a chart carries the grade in force on its first bar, also for a name that never changed", () => {
+    const bars = [{ date: "2023-01-01" }, { date: "2023-02-01" }, { date: "2023-03-01" }];
+    const none = gradeStepsByBar([{ ...step("2022-10-03", "C"), barDate: null }], bars);
+    expect(none.map((b) => [b.barDate, b.shown[0]!.grade, b.opening])).toEqual([["2023-01-01", "C", true]]);
+    const later = gradeStepsByBar([{ ...step("2022-10-03", "C"), barDate: null }, { ...step("2022-12-01", "B", "C"), barDate: null }, { ...step("2023-02-10", "A", "B"), barDate: "2023-02-01" }], bars);
+    expect(later.map((b) => [b.barDate, b.before, b.shown.map((s) => s.grade).join(" "), b.opening])).toEqual([["2023-01-01", null, "B", true], ["2023-02-01", "B", "A", false]]);
+    // Before the first grade there is none, and the caption says so.
+    const all = [step("2022-10-03", "C"), step("2025-11-11", "B", "C")];
+    expect([gradeOn(all, "2022-09-30"), gradeOn(all, barEnd("2022-10-01", "1mo")), gradeOn(all, "2025-11-10"), gradeOn(all, "2026-01-01")]).toEqual([null, "C", "C", "B"]);
+  });
+  const HISTORY = new URL("../../../desk/uniform-grade-history.json", import.meta.url).pathname;
+  test.skipIf(!existsSync(HISTORY))("every name, timeframe, range, year and width: a grade in view, nothing overlaps, no drop is swallowed", () => {
+    const names = parseGradeActionsHistoryFile(readFileSync(HISTORY, "utf8"))!.actionsByTicker;
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const run = (from: string, to: string, next: (d: Date) => void) => {
+      const out: { date: string }[] = [];
+      for (const d = new Date(`${from}T12:00:00Z`); iso(d) <= to; next(d)) out.push({ date: iso(d) });
+      return out;
+    };
+    const daily = run("2025-12-18", "2026-12-30", (d) => d.setUTCDate(d.getUTCDate() + 1)).filter((b) => isNyseSession(b.date));
+    const weekly = run("2021-01-04", "2026-12-28", (d) => d.setUTCDate(d.getUTCDate() + 7));
+    const monthly = run("2021-01-01", "2026-12-01", (d) => d.setUTCMonth(d.getUTCMonth() + 1));
+    let windows = 0;
+    const hiddenDrops: Record<string, number> = {};
+    for (const [, entries] of Object.entries(names)) {
+      const r = resolveMarkerBars(deriveHistoryGradeChanges(entries), daily, weekly, monthly);
+      for (const [tf, bars, ranges] of [["1d", daily, [22, 60, 132, 252]], ["1w", weekly, [26, 52, 156, weekly.length]], ["1mo", monthly, [12, 36, monthly.length]]] as const) {
+        const steps = gradeStepsByBar(r.map((m) => ({ ...m, barDate: (tf === "1w" ? m.weekBarDate : tf === "1mo" ? m.monthBarDate : m.barDate) ?? barAtOrNext(m.date, bars) })), [...bars]);
+        // Every change sits in exactly one bar, and that bar ends on the grade in force.
+        expect(steps.filter((b) => !b.opening).flatMap((b) => b.steps).length).toBe(r.filter((m) => m.date >= bars[0]!.date).length);
+        for (const b of steps) if (!b.opening) expect(newGradeOf(b.shown[b.shown.length - 1]!)).toBe(gradeOn(r, barEnd(b.barDate, tf))!);
+        const views = [...ranges.map((n) => bars.slice(-n)), ...["2022", "2023", "2024", "2025", "2026"].map((y) => bars.filter((b) => b.date.startsWith(y)))].filter((w) => w.length > 0);
+        for (const [i, view] of views.entries())
+          for (const width of [270, 330, 640, 1100]) {
+            windows++;
+            const l = layoutGradeChips(steps, view.map((b) => b.date), width);
+            const boxes = l.chips.flatMap((c) => c.bar.shown.map((_s, k) => ({ row: c.level + k, a: c.cx - Math.max(...c.bar.shown.map((x) => l.size.width(newGradeOf(x)))) / 2, w: Math.max(...c.bar.shown.map((x) => l.size.width(newGradeOf(x)))) })));
+            for (const [x, p] of boxes.entries()) for (const q of boxes.slice(x + 1)) if (p.row === q.row) expect(p.a + p.w <= q.a || q.a + q.w <= p.a).toBe(true);
+            for (const b of boxes) expect(b.a >= 0 && b.a + b.w <= width).toBe(true);
+            // Nothing vanishes unsaid, and the newest grade always stands.
+            const due = steps.filter((b) => view.some((v) => v.date === b.barDate));
+            const pale = view[0]!.date >= "2022-10-03" && !due.some((b) => b.barDate === view[0]!.date) ? 1 : 0;
+            expect(l.chips.length + l.hidden.length).toBe(due.length + pale);
+            expect(l.chips.length).toBeGreaterThan(0);
+            expect(l.chips.filter((c) => c.bar.opening && c.bar.barDate === view[0]!.date).length).toBe(pale || (due[0]?.opening ? 1 : 0));
+            const newest = steps[steps.length - 1]!;
+            if (due.includes(newest)) expect(l.chips.some((c) => c.bar === newest)).toBe(true);
+            // After October 3, 2022 every window names a grade at both ends.
+            if (view[0]!.date >= "2022-10-03") expect(gradeOn(r, barEnd(view[0]!.date, tf))).not.toBeNull();
+            expect(gradeOn(r, barEnd(view[view.length - 1]!.date, tf))).not.toBeNull();
+            const lost = l.hidden.filter((b) => b.shown.some((s) => gradeRank(newGradeOf(s)) < Math.min(2, gradeRank(b.before)))).length;
+            if (lost) hiddenDrops[`${tf} ${i < ranges.length ? ranges[i] : view[0]!.date.slice(0, 4)} ${width}`] = (hiddenDrops[`${tf} ${i < ranges.length ? ranges[i] : view[0]!.date.slice(0, 4)} ${width}`] ?? 0) + lost;
+          }
+      }
+    }
+    expect(windows).toBeGreaterThan(5000);
+    // A drop to B or C finds room everywhere but on "All" and three years of weeks on a phone, and is counted there.
+    for (const k of Object.keys(hiddenDrops)) expect(k).toMatch(/^(1w (156|313)|1mo 72) (270|330|640)$/);
+    if (process.env.SHOW) console.log(windows, "windows", hiddenDrops);
   });
   test("desk history accumulates across syncs; fresh grades always win", () => {
     const latest = (grades: Record<string, string>, asOf: string) =>

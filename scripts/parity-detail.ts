@@ -185,13 +185,13 @@ for (const row of allSnaps) {
     return d >= 1 && d <= 5;
   });
   chk(ownSoon ? block != null : true, `${ticker} earningsBlock missing despite earnings within 5d`);
-  // Markers: sleeve + uniform daily grade-change markers resolve on
-  // every timeframe (Ani Dec 31: change dates only, new grade only,
-  // no strip, no Desk overlay). Counts locked for three names.
-  const _expChanges: Record<string, number> = { IREN: 3, CRDO: 35, NVDA: 17 };
+  // Markers: sleeve + uniform daily grade markers resolve on every
+  // timeframe (Ani Dec 31: first grade and change dates only, new grade
+  // only, no strip, no Desk overlay). Counts locked for three names.
+  const _expChanges: Record<string, number> = { IREN: 4, CRDO: 36, NVDA: 18 };
   if (ticker in _expChanges)
     chk((input.historyMarkers ?? []).length === _expChanges[ticker],
-      `${ticker} historyMarkers ${(input.historyMarkers ?? []).length} != ${_expChanges[ticker]} daily changes`);
+      `${ticker} historyMarkers ${(input.historyMarkers ?? []).length} != ${_expChanges[ticker]} first grade and daily changes`);
   chk(!(input as { gradeTimeline?: unknown }).gradeTimeline, `${ticker} gradeTimeline strip payload still present`);
   const merged = [...(input.sleeveMarkers ?? []), ...(input.historyMarkers ?? [])]
     .sort((a, b) => a.date.localeCompare(b.date));

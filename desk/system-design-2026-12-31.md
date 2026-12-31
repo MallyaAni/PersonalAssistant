@@ -1,5 +1,7 @@
 # The system after the full audit (December 31, 2026)
 
+**Newer: `pieces-2026-12-31.md`,** written the same evening after each piece was tested alone (#171 to #176). Where the two differ, the newer page counts: no weights by hand, no total before two pieces are confirmed.
+
 Written by Claude as lead of the design, after #168, #169 and #170. **Nothing here is live.** What touches money or the live page needs Ani's yes. Everything else is decided here.
 
 **In one sentence: QQQ is the base, the grade becomes a scale that informs, stock picks stay small and Ani's own, and nothing else is added until it beats QQQ on data it has not seen.**

@@ -1,0 +1,64 @@
+rough version, unseen years. 486 weekly dates, 2017-04-03 to 2026-11-24, about 700 companies
+Order: average, t, halves
+  letter                   20 sessions +0.0028 (t +0.5) +0.001 +0.005 | 60 sessions +0.0057 (t +0.7) -0.000 +0.012 | known for 100%
+  sales growth level       20 sessions +0.0132 (t +1.8) +0.019 +0.007 | 60 sessions +0.0117 (t +1.1) +0.019 +0.004 | known for 94%
+  margin level             20 sessions +0.0100 (t +2.3) +0.010 +0.010 | 60 sessions +0.0133 (t +1.9) +0.010 +0.017 | known for 72%
+  cash return level        20 sessions +0.0163 (t +1.8) +0.032 +0.000 | 60 sessions +0.0272 (t +2.0) +0.049 +0.005 | known for 100%
+  sales on assets level    20 sessions +0.0109 (t +1.2) +0.021 +0.001 | 60 sessions +0.0221 (t +1.6) +0.035 +0.009 | known for 94%
+  return on equity level   20 sessions +0.0182 (t +2.6) +0.027 +0.010 | 60 sessions +0.0261 (t +2.7) +0.036 +0.016 | known for 94%
+  sales growth trend       20 sessions +0.0057 (t +1.1) +0.010 +0.002 | 60 sessions +0.0020 (t +0.3) +0.006 -0.002 | known for 87%
+  margin trend             20 sessions +0.0028 (t +0.5) -0.002 +0.008 | 60 sessions +0.0037 (t +0.5) -0.010 +0.018 | known for 66%
+  cash return trend        20 sessions +0.0025 (t +0.5) +0.003 +0.002 | 60 sessions +0.0042 (t +0.6) +0.003 +0.005 | known for 93%
+  sales on assets trend    20 sessions -0.0080 (t -1.8) -0.007 -0.009 | 60 sessions -0.0092 (t -1.4) -0.006 -0.012 | known for 87%
+  return on equity trend   20 sessions +0.0071 (t +1.8) +0.003 +0.012 | 60 sessions +0.0122 (t +2.0) +0.003 +0.021 | known for 87%
+  profit jump              20 sessions +0.0090 (t +2.0) +0.007 +0.011 | 60 sessions +0.0092 (t +1.4) +0.007 +0.012 | known for 99%
+  streak                   20 sessions +0.0060 (t +1.4) +0.005 +0.007 | 60 sessions +0.0052 (t +0.8) -0.001 +0.012 | known for 69%
+  sales growth acceleration 20 sessions +0.0005 (t +0.1) -0.001 +0.002 | 60 sessions +0.0030 (t +0.4) +0.007 -0.002 | known for 84%
+  margin acceleration      20 sessions -0.0004 (t -0.1) +0.001 -0.002 | 60 sessions -0.0047 (t -0.9) -0.004 -0.005 | known for 64%
+  cash return acceleration 20 sessions +0.0075 (t +1.6) +0.003 +0.012 | 60 sessions +0.0093 (t +1.8) +0.008 +0.011 | known for 91%
+  sales on assets acceleration 20 sessions +0.0005 (t +0.1) -0.009 +0.010 | 60 sessions -0.0038 (t -0.6) -0.015 +0.008 | known for 85%
+  return on equity acceleration 20 sessions +0.0023 (t +0.7) +0.005 -0.000 | 60 sessions +0.0021 (t +0.4) +0.005 -0.001 | known for 85%
+  level                    20 sessions +0.0227 (t +3.0) +0.036 +0.009 | 60 sessions +0.0340 (t +3.0) +0.050 +0.018 | known for 94%
+  trend                    20 sessions +0.0052 (t +1.0) +0.004 +0.007 | 60 sessions +0.0059 (t +0.8) +0.001 +0.011 | known for 87%
+  acceleration             20 sessions +0.0027 (t +0.5) -0.002 +0.008 | 60 sessions +0.0032 (t +0.5) +0.001 +0.006 | known for 85%
+  all three                20 sessions +0.0173 (t +3.1) +0.023 +0.011 | 60 sessions +0.0242 (t +2.9) +0.030 +0.018 | known for 100%
+
+the eight tries: order (t), halves, luck does as well | best fifth less worst fifth before costs, points a year (t), halves | best fifth after costs against the list (t), against QQQ (t)
+  level, 20          +0.0227 (t +3.0) +0.036 +0.009, 1.7% | +2.7 (t +0.8) +3.9 +1.5 | +1.4 (t +0.8), -3.9 (t -1.2) | PASS
+  level, 60          +0.0340 (t +3.0) +0.050 +0.018, 2.0% | +2.2 (t +0.6) +2.8 +1.6 | +1.6 (t +0.9), -3.7 (t -1.2) | PASS
+  trend, 20          +0.0052 (t +1.0) +0.004 +0.007, 55.2% | -0.5 (t -0.2) -3.3 +2.4 | +0.5 (t +0.4), -5.1 (t -1.4) | missed: knows: luck does as well in at most 2.5%, pays: best fifth beats the worst in both halves
+  trend, 60          +0.0059 (t +0.8) +0.001 +0.011, 65.2% | -1.2 (t -0.5) -4.5 +2.1 | +0.1 (t +0.0), -5.4 (t -1.6) | missed: knows: luck does as well in at most 2.5%, pays: best fifth beats the worst in both halves
+  acceleration, 20   +0.0027 (t +0.5) -0.002 +0.008, 77.7% | +0.6 (t +0.3) -1.5 +2.8 | +0.4 (t +0.3), -5.2 (t -1.3) | missed: knows: luck does as well in at most 2.5%, knows in both halves, pays: best fifth beats the worst in both halves
+  acceleration, 60   +0.0032 (t +0.5) +0.001 +0.006, 76.6% | +0.2 (t +0.1) -0.2 +0.6 | +0.5 (t +0.5), -5.0 (t -1.3) | missed: knows: luck does as well in at most 2.5%, pays: best fifth beats the worst in both halves
+  all three, 20      +0.0173 (t +3.1) +0.023 +0.011, 1.6% | +1.8 (t +0.8) +1.6 +2.1 | +1.2 (t +1.0), -4.2 (t -1.2) | PASS
+  all three, 60      +0.0242 (t +2.9) +0.030 +0.018, 2.6% | +1.2 (t +0.5) +0.3 +2.0 | +1.2 (t +1.0), -4.3 (t -1.2) | missed: knows: luck does as well in at most 2.5%
+
+by group, points a year: best less worst (t), worst against its list (t), best after costs against its list (t), against QQQ (t), growth of the best
+  level, 20, all              +2.7 (t +0.8) |  -1.0 (t -0.5) |  +1.4 (t +0.8) |  -3.9 (t -1.2) | 15.0%
+  level, 20, jumpy            +4.1 (t +1.0) |  -0.7 (t -0.3) |  +2.6 (t +1.1) |  +1.1 (t +0.3) | 19.4%
+  level, 20, large            +5.2 (t +1.4) |  -2.7 (t -1.2) |  +2.1 (t +1.2) |  -2.2 (t -0.8) | 16.7%
+  level, 60, all              +2.2 (t +0.6) |  -0.3 (t -0.1) |  +1.6 (t +0.9) |  -3.7 (t -1.2) | 15.3%
+  level, 60, jumpy            +2.7 (t +0.6) |  -0.3 (t -0.1) |  +1.9 (t +0.8) |  +0.5 (t +0.1) | 18.8%
+  level, 60, large            +4.5 (t +1.3) |  -2.2 (t -1.0) |  +2.1 (t +1.2) |  -2.2 (t -0.8) | 16.7%
+  trend, 20, all              -0.5 (t -0.2) |  +1.7 (t +1.2) |  +0.5 (t +0.4) |  -5.1 (t -1.4) | 13.4%
+  trend, 20, jumpy            +3.2 (t +0.8) |  +0.8 (t +0.4) |  +3.0 (t +1.2) |  +1.0 (t +0.2) | 18.7%
+  trend, 20, large            +2.3 (t +0.8) |  +0.9 (t +0.6) |  +2.4 (t +1.2) |  -1.9 (t -0.6) | 17.2%
+  trend, 60, all              -1.2 (t -0.5) |  +1.7 (t +1.2) |  +0.1 (t +0.0) |  -5.4 (t -1.6) | 13.1%
+  trend, 60, jumpy            +2.0 (t +0.6) |  +0.3 (t +0.1) |  +1.7 (t +0.7) |  -0.1 (t -0.0) | 17.7%
+  trend, 60, large            +1.7 (t +0.6) |  +0.7 (t +0.5) |  +1.9 (t +1.0) |  -2.4 (t -0.8) | 16.5%
+  acceleration, 20, all       +0.6 (t +0.3) |  +0.7 (t +0.5) |  +0.4 (t +0.3) |  -5.2 (t -1.3) | 13.3%
+  acceleration, 20, jumpy     +1.3 (t +0.4) |  +0.4 (t +0.2) |  +0.5 (t +0.2) |  -1.4 (t -0.3) | 15.8%
+  acceleration, 20, large     -3.5 (t -1.5) |  +2.2 (t +1.4) |  -2.2 (t -1.8) |  -6.7 (t -2.0) | 12.1%
+  acceleration, 60, all       +0.2 (t +0.1) |  +1.0 (t +0.8) |  +0.5 (t +0.5) |  -5.0 (t -1.3) | 13.6%
+  acceleration, 60, jumpy     -0.0 (t -0.0) |  +0.7 (t +0.4) |  -0.0 (t -0.0) |  -1.7 (t -0.4) | 15.7%
+  acceleration, 60, large     -2.6 (t -1.1) |  +1.9 (t +1.2) |  -1.2 (t -1.0) |  -5.6 (t -1.7) | 13.3%
+  all three, 20, all          +1.8 (t +0.8) |  +0.1 (t +0.1) |  +1.2 (t +1.0) |  -4.2 (t -1.2) | 14.7%
+  all three, 20, jumpy        +4.7 (t +1.4) |  -1.8 (t -1.0) |  +1.9 (t +1.0) |  +0.4 (t +0.1) | 18.3%
+  all three, 20, large        +2.4 (t +0.9) |  -0.3 (t -0.2) |  +1.4 (t +1.0) |  -3.2 (t -1.0) | 15.8%
+  all three, 60, all          +1.2 (t +0.5) |  +0.5 (t +0.4) |  +1.2 (t +1.0) |  -4.3 (t -1.2) | 14.6%
+  all three, 60, jumpy        +2.9 (t +0.9) |  -0.9 (t -0.6) |  +1.4 (t +0.7) |  +0.1 (t +0.0) | 18.2%
+  all three, 60, large        +2.3 (t +0.8) |  +0.1 (t +0.0) |  +1.9 (t +1.3) |  -2.7 (t -0.9) | 16.3%
+
+PIECE 4 rough version, unseen years: PASSES ALONE with level, 20, level, 60, all three, 20
+beside them: the live growth part
+  fundamentals             20 sessions +0.0165 (t +2.5) +0.023 +0.010 | 60 sessions +0.0189 (t +1.9) +0.028 +0.009 | known for 94%

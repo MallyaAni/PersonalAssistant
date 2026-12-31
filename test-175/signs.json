@@ -1,0 +1,11 @@
+{
+ "turn": {
+  "lines, day": 1,
+  "lines, week": 1,
+  "lines, month": 1,
+  "early, day": 1,
+  "early, week": 1,
+  "early, month": 1
+ },
+ "dropped": []
+}

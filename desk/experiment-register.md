@@ -322,6 +322,43 @@ Notes: (1) Every variant fails G3 against both benchmarks — the family's weak 
 - **Deliverables:** script + results JSON + report in files/; verdict appended to this register and delivered to Ani. Nothing live changes on a pass without her adoption decision; paper-only throughout.
 - **RESULT (2026-11-10): FAIL — 4 of 5 legs pass; the consistency leg fails.** Fidelity gate PASS EXACT: daily panel reproduces the C5-V3 reset grades 54/54 names at all 52 resets (C5-EQ too); controls reproduce (CTRL +271.0% price-only / +270.3% costed, trade list matched; reset C5-V3 +306.0%; C5-EQ +283.8%). #49 price-only **+318.0%** (Sharpe 1.77, maxDD −21.1%; G1 +47.8 / G2 +87.9 / G3 +50.4); costed +295.4% (Sh 1.70, DD −21.7%). Legs: (i) beat C5-V3 overall **PASS** (+12.0pp); (ii) beat CTRL **PASS** (+47.0pp); (iii) beat C5-V3 in ≥2 of 3 sub-periods **FAIL** — 1 of 3 (G1 −3.6pp, G2 +14.8pp, G3 −5.3pp); (iv) Sharpe ≥ 1.24 **PASS**; (v) maxDD ≥ −35% **PASS**. Supplementary: under #48's benchmark-based amended gate #49 passes (beats SPY/QQQ overall, 2 of 3 sub-periods vs benchmarks) — recorded for transparency; the registered #49 leg (iii) is vs C5-V3 and governs. Turnover: 94 entries / 94 round trips, mean hold 9.9 sessions (vs #48: 199 trips, 4.2), exit mix **87 swing / 7 grade / 0 both**, win rate 45.7%, costed drag 22.6pp (vs 39.9pp). CRWV: reset episodes reproduce the registered figures exactly (−37.3%, worst DD −40.8%; −30.7%, worst DD −36.9%); the 7 daily episodes under the swing-exit shadow cap at ≥ −19.0% but trail #48's shadow in 6 of 7 (fast collapses gap through swing levels / bleed to the grade exit); sleeve held CRWV 0 times under both formulations. IREN: zero A/A+ days confirmed (C ×51, B ×1 at resets). **Per the multiplicity term, the price-triggered-exit line is now CLOSED** — two formulations run, both failed the unchanged bar; a new formulation requires Ani's direction. Report: `price-triggered-swing-exit-2026-11-10.md`; script `price-triggered-swing-exit-2026-11-10.py`; results `price_triggered_swing_exit_results.json`.
 
+### #176 — Piece 3: value as a scale, tested alone (registered, locked + run 2026-12-31, Claude; asked for by Ani)
+
+- **Question:** value has 55% of the weight in the live grade. Does it, alone and without steps, tell which stocks do better over 20 and 60 sessions?
+- **Verdict: FAIL.** Main list 2017 to 2026: order +0.004 (t 0.4) and +0.011 (t 0.7), luck does as well in 51% and 36% of cases, wrong until 2021, right since. Cheapest less dearest fifth +4.4 points a year at 60 sessions (t 1.1), the same direction on all three sets, never beyond chance. Five yields together do no better.
+- **What follows:** no weight for value in any score. It stays on the page as a fact.
+- **Report:** `test-176/SUMMARY.md`. **Registration:** `test-176-registration.md`.
+
+### #175 — Piece 2: a technical analyst that sees the turn before the EMA cross, on day, week and month (registered, locked + run 2026-12-31, Claude; asked for by Ani)
+
+- **Question:** do 9/21 and 21/50 lines, their alignment, or early readings (slope, curve, closing gaps, speed, announced crosses, VWAP, volume) rank stocks, say what to avoid or enter, or when to sell? 92 tries, three questions, 0.8% luck allowed for each, three sets.
+- **Verdict: FAIL.** The cross can be seen coming (89% of 3,351 weekly crosses announced, middle lead three weeks), but stocks did afterwards what the average stock did. Weight in anything that trades: zero.
+- **Closest:** a score learned from the evidence alone, 5 sessions: order +0.022 (t 4.4, luck 0.1%), right on all sets, but its best fifth ends 1.1 points a year behind its list after costs. Month lines +0.021 (t 3.6), no money.
+- **Late beats early:** early readings on the day chart -0.008 (t -1.7), from 1998 to 2010 -0.021 (t -4.1).
+- **Open, not closed:** jumpy stocks whose 21-week average stands under the 50-week one lagged on all four sets (-2.4, -2.6, -4.9, -9.6 points a year).
+- **Report:** `test-175/SUMMARY.md`. **Registration:** `test-175-registration.md`.
+
+### #174 — Do the pieces that passed hold on smaller companies no test here has scored? (registered, locked + run 2026-12-31, Claude)
+
+- **Question:** pieces 1 (per share) and 4 (business), exact figures, about 980 companies a week that traded for 2 to 20 million dollars a day, April 2012 to February 2017, failed companies included.
+- **Verdict: not confirmed.** Piece 1 order +0.009 at 60 sessions (t 0.9), piece 4 +0.015 (t 1.3), both above zero in both halves, luck does as well in 17 to 50% of cases, nothing left after 0.25% a side.
+- **What follows, as registered:** piece 4 stays out. Piece 1 stays "passed once" until Buddy's exact run of #171. Both together are not better than piece 1 alone.
+- **Report:** `test-174/SUMMARY.md`. **Registration:** `test-174-registration.md`.
+
+### #173 — Piece 7: which exit helps on its own? Thirteen exits on neutral purchases (registered, locked before any table + run 2026-12-31, Claude; asked for by Ani)
+
+- **Question:** does a stock do worse than the average stock after an exit has sold it? Every stock of the fair list bought every week and held 60 sessions, 333,459 purchases on unseen years, 13 rules x 2 groups.
+- **Verdict: FAIL, no exit adds anything.** Best of 26 t 0.7, luck does as well in 97% of cases. After costs every rule ends at zero or below. EMA-21 (two closes): -0.6 points a year on all stocks (t -3.9), -0.5 among jumpy ones, all of it trading cost.
+- **As insurance:** the worst twentieth of jumpy purchases: held -41%, EMA-21 -34% (random selling as often -34%), 8% loss limit -28% (random -34%). The limit costs 1.2 points a year here, less in truth, because failed companies are missing.
+- **Report:** `test-173/SUMMARY.md`. **Registration:** `test-173-registration.md`.
+
+### #172 — Piece 4: is the business getting better? Level, trend, acceleration of growth, margin and returns, tested alone (registered, locked + run 2026-12-31, Claude; asked for by Ani)
+
+- **Question:** does it matter where sales growth, margin, cash return, sales on assets and return on equity stand, where they go, or whether the improvement speeds up?
+- **Verdict: trend and acceleration fail. The level meets all bars at 20 sessions, one of them by a hair.** It has to hold again on fresh companies (#174) before it counts.
+- **Numbers, 486 weeks x about 700 companies, April 2017 to November 24, 2026:** level order +0.023 at 20 sessions (t 3.0, luck 1.7%), best less worst fifth +2.7 points a year (t 0.8). On old years the same score knew nothing (+0.001, t 0.1). Trend +0.005 (t 1.0), acceleration +0.003 (t 0.5).
+- **Report:** `test-172/SUMMARY.md`. **Registration:** `test-172-registration.md`.
+
 ### #171 — Piece 1: per-share growth and dilution, tested alone: level, trend, acceleration (registered, locked + run 2026-12-31, Claude; Ani's idea)
 
 - **Question:** revenue nine times higher and eight times as many shares leave the holder where he was. Does counting per share tell which stocks do better over the next 20 and 60 sessions, and is it the level, the trend or the acceleration?

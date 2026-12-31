@@ -1,12 +1,14 @@
 // Grade markers — one composition path for artifact + desk.
 //
-// Ani Dec 31, 2026: chart grade markers ONLY at grade-change dates,
-// new grade letter only — no grade strip/blocks. Grade-change markers
-// come from ONE series: the uniform DAILY current-formula backfill
+// Ani Dec 31, 2026: chart grade markers ONLY where a grade became a new
+// one, new grade letter only — no grade strip/blocks. They come from ONE
+// series: the uniform DAILY current-formula backfill
 // (grade_actions_uniform.json — 57 tickers x 1065 days,
 // 2022-10-03..2026-12-30, stored as transitions only: first day +
-// each change, 984 entries). Every entry after the first is a change,
-// so markers are exactly those dates (IREN 3, CRDO 35, NVDA 17).
+// each change, 984 entries). Every entry is a marker, the first day too:
+// before it there was no grade (IREN 4, CRDO 36, NVDA 18). Without it
+// IREN's monthly chart showed no grade from October 2022 to November
+// 2025, and ten names that never changed showed none at all.
 // No Desk-baseline splice and no Desk-transition overlay on the chart:
 // the daily uniform series already covers the post-baseline span under
 // today's formula, and splicing live old-formula transitions in would
@@ -209,27 +211,26 @@ export function deriveDeskTransitions(
   return out;
 }
 
-// Grade-change markers from the uniform daily backfill transitions:
-// one GradeChange marker per entry after the first (entries are
-// first-day + changes only, so each is a real daily change), carrying
-// the NEW grade letter only as its label. `before` is kept only as an
+// Grade markers from the uniform daily backfill transitions: one
+// GradeChange marker per entry, carrying the NEW grade letter only as its
+// label. The first entry is the first grade: it has no grade before it
+// (fromGrade null), every later one is a real daily change. `before` is kept only as an
 // optional bound for tests; both surfaces pass no bound — the daily
 // series is the whole chart grade history. Priced at the session's
 // Adj Close from the transition row itself (reference only, like
-// sleeve markers; placement is by date). A name whose grade never
-// changed honestly gets no markers.
+// sleeve markers; placement is by date).
 export function deriveHistoryGradeChanges(
   entries: HistoryEntry[],
   before?: string,
   ticker?: string,
 ): ChartMarker[] {
   const out: ChartMarker[] = [];
-  for (let i = 1; i < entries.length; i++) {
-    const prev = entries[i - 1]!;
+  for (let i = 0; i < entries.length; i++) {
+    const prev = i > 0 ? entries[i - 1]! : null;
     const cur = entries[i]!;
-    if (cur.grade === prev.grade) continue;
+    if (prev != null && cur.grade === prev.grade) continue;
     if (before != null && cur.resetDate >= before) continue;
-    const why = ticker
+    const why = ticker && prev != null
       ? legacyChangeWhy(ticker, { from: prev.grade, to: cur.grade, date: cur.resetDate })
       : null;
     out.push({
@@ -240,11 +241,11 @@ export function deriveHistoryGradeChanges(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate} (uniform daily current-formula backfill)${why ? ` — ${why}` : ""}`,
+      reason: `${prev == null ? `First grade ${cur.grade}` : `Grade changed ${prev.grade} → ${cur.grade}`} on ${cur.resetDate} (uniform daily current-formula backfill)${why ? ` — ${why}` : ""}`,
       source: "Uniform daily current-formula backfill",
       origin: "history",
       grade: cur.grade,
-      fromGrade: prev.grade,
+      fromGrade: prev?.grade ?? null,
       conviction: cur.conviction,
       gradeLabel: cur.grade,
       why,

@@ -2,6 +2,8 @@
 
 December 31, 2026, Claude. Rules locked in `../test-171-registration.md` before any return after February 2017 was joined to these scores. Free data, no options, nothing live.
 
+**Added the same evening:** on about 1,000 smaller companies a week, 2012 to 2017, piece 1 pointed the right way but was not confirmed (order +0.009, t 0.9, `../test-174/SUMMARY.md`). So it has passed once, not twice.
+
 ## In plain words
 
 - **Ani was right to count per share.** Companies with few new shares, growing revenue per share, free cash flow and light spending went on to do better than the others. That held in every one of the ten years the test had not seen.

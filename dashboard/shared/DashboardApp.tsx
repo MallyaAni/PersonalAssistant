@@ -24,7 +24,7 @@ import {
   type DashboardData,
   type TickerDetail,
 } from "./api";
-import { intradayMarkerBarKey, resolveMarkerBars } from "./compose/marker-place";
+import { CHIP_ROW_GAP, barAtOrNext, barEnd, gradeOn, gradeStepsByBar, intradayMarkerBarKey, layoutGradeChips, newGradeOf, resolveMarkerBars, withChipRoom, type BarSteps, type ChipLayout } from "./compose/marker-place";
 import { buildRotationDonut } from "./compose/rotation";
 import { buyPillText, buyTriggerLine, gradePriceDropLine, lastUpgradeDates, rankBuyCandidates, recentPriceMove } from "./compose/buy-candidates";
 import { axisLabel, chartDomain, niceTicks } from "./compose/chart";
@@ -225,13 +225,13 @@ function CandleShape(props: {
 //   the held state lives in the grades view, and a long hold (MU: a
 //   year) otherwise buries the chart in dots that carry no new
 //   information. Only Buy / Sell / Trim arrows render.
-// - GRADE-CHANGE markers (type "GradeChange") — Ani Dec 31, 2026:
-//   ONLY at uniform daily backfill grade-change dates, small neutral
-//   chip carrying the NEW grade letter only, aligned by date. No
-//   grade strip/blocks, no arrows, no Desk-transition overlay. A / A+
-//   chips keep a green tint; other
-//   grades are neutral. On weekly / monthly bars DetailView passes
-//   at most one chip per bar — the last transition in the bar.
+// - GRADE CHIPS — Ani Dec 31, 2026: only where the grade became a new
+//   one (the first grade counts), the NEW letter only, aligned by date.
+//   No grade strip/blocks, no arrows, no Desk-transition overlay. Which
+//   letters a weekly or monthly bar shows, and where a chip stands when
+//   many crowd together, is decided once for both pages and every
+//   timeframe in compose/marker-place.ts ("Grade chips on every
+//   timeframe"). This layer only draws what was placed there.
 // Markers are positioned BY DATE (barDate resolved server-side per
 // timeframe); the trade-log Adj Close in the file is never used for
 // placement.
@@ -251,15 +251,57 @@ function CandleShape(props: {
 // first bar, so the Buy visibly travelled as the user dragged — and at
 // 12px in dead space at the corner it barely read as a signal at all).
 // Tapping it opens the real marker.
-type PlacedMarker = GradeMarker & { barDate: string; anchored?: boolean };
+type PlacedMarker = GradeMarker & { barDate: string; anchored?: boolean; bar?: BarSteps<GradeMarker> };
+
+const priceTicks = (domain: [number, number]): number[] => niceTicks(domain).filter((v) => v >= 0);
+
+// The plot's width follows the wrapper: 46 px price axis, 4 px margin.
+// `ready` turns true once the wrapper is on the page: the 15-minute chart
+// first waits for its bars, and a width read before that stays a guess.
+const PLOT_SIDE = 50;
+const PLOT_HEIGHT = 256;
+function usePlotWidth(ref: { current: HTMLDivElement | null }, ready: boolean): number {
+  const [width, setWidth] = useState(330);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const read = () => setWidth(Math.max(120, el.clientWidth - PLOT_SIDE));
+    read();
+    const seen = new ResizeObserver(read);
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [ref, ready]);
+  return width;
+}
+
+// The dates in view and the grade in force at both ends, so every window
+// tells its grade, also one in which nothing changed.
+function RangeCaption({ from, to, before, after, hidden }: { from: string; to: string; before: string | null; after: string | null; hidden: number }) {
+  const letter = (g: string | null) =>
+    g == null ? null : (
+      <span className="mr-1 inline-block rounded px-1 font-bold" style={{ background: gradeInk(g).bg, color: gradeInk(g).fg }}>
+        {g}
+      </span>
+    );
+  return (
+    <span className="mono ml-auto text-right text-[11px] text-[var(--dim)]" aria-label={`From ${from}, grade ${before ?? "none"}, to ${to}, grade ${after ?? "none"}`}>
+      {letter(before)}
+      {from} → {letter(after)}
+      {to}
+      {hidden > 0 && <span className="block">{hidden} more {hidden === 1 ? "bar" : "bars"} with a new grade, zoom in</span>}
+    </span>
+  );
+}
+
 function GradeMarkersLayer(rawProps: unknown) {
   const props = rawProps as {
     xAxisMap?: Record<string, { scale: ((v: string) => number | undefined) & { bandwidth?: () => number } }>;
     yAxisMap?: Record<string, { scale: (v: number) => number }>;
     markers?: PlacedMarker[];
+    gradeChips?: ChipLayout<GradeMarker>; // not "layout": the chart hands every layer a prop of that name
     barsByDate?: Map<string, { high: number | null; low: number | null; close: number | null }>;
     domain?: [number, number];
-    onTap?: (m: GradeMarker) => void;
+    onTap?: (m: PlacedMarker) => void;
   };
   const xScale = props.xAxisMap ? Object.values(props.xAxisMap)[0]?.scale : undefined;
   const yScale = props.yAxisMap ? Object.values(props.yAxisMap)[0]?.scale : undefined;
@@ -268,46 +310,47 @@ function GradeMarkersLayer(rawProps: unknown) {
   const xRange = (xScale as { range?: () => number[] }).range?.() ?? null;
   const clampCx = (cx: number, half: number) =>
     xRange && xRange.length >= 2 ? Math.min(Math.max(cx, Math.min(...xRange) + half + 2), Math.max(...xRange) - half - 2) : cx;
-  // Grade-chip declutter (2026-12-06, every ticker): grade changes
-  // that land within a few sessions of each other (ORCL: B → A+ → B
-  // → A inside two weeks) drew their chips centred on bars only a
-  // few pixels apart, so the letters piled into one unreadable
-  // cluster. Chips now take LANES: sorted by x, each chip takes the
-  // lowest lane whose last chip has fully cleared it; a crowded
-  // cluster stacks upward in steps instead of overlapping, and a
-  // lone chip keeps the bottom lane it always had. Every change
-  // still draws and still taps open — nothing is dropped or merged.
-  const chipLane = new Map<number, number>();
-  {
-    const chips: { i: number; cx: number; w: number }[] = [];
-    props.markers.forEach((m, i) => {
-      if (m.type !== "GradeChange") return;
-      const label = m.gradeLabel ?? m.grade ?? "";
-      if (!label) return;
-      const bar = props.barsByDate!.get(m.barDate);
-      if (!bar) return;
-      const x = xScale(m.barDate);
-      if (x == null) return;
-      chips.push({ i, cx: x + bw / 2, w: Math.max(26, label.length * 9 + 12) });
-    });
-    chips.sort((a, b) => a.cx - b.cx);
-    const laneRight: number[] = [];
-    for (const c of chips) {
-      let lane = laneRight.findIndex((r) => c.cx - c.w / 2 > r + 4);
-      if (lane === -1) {
-        if (laneRight.length < 6) {
-          lane = laneRight.length;
-          laneRight.push(-Infinity);
-        } else {
-          lane = laneRight.indexOf(Math.min(...laneRight));
-        }
-      }
-      laneRight[lane] = c.cx + c.w / 2;
-      chipLane.set(c.i, lane);
-    }
-  }
+  const floor = props.domain ? yScale(props.domain[0]) : 0;
+  const layout = props.gradeChips;
   return (
     <g>
+      {/* A chip that stands higher up stands on a thin pole on its own bar. */}
+      {layout?.chips.map((c) => {
+        const x = xScale(c.bar.barDate);
+        return x == null || c.level === 0 ? null : (
+          <line key={`pole-${c.bar.barDate}`} x1={x + bw / 2} x2={x + bw / 2} y1={floor} y2={floor - c.level * (layout.size.h + CHIP_ROW_GAP)} stroke="var(--dim)" strokeWidth={1} strokeOpacity={0.7} />
+        );
+      })}
+      {layout?.chips.map((c) => {
+        const x = xScale(c.bar.barDate);
+        if (x == null) return null;
+        const { h, font, width } = layout.size;
+        const last = c.bar.steps[c.bar.steps.length - 1]!;
+        const wide = Math.max(...c.bar.shown.map((s) => width(newGradeOf(s))));
+        const cx = clampCx(x + bw / 2, wide / 2);
+        const said = c.bar.opening
+          ? `Grade ${newGradeOf(last)} where this view begins, since ${last.date}`
+          : c.bar.steps.map((s) => `Grade changed to ${newGradeOf(s)} on ${s.date}`).join(", ");
+        return (
+          <g key={`chip-${c.bar.barDate}`} onClick={() => props.onTap!({ ...last, barDate: c.bar.barDate, bar: c.bar })} style={{ cursor: "pointer" }} role="button" aria-label={said}>
+            {c.bar.shown.map((s, k) => {
+              const g = newGradeOf(s);
+              const ink = gradeInk(g);
+              const w = width(g);
+              const y = floor - (c.level + k + 1) * (h + CHIP_ROW_GAP);
+              return (
+                <g key={k}>
+                  {/* Paler and dashed where it only says what was already in force. */}
+                  <rect x={cx - w / 2} y={y} width={w} height={h} rx={3.5} fill={ink.bg} fillOpacity={c.bar.opening ? 0.35 : 1} stroke={c.bar.opening ? ink.bg : ink.fg} strokeWidth={1} strokeDasharray={c.bar.opening ? "2.5 2" : undefined} />
+                  <text x={cx} y={y + h / 2 + font * 0.36} textAnchor="middle" fontSize={font} fontWeight={800} fill={c.bar.opening ? "var(--text)" : ink.fg}>
+                    {g}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
       {props.markers.map((m, i) => {
         // Defensive: Hold markers never render on the chart, even if a
         // caller passes one through (DetailView already filters them).
@@ -317,45 +360,7 @@ function GradeMarkersLayer(rawProps: unknown) {
         const x = xScale(m.barDate);
         if (x == null) return null;
         const cx = clampCx(x + bw / 2, 16);
-        // Grade-transition chip: a small neutral letter chip in the
-        // strip along the plot bottom (y of the domain floor), aligned
-        // to its session's bar — never an arrow, never on the candle,
-        // so it can't be read as an entry or exit and never collides
-        // with the sleeve's triangles.
-        if (m.type === "GradeChange") {
-          const label = m.gradeLabel ?? m.grade ?? "";
-          if (!label) return null;
-          const ink = gradeInk(label);
-          const w = Math.max(26, label.length * 9 + 12);
-          const h = 20;
-          const yBot = props.domain ? yScale(props.domain[0]) : yScale(bar.low ?? bar.close ?? 0) + 24;
-          const yTop = yBot - h - 3 - (chipLane.get(i) ?? 0) * (h + 4);
-          return (
-            <g
-              key={i}
-              onClick={() => props.onTap!(m)}
-              style={{ cursor: "pointer" }}
-              role="button"
-              aria-label={`${m.origin === "desk" ? "Desk grade" : "Grade"} changed to ${label} on ${m.date}`}
-            >
-              <rect
-                x={clampCx(cx, w / 2) - w / 2}
-                y={yTop}
-                width={w}
-                height={h}
-                rx={3.5}
-                fill={ink.bg}
-                fillOpacity={1}
-                stroke={ink.fg}
-                strokeWidth={1.25}
-                strokeDasharray={m.origin === "history" ? "2.5 2" : undefined}
-              />
-              <text x={clampCx(cx, w / 2)} y={yTop + h / 2 + 4.5} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={ink.fg}>
-                {label}
-              </text>
-            </g>
-          );
-        }
+        if (m.type === "GradeChange") return null;       // drawn above, as chips
         const upTri = m.type === "Buy";
         // The triangle hangs off its bar's own extreme (low for a
         // Buy, high for a Sell/Trim) — a data price, projected
@@ -1070,6 +1075,7 @@ const RANGE_PRESETS: Record<TF, { label: string; count: number | null }[]> = {
   "1w": [
     { label: "6M", count: 26 },
     { label: "1Y", count: 52 },
+    { label: "3Y", count: 156 },
     { label: "All", count: null },
   ],
   "1mo": [
@@ -1078,11 +1084,15 @@ const RANGE_PRESETS: Record<TF, { label: string; count: number | null }[]> = {
     { label: "All", count: null },
   ],
 };
-const DEFAULT_COUNT: Record<TF, number | null> = { "15m": null, "1d": 60, "1w": 52, "1mo": 36 };
+// Monthly opens on everything it has: grades begin in October 2022, and a
+// three-year window left their first year out of sight.
+const DEFAULT_COUNT: Record<TF, number | null> = { "15m": null, "1d": 60, "1w": 52, "1mo": null };
 
 function PriceChart({
   bars,
   gradeMarkers,
+  gradeSteps,
+  grades,
   zonesTrendlines,
   live,
   tf,
@@ -1090,7 +1100,9 @@ function PriceChart({
   onGradeTap,
 }: {
   bars: ChartBar[];
-  gradeMarkers: PlacedMarker[];
+  gradeMarkers: PlacedMarker[]; // the paper test's arrows
+  gradeSteps: BarSteps<GradeMarker>[]; // new grades, bar by bar on this timeframe
+  grades: GradeMarker[]; // the same new grades by date, oldest first
   zonesTrendlines: ZT | null;
   live?: LiveLine | null;
   tf: TF;
@@ -1098,6 +1110,8 @@ function PriceChart({
   onGradeTap: (m: PlacedMarker) => void;
 }) {
   const len = bars.length;
+  const chartWrapRef = useRef<HTMLDivElement | null>(null);
+  const plotWidth = usePlotWidth(chartWrapRef, true);
   // The weekly 200 EMA line exists only on the weekly view and only
   // when the server could compute it (≥200 weekly bars — every value
   // is null otherwise, so no line and no legend entry appear).
@@ -1188,7 +1202,9 @@ function PriceChart({
   // Effective price domain: the manual axis scale while one is in
   // effect, else the auto-fit. The YAxis and every Customized layer
   // receive THIS, so the drawn axis and every drawn line always agree.
-  const domain = yDomain ?? autoDomain;
+  // Under auto-fit the chips get room of their own below the candles.
+  const chipLayout = useMemo(() => layoutGradeChips(gradeSteps, data.slice(start, end + 1).map((d) => d.date), plotWidth), [gradeSteps, data, start, end, plotWidth]);
+  const domain = yDomain ?? withChipRoom(autoDomain, chipLayout, PLOT_HEIGHT);
   // The last VISIBLE category — a future slot's date when the window
   // runs past the last bar — the right edge the horizontal layers
   // (zones, levels, scrub line) span to.
@@ -1253,7 +1269,6 @@ function PriceChart({
   // that trails a real drag/pinch is swallowed (timestamped window) so
   // panning across a marker never opens its tap panel by accident; a
   // plain tap still does.
-  const chartWrapRef = useRef<HTMLDivElement | null>(null);
   const winRef = useRef(win);
   winRef.current = win;
   const lenRef = useRef(len);
@@ -1646,9 +1661,7 @@ function PriceChart({
             {p.label}
           </button>
         ))}
-        <span className="mono ml-auto text-[11px] text-[var(--dim)]">
-          {firstDate} → {lastDate}
-        </span>
+        <RangeCaption from={firstDate} to={lastDate} before={gradeOn(grades, barEnd(firstDate, tf))} after={gradeOn(grades, barEnd(lastDate, tf))} hidden={chipLayout.hidden.length} />
       </div>
       <div ref={chartWrapRef} className="h-80 w-full cursor-grab select-none" style={{ touchAction: "none" }} role="img" aria-label={`Price chart for ${ticker} with candles, the 21-day average price, the nearest price floors and ceilings labelled with price ranges and how often each was tested${zonesTrendlines && zonesTrendlines.targets.length > 0 ? ", recorded sell target lines" : ""}, grade markers, higher/lower high and low labels and the latest close marked${live ? ", plus a live price line at the current trading price" : ""}`}>
         <ResponsiveContainer width="100%" height="100%">
@@ -1663,14 +1676,14 @@ function PriceChart({
                 axis scale is narrower than the visible bars, or the
                 window pans into the future slots (whose [0,0] bar
                 range dragged the union's bottom to $0). */}
-            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={axisLabel} tickLine={false} axisLine={false} />
+            <YAxis domain={domain} ticks={priceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={axisLabel} tickLine={false} axisLine={false} />
             <Customized component={ZonesBandsLayer} bands={bands} domain={domain} avoidPrices={[closeInfo?.close, live?.price]} firstDate={firstDate} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="ema21" stroke={EMA21C} strokeWidth={1.3} dot={false} connectNulls isAnimationActive={false} name="21-day average price" />
             {hasEma200 && (
               <Line type="monotone" dataKey="ema200" stroke={EMA200C} strokeWidth={1.1} strokeOpacity={0.85} dot={false} connectNulls isAnimationActive={false} name="200-week average price" />
             )}
-            <Customized component={GradeMarkersLayer} markers={visibleGradeMarkers} barsByDate={byDate} domain={domain} onTap={onGradeTap} />
+            <Customized component={GradeMarkersLayer} markers={visibleGradeMarkers} gradeChips={chipLayout} barsByDate={byDate} domain={domain} onTap={onGradeTap} />
             <Customized component={PivotLabelsLayer} pivots={visiblePivots} domain={domain} />
             <Customized component={CloseMarkerLayer} closeInfo={closeInfo} domain={domain} />
             <Customized component={LivePriceLayer} live={live ?? null} domain={domain} firstKey={firstDate} lastKey={lastKey} />
@@ -1745,19 +1758,25 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
       return s === "Open" ? 5_000 : s === "Closed" ? false : 15_000;
     },
   });
+  const chartWrapRef = useRef<HTMLDivElement | null>(null);
   const bars = useMemo(() => q.data?.bars ?? [], [q.data]);
-  // Grade markers on 15m (Ani, 2026-12-13): first intraday bar of the
-  // marker's ET date; outside the intraday window = not shown. One
-  // GradeChange chip per bar (last transition that date), Hold never.
-  const intraMarkers: PlacedMarker[] = useMemo(() => {
-    const placed = gradeMarkers
-      .filter((m) => m.type !== "Hold")
-      .map((m) => ({ ...m, barDate: intradayMarkerBarKey(m.date, bars, etDateKey) }))
-      .filter((m): m is PlacedMarker => m.barDate != null);
-    const lastByBar = new Map<string, PlacedMarker>();
-    for (const m of placed) if (m.type === "GradeChange") lastByBar.set(m.barDate, m);
-    return placed.filter((m) => m.type !== "GradeChange" || lastByBar.get(m.barDate) === m);
-  }, [gradeMarkers, bars]);
+  // Markers on 15m (Ani, 2026-12-13): first intraday bar of the marker's
+  // ET date; outside the intraday window = not shown. A new grade is a
+  // chip by the same rules as on every other timeframe: a window without
+  // one opens with the grade in force.
+  const grades = useMemo(() => gradeMarkers.filter((m) => m.type === "GradeChange"), [gradeMarkers]);
+  const intraMarkers: PlacedMarker[] = useMemo(
+    () =>
+      gradeMarkers
+        .filter((m) => m.type !== "Hold" && m.type !== "GradeChange")
+        .map((m) => ({ ...m, barDate: intradayMarkerBarKey(m.date, bars, etDateKey) }))
+        .filter((m): m is PlacedMarker => m.barDate != null),
+    [gradeMarkers, bars],
+  );
+  const gradeSteps = useMemo(
+    () => gradeStepsByBar(grades.map((m) => ({ ...m, barDate: intradayMarkerBarKey(m.date, bars, etDateKey) })), bars.map((b) => ({ date: b.ts }))),
+    [grades, bars],
+  );
   const intraByKey = useMemo(
     () => new Map(bars.map((b) => [b.ts, { high: b.high, low: b.low, close: b.close }])),
     [bars],
@@ -1820,10 +1839,12 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
   // Effective price domain (manual axis scale over auto-fit) and the
   // window's real / visible edge timestamps — same contract as
   // PriceChart: layers span to lastKey, text and values use lastTs.
-  const domain = yDomain ?? autoDomain;
   const firstTs = bars[start]?.ts ?? "";
   const lastTs = bars[endReal]?.ts ?? "";
   const lastKey = data[end]?.date ?? lastTs;
+  const plotWidth = usePlotWidth(chartWrapRef, len > 0);
+  const chipLayout = useMemo(() => layoutGradeChips(gradeSteps, data.slice(start, end + 1).map((d) => d.date), plotWidth), [gradeSteps, data, start, end, plotWidth]);
+  const domain = yDomain ?? withChipRoom(autoDomain, chipLayout, PLOT_HEIGHT);
 
   // --- Gestures: same scheme as PriceChart ---------------------------
   // Pinch (two fingers) zooms around the pinch centre — spreading
@@ -1836,7 +1857,6 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
   // gestures starting on the plot belong to pan/pinch. The wrapper
   // carries touch-action:none, so a gesture starting on the chart is
   // captured by the chart — the page never scrolls or zooms under it.
-  const chartWrapRef = useRef<HTMLDivElement | null>(null);
   const winRef = useRef({ start, end });
   winRef.current = { start, end };
   const lenRef = useRef(len);
@@ -2201,9 +2221,13 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
             {p.label}
           </button>
         ))}
-        <span className="mono ml-auto text-[11px] text-[var(--dim)]">
-          {firstTs ? ET_DAY_FMT.format(new Date(firstTs)) : ""} → {lastTs ? ET_DAY_FMT.format(new Date(lastTs)) : ""} ET
-        </span>
+        <RangeCaption
+          from={firstTs ? ET_DAY_FMT.format(new Date(firstTs)) : ""}
+          to={lastTs ? `${ET_DAY_FMT.format(new Date(lastTs))} ET` : ""}
+          before={firstTs ? gradeOn(grades, etDateKey(firstTs)) : null}
+          after={lastTs ? gradeOn(grades, etDateKey(lastTs)) : null}
+          hidden={chipLayout.hidden.length}
+        />
       </div>
       <div ref={chartWrapRef} className="h-80 w-full cursor-grab select-none" style={{ touchAction: "none" }} role="img" aria-label={`Intraday price chart for ${ticker} with candles, today's average price, price floors and ceilings${live ? ", plus a live price line at the current trading price" : ""}`}>
         <ResponsiveContainer width="100%" height="100%">
@@ -2213,11 +2237,11 @@ function IntradayChart({ ticker, zonesTrendlines, live, gradeMarkers, onGradeTap
             {/* allowDataOverflow: the scale's domain is EXACTLY this
                 domain (see PriceChart) — axis and overlays agree
                 under every transform. */}
-            <YAxis domain={domain} ticks={niceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={axisLabel} tickLine={false} axisLine={false} />
+            <YAxis domain={domain} ticks={priceTicks(domain)} allowDataOverflow orientation="right" width={46} tick={{ fontSize: 9, fill: "var(--dim)" }} tickFormatter={axisLabel} tickLine={false} axisLine={false} />
             <Customized component={ZonesBandsLayer} bands={bands} domain={domain} avoidPrices={[live?.price]} firstDate={firstTs} lastDate={lastKey} />
             <Bar dataKey="range" shape={<CandleShape />} isAnimationActive={false} maxBarSize={9} />
             <Line type="monotone" dataKey="vwap" stroke={VWAPC} strokeWidth={1.1} strokeDasharray="4 3" dot={false} connectNulls isAnimationActive={false} name="Today's average price" />
-            <Customized component={GradeMarkersLayer} markers={intraMarkers.filter((m) => m.barDate >= firstTs && m.barDate <= lastTs)} barsByDate={intraByKey} domain={domain} onTap={onGradeTap} />
+            <Customized component={GradeMarkersLayer} markers={intraMarkers.filter((m) => m.barDate >= firstTs && m.barDate <= lastTs)} gradeChips={chipLayout} barsByDate={intraByKey} domain={domain} onTap={onGradeTap} />
             <Customized component={LivePriceLayer} live={live ?? null} domain={domain} firstKey={firstTs} lastKey={lastKey} />
             <Brush
               dataKey="date"
@@ -2516,16 +2540,15 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // so a stale payload week/month date can never strand a chip off
   // its bar — the payload fields and this agree by construction.
   const resolvedMarkers = resolveMarkerBars(arrowMarkers, detail.bars, detail.weeklyBars, detail.monthlyBars);
-  const placedMarkers = resolvedMarkers
-    .map((m) => ({ ...m, barDate: (tf === "1w" ? m.weekBarDate : tf === "1mo" ? m.monthBarDate : m.barDate) as string | null }))
+  const onThisChart = (m: (typeof resolvedMarkers)[number]) => (tf === "1w" ? m.weekBarDate : tf === "1mo" ? m.monthBarDate : m.barDate) as string | null;
+  const chartArrows = resolvedMarkers
+    .filter((m) => m.type !== "GradeChange")
+    .map((m) => ({ ...m, barDate: onThisChart(m) }))
     .filter((m): m is GradeMarker & { barDate: string } => m.barDate != null);
-  const lastTransitionByBar = new Map<string, GradeMarker & { barDate: string }>();
-  for (const m of placedMarkers) {
-    if (m.type === "GradeChange") lastTransitionByBar.set(m.barDate, m);
-  }
-  const chartGradeMarkers: (GradeMarker & { barDate: string })[] = placedMarkers.filter(
-    (m) => m.type !== "GradeChange" || lastTransitionByBar.get(m.barDate) === m,
-  );
+  // New grades, bar by bar. One without a bar of its own (a missing
+  // session) goes to the next bar, one older than the chart opens it.
+  const grades = resolvedMarkers.filter((m) => m.type === "GradeChange");
+  const gradeSteps = gradeStepsByBar(grades.map((m) => ({ ...m, barDate: onThisChart(m) ?? barAtOrNext(m.date, chartBars) })), chartBars);
   // The still-open position's entry: the last Buy not followed by a full
   // exit (Sell). When that Buy predates the DAILY series (barDate null —
   // MU's 2025-10-15 entry vs the provider's 2025-10-27 daily cap) the
@@ -2549,7 +2572,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     tf === "1d" && openEntry != null && openEntry.barDate == null && firstDailyDate != null
       ? { ...openEntry, barDate: firstDailyDate, anchored: true }
       : null;
-  const chartMarkers: PlacedMarker[] = anchoredEntry ? [...chartGradeMarkers, anchoredEntry] : chartGradeMarkers;
+  const chartMarkers: PlacedMarker[] = anchoredEntry ? [...chartArrows, anchoredEntry] : chartArrows;
   // Counts split by origin: Buy / Sell / Trim are the SLEEVE's trades
   // only; grade transitions are counted separately as changes, never
   // folded into a trade count. Off-chart = markers with NO bar on this
@@ -2560,7 +2583,6 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
     buy: sleeveMarkersAll.filter((m) => m.type === "Buy").length,
     sell: sleeveMarkersAll.filter((m) => m.type === "Sell").length,
     trim: sleeveMarkersAll.filter((m) => m.type === "Trim").length,
-    changes: detail.gradeMarkers.filter((m) => m.type === "GradeChange").length,
   };
   // The nearest decision edges around the close — used ONLY to
   // decide whether the closing-window countdown shows (its presence
@@ -2793,6 +2815,8 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                 key={`${ticker}-${tf}`}
                 bars={chartBars}
                 gradeMarkers={chartMarkers}
+                gradeSteps={gradeSteps}
+                grades={grades}
                 zonesTrendlines={detail.zonesTrendlines}
                 live={liveLine}
                 tf={tf}
@@ -2835,9 +2859,9 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           {tf !== "15m" && <span style={{ color: EMA21C }}>— 21-{tf === "1w" ? "week" : tf === "1mo" ? "month" : "day"} average</span>}
           {tf === "15m" && <span style={{ color: VWAPC }}>┄ Today's average price</span>}
           {tf === "1w" && chartBars.some((b) => b.ema200 != null) && <span style={{ color: EMA200C }}>— 200-week average</span>}
-          {tf !== "15m" && gradeCounts.changes > 0 && (
+          {gradeSteps.length > 0 && (
             <span>
-              ▭ Grade change on chart · strip below shows grade in force at every date
+              ▭ New grade, on the day it changed, pale: already in force where the view begins{tf === "1w" || tf === "1mo" ? `. Several in one ${tf === "1w" ? "week" : "month"}: the last on top, a lower or higher one on the way below it. Tap for dates` : ""}
             </span>
           )}
           {tf !== "15m" && gradeCounts.buy + gradeCounts.sell + gradeCounts.trim > 0 && (
@@ -2909,21 +2933,38 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
               style={tappedMarker.type === "GradeChange" ? undefined : { color: ACTION_INK[actionKindOf(tappedMarker.type)] }}
             >
               {tappedMarker.type === "GradeChange"
-                ? `${tappedMarker.origin === "desk" ? "Desk grade" : "Grade"} ${tappedMarker.fromGrade ? `${tappedMarker.fromGrade} → ` : "→ "}${tappedMarker.gradeLabel ?? tappedMarker.grade ?? ""}`
+                ? tappedMarker.bar?.opening
+                  ? `Grade ${newGradeOf(tappedMarker)} where this view begins`
+                  : tappedMarker.fromGrade == null
+                    ? `First grade: ${newGradeOf(tappedMarker)}`
+                    : `Grade ${tappedMarker.fromGrade} → ${newGradeOf(tappedMarker)}`
                 : `Paper test: ${tappedMarker.type === "Buy" ? "▲ Buy" : tappedMarker.type === "Trim" ? "▼ Trim" : "▼ Sell"}`}
             </div>
             <button type="button" onClick={() => setTappedMarker(null)} className="min-h-11 min-w-11 rounded-full bg-[var(--surface2)] text-base" aria-label="Close grade marker detail">
               ✕
             </button>
           </div>
+          {(tappedMarker.bar?.steps.length ?? 0) > 1 && (
+            <ul className="mono mt-1 space-y-0.5 text-sm" aria-label="Every new grade in this bar">
+              {tappedMarker.bar!.steps.map((s) => (
+                <li key={s.date}>
+                  {shortDate(s.date)}: {s.fromGrade ?? "none"} → {newGradeOf(s)}
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mono text-sm text-[var(--dim)]">
-            {dateLabel(tappedMarker.date)}
+            {/* With the year: monthly charts reach back to 2021. */}
+            {tappedMarker.bar?.opening ? `since ${shortDate(tappedMarker.date)}` : shortDate(tappedMarker.date)}
             {tappedMarker.price > 0 && <> · close ${fmt(tappedMarker.price)}</>}
             {tappedMarker.anchored ? " · before daily bars" : ""}
             {tappedMarker.type !== "GradeChange" && tappedMarker.grade != null ? ` · grade ${tappedMarker.grade}` : ""}
           </div>
           {tappedMarker.origin === "history" && (
-            <p className="mono mt-2 text-sm">Worked out later with today's formula, not a grade given that day.</p>
+            <p className="mono mt-2 text-sm">
+              Worked out later with today's formula, not a grade given that day.
+              {tappedMarker.fromGrade == null && " Grades begin here, earlier bars have none."}
+            </p>
           )}
           {tappedMarker.type === "GradeChange" && displayGradeChangeWhy(tappedMarker.why) && (
             <p className="mono mt-2 text-sm">

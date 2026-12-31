@@ -21,6 +21,8 @@ Written after #160 to #162. It replaces the order of work in offense-plan-2026-1
 | done | **#166** value-vote flips as a leading indicator | Claude, Buddy to verify | failed, closed. One free follow-up fixed |
 | done | **#168** the turn of the month | Claude, Buddy to verify | failed, closed |
 | done | **#169, #170** the whole design space of the grade, on two lists | Claude, Buddy to verify | better grade, no money. Decisions: system-design-2026-12-31.md |
+| **now** | **#177** new companies, new years: piece 1, learned chart score, weekly downtrend | Buddy downloads, Claude writes the program | rules locked before the data exist |
+| done | **#171 to #176** the pieces one by one | Claude, Buddy to verify | piece 1 passed once, all others failed. Page: pieces-2026-12-31.md |
 
 ## Step 2: does Ani lead QQQ?
 
@@ -37,4 +39,4 @@ No test in the register asks it, and Ani's own judgement is the one source no mo
 
 Grades for buying (#142 to #147, #158, #160, #161), hunting big winners, equal-risk sizing for profit (#153), leaders after fear (#155), VWAP, EMA and level entries (#154), insider buying (#149),
 the dial on QQQ with other settings (#162), night earners (#157), opening gaps (#156), the dial on single stocks (#164), a news part for the grade (#165), flips of the value vote (#166), the turn of the month and other calendar rules (#168), every mix of value, growth, rotation and day, week and month
-charts, whatever the weights, speed, exits, sizing or regime (#169, #170).
+charts, whatever the weights, speed, exits, sizing or regime (#169, #170), trends of the fundamentals (#172), exits for profit (#173), value alone (#176), EMA crosses and early readings of them as signals (#175).

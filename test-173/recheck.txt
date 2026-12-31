@@ -1,0 +1,9 @@
+points a year the rule adds on the unseen years, before and after costs, here (t) | in results.json
+  two closes below the 21-day EMA    all    -0.09 (-0.6), -0.60 (-3.9) | -0.09 (-0.6), -0.60 (-3.9)
+  two closes below the 21-day EMA    jumpy  -0.05 (-0.2), -0.54 (-1.9) | -0.05 (-0.2), -0.54 (-1.9)
+  close below the 200-day average    all    -0.08 (-0.5), -0.30 (-2.1) | -0.08 (-0.6), -0.30 (-2.2)
+  close below the 200-day average    jumpy  +0.07 (+0.3), -0.11 (-0.5) | +0.08 (+0.3), -0.10 (-0.4)
+  8% under the purchase              all    -0.49 (-2.0), -0.83 (-3.4) | -0.49 (-2.0), -0.83 (-3.4)
+  8% under the purchase              jumpy  -0.81 (-2.2), -1.24 (-3.4) | -0.81 (-2.2), -1.24 (-3.4)
+  25% over the purchase              all    +0.13 (+0.6), +0.00 (+0.0) | +0.13 (+0.6), +0.00 (+0.0)
+  25% over the purchase              jumpy  +0.14 (+0.3), -0.11 (-0.2) | +0.14 (+0.3), -0.11 (-0.2)

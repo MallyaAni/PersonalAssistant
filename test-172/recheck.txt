@@ -1,0 +1,6 @@
+order on the unseen years, here (t) | in results.json
+  level                    20: +0.0227 (+3.02) | +0.0227 (+3.02)
+  return on equity trend   20: +0.0071 (+1.78)
+  level                    60: +0.0340 (+2.97) | +0.0340 (+2.97)
+  return on equity trend   60: +0.0122 (+1.99)
+  level, books of 20 sessions, best less worst fifth: +2.7 points a year (t +0.8) | +2.7 (t +0.8)

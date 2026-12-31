@@ -381,16 +381,18 @@ _app = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
 for _needle in ("gradeMarkers={detail.gradeMarkers}", "intraMarkers", "intradayMarkerBarKey",
                 "resolveMarkerBars(arrowMarkers"):
     chk(_needle in _app, f"DashboardApp missing marker wiring {_needle}")
-# Ani Dec 31: markers only at daily grade-change dates, new grade
-# only, no strip. Marker text arrives in snapshot; bundle carries
-# the chip/aria rendering ("changed to <grade>").
-for _needle in ("changed to", "gradeMarkers", "GradeChange"):
+# Ani Dec 31: markers only where a grade became a new one, the first
+# grade included, new grade only, no strip. Marker text arrives in
+# snapshot; bundle carries the chip/aria rendering ("changed to <grade>")
+# and the shared placement rules ("where this view begins").
+for _needle in ("changed to", "where this view begins", "gradeMarkers", "GradeChange"):
     chk(_needle in bundle_js, f"bundle missing marker code {_needle}")
 chk("Grade history" not in bundle_js, "grade strip label still in bundle")
 chk("gradeTimeline" not in bundle_js, "gradeTimeline strip payload still in bundle")
-for _t, _n in (("IREN", 3), ("CRDO", 35), ("NVDA", 17)):
+for _t, _n in (("IREN", 4), ("CRDO", 36), ("NVDA", 18)):
     _hm = (snap.get("detailInputs") or {}).get(_t, {}).get("historyMarkers") or []
-    chk(len(_hm) == _n, f"{_t} historyMarkers {len(_hm)} != {_n} daily changes")
+    chk(len(_hm) == _n, f"{_t} historyMarkers {len(_hm)} != {_n} (first grade and daily changes)")
+    chk(bool(_hm) and _hm[0].get("date") == "2022-10-03" and _hm[0].get("fromGrade") is None, f"{_t} first grade of 2022-10-03 missing")
     chk(all(m.get("source") == "Uniform daily current-formula backfill" for m in _hm),
         f"{_t} historyMarkers not labelled uniform daily backfill")
 

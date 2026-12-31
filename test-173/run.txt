@@ -1,0 +1,114 @@
+
+old years, fair list, with the companies that failed: 272 weeks of purchases, 2011-08-15 to 2017-01-03, 233842 purchases
+rule | group: share sold | what each sale added before costs, % | points a year before costs (t), halves | after costs (t) | luck does as well | worst twentieth of purchases, %: held, with the rule, sold at random as often
+  close below the 9-day EMA | all                  56% | +0.01 | -0.09 (t -0.5) +0.15 -0.34 | -0.57 (t -3.3) | 100.0% | -32, -26, -25
+  close below the 9-day EMA | jumpy                53% | -0.17 | -0.34 (t -0.9) -0.06 -0.61 | -0.78 (t -2.2) | 100.0% | -43, -37, -36
+  two closes below the 21-day EMA | all            62% | -0.02 | -0.10 (t -0.4) -0.03 -0.16 | -0.62 (t -2.6) | 100.0% | -32, -25, -26
+  two closes below the 21-day EMA | jumpy          58% | +0.03 | +0.03 (t +0.1) -0.11 +0.17 | -0.45 (t -1.1) | 100.0% | -43, -36, -37
+  close below the 50-day average | all             52% | +0.01 | +0.00 (t +0.0) -0.17 +0.17 | -0.43 (t -1.7) | 100.0% | -32, -26, -28
+  close below the 50-day average | jumpy           47% | +0.24 | +0.30 (t +0.6) -0.33 +0.93 | -0.08 (t -0.2) |  97.1% | -43, -37, -38
+  close below the 200-day average | all            26% | +0.26 | +0.28 (t +2.6) +0.24 +0.32 | +0.08 (t +0.7) |  13.8% | -32, -29, -30
+  close below the 200-day average | jumpy          22% | +1.00 | +0.65 (t +3.6) +0.58 +0.72 | +0.48 (t +2.6) |   1.8% | -43, -40, -41
+  week closes below the 21-week EMA | all          36% | +0.09 | +0.20 (t +1.0) +0.26 +0.15 | -0.08 (t -0.4) |  88.0% | -32, -28, -29
+  week closes below the 21-week EMA | jumpy        32% | +0.45 | +0.61 (t +2.1) +0.91 +0.32 | +0.37 (t +1.3) |  31.0% | -43, -39, -40
+  8% under the purchase | all                      37% | +0.05 | +0.18 (t +0.6) +0.11 +0.26 | -0.10 (t -0.3) |  97.8% | -32, -20, -26
+  8% under the purchase | jumpy                    54% | +0.14 | +0.46 (t +0.7) +0.48 +0.43 | +0.05 (t +0.1) |  95.9% | -43, -25, -35
+  20% under the purchase | all                     10% | +0.19 | +0.11 (t +0.6) +0.00 +0.22 | +0.05 (t +0.3) |  96.8% | -32, -26, -30
+  20% under the purchase | jumpy                   20% | +0.24 | +0.37 (t +0.8) +0.08 +0.66 | +0.24 (t +0.5) |  93.7% | -43, -32, -41
+  3 usual moves under the high | all               89% | +0.04 | +0.19 (t +0.6) -0.08 +0.45 | -0.56 (t -1.9) |  96.9% | -32, -18, -22
+  3 usual moves under the high | jumpy             87% | +0.13 | +0.49 (t +0.9) +0.12 +0.87 | -0.22 (t -0.4) |  90.0% | -43, -24, -30
+  25% under the high | all                          8% | +0.27 | +0.14 (t +0.8) +0.03 +0.25 | +0.08 (t +0.5) |  93.2% | -32, -27, -31
+  25% under the high | jumpy                       20% | +0.32 | +0.44 (t +0.9) +0.10 +0.77 | +0.30 (t +0.7) |  90.5% | -43, -34, -41
+  25% over the purchase | all                       9% | +0.62 | +0.15 (t +1.5) +0.14 +0.15 | +0.06 (t +0.6) |  65.1% | -32, -32, -31
+  25% over the purchase | jumpy                    18% | +0.43 | +0.22 (t +0.7) +0.24 +0.19 | +0.02 (t +0.1) |  95.5% | -43, -43, -43
+  RSI over 75 | all                                23% | -0.01 | -0.00 (t -0.0) +0.05 -0.05 | -0.22 (t -1.3) | 100.0% | -32, -32, -31
+  RSI over 75 | jumpy                              19% | -0.53 | -0.31 (t -0.9) -0.17 -0.46 | -0.51 (t -1.5) | 100.0% | -43, -43, -42
+  scale falls into the lower half | all            20% | -0.01 | -0.00 (t -0.0) -0.06 +0.05 | -0.16 (t -1.7) | 100.0% | -32, -30, -31
+  scale falls into the lower half | jumpy          16% | +0.26 | +0.17 (t +0.7) +0.46 -0.12 | +0.04 (t +0.2) |  95.7% | -43, -42, -42
+  letter falls to C | all                           9% | +0.25 | +0.09 (t +2.0) +0.02 +0.17 | +0.01 (t +0.3) |  37.1% | -32, -32, -31
+  letter falls to C | jumpy                         8% | +0.71 | +0.22 (t +2.3) +0.15 +0.28 | +0.15 (t +1.6) |  21.6% | -43, -43, -43
+
+unseen years, fair list, only companies that still exist: 478 weeks of purchases, 2017-04-03 to 2026-09-29, 333459 purchases
+rule | group: share sold | what each sale added before costs, % | points a year before costs (t), halves | after costs (t) | luck does as well | worst twentieth of purchases, %: held, with the rule, sold at random as often
+  close below the 9-day EMA | all                  56% | -0.04 | -0.07 (t -0.4) -0.08 -0.05 | -0.54 (t -3.2) | 100.0% | -33, -28, -28 | old years -0.09 (t -0.5)
+  close below the 9-day EMA | jumpy                54% | -0.10 | -0.15 (t -0.5) +0.02 -0.33 | -0.61 (t -2.0) | 100.0% | -41, -34, -34 | old years -0.34 (t -0.9)
+  two closes below the 21-day EMA | all            61% | +0.02 | -0.09 (t -0.6) -0.18 +0.01 | -0.60 (t -3.9) | 100.0% | -33, -27, -28 | old years -0.10 (t -0.4)
+  two closes below the 21-day EMA | jumpy          58% | -0.02 | -0.05 (t -0.2) +0.03 -0.13 | -0.54 (t -1.9) | 100.0% | -41, -34, -34 | old years +0.03 (t +0.1)
+  close below the 50-day average | all             51% | -0.07 | -0.22 (t -1.1) -0.53 +0.08 | -0.64 (t -3.2) | 100.0% | -33, -28, -29 | old years +0.00 (t +0.0)
+  close below the 50-day average | jumpy           47% | -0.06 | -0.30 (t -0.9) -0.60 +0.00 | -0.68 (t -2.0) | 100.0% | -41, -35, -36 | old years +0.30 (t +0.6)
+  close below the 200-day average | all            28% | -0.10 | -0.08 (t -0.6) -0.02 -0.15 | -0.30 (t -2.2) | 100.0% | -33, -30, -30 | old years +0.28 (t +2.6)
+  close below the 200-day average | jumpy          24% | +0.06 | +0.08 (t +0.3) +0.10 +0.06 | -0.10 (t -0.4) |  99.6% | -41, -37, -38 | old years +0.65 (t +3.6)
+  week closes below the 21-week EMA | all          37% | -0.05 | -0.09 (t -0.8) -0.22 +0.05 | -0.38 (t -3.3) | 100.0% | -33, -29, -30 | old years +0.20 (t +1.0)
+  week closes below the 21-week EMA | jumpy        33% | +0.00 | +0.01 (t +0.0) -0.41 +0.42 | -0.25 (t -1.0) | 100.0% | -41, -36, -37 | old years +0.61 (t +2.1)
+  8% under the purchase | all                      45% | -0.32 | -0.49 (t -2.0) -0.54 -0.44 | -0.83 (t -3.4) | 100.0% | -33, -24, -28 | old years +0.18 (t +0.6)
+  8% under the purchase | jumpy                    57% | -0.43 | -0.81 (t -2.2) -0.96 -0.66 | -1.24 (t -3.4) | 100.0% | -41, -28, -34 | old years +0.46 (t +0.7)
+  20% under the purchase | all                     13% | -1.00 | -0.12 (t -0.8) +0.02 -0.27 | -0.21 (t -1.4) | 100.0% | -33, -28, -31 | old years +0.11 (t +0.6)
+  20% under the purchase | jumpy                   22% | -1.09 | -0.32 (t -1.2) -0.01 -0.62 | -0.46 (t -1.7) | 100.0% | -41, -32, -38 | old years +0.37 (t +0.8)
+  3 usual moves under the high | all               91% | -0.07 | -0.30 (t -1.5) -0.40 -0.20 | -1.06 (t -5.3) | 100.0% | -33, -22, -25 | old years +0.19 (t +0.6)
+  3 usual moves under the high | jumpy             89% | +0.00 | -0.02 (t -0.1) +0.05 -0.10 | -0.76 (t -2.3) | 100.0% | -41, -27, -30 | old years +0.49 (t +0.9)
+  25% under the high | all                         12% | -0.66 | -0.10 (t -0.7) +0.06 -0.27 | -0.18 (t -1.3) | 100.0% | -33, -29, -32 | old years +0.14 (t +0.8)
+  25% under the high | jumpy                       24% | -0.65 | -0.26 (t -0.8) +0.10 -0.61 | -0.42 (t -1.3) | 100.0% | -41, -33, -38 | old years +0.44 (t +0.9)
+  25% over the purchase | all                      12% | +0.20 | +0.13 (t +0.6) +0.38 -0.11 | +0.00 (t +0.0) |  98.0% | -33, -33, -32 | old years +0.15 (t +1.5)
+  25% over the purchase | jumpy                    23% | +0.16 | +0.14 (t +0.3) +0.65 -0.38 | -0.11 (t -0.2) |  99.8% | -41, -40, -40 | old years +0.22 (t +0.7)
+  RSI over 75 | all                                24% | +0.14 | +0.06 (t +0.3) +0.27 -0.16 | -0.17 (t -0.8) |  99.8% | -33, -33, -32 | old years -0.00 (t -0.0)
+  RSI over 75 | jumpy                              22% | +0.24 | +0.20 (t +0.5) +0.91 -0.51 | -0.02 (t -0.1) |  99.2% | -41, -40, -40 | old years -0.31 (t -0.9)
+  scale falls into the lower half | all            20% | -0.08 | -0.07 (t -0.6) -0.09 -0.04 | -0.23 (t -2.2) | 100.0% | -33, -32, -32 | old years -0.00 (t -0.0)
+  scale falls into the lower half | jumpy          17% | -0.19 | -0.11 (t -0.5) -0.25 +0.02 | -0.25 (t -1.2) | 100.0% | -41, -39, -40 | old years +0.17 (t +0.7)
+  letter falls to C | all                          10% | +0.15 | +0.06 (t +0.7) +0.12 +0.00 | -0.03 (t -0.4) |  97.2% | -33, -33, -32 | old years +0.09 (t +2.0)
+  letter falls to C | jumpy                        10% | -0.08 | +0.02 (t +0.1) +0.15 -0.12 | -0.07 (t -0.4) | 100.0% | -41, -40, -40 | old years +0.22 (t +2.3)
+
+old years again, only companies that still exist: what the missing losers do to an exit: 272 weeks of purchases, 2011-08-15 to 2017-01-03, 143443 purchases
+rule | group: share sold | what each sale added before costs, % | points a year before costs (t), halves | after costs (t) | luck does as well | worst twentieth of purchases, %: held, with the rule, sold at random as often
+  close below the 9-day EMA | all                  58% | +0.05 | -0.03 (t -0.2) +0.20 -0.25 | -0.51 (t -3.6) | 100.0% | -26, -20, -20
+  close below the 9-day EMA | jumpy                55% | +0.08 | -0.19 (t -0.8) +0.01 -0.38 | -0.65 (t -2.8) | 100.0% | -34, -28, -27
+  two closes below the 21-day EMA | all            64% | +0.02 | -0.01 (t -0.0) -0.02 +0.01 | -0.54 (t -2.4) | 100.0% | -26, -20, -21
+  two closes below the 21-day EMA | jumpy          60% | +0.13 | +0.06 (t +0.2) -0.17 +0.29 | -0.44 (t -1.3) |  99.9% | -34, -27, -28
+  close below the 50-day average | all             53% | +0.05 | +0.10 (t +0.5) -0.12 +0.32 | -0.33 (t -1.6) |  99.3% | -26, -21, -22
+  close below the 50-day average | jumpy           48% | +0.33 | +0.50 (t +1.6) -0.02 +1.01 | +0.10 (t +0.3) |  64.0% | -34, -28, -30
+  close below the 200-day average | all            26% | +0.19 | +0.19 (t +1.5) +0.04 +0.34 | -0.01 (t -0.1) |  72.5% | -26, -23, -24
+  close below the 200-day average | jumpy          22% | +1.03 | +0.54 (t +2.9) +0.35 +0.73 | +0.37 (t +1.9) |   8.7% | -34, -31, -32
+  week closes below the 21-week EMA | all          36% | +0.14 | +0.28 (t +1.5) +0.12 +0.44 | -0.01 (t -0.0) |  71.1% | -26, -22, -23
+  week closes below the 21-week EMA | jumpy        32% | +0.75 | +0.87 (t +3.2) +0.75 +0.98 | +0.61 (t +2.3) |   3.8% | -34, -30, -31
+  8% under the purchase | all                      33% | -0.21 | -0.13 (t -0.5) -0.26 -0.01 | -0.39 (t -1.5) | 100.0% | -26, -17, -22
+  8% under the purchase | jumpy                    48% | -0.24 | -0.23 (t -0.5) -0.29 -0.17 | -0.59 (t -1.2) | 100.0% | -34, -21, -28
+  20% under the purchase | all                      7% | -0.54 | -0.12 (t -1.0) -0.12 -0.11 | -0.16 (t -1.4) | 100.0% | -26, -23, -25
+  20% under the purchase | jumpy                   14% | -0.62 | -0.26 (t -0.9) -0.26 -0.26 | -0.35 (t -1.2) | 100.0% | -34, -28, -32
+  3 usual moves under the high | all               90% | -0.01 | +0.00 (t +0.0) -0.23 +0.23 | -0.75 (t -3.1) | 100.0% | -26, -15, -18
+  3 usual moves under the high | jumpy             87% | +0.01 | +0.03 (t +0.1) -0.37 +0.44 | -0.69 (t -1.8) | 100.0% | -34, -19, -24
+  25% under the high | all                          5% | -0.26 | -0.09 (t -0.9) -0.13 -0.05 | -0.13 (t -1.2) | 100.0% | -26, -24, -25
+  25% under the high | jumpy                       13% | -0.33 | -0.22 (t -0.7) -0.38 -0.05 | -0.30 (t -1.0) | 100.0% | -34, -29, -33
+  25% over the purchase | all                       7% | +0.53 | +0.04 (t +0.4) +0.04 +0.05 | -0.04 (t -0.3) |  99.7% | -26, -26, -25
+  25% over the purchase | jumpy                    16% | +0.57 | -0.01 (t -0.0) -0.02 +0.01 | -0.18 (t -0.6) | 100.0% | -34, -34, -34
+  RSI over 75 | all                                23% | +0.12 | +0.09 (t +0.6) +0.08 +0.09 | -0.13 (t -1.0) |  98.2% | -26, -26, -25
+  RSI over 75 | jumpy                              21% | -0.20 | -0.18 (t -0.8) -0.12 -0.25 | -0.39 (t -1.6) | 100.0% | -34, -34, -33
+  scale falls into the lower half | all            20% | +0.01 | +0.02 (t +0.2) -0.17 +0.21 | -0.15 (t -1.5) |  99.9% | -26, -24, -25
+  scale falls into the lower half | jumpy          17% | +0.53 | +0.30 (t +1.6) +0.37 +0.23 | +0.16 (t +0.9) |  63.3% | -34, -32, -33
+  letter falls to C | all                          10% | +0.25 | +0.12 (t +2.5) +0.12 +0.11 | +0.03 (t +0.7) |  16.8% | -26, -25, -25
+  letter falls to C | jumpy                         9% | +0.84 | +0.30 (t +2.7) +0.36 +0.25 | +0.23 (t +2.0) |  12.3% | -34, -34, -33
+
+1995 to 2010, large companies that still existed in 2017, no bar: 645 weeks of purchases, 1998-01-30 to 2010-12-30, 290977 purchases
+rule | group: share sold | what each sale added before costs, % | points a year before costs (t), halves | after costs (t) | luck does as well | worst twentieth of purchases, %: held, with the rule, sold at random as often
+  close below the 9-day EMA | all                  53% | +0.12 | -0.23 (t -0.8) -0.47 +0.01 | -0.67 (t -2.5) | 100.0% | -48, -43, -42
+  close below the 9-day EMA | jumpy                52% | -0.02 | -0.80 (t -1.6) -1.54 -0.06 | -1.24 (t -2.5) | 100.0% | -59, -53, -52
+  two closes below the 21-day EMA | all            60% | +0.08 | -0.10 (t -0.4) -0.34 +0.14 | -0.60 (t -2.1) | 100.0% | -48, -43, -42
+  two closes below the 21-day EMA | jumpy          58% | +0.14 | -0.16 (t -0.3) -0.78 +0.47 | -0.64 (t -1.4) | 100.0% | -59, -52, -52
+  close below the 50-day average | all             50% | +0.14 | +0.14 (t +0.4) -0.06 +0.34 | -0.27 (t -0.8) |  98.3% | -48, -44, -44
+  close below the 50-day average | jumpy           48% | +0.28 | +0.23 (t +0.4) -0.36 +0.83 | -0.15 (t -0.3) |  98.6% | -59, -54, -54
+  close below the 200-day average | all            27% | +0.37 | +0.25 (t +1.3) +0.16 +0.33 | +0.04 (t +0.2) |  69.3% | -48, -46, -46
+  close below the 200-day average | jumpy          24% | +0.98 | +0.44 (t +1.3) +0.31 +0.57 | +0.26 (t +0.8) |  66.5% | -59, -57, -56
+  week closes below the 21-week EMA | all          37% | +0.04 | -0.03 (t -0.1) -0.34 +0.28 | -0.32 (t -1.4) | 100.0% | -48, -45, -45
+  week closes below the 21-week EMA | jumpy        34% | +0.34 | -0.06 (t -0.1) -0.57 +0.45 | -0.31 (t -0.7) | 100.0% | -59, -56, -56
+  8% under the purchase | all                      52% | -0.29 | -0.39 (t -1.4) -0.62 -0.15 | -0.78 (t -2.9) | 100.0% | -48, -37, -40
+  8% under the purchase | jumpy                    63% | -0.10 | +0.26 (t +0.5) +0.55 -0.04 | -0.22 (t -0.5) |  97.2% | -59, -44, -48
+  20% under the purchase | all                     21% | -0.45 | -0.38 (t -1.6) -0.50 -0.27 | -0.52 (t -2.1) | 100.0% | -48, -40, -44
+  20% under the purchase | jumpy                   33% | -0.07 | +0.01 (t +0.0) +0.32 -0.30 | -0.20 (t -0.5) |  99.9% | -59, -48, -53
+  3 usual moves under the high | all               92% | -0.25 | -0.86 (t -3.1) -1.37 -0.36 | -1.62 (t -5.8) | 100.0% | -48, -37, -38
+  3 usual moves under the high | jumpy             89% | -0.33 | -1.02 (t -1.7) -1.71 -0.33 | -1.75 (t -2.9) | 100.0% | -59, -44, -47
+  25% under the high | all                         22% | -0.47 | -0.33 (t -1.1) -0.41 -0.25 | -0.48 (t -1.6) | 100.0% | -48, -40, -44
+  25% under the high | jumpy                       38% | -0.37 | +0.03 (t +0.0) +0.36 -0.29 | -0.24 (t -0.3) |  99.9% | -59, -47, -53
+  25% over the purchase | all                      17% | +0.95 | +0.24 (t +0.7) +0.38 +0.11 | +0.06 (t +0.2) |  95.3% | -48, -47, -47
+  25% over the purchase | jumpy                    32% | +0.85 | +0.14 (t +0.2) +0.20 +0.07 | -0.21 (t -0.3) |  99.7% | -59, -58, -57
+  RSI over 75 | all                                18% | +0.60 | -0.03 (t -0.1) +0.09 -0.15 | -0.21 (t -0.5) | 100.0% | -48, -48, -48
+  RSI over 75 | jumpy                              17% | +0.50 | -0.44 (t -0.6) -0.69 -0.19 | -0.62 (t -0.9) | 100.0% | -59, -59, -58
+
+PIECE 7: NO EXIT PASSES

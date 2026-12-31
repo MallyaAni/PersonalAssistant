@@ -1,0 +1,9 @@
+order on the main list since 2017, here (t) | in results.json
+  lines, month    5: +0.0210 (+3.62) | +0.0209 (+3.60)
+  lines, month   20: +0.0265 (+2.18) | +0.0263 (+2.16)
+  lines, month   60: +0.0358 (+2.07) | +0.0353 (+2.05)
+  early, day      5: -0.0076 (-1.67) | -0.0077 (-1.69)
+  early, day     20: -0.0100 (-1.88) | -0.0100 (-1.90)
+  early, day     60: -0.0059 (-0.89) | -0.0060 (-0.92)
+  jumpy stocks with the 21 under the 50 on the week chart, held 20 sessions: -2.6 points a year (-1.1) | -2.6 (-1.1)
+  jumpy stocks with the 21 under the 50 on the week chart, held 60 sessions: -2.4 points a year (-1.0) | -2.4 (-1.0)

@@ -1,0 +1,96 @@
+study years: 279 weekly dates, 2011-08-15 to 2017-02-23, about 948 companies
+
+every reading, order after 5, 10, 20 and 60 sessions
+  day   price over 9              5: -0.0034 (t -0.9) | 10: -0.0031 (t -0.5) | 20: -0.0062 (t -0.8) | 60: -0.0008 (t -0.1)
+  day   9 over 21                 5: -0.0038 (t -0.7) | 10: -0.0076 (t -1.0) | 20: -0.0065 (t -0.6) | 60: -0.0057 (t -0.4)
+  day   21 over 50                5: +0.0002 (t +0.0) | 10: -0.0016 (t -0.2) | 20: -0.0003 (t -0.0) | 60: -0.0051 (t -0.3)
+  day   slope                     5: -0.0027 (t -0.5) | 10: -0.0079 (t -1.0) | 20: -0.0080 (t -0.8) | 60: -0.0055 (t -0.4)
+  day   curve                     5: -0.0025 (t -0.5) | 10: -0.0023 (t -0.6) | 20: -0.0048 (t -1.2) | 60: -0.0017 (t -0.5)
+  day   gap 9/21 opening          5: -0.0010 (t -0.2) | 10: -0.0029 (t -0.5) | 20: -0.0061 (t -1.0) | 60: -0.0021 (t -0.5)
+  day   gap 21/50 opening         5: -0.0054 (t -1.1) | 10: -0.0099 (t -1.3) | 20: -0.0103 (t -1.3) | 60: -0.0043 (t -0.5)
+  day   price pulling away        5: -0.0016 (t -0.3) | 10: +0.0044 (t +1.0) | 20: +0.0012 (t +0.3) | 60: +0.0068 (t +1.9)
+  day   gap 21/50 in five bars    5: -0.0006 (t -0.1) | 10: -0.0036 (t -0.5) | 20: -0.0024 (t -0.2) | 60: -0.0054 (t -0.3)
+  week  price over 9              5: -0.0021 (t -0.4) | 10: -0.0046 (t -0.6) | 20: -0.0051 (t -0.5) | 60: -0.0055 (t -0.4)
+  week  9 over 21                 5: +0.0074 (t +1.3) | 10: +0.0059 (t +0.7) | 20: +0.0055 (t +0.4) | 60: +0.0018 (t +0.1)
+  week  21 over 50                5: +0.0117 (t +1.8) | 10: +0.0105 (t +1.2) | 20: +0.0100 (t +0.8) | 60: +0.0073 (t +0.4)
+  week  slope                     5: +0.0036 (t +0.6) | 10: +0.0022 (t +0.3) | 20: +0.0031 (t +0.2) | 60: -0.0008 (t -0.0)
+  week  curve                     5: -0.0097 (t -1.8) | 10: -0.0103 (t -1.4) | 20: -0.0073 (t -1.0) | 60: -0.0047 (t -0.4)
+  week  gap 9/21 opening          5: -0.0080 (t -1.6) | 10: -0.0091 (t -1.3) | 20: -0.0079 (t -0.9) | 60: -0.0082 (t -0.6)
+  week  gap 21/50 opening         5: -0.0053 (t -1.2) | 10: -0.0070 (t -1.3) | 20: -0.0064 (t -0.7) | 60: -0.0082 (t -0.6)
+  week  price pulling away        5: -0.0060 (t -1.2) | 10: -0.0096 (t -1.2) | 20: -0.0100 (t -1.3) | 60: -0.0049 (t -0.6)
+  week  gap 21/50 in five bars    5: +0.0100 (t +1.5) | 10: +0.0087 (t +0.9) | 20: +0.0084 (t +0.6) | 60: +0.0053 (t +0.3)
+  month price over 9              5: +0.0059 (t +1.0) | 10: +0.0040 (t +0.5) | 20: +0.0040 (t +0.3) | 60: +0.0019 (t +0.1)
+  month 9 over 21                 5: +0.0141 (t +2.1) | 10: +0.0141 (t +1.5) | 20: +0.0146 (t +1.2) | 60: +0.0128 (t +0.7)
+  month 21 over 50                5: +0.0118 (t +1.7) | 10: +0.0117 (t +1.2) | 20: +0.0120 (t +0.9) | 60: +0.0054 (t +0.3)
+  month slope                     5: +0.0128 (t +1.9) | 10: +0.0116 (t +1.3) | 20: +0.0114 (t +0.9) | 60: +0.0094 (t +0.5)
+  month curve                     5: -0.0015 (t -0.4) | 10: -0.0044 (t -0.8) | 20: -0.0049 (t -0.5) | 60: -0.0063 (t -0.4)
+  month gap 9/21 opening          5: +0.0029 (t +0.7) | 10: +0.0002 (t +0.0) | 20: -0.0011 (t -0.1) | 60: -0.0024 (t -0.2)
+  month gap 21/50 opening         5: +0.0060 (t +1.2) | 10: +0.0034 (t +0.4) | 20: +0.0030 (t +0.2) | 60: +0.0005 (t +0.0)
+  month price pulling away        5: -0.0029 (t -0.6) | 10: -0.0043 (t -0.7) | 20: -0.0045 (t -0.5) | 60: -0.0119 (t -0.9)
+  month gap 21/50 in five bars    5: +0.0123 (t +1.7) | 10: +0.0116 (t +1.1) | 20: +0.0120 (t +0.8) | 60: +0.0066 (t +0.3)
+  range shrinking                 5: +0.0004 (t +0.1) | 10: -0.0007 (t -0.2) | 20: +0.0027 (t +0.5) | 60: +0.0080 (t +1.1)
+  over VWAP day                   5: -0.0045 (t -0.9) | 10: -0.0076 (t -1.0) | 20: -0.0089 (t -1.0) | 60: -0.0025 (t -0.2)
+  over VWAP week                  5: +0.0010 (t +0.2) | 10: -0.0012 (t -0.2) | 20: -0.0020 (t -0.2) | 60: -0.0047 (t -0.3)
+  over VWAP month                 5: +0.0076 (t +1.3) | 10: +0.0064 (t +0.8) | 20: +0.0058 (t +0.4) | 60: +0.0036 (t +0.2)
+  buying day                      5: -0.0044 (t -0.9) | 10: -0.0040 (t -0.6) | 20: -0.0003 (t -0.0) | 60: +0.0011 (t +0.1)
+  buying week                     5: +0.0037 (t +0.8) | 10: +0.0034 (t +0.6) | 20: +0.0058 (t +0.7) | 60: +0.0004 (t +0.0)
+  buying month                    5: +0.0086 (t +2.1) | 10: +0.0087 (t +1.5) | 20: +0.0108 (t +1.3) | 60: +0.0068 (t +0.6)
+  volume rising                   5: -0.0061 (t -2.2) | 10: -0.0076 (t -1.8) | 20: -0.0045 (t -0.8) | 60: -0.0031 (t -0.7)
+  alignment                       5: +0.0014 (t +0.2) | 10: +0.0007 (t +0.1) | 20: +0.0018 (t +0.1) | 60: +0.0022 (t +0.1)
+
+turned round by rule 2: none | dropped by rule 3: none
+
+scores
+  lines, day        5: -0.0028 (t -0.5) | 10: -0.0052 (t -0.7) | 20: -0.0054 (t -0.5) | 60: -0.0055 (t -0.4)
+  lines, week       5: +0.0067 (t +1.1) | 10: +0.0047 (t +0.5) | 20: +0.0044 (t +0.3) | 60: +0.0011 (t +0.1)
+  lines, month      5: +0.0120 (t +1.7) | 10: +0.0114 (t +1.2) | 20: +0.0112 (t +0.8) | 60: +0.0081 (t +0.4)
+  early, day        5: -0.0039 (t -1.0) | 10: -0.0058 (t -1.0) | 20: -0.0076 (t -1.1) | 60: -0.0035 (t -0.4)
+  early, week       5: -0.0039 (t -0.7) | 10: -0.0059 (t -0.8) | 20: -0.0045 (t -0.4) | 60: -0.0060 (t -0.4)
+  early, month      5: +0.0066 (t +1.2) | 10: +0.0042 (t +0.6) | 20: +0.0031 (t +0.3) | 60: -0.0033 (t -0.2)
+  lines, all        5: +0.0055 (t +0.9) | 10: +0.0035 (t +0.4) | 20: +0.0034 (t +0.3) | 60: +0.0007 (t +0.0)
+  early, all        5: -0.0000 (t -0.0) | 10: -0.0029 (t -0.4) | 20: -0.0033 (t -0.3) | 60: -0.0060 (t -0.4)
+  alignment         5: +0.0014 (t +0.2) | 10: +0.0007 (t +0.1) | 20: +0.0018 (t +0.1) | 60: +0.0022 (t +0.1)
+  volume            5: +0.0011 (t +0.2) | 10: -0.0004 (t -0.1) | 20: +0.0020 (t +0.2) | 60: -0.0000 (t -0.0)
+  learned           5: -0.0016 (t -0.2) | 10: -0.0063 (t -0.6) | 20: -0.0178 (t -1.3) | 60: -0.0388 (t -2.2)
+
+weights of the learned score from all study years, largest first: month 9 over 21 +11%, month curve -10%, range shrinking +7%, month gap 21/50 opening -7%, day curve -6%, week 9 over 21 +6%, day price pulling away +6%, week slope +5%, week price pulling away -4%, month 21 over 50 +4%, day gap 21/50 opening -4%, week gap 21/50 opening -3%
+
+study years: is the weekly 21/50 cross seen coming? completed weeks
+  cross down: 2771 of them, 90% announced a week or more before, 78% two or more, middle lead 3 weeks. After a warning 66% cross within 8 weeks, without one 4%
+  cross up: 2413 of them, 86% announced a week or more before, 72% two or more, middle lead 3 weeks. After a warning 80% cross within 8 weeks, without one 13%
+  what the stocks did afterwards against the average stock of the list, points a year before costs (t), halves
+    all   week 21 under 50             ( 219 a week): 20 sessions  -4.6 (t -1.5) -2.2 -7.0 | 60 sessions  -4.4 (t -1.5) -1.9 -6.8
+    all   week 21 under 50, new        (  25 a week): 20 sessions  -3.1 (t -0.8) -2.1 -4.0 | 60 sessions  -1.5 (t -0.6) +1.7 -4.6
+    all   week 21 under 50 announced   (  36 a week): 20 sessions  +0.2 (t +0.1) +1.0 -0.5 | 60 sessions  +0.1 (t +0.0) +2.0 -1.7
+    all   day 21 under 50, new         (  36 a week): 20 sessions  +0.5 (t +0.2) -1.2 +2.1 | 60 sessions  -0.8 (t -0.7) -0.3 -1.3
+    all   all lines down               (  24 a week): 20 sessions -10.0 (t -1.1) -6.8 -13.2 | 60 sessions -11.8 (t -1.5) -8.8 -14.7
+    all   week 21 over 50, new         (  24 a week): 20 sessions  -3.0 (t -0.9) -1.9 -4.0 | 60 sessions  -2.5 (t -1.0) -4.1 -1.1
+    all   week 21 over 50 announced    (  25 a week): 20 sessions  -5.1 (t -1.4) -4.4 -5.7 | 60 sessions  -4.6 (t -1.5) -4.2 -4.9
+    all   day 21 over 50, new          (  35 a week): 20 sessions  -1.5 (t -0.9) -1.5 -1.5 | 60 sessions  +1.0 (t +0.7) +1.8 +0.3
+    all   all lines up                 ( 239 a week): 20 sessions  -0.2 (t -0.1) -1.2 +0.8 | 60 sessions  +0.2 (t +0.1) -1.1 +1.5
+    jumpy week 21 under 50             ( 122 a week): 20 sessions  -5.0 (t -2.4) -2.4 -7.6 | 60 sessions  -4.9 (t -2.4) -2.5 -7.3
+    jumpy week 21 under 50, new        (  11 a week): 20 sessions  -6.2 (t -1.1) -3.9 -8.2 | 60 sessions  -0.9 (t -0.2) +5.7 -7.3
+    jumpy week 21 under 50 announced   (  14 a week): 20 sessions  -2.6 (t -0.6) +1.0 -6.0 | 60 sessions  -1.3 (t -0.4) +2.4 -4.8
+    jumpy day 21 under 50, new         (  12 a week): 20 sessions  +4.6 (t +1.0) +0.5 +8.4 | 60 sessions  -0.9 (t -0.5) -1.2 -0.6
+    jumpy all lines down               (  18 a week): 20 sessions  -9.9 (t -1.0) -6.3 -13.5 | 60 sessions -12.3 (t -1.8) -11.0 -13.6
+    jumpy week 21 over 50, new         (   9 a week): 20 sessions  -1.3 (t -0.3) +3.4 -5.1 | 60 sessions  -0.5 (t -0.1) -1.6 +0.4
+    jumpy week 21 over 50 announced    (  12 a week): 20 sessions  -8.9 (t -1.3) -6.3 -11.2 | 60 sessions  -6.4 (t -1.9) -6.2 -6.5
+    jumpy day 21 over 50, new          (  12 a week): 20 sessions  -3.5 (t -1.0) -4.7 -2.4 | 60 sessions  -2.8 (t -1.0) -2.3 -3.3
+    jumpy all lines up                 (  49 a week): 20 sessions  -1.2 (t -0.3) -1.5 -0.9 | 60 sessions  +0.1 (t +0.0) -2.1 +2.2
+  sold on a cross instead of held 60 sessions: share sold | points a year before costs (t) | after costs (t) | worst twentieth held, sold, sold at random as often
+    day 9 crosses under 21 | all              52% | +0.02 (t +0.1) | -0.41 (t -1.8) | -32, -27, -27
+    day 9 crosses under 21 | jumpy            48% | +0.25 (t +0.6) | -0.14 (t -0.3) | -43, -37, -38
+    day 21 crosses under 50 | all             34% | +0.18 (t +0.9) | -0.09 (t -0.4) | -32, -28, -29
+    day 21 crosses under 50 | jumpy           31% | +0.41 (t +1.4) | +0.17 (t +0.6) | -43, -39, -40
+    week 9 crosses under 21 | all             19% | +0.16 (t +1.5) | +0.01 (t +0.1) | -32, -29, -31
+    week 9 crosses under 21 | jumpy           18% | +0.35 (t +1.5) | +0.22 (t +1.0) | -43, -41, -42
+    week 21 crosses under 50 | all             8% | +0.02 (t +0.2) | -0.04 (t -0.4) | -32, -31, -31
+    week 21 crosses under 50 | jumpy           9% | +0.13 (t +0.9) | +0.07 (t +0.5) | -43, -42, -42
+    month 9 crosses under 21 | all             4% | +0.09 (t +1.1) | +0.05 (t +0.7) | -32, -31, -32
+    month 9 crosses under 21 | jumpy           6% | +0.21 (t +1.3) | +0.16 (t +1.0) | -43, -42, -43
+    week 21/50 cross announced | all          12% | -0.01 (t -0.1) | -0.10 (t -1.1) | -32, -30, -31
+    week 21/50 cross announced | jumpy        11% | +0.05 (t +0.3) | -0.03 (t -0.2) | -43, -42, -42
+    day 21/50 cross announced | all           39% | +0.06 (t +0.3) | -0.26 (t -1.2) | -32, -27, -29
+    day 21/50 cross announced | jumpy         34% | +0.42 (t +1.4) | +0.15 (t +0.5) | -43, -38, -40
+    day and week both 21 under 50 | all       13% | +0.11 (t +0.6) | +0.00 (t +0.0) | -32, -29, -31
+    day and week both 21 under 50 | jumpy     18% | +0.44 (t +1.4) | +0.30 (t +0.9) | -43, -40, -42
