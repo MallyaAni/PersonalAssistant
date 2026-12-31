@@ -1097,7 +1097,7 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 ### #166 — Value-vote flips at the 70% line: a leading indicator? (registered, locked + run 2026-12-31, Claude; asked for by Ani)
 
 - **Question:** when a company's value score crosses the 70% line and its vote flips, does the price follow after 1, 3, 5, 10 or 20 sessions?
-- **Contamination, checked first:** on the board the formula was chosen with results to Nov 6 (weight 3 live) and Dec 9, 2026 (veto, technical vote). So no month of 2026 is unseen there. The test uses about 1,800 companies the system never graded.
+- **Contamination, checked first:** on the board the formula was chosen with results to Nov 6 (weight 3 live) and Dec 9, 2026 (veto, technical vote). So no month of 2026 is unseen there. The test uses companies the system never graded: about 920 a day to February 2017, about 660 a week since April 2017.
 - **RESULT: FAIL, closed.** Up-flips less down-flips against same-move companies, daily 2011 to 2017, 1,452 up and 1,278 down: -0.04, -0.22, -0.05, -0.08, -0.09 points (none in the right direction, needed t 2.58). Weekly 2017 to 2025, 1,976 and 1,925: +0.09, 0.00, +0.09, +0.17, +0.24 (best t 1.2). An up-flip after costs is behind QQQ at every period in both.
 - **Ani's split in 2026:** January to September pointed the wrong way at all five periods, so no period was chosen. Since October 37 flips each way, +1.36 over five sessions (t 1.2).
 - **Worth knowing:** 60% of all crossings are undone within five sessions.

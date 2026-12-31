@@ -17,11 +17,14 @@ Dec 31, 2026, Claude. Asked for by Ani, registered and locked before any return 
 ## Was the formula trained on the last months? On the board, yes
 
 Weight 3 went live on November 10 because it was the best variant on the board from October 2022 to November 6, 2026. Veto and technical vote were changed on December 9 and 10 with results to December 9. The board's
-companies were picked knowing which had risen. So only about 14 sessions on the board are unseen. The test therefore uses about 1,800 companies the system never graded, on which nobody tuned anything.
+companies were picked knowing which had risen. So only about 14 sessions on the board are unseen.
+
+**What I used instead:** companies the system never graded, on which nobody tuned anything. About 920 a day from August 2011 to February 2017, about 660 a week from April 2017 to November 24, 2026. For Ani's split
+in 2026 this means: the companies are unseen, the months are not.
 
 ## Result, by period
 
-Up less down: up-flips against down-flips, each against ten companies that had moved the same way. Points, t in brackets. Needed: t 2.58.
+Up less down: up-flips against down-flips, each against ten companies that had moved the same way. Points, t in brackets. Needed: t 2.58, which is 5% shared by five periods.
 
 | Sessions | 2011 to 2017, daily: 1,452 up, 1,278 down | Up-flip after costs, against the list | Against QQQ | 2017 to 2025, weekly: 1,976 up, 1,925 down | Up-flip after costs, against the list |
 |---|---|---|---|---|---|
@@ -31,9 +34,11 @@ Up less down: up-flips against down-flips, each against ten companies that had m
 | 10 | -0.08 (-0.3) | +0.01 (0.0) | -0.19 | +0.17 (+0.6) | +0.08 (+0.4) |
 | 20 | -0.09 (-0.3) | -0.06 (-0.2) | -0.41 | +0.24 (+0.7) | +0.39 (+1.3) |
 
-- **Bar 1 missed at all five periods: the kill rule applies.** The test could have seen a lead of 0.45 points over five sessions.
+- **Bar 1 missed at all five periods: the kill rule applies.** A real lead of 0.24 points after one session, or 0.5 after five, would have been caught four times in five. Something smaller could hide. An up-flip
+  gets only about half of that gap, though, and buying and selling costs 0.20.
 - No help from the entry either: from the flip's own close +0.09 after one session (t 1.2), from the next open +0.12 (t 1.7), and nothing after that.
 - Against companies that stayed just under the line: +0.02 after one session, +0.20 after five (t 1.5).
+- Split by halves and by market (above or below its 200-day average), 17 of 20 figures are below zero.
 - The same flips on shifted dates did as well in 15 to 81 of 100 cases.
 
 ## Ani's split inside 2026
@@ -46,11 +51,17 @@ Up less down: up-flips against down-flips, each against ten companies that had m
 | 10 | -1.00 (-1.6) | -0.74 (-0.6) |
 | 20 | -0.76 (-0.7) | +0.59 (+0.4) |
 
-The nine months were to choose a period. **None pointed the right way, so there was nothing to judge.** The +1.36 looks tempting and is what 37 flips do by chance: the same five sessions were the wrong way round before.
+The nine months were to choose a period. **None pointed the right way, so there was nothing to judge.** The +1.36 looks tempting, but 37 flips do that by chance, and from January to September the same period pointed the other way.
 
 ## Versions shown without a bar
 
-Small crossings like the one that started this, large ones, flips that moved the letter, flips from price alone, flips from new figures: all within noise.
+| Up less down after | 1 | 3 | 5 | 10 | 20 sessions |
+|---|---|---|---|---|---|
+| **Small crossings, the 69 to 70 case** (1,158 up, 1,017 down) | -0.06 | -0.20 | -0.09 | -0.13 | +0.04 |
+| Flips that moved the letter (916, 765) | +0.04 | -0.18 | -0.05 | -0.05 | -0.29 |
+| Large crossings (294, 261) | 0.00 | -0.33 | +0.09 | +0.11 | -0.58 |
+
+All within noise, and so are flips from price alone and from new figures (135 up, 115 down).
 
 **One stood out: votes that held three sessions,** which is how long the live rule waits. +0.62 over five sessions (t 3.0), the best of forty figures. I looked closer:
 
@@ -62,6 +73,7 @@ Small crossings like the one that started this, large ones, flips that moved the
 ## Checks
 
 `recheck.py`, separate code, gives the same 2,730 flips and the same figures. The held version was recounted separately too. Random markets: 0 of 30 periods pass. A planted lead is found. No flip and no control uses anything later.
+The `after` and follow-up commands in `flips.py` were added after the run. The run itself is as locked, and the final program gives the same figures.
 
 ## Limits
 
@@ -71,15 +83,8 @@ Small crossings like the one that started this, large ones, flips that moved the
 
 ## For Buddy
 
-```
-python3 test-165/free_check.py bars --archive pystock-data --out bars.npz        # the same price file as in #165
-python3 test-166/panel.py old --archive pystock-data --sic cik_ticker.csv --out value-old.npz
-cd test-166
-python3 flips.py selftest
-python3 flips.py run   --value ../value-old.npz --bars ../bars.npz --out .       # stops unless the flips are the locked ones
-python3 flips.py after --value ../value-old.npz --bars ../bars.npz --out .
-python3 recheck.py     --value ../value-old.npz --bars ../bars.npz
-```
+`bash test-166/run.sh` rebuilds everything from public data, runs the test and compares every number with the committed ones. About 40 minutes the first time. It shares its work folder with #165 and keeps big files
+out of the repository.
 
 Optional: `panel.py later` and `flips.py later` with the files `prepare.sh` of #160 left behind (daily flips 2017 to 2026 and the follow-up). `flips.py board` with the board's daily value percentiles of 2026, shown only.
 `panel.py later` has been tried on made-up filings only.

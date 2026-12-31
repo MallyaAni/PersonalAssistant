@@ -5,6 +5,8 @@
         never-graded companies, August 2011 to February 2017, from the public archive of #145 and #151. About 10 minutes
   python3 panel.py later --filings filings.csv.gz --closes closes.npz --ciks ciks-used.csv --out value-later.npz
         never-graded companies, April 2017 to December 2026, from the files prepare.sh of #160 left on Buddy's machine. Only needed for the daily version of the later years
+  python3 panel.py opens --archive pystock-data --bars bars.npz --out opens.npz
+        raw opening prices for the sessions and companies of the price file. Only for the version "bought at the next open"
 
 Stored for each session and company: the value percentile (0 to 100, the vote turns up at 70), the fundamentals vote, and the quarter the figures come from.
 """
@@ -85,10 +87,20 @@ def later(filings, closes, ciks, out):
     store(out, list(w["days"]), list(w["names"]), rows)
 
 
+def opens(archive, bars, out):
+    sys.path.insert(0, os.path.join(HERE, "..", "test-152"))
+    import entries
+    z = np.load(bars)
+    close = pd.DataFrame(z["c"], index=pd.to_datetime(z["days"].astype(str)), columns=z["names"].astype(str))
+    first = entries.read_ohl(archive, close)[0].astype("float32")
+    np.savez_compressed(out, o=first, c=z["c"])
+    print(out, first.shape, f"an opening price for {100 * np.isfinite(first)[np.isfinite(z['c'])].mean():.1f}% of the closes")
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("what", choices=["old", "later"])
-    for k in ("--archive", "--sic", "--filings", "--closes", "--ciks", "--out"):
+    a.add_argument("what", choices=["old", "later", "opens"])
+    for k in ("--archive", "--sic", "--filings", "--closes", "--ciks", "--bars", "--out"):
         a.add_argument(k)
     x = a.parse_args()
-    old(x.archive, x.sic, x.out) if x.what == "old" else later(x.filings, x.closes, x.ciks, x.out)
+    {"old": lambda: old(x.archive, x.sic, x.out), "later": lambda: later(x.filings, x.closes, x.ciks, x.out), "opens": lambda: opens(x.archive, x.bars, x.out)}[x.what]()

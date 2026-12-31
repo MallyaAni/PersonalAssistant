@@ -2,13 +2,14 @@
 
 Dec 31, 2026, Claude. Approved by Ani: this step only. No paid data, no account, nothing live. Nobody has looked at real sentiment data on the unseen years.
 
-**Recommendation: stop here and do not buy the sentiment data.** There is no spending to decide. About $400 now, and up to $400 a month later, stay in the pocket.
+**Recommendation: stop here and do not buy the sentiment data. Next spend: $0.** Had it said go, the decision would have been one month of four feeds at $99 each, about $400: results against estimates, guidance,
+rating changes and options.
 
 ![Left: how good sentiment would have to be. Right: where big winners' gains fall](free-check.png)
 
 ## In plain words, for Ani
 
-- **Ani was right that sentiment had never been tested. It is not what the grade is missing.** I gave the grade made-up news that was right by a known amount. News twice as good as our other two parts lifted the result
+- **Ani was right that the learned grade never had a sentiment part. But that is not what holds it back.** I gave the grade made-up news that was right by a known amount. News twice as good as our other two parts lifted the result
   from -0.04 to +0.05. The bar is +0.30. Not one of 300 tries got there.
 - **The real thing looks weaker than that.** A strong results day, up or down, is a free stand-in for good and bad news. From 2010 to 2017 it was less than half as good as either of our parts, and mixing it in made
   the old-year result worse (-0.11).
@@ -30,6 +31,7 @@ Made-up sentiment beside the two real parts of #160, April 2017 to November 2026
 - The bar comes into reach at four to five times the strength of our parts (60 tries each: +0.20 to +0.36 at five times).
 - **Friendlier assumptions do not save it** (150 tries each, shown only). At twice the strength, news that works slowly for 60 sessions passes 0%, and news that knows the plain big winners 0%. Books renewed every month instead
   of every 60 sessions: 2%, or 7% without the faulty bar below. Picking the best of the three mixes afterwards reaches the money bar 2 times in 300.
+- **The closest call, stated openly:** those 7% are above the one in twenty. They need another way of holding than the approved one, one bar taken out, and news five times as good as the stand-in in section 2.
 
 ## 2. Does a strong results day come before more big winners than big losers? Hardly
 
@@ -77,10 +79,10 @@ Companies gone before March 2015 are missing. The made-up sentiment is steadier 
 
 ## What would reopen this
 
-A dated source that ranks a broad list of companies at an order of 0.06 or more on old years. Nothing measured here has come above 0.02.
+A dated source that ranks a broad list of companies at an order of 0.06 or more on old years. The best real part so far, prices, stands at 0.017.
 
 ## For Buddy: how to check it
 
 `bash run.sh check` rebuilds the main numbers from public data in about an hour and a half, `bash run.sh variants` the versions shown only. The line for 2004 to 2009 needs `--older google.npz` from
 `test-154/thirty_years.py`. Expected: stand-in +0.0061 and -0.11, chance check 0 of 300 at twice the strength. `recompute.py` is separate code and gives +0.0062 and
--0.11, and +0.06 against +0.05 for equal say at twice the strength. Rules: `analysis-rules.md`, committed before the first return was read, with one amendment, also before.
+-0.11, and +0.06 against +0.05 for equal say at twice the strength. `rows-stand-in.npz` holds every company and date behind section 2. Rules: `analysis-rules.md`, committed before the first return was read, with one amendment, also before.
