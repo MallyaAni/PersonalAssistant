@@ -1,0 +1,14 @@
+{
+ "locked_utc": "2026-12-30T17:26:11Z",
+ "state": "no opening price after December 8, 2017 read",
+ "sha256": {
+  "test-157-registration.md": "55801b0a55633ff069e803002e08ddc232905e50484f9f8196804eedd42e2d21",
+  "test-157/night_earners.py": "d9316394d31802f25ca76360d6b955c2b31f2d0b8d3878ab7d78607308a5e329",
+  "test-155/leaders.py": "e97ecc055ed76ec441a6ce8d6b969ea93c5e42beaed35568334249b4b1816a54",
+  "test-155/worlds.py": "8cc1a0e4de26385d25ffd606023195ebd6f118063e19dd733b2f7590d71a0517",
+  "test-156/later_bars.py": "cd1e8644e726008f193fdfb7f7f9680ba0b42d5b10aca16564a0df678fac6a12",
+  "test-153/later-prices.npz": "7fe4267a17bc268c98db5ff56dc8b9e5ae2f992e93a3161c2bfe1e07bd0a7a44",
+  "test-153/pull_prices.py": "db64d828c13f7479d1a9dc4b5b71d873d1f68ea2e79ba0a66cbeffed81a8fce9",
+  "test-153/names.txt": "6342b58cf885b62dfba00994b888ddb48a1b97e7c2e22d03cdecd947a59226ec"
+ }
+}

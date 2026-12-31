@@ -2671,7 +2671,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
                   <span className="ml-2 rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--dim)]">IRE {detail.ireShares.toLocaleString("en-US")} shares</span>
                 )}
                 {ph.avgCost != null && <span className="font-normal text-[var(--dim)]"> · {ph.contracts != null ? `credit $${fmt(ph.avgCost)} per share` : `average cost $${fmt(ph.avgCost)} · ${pct((lp.price / ph.avgCost - 1) * 100)}`}</span>}
-                {val != null && <> · ${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}{ph.bookValue > 0 && <span className="font-normal text-[var(--dim)]"> · {fmt((val / ph.bookValue) * 100, 1)}% of account value</span>}{ph.equalRiskPct != null && ph.equalRiskNowPct != null && <span className="font-normal text-[var(--dim)]"> · at equal risk {fmt(ph.equalRiskPct, 0)}% of your stocks, now {fmt(ph.equalRiskNowPct, 0)}%{ticker === "IREN" && detail.ireShares != null ? " with IRE at 2×" : ""} · information, not a target</span>}</>}
+                {val != null && <> · ${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}{ph.bookValue > 0 && <span className="font-normal text-[var(--dim)]"> · {fmt((val / ph.bookValue) * 100, 1)}% of account value</span>}{ph.equalRiskPct != null && ph.equalRiskNowPct != null && <span className="font-normal text-[var(--dim)]"> · at equal risk {fmt(ph.equalRiskPct, 0)}% of your stocks, now {fmt(ph.equalRiskNowPct, 0)}%{ticker === "IREN" && detail.ireShares != null ? " with IRE at 2×" : ""} · information only, not confirmed after 2017</span>}</>}
               </p>
             );
           }

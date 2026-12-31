@@ -1094,13 +1094,42 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #157 — Jumpy stocks that earn overnight and give it back by day (registered + locked 2026-12-30, Claude; Buddy runs)
+
+- **Question:** among the jumpiest third of the list, does the fifth with the most overnight gains and daytime losses over 63 sessions lag the others over the next 20?
+- **Data:** design 2001 to March 2017. Unseen: July 2017 to December 2026, opening prices from the raw files of #153, never read.
+- **Design numbers:** -0.45 points per 20 sessions beyond market exposure in 2010 to 2017 (t -1.9), -0.42 in 2001 to 2008 (t -1.2). Below its own bars; long shot, 12%.
+- **Early read, July 2017 to October 2020 (locked code, public file, no verdict): -0.47, t -1.0.** Same size as both design periods, negative in all six halves (test-156/EARLY-READ.md).
+- **Bars and kill:** test-157-registration.md. Pass: a list of jumpy names not to own goes to Ani. Any miss: closed.
+
+### #156 — Trade the right side of an opening gap (registered + locked 2026-12-30, Claude; Buddy runs)
+
+- **Question:** a stock that opens well above the market gives some back by the close, and one that opens well below recovers some. Still true from December 2017 to December 2026? A: for trades she makes anyway. B: selling a held jumpy stock at the open and buying it back at the close, after 0.10% cost. C: is it only the opening print?
+- **Data:** about 1.6 million unseen stock-days of ungraded companies, plus today's five-minute bars for C.
+- **Early read, December 2017 to November 2020 (locked code, public file, no verdict):** gap up 0.11% (t 2.3), gap down 0.08% (t 1.9), swap after cost +0.38% (t 3.6) with one -71%. **On the companies ever graded: nothing (-0.02%, t -0.3), and nothing since 2010.** A pass would not cover the board unless the board shows it too (test-156/EARLY-READ.md).
+- **Bars and kill:** test-156-registration.md. Predicted: A 65%, B 30%. No waiting period: a pass goes to Ani for a yes or no.
+
+### #155 — Buy the leaders when fear jumps in an uptrend (registered + run 2026-12-30, Claude)
+
+- **Design:** 29 price and volume signals tried on 1995 to March 2017 only. None pays on its long side in both 1995 to 2007 and 2010 to 2017 (test-155/design-search.csv). The most consistent leftover was last year's leaders after VIX rises 10% above its ten-day average in an uptrend.
+- **RESULT: FAIL, closed.** 59 trades, July 2017 to November 2026: leaders +0.65, list +0.43, **net +0.02 a trade after costs (t 0.04)**; five of six bars missed. The list itself made less after these signals (+0.43) than from any uptrend day (+0.67), so adding on fear is closed too. Confirmed with separate code.
+- **Files:** test-155-registration.md, test-155/SUMMARY.md.
+
+### #154 — When in the day to buy (registered + run 2026-12-30, Claude; asked for by Ani)
+
+- **Question:** once she has decided to buy today, does any VWAP, EMA, level or clock rule beat buying at the open? Every rule buys once and by 15:55, so none can win by staying out. Rules come from the live logs and alerts; the data is unseen.
+- **RESULT: all VWAP, EMA, level and clock rules CLOSED.** 7,225 stock-days of one-minute prices (71 companies, July to December 2016): the live dip+trend+level alert saves -0.021 of a daily range (t -1.0); against the same clock times every VWAP or EMA rule is within 0.003 of zero. Waiting for the close: -0.012 (t -1.6) on 1,824 daily sessions.
+- **Correction to #87 and #90:** random prices come back to VWAP the same day 86% of the time after a dip of the live alert's size, and real ones 81%. The 80% reclaim bar can be passed by chance. A pass there proves nothing; judge those logs on the price afterwards.
+- **Amendment 1, own gap rule: PASS on unseen 2000 to 2008 and April to December 2017** (2,433 sessions, 1.3 million stock-days). After a stock gaps up on its own, buying at the close instead of the open saves 0.053 of a range, 0.19% (t 8.0); after an own gap down waiting costs 0.23% (t -11.3). Confirmed with separate code. Most of it sits in the first five minutes, and the board's own names show nothing either way since October, so #156 decides.
+- **Status: NOTHING LIVE.** Files: test-154-registration.md, test-154-amendment-1.md, test-154/SUMMARY.md.
+
 ### #153 — Sizing by risk after 2017 (A), and linked stocks as one holding (B) (registered 2026-12-29; stage 1 run same day)
 
 - **Question:** does the equal-risk rule of #146 hold from April 2017 to December 2026, and does counting stocks that move together as one holding cut bad months further?
 - **Protocol:** registration `test-153-registration.md`; code, names and stage 1 decisions locked in `test-153/hashes.json` before any later price was pulled. Stage 1 (archive, B only) can close B. Stage 2 (Yahoo, free, 1,347 names fixed as of March 2017, pulled by Buddy) decides both. Missing failed companies work against both rules, so a pass counts and a failure is "not proven".
 - **Bars:** A, the five bars of #146 on later dates alone. B, worst 5% of windows at least 5% smaller than rule A's, extra over the dumb slice with its 95% range above zero, both halves, two groups, uneven starts. Predicted: A 55%, B 15%.
 - **Stage 1 (B only, 97 dates to March 2017): stays OPEN.** Worst 5% of windows −11.19 against −11.60 for equal-risk sizes (3.6% smaller, 95% 2% to 6%) and −12.66 for holding; same average return; extra +0.04pp (95% −0.01 to +0.10). Below the 5% bar, so not a pass; not closed, so it goes to stage 2. Recomputed with separate code: ratio 0.960 to 0.970.
-- **Next:** Buddy pulls the free prices and runs stage 2 for A and B. Nothing live from B.
+- **Stage 2 (Buddy, 2026-12-30, 122 dates, April 2017 to November 2026): A FAILS, B CLOSED.** A makes bad stretches 6.9% smaller (bar 8%) with nothing over holding a bit less of everything (-0.01). B 2.5% smaller (bar 5%). Confirmed by Claude with separate code: 7.3% and 3.2%, extra -0.004 and -0.009 (test-153/CLAUDE-CHECK.md). The equal-risk display stays information, marked "not confirmed after 2017". No trim rule. Nothing live from B.
 
 ### #148 — Tone with company and dates masked (Buddy, run 2026-12-29)
 

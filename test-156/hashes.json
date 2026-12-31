@@ -1,0 +1,20 @@
+{
+ "locked_utc": "2026-12-30T17:26:11Z",
+ "state": "no opening price after December 8, 2017 read; no five-minute bar of 2026 read",
+ "sha256": {
+  "test-156-registration.md": "af6c81e9598b3d807e61c33311389ed7ea307008ab499dbf825df05bbad48480",
+  "test-156/gap_trades.py": "c2847811a367c9066ee5c09c93886c307e8d29cb56c3af3f51dae5e1a0b0ef09",
+  "test-156/later_bars.py": "cd1e8644e726008f193fdfb7f7f9680ba0b42d5b10aca16564a0df678fac6a12",
+  "test-156/first_minutes.py": "777f86fa4ca092c119c57b42aae0cf665911a2bd9319b7c170510135180460cd",
+  "test-156/check_bars.py": "e44a54ef4e4694329c76089448e40f4475d753898f2ba44e92dedea113abecbe",
+  "test-156/RUN.md": "525347d99cc858ff624d0862f94492e32d3b3c81596a49582afbaaafd3413c40",
+  "test-154/own_gap.py": "f4ee0fc001aa50e774c4599e44b07384f26c376cc036b2f96c25c4e1b6d2ff5b",
+  "test-154/when_to_buy.py": "ec937405c89f96406c57c2d689f253a9814ff77c22a3d928f0ceb499f3a79db3",
+  "test-154/samples.py": "8af34332fb0b62458077a46b77209733dea681e8457bb744597def6a68844d98",
+  "test-154/lookalikes.txt": "5156f61deec1490702deedadf869051a7724c6999af0d3e30ea13b5240903ab6",
+  "test-154/names.txt": "8da00729a72c0e2096f347345b082a2ce78e77b2ec206b90969e145ef3f2339c",
+  "test-153/later-prices.npz": "7fe4267a17bc268c98db5ff56dc8b9e5ae2f992e93a3161c2bfe1e07bd0a7a44",
+  "test-153/pull_prices.py": "db64d828c13f7479d1a9dc4b5b71d873d1f68ea2e79ba0a66cbeffed81a8fce9",
+  "test-153/names.txt": "6342b58cf885b62dfba00994b888ddb48a1b97e7c2e22d03cdecd947a59226ec"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "trades": 59,
+ "net": 0.01678574291322211,
+ "t": 0.04445250900720968,
+ "won": 0.5423728813559322,
+ "leaders": 0.6511108292734902,
+ "list": 0.4343250863602677,
+ "first_half": 0.054363331592338235,
+ "second_half": -0.019539259476590114,
+ "without_best_three": -0.24579771217428886,
+ "worst": -11.910392480490259,
+ "worst_leaders": -25.7238375337544,
+ "worst_list": -30.61064918269333,
+ "without_weakest_industry": -0.01727260652009988,
+ "beats_worthless_picks": 0.997,
+ "any_uptrend_day": -0.04155425198612942,
+ "beats_random_uptrend_dates": 0.5575,
+ "bars": {
+  "beats the list by 0.40 a trade after costs": false,
+  "t at least 2": false,
+  "both halves above zero": false,
+  "without its best three trades": false,
+  "without any one industry": false,
+  "above 97.5% of worthless picks": true
+ },
+ "pass": false,
+ "picks": "70b85c8717394415c6319e57b0c5bcf0329b205519db1a1a2e75e9b0026b7366"
+}

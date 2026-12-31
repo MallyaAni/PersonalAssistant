@@ -1,0 +1,33 @@
+{
+ "locked_utc": "2026-12-30T16:43:50Z",
+ "state": "no saving read on any sample; samples C, D and E not pulled",
+ "sha256": {
+  "test-154-registration.md": "04b7945e1cfc64b9f182670985c08f9f521358f9934e5178bb3241e00d8298c9",
+  "test-154/when_to_buy.py": "ec937405c89f96406c57c2d689f253a9814ff77c22a3d928f0ceb499f3a79db3",
+  "test-154/samples.py": "8af34332fb0b62458077a46b77209733dea681e8457bb744597def6a68844d98",
+  "test-154/open_or_close.py": "105c026b174c1b315a05541e3921ad08e9a285b209bb7389be60e717d9936db9",
+  "test-154/pull_bars.py": "0a37f544d9d21ce7d66af00fbdebf2b45675afc450fb28541829477acb3192fa",
+  "test-154/check_samples.py": "8f1c4042e5e36c270624454cce0daaab3ca00be1205c516a2dbb383887fed882",
+  "test-154/names.txt": "8da00729a72c0e2096f347345b082a2ce78e77b2ec206b90969e145ef3f2339c",
+  "test-154/lookalikes.txt": "5156f61deec1490702deedadf869051a7724c6999af0d3e30ea13b5240903ab6",
+  "test-152/entries.py": "597fc3a79c6e1c4eab82a8c1355a384bd81b23c08876dc9e669ae7a660dc908c",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9",
+  "test-151/letters.csv.gz": "b6e169dca285fa3d24a58d98bbbadec5e7a41c027f7f3c0ef2aa6ef0b698a6a3"
+ },
+ "decisions_sample_A": {
+  "what": "printed by: when_to_buy.py fills --sample y2016.npz",
+  "sha256": "6ad1d40821c0ae81a3c76d218ad340d24ab24cddcd108a45710f2193a69c2265"
+ },
+ "minute_file_sha256": "ed007eaac00124279a11d7fc15aaaa6cfed3c9f7cadfed65876e7d13830efa84",
+ "amendment_1": {
+  "locked_utc": "2026-12-30T17:02:35Z",
+  "state": "no price of 2000 to 2008 or April to December 2017 scored",
+  "sha256": {
+   "test-154-amendment-1.md": "f6576972d4c21e9542dfe5f7fa989cac6287aa8b38a9ec794dc9c57be83ab488",
+   "test-154/own_gap.py": "f4ee0fc001aa50e774c4599e44b07384f26c376cc036b2f96c25c4e1b6d2ff5b"
+  },
+  "bars_npz_sha256": "f693994bec4bec6b62c7ef34e9bed00ce1161f89bfb17afdf42a64bc51478d5e"
+ }
+}

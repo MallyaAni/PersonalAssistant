@@ -1,0 +1,59 @@
+signal,scope,vs_group_2010_2017,t,vs_group_1995_2007,t,beyond_market_exposure_2010_2017,t,beyond_market_exposure_1995_2007,t
+12-1 return,whole list,-0.04,-0.19,0.63,1.78,-0.18,-0.86,0.29,0.81
+6-1 return,whole list,-0.17,-0.89,0.55,1.64,-0.23,-1.25,0.26,0.79
+3 months,whole list,-0.15,-0.89,0.27,0.79,-0.17,-0.99,0.12,0.35
+1 month,whole list,-0.29,-2.27,-0.1,-0.4,-0.31,-2.46,-0.18,-0.72
+"1 week, fallen",whole list,-0.15,-1.13,0.16,0.94,-0.29,-2.75,-0.14,-1.02
+own month,whole list,-0.31,-3.42,-0.04,-0.2,-0.36,-3.94,-0.19,-1.02
+"own month, fallen",whole list,-0.2,-1.28,0.02,0.08,-0.36,-2.79,-0.27,-1.72
+"own week, fallen",whole list,-0.13,-1.18,0.16,1.06,-0.27,-3.08,-0.09,-0.78
+peers' month,whole list,-0.29,-1.97,0.05,0.2,-0.29,-1.93,0.01,0.06
+peers' week,whole list,-0.32,-3.7,-0.11,-0.72,-0.35,-4.08,-0.2,-1.33
+"ahead of peers, month",whole list,-0.3,-3.43,-0.21,-1.18,-0.38,-4.42,-0.41,-2.45
+industry month,whole list,-0.15,-1.22,0.05,0.3,-0.12,-1.02,0.11,0.64
+industry 12-1,whole list,-0.21,-1.22,0.48,2.15,-0.15,-0.89,0.52,2.36
+calm,whole list,0.09,0.32,-0.43,-1.56,0.5,3.29,0.18,0.98
+low market share,whole list,-0.05,-0.17,-0.46,-1.62,0.41,2.33,0.23,1.25
+no lottery days,whole list,-0.0,-0.01,-0.32,-1.44,0.22,2.01,0.1,0.61
+steady trend,whole list,-0.09,-0.46,0.27,1.04,0.03,0.19,0.29,1.15
+tight base near high,whole list,-0.05,-0.34,-0.14,-0.66,0.15,1.18,0.15,0.83
+recent own jump,whole list,-0.17,-2.59,-0.16,-1.65,-0.18,-2.65,-0.2,-2.09
+recent own drop avoided,whole list,-0.15,-1.77,-0.14,-1.39,-0.13,-1.62,-0.11,-1.05
+volume surge,whole list,-0.27,-4.45,-0.02,-0.28,-0.29,-4.82,-0.06,-0.72
+quiet volume,whole list,-0.1,-1.59,-0.23,-2.55,-0.1,-1.56,-0.29,-3.35
+earns overnight,whole list,-0.24,-1.35,-0.05,-0.19,-0.42,-2.66,-0.38,-1.45
+earns by day,whole list,-0.03,-0.17,0.08,0.42,-0.05,-0.31,0.1,0.52
+day beats night,whole list,0.09,0.91,0.11,0.84,0.12,1.18,0.16,1.28
+news jump on volume,whole list,-0.3,-5.11,-0.11,-1.1,-0.31,-5.38,-0.15,-1.54
+"same month, past years",whole list,-0.23,-2.52,0.11,0.76,-0.25,-2.87,-0.07,-0.49
+"winner, quiet week",whole list,-0.05,-0.33,0.28,1.21,-0.11,-0.72,0.16,0.69
+12-1 + industry + calm,whole list,-0.04,-0.19,0.17,0.75,0.2,1.22,0.46,2.46
+12-1 return,jumpiest third,0.09,0.28,0.66,1.71,0.05,0.15,0.53,1.37
+6-1 return,jumpiest third,0.02,0.07,0.78,2.17,0.0,0.01,0.65,1.82
+3 months,jumpiest third,-0.25,-0.93,0.64,1.63,-0.21,-0.79,0.6,1.52
+1 month,jumpiest third,-0.26,-1.27,0.06,0.21,-0.23,-1.14,0.11,0.34
+"1 week, fallen",jumpiest third,-0.18,-1.15,0.12,0.68,-0.26,-1.76,-0.02,-0.13
+own month,jumpiest third,-0.36,-2.19,0.08,0.34,-0.33,-2.08,0.06,0.25
+"own month, fallen",jumpiest third,-0.15,-0.88,-0.22,-0.93,-0.21,-1.25,-0.29,-1.26
+"own week, fallen",jumpiest third,-0.15,-1.22,0.01,0.1,-0.2,-1.79,-0.09,-0.67
+peers' month,jumpiest third,-0.26,-1.11,0.53,1.8,-0.24,-1.05,0.49,1.68
+peers' week,jumpiest third,-0.22,-1.47,0.11,0.65,-0.21,-1.43,0.11,0.62
+"ahead of peers, month",jumpiest third,-0.2,-1.42,-0.06,-0.27,-0.19,-1.32,-0.08,-0.37
+industry month,jumpiest third,0.04,0.2,0.37,1.48,0.03,0.15,0.23,0.97
+industry 12-1,jumpiest third,0.0,0.0,0.15,0.54,-0.01,-0.03,0.07,0.26
+calm,jumpiest third,-0.01,-0.05,-0.29,-0.95,0.14,1.16,0.2,1.04
+low market share,jumpiest third,-0.02,-0.08,0.04,0.09,0.27,1.49,0.83,3.01
+no lottery days,jumpiest third,-0.04,-0.28,-0.25,-1.33,0.01,0.06,-0.1,-0.58
+steady trend,jumpiest third,0.15,0.55,0.67,2.25,0.19,0.73,0.7,2.39
+tight base near high,jumpiest third,0.04,0.18,0.21,0.77,0.15,0.68,0.42,1.62
+recent own jump,jumpiest third,-0.1,-0.68,-0.21,-1.13,-0.07,-0.49,-0.16,-0.89
+recent own drop avoided,jumpiest third,0.0,0.01,0.12,0.66,0.04,0.24,0.15,0.81
+volume surge,jumpiest third,-0.35,-2.73,0.03,0.21,-0.35,-2.76,0.05,0.37
+quiet volume,jumpiest third,0.0,0.03,-0.33,-2.23,0.07,0.52,-0.25,-1.62
+earns overnight,jumpiest third,-0.26,-0.92,-0.04,-0.16,-0.32,-1.15,-0.21,-0.81
+earns by day,jumpiest third,0.14,0.53,0.09,0.32,0.15,0.56,0.24,0.84
+day beats night,jumpiest third,0.3,1.74,0.14,0.6,0.33,1.95,0.31,1.41
+news jump on volume,jumpiest third,-0.36,-2.79,-0.11,-0.67,-0.35,-2.74,-0.07,-0.47
+"same month, past years",jumpiest third,-0.19,-1.14,0.07,0.33,-0.19,-1.12,0.01,0.03
+"winner, quiet week",jumpiest third,0.08,0.32,0.46,1.6,0.07,0.3,0.39,1.37
+12-1 + industry + calm,jumpiest third,0.21,1.02,0.53,1.75,0.29,1.55,0.72,2.57

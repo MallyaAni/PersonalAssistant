@@ -1,0 +1,182 @@
+{
+ "stock_days": 706764,
+ "sessions": 735,
+ "names": 1444,
+ "A side of the day": {
+  "gap up, in daily ranges": {
+   "events": 57202,
+   "days": 735,
+   "mean": 0.03971721608864449,
+   "t": 3.19857444679081,
+   "without_best_five": 0.030623312190016117,
+   "parts": {
+    "2018 to 2020": [
+     0.03971721608864449,
+     3.19857444679081
+    ]
+   }
+  },
+  "gap up, in %": {
+   "events": 57202,
+   "days": 735,
+   "mean": 0.10830920148623673,
+   "t": 2.2825709124361584,
+   "without_best_five": 0.07506287646482951,
+   "parts": {
+    "2018 to 2020": [
+     0.10830920148623673,
+     2.2825709124361584
+    ]
+   }
+  },
+  "gap down, in daily ranges": {
+   "events": 53059,
+   "days": 735,
+   "mean": -0.020300791547804613,
+   "t": -1.582743574776324,
+   "without_best_five": -0.028950527330937427,
+   "parts": {
+    "2018 to 2020": [
+     -0.020300791547804613,
+     -1.582743574776324
+    ]
+   }
+  },
+  "gap down, in %": {
+   "events": 53059,
+   "days": 735,
+   "mean": -0.08381037803376229,
+   "t": -1.9075790695385602,
+   "without_best_five": -0.10926413881076083,
+   "parts": {
+    "2018 to 2020": [
+     -0.08381037803376229,
+     -1.9075790695385602
+    ]
+   }
+  },
+  "gap up, jumpiest third, in %": {
+   "events": 17191,
+   "days": 732,
+   "mean": 0.1669458667540151,
+   "t": 2.272075513145662,
+   "without_best_five": 0.11953199228315178,
+   "parts": {
+    "2018 to 2020": [
+     0.1669458667540151,
+     2.272075513145662
+    ]
+   }
+  },
+  "gap down, jumpiest third, in %": {
+   "events": 16312,
+   "days": 727,
+   "mean": -0.13101133895950637,
+   "t": -1.8733331684342975,
+   "without_best_five": -0.1733320269168001,
+   "parts": {
+    "2018 to 2020": [
+     -0.13101133895950637,
+     -1.8733331684342975
+    ]
+   }
+  },
+  "in line, in %": {
+   "events": 596503,
+   "days": 735,
+   "mean": 0.027251889353586883,
+   "t": 0.6618093378885125,
+   "without_best_five": -2.4295836065943623e-05,
+   "parts": {
+    "2018 to 2020": [
+     0.027251889353586883,
+     0.6618093378885125
+    ]
+   }
+  },
+  "look-alikes, gap up, in %": {
+   "events": 5674,
+   "days": 608,
+   "mean": -0.015214062457144663,
+   "t": -0.2962327356653327,
+   "without_best_five": -0.05638773582251982,
+   "parts": {
+    "2018 to 2020": [
+     -0.015214062457144663,
+     -0.2962327356653327
+    ]
+   }
+  },
+  "look-alikes, gap down, in %": {
+   "events": 5102,
+   "days": 556,
+   "mean": 0.023684825436583398,
+   "t": 0.48208344236581024,
+   "without_best_five": -0.013823498928991275,
+   "parts": {
+    "2018 to 2020": [
+     0.023684825436583398,
+     0.48208344236581024
+    ]
+   }
+  },
+  "bars": {
+   "open beats close by 0.02 of a range after a gap up, t 3": true,
+   "close beats open by 0.02 after a gap down, t 3": false,
+   "both hold in every period": true,
+   "gap up holds in the jumpiest third": true
+  },
+  "pass": false
+ },
+ "B swap": {
+  "after cost, jumpiest third, in %": {
+   "events": 5529,
+   "days": 610,
+   "mean": 0.3781480308743625,
+   "t": 3.6180455326284657,
+   "without_best_five": 0.31180164816604744,
+   "parts": {
+    "2018 to 2020": [
+     0.3781480308743625,
+     3.6180455326284657
+    ]
+   }
+  },
+  "after cost, whole list, in %": {
+   "events": 15984,
+   "days": 727,
+   "mean": 0.1739275295561125,
+   "t": 2.939369677632698,
+   "without_best_five": 0.13523845895481063,
+   "parts": {
+    "2018 to 2020": [
+     0.1739275295561125,
+     2.939369677632698
+    ]
+   }
+  },
+  "after cost, look-alikes, in %": {
+   "events": 1715,
+   "days": 216,
+   "mean": -0.04182135901980696,
+   "t": -0.4427788919023528,
+   "without_best_five": -0.12895164469408937,
+   "parts": {
+    "2018 to 2020": [
+     -0.04182135901980696,
+     -0.4427788919023528
+    ]
+   }
+  },
+  "events a year on one stock": 5.908128347234649,
+  "added a year on one stock, in %": 1.9657528118493721,
+  "worst day for one swap, in %": -71.0251191762664,
+  "bars": {
+   "makes 0.10% a swap after costs, t 3": true,
+   "above zero in every period": true,
+   "above zero without its five best days": true,
+   "above zero counting every swap once": true
+  },
+  "pass": true
+ }
+}

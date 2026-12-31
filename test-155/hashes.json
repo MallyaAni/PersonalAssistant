@@ -1,0 +1,23 @@
+{
+ "locked_utc": "2026-12-30T17:17:16Z",
+ "state": "no return after March 2017 read for picking stocks",
+ "sha256": {
+  "test-155-registration.md": "9880a8abf2befee5239171842d88cadfc206fdb9627590517ba7d80accd59b40",
+  "test-155/wobble.py": "fabef8562824170d9ccc1be10df0f3124310d13481f7f42bdcf9f63c52edb586",
+  "test-155/worlds.py": "8cc1a0e4de26385d25ffd606023195ebd6f118063e19dd733b2f7590d71a0517",
+  "test-155/leaders.py": "e97ecc055ed76ec441a6ce8d6b969ea93c5e42beaed35568334249b4b1816a54",
+  "test-155/design-search.csv": "dfd4de2dd889f2df4a53da14a7bc8aad1aa5bd8ff64e2dd53bc84f3f4c2b79f2",
+  "test-153/later-prices.npz": "7fe4267a17bc268c98db5ff56dc8b9e5ae2f992e93a3161c2bfe1e07bd0a7a44",
+  "test-145/build_archive.py": "f2802eeeb1a4e26a9d9b9b4e9c2f65fe4d775781cca314b8b3f716cd163ee298",
+  "test-145/corrections.csv": "7d20505d754ba55fa3c2a94fe6ac4f44c04f313deedca8314d78635eb797eb79",
+  "test-145/graded_names.txt": "a369d1e327dcd4bfc944fd3d2e6aec1861842d79cd1dcee107ad9a86e3dddbe9"
+ },
+ "picks_unseen_years": {
+  "what": "printed by: wobble.py plan --world later.npz --vix vix-daily.csv",
+  "trades": 59,
+  "sha256": "70b85c8717394415c6319e57b0c5bcf0329b205519db1a1a2e75e9b0026b7366"
+ },
+ "later_npz_sha256": "93ecaef188b864709838eb588e5630612fcf7789e5c39e50d943b419343b8a5a",
+ "vix_daily_csv_sha256": "23f0929b84772154d98f2211936e573a6887f4a471be916727d37fef0c574246",
+ "note": "design-search.csv: line endings changed after the run so that git keeps the file as it is. Same numbers. Hash at the lock: d6604b96528d075dffcb8e1cf37f2cfd591ca8b2a77def0a21fc9234559cf601"
+}
