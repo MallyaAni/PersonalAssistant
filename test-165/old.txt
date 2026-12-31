@@ -1,0 +1,28 @@
+== 1 found by volume
+  winners: 5371 company-months, +23.3 points each, results in 32% of them; share of the gain: without 65%, before 7%, on 21%, after 7% | in a month with results: before +5.1, on +15.5, after +5.2 | heaviest day of quiet weeks holds 43%
+  losers: 5386 company-months, -27.8 points each, results in 34% of them; share of the gain: without 62%, before 6%, on 26%, after 6% | in a month with results: before -4.7, on -21.5, after -4.8 | heaviest day of quiet weeks holds 35%
+  all: 107601 company-months, -0.0 points each, results in 13% of them; share of the gain: without -259%, before -63%, on 427%, after -6% | in a month with results: before +0.2, on -1.2, after +0.0 | heaviest day of quiet weeks holds 22%
+== 1 dated by the SEC
+  winners: 970 company-months, +19.4 points each, results in 46% of them; share of the gain: without 51%, before 14%, on 20%, after 15% | in a month with results: before +5.7, on +8.5, after +6.4 | heaviest day of quiet weeks holds 35%
+  losers: 990 company-months, -17.5 points each, results in 42% of them; share of the gain: without 53%, before 9%, on 25%, after 12% | in a month with results: before -3.8, on -10.4, after -5.1 | heaviest day of quiet weeks holds 41%
+  all: 18988 company-months, +1.4 points each, results in 30% of them; share of the gain: without 59%, before 22%, on 11%, after 8% | in a month with results: before +1.0, on +0.5, after +0.4 | heaviest day of quiet weeks holds 102%
+== 2 the stand-in, results days found by volume, every company: 358 dates, 887 companies
+  order +0.0061 (t +1.1), first half +0.0057 (t +0.7), second half +0.0065 (t +0.8)
+  best fifth of the jumpiest third: 4.7% big winners, 4.4% big losers, difference +0.22 (t +0.6), money -0.02 (t -0.1)
+  two legs +0.44, with it +0.33, adds -0.11 (t -1.2)
+  {"order above zero in both halves, t 1.5": false, "more big winners than big losers": true, "adds 0.10 to the two legs": false} not passed
+== shown only: large companies picked with hindsight, results days by SEC: 358 dates, 325 companies
+  order +0.0093 (t +1.3), first half +0.0066 (t +0.7), second half +0.0120 (t +1.1)
+  best fifth of the jumpiest third: 4.0% big winners, 4.2% big losers, difference -0.27 (t -0.3), money -0.31 (t -1.4)
+  two legs +0.02, with it -0.32, adds -0.34 (t -2.2)
+  {"order above zero in both halves, t 1.5": false, "more big winners than big losers": false, "adds 0.10 to the two legs": false} not passed
+== shown only: large companies picked with hindsight, results days by volume: 358 dates, 325 companies
+  order +0.0074 (t +1.0), first half +0.0062 (t +0.7), second half +0.0086 (t +0.8)
+  best fifth of the jumpiest third: 3.9% big winners, 4.6% big losers, difference -0.72 (t -0.8), money -0.38 (t -1.7)
+  two legs +0.02, with it -0.42, adds -0.44 (t -2.9)
+  {"order above zero in both halves, t 1.5": false, "more big winners than big losers": false, "adds 0.10 to the two legs": false} not passed
+== shown only: large companies picked with hindsight, October 2004 to 2009, results days by SEC: 264 dates, 264 companies
+  order -0.0172 (t -1.7), first half -0.0187 (t -1.4), second half -0.0156 (t -1.0)
+  best fifth of the jumpiest third: 4.4% big winners, 4.9% big losers, difference -0.49 (t -0.5), money -0.47 (t -1.2)
+  {"order above zero in both halves, t 1.5": false, "more big winners than big losers": false, "adds 0.10 to the two legs": false} not passed
+== order among companies whose results are that old: {'0 to 5 sessions old': '+0.0212 (t +0.9, 134 dates)', '6 to 20 sessions old': '+0.0404 (t +2.6, 230 dates)', '21 to 60 sessions old': '-0.0036 (t -0.3, 354 dates)'}

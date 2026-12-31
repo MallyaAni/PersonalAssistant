@@ -1,0 +1,293 @@
+{
+ "1 found by volume": {
+  "winners": {
+   "months": 5371,
+   "average_gain": 23.328632675076975,
+   "share_of_months_with_results": 0.31837646620741017,
+   "share_of_gain": {
+    "without": 0.6477289041341248,
+    "before": 0.06988578414503287,
+    "on": 0.21095855986269982,
+    "after": 0.07142675185814451
+   },
+   "in_a_month_with_results": {
+    "before": 5.120792396970339,
+    "on": 15.457721518568752,
+    "after": 5.233704856146627
+   },
+   "heaviest_day_of_quiet_weeks": {
+    "months": 845,
+    "share_on_it": 0.43143712560850916
+   }
+  },
+  "losers": {
+   "months": 5386,
+   "average_gain": -27.82080807061015,
+   "share_of_months_with_results": 0.3410694392870405,
+   "share_of_gain": {
+    "without": 0.6201423960855367,
+    "before": 0.05739023568209824,
+    "on": 0.26385257875382834,
+    "after": 0.05861478947853772
+   },
+   "in_a_month_with_results": {
+    "before": -4.681283481089079,
+    "on": -21.522279943316885,
+    "after": -4.781169522518339
+   },
+   "heaviest_day_of_quiet_weeks": {
+    "months": 959,
+    "share_on_it": 0.348598256664771
+   }
+  },
+  "all": {
+   "months": 107601,
+   "average_gain": -0.03741887194231396,
+   "share_of_months_with_results": 0.12956199291828144,
+   "share_of_gain": {
+    "without": -2.5861159553422612,
+    "before": -0.6266171025323883,
+    "on": 4.269751297182143,
+    "after": -0.0570182393074962
+   },
+   "in_a_month_with_results": {
+    "before": 0.1809736373174822,
+    "on": -1.2331492702150604,
+    "after": 0.016467469718292393
+   },
+   "heaviest_day_of_quiet_weeks": {
+    "months": 10226,
+    "share_on_it": 0.21939617053950505
+   }
+  }
+ },
+ "1 dated by the SEC": {
+  "winners": {
+   "months": 970,
+   "average_gain": 19.35952584864133,
+   "share_of_months_with_results": 0.4608247422680412,
+   "share_of_gain": {
+    "without": 0.5100261203739752,
+    "before": 0.13610459228029842,
+    "on": 0.2022135546053668,
+    "after": 0.1516557327403587
+   },
+   "in_a_month_with_results": {
+    "before": 5.7178361548057035,
+    "on": 8.495113604493056,
+    "after": 6.371148961385161
+   },
+   "heaviest_day_of_quiet_weeks": {
+    "months": 106,
+    "share_on_it": 0.3460947480292643
+   }
+  },
+  "losers": {
+   "months": 990,
+   "average_gain": -17.533318554997326,
+   "share_of_months_with_results": 0.42424242424242425,
+   "share_of_gain": {
+    "without": 0.5341004294994856,
+    "before": 0.09139137327041814,
+    "on": 0.25193912448821393,
+    "after": 0.12256907274188032
+   },
+   "in_a_month_with_results": {
+    "before": -3.7770717145752855,
+    "on": -10.412275325851889,
+    "after": -5.065600408095921
+   },
+   "heaviest_day_of_quiet_weeks": {
+    "months": 171,
+    "share_on_it": 0.4146797630203498
+   }
+  },
+  "all": {
+   "months": 18988,
+   "average_gain": 1.3656434241100694,
+   "share_of_months_with_results": 0.29587107646934907,
+   "share_of_gain": {
+    "without": 0.5924733652701424,
+    "before": 0.21740664443655802,
+    "on": 0.10757539922858028,
+    "after": 0.0825445910647287
+   },
+   "in_a_month_with_results": {
+    "before": 1.003477453340658,
+    "on": 0.49653260570654423,
+    "after": 0.3809986407883283
+   },
+   "heaviest_day_of_quiet_weeks": {
+    "months": 1518,
+    "share_on_it": 1.0157580946228606
+   }
+  }
+ },
+ "2 stand-in": {
+  "dates": 358,
+  "names": 887,
+  "order": [
+   0.006114244192671098,
+   1.0934846718250826
+  ],
+  "first_half": [
+   0.0057102597230324495,
+   0.7273252119506184
+  ],
+  "second_half": [
+   0.006518228662309745,
+   0.8120335863083952
+  ],
+  "winners": 4.667920260672711,
+  "losers": 4.449475779868794,
+  "winners_less_losers": [
+   0.2184444808039177,
+   0.5661845990073096
+  ],
+  "money": [
+   -0.015327534207989496,
+   -0.09117222410565445
+  ],
+  "cost": 0.056096276910794794,
+  "two_legs": 0.43579463935823415,
+  "with_it": 0.32513141745231117,
+  "adds": [
+   -0.11066322190592287,
+   -1.2018944343813238
+  ],
+  "exam": {
+   "order above zero in both halves, t 1.5": false,
+   "more big winners than big losers": true,
+   "adds 0.10 to the two legs": false
+  },
+  "pass": false
+ },
+ "2 large companies, SEC": {
+  "dates": 358,
+  "names": 325,
+  "order": [
+   0.009323012069078996,
+   1.2566354830338953
+  ],
+  "first_half": [
+   0.0066309634870698525,
+   0.6667286977396181
+  ],
+  "second_half": [
+   0.012015060651088138,
+   1.1328360561556432
+  ],
+  "winners": 3.967535413066139,
+  "losers": 4.234258913029863,
+  "winners_less_losers": [
+   -0.2667234999637234,
+   -0.32512094197690533
+  ],
+  "money": [
+   -0.3143718653564873,
+   -1.356822323180471
+  ],
+  "cost": 0.05593936731219969,
+  "two_legs": 0.02464785974412743,
+  "with_it": -0.31506354373442685,
+  "adds": [
+   -0.3397114034785541,
+   -2.205921269715876
+  ],
+  "exam": {
+   "order above zero in both halves, t 1.5": false,
+   "more big winners than big losers": false,
+   "adds 0.10 to the two legs": false
+  },
+  "pass": false
+ },
+ "2 large companies, volume": {
+  "dates": 358,
+  "names": 325,
+  "order": [
+   0.007393804441969656,
+   1.017045468956838
+  ],
+  "first_half": [
+   0.006187727335486642,
+   0.6541936779771036
+  ],
+  "second_half": [
+   0.00859988154845267,
+   0.7730940475776569
+  ],
+  "winners": 3.881907974086745,
+  "losers": 4.598257887364032,
+  "winners_less_losers": [
+   -0.7163499132772876,
+   -0.7794076482913385
+  ],
+  "money": [
+   -0.38453112919556826,
+   -1.7147007885189842
+  ],
+  "cost": 0.05496867561896464,
+  "two_legs": 0.02464785974412743,
+  "with_it": -0.4181729832301527,
+  "adds": [
+   -0.4428208429742801,
+   -2.931440256693076
+  ],
+  "exam": {
+   "order above zero in both halves, t 1.5": false,
+   "more big winners than big losers": false,
+   "adds 0.10 to the two legs": false
+  },
+  "pass": false
+ },
+ "2 large companies 2004 to 2009, SEC": {
+  "dates": 264,
+  "names": 264,
+  "order": [
+   -0.017157965121077583,
+   -1.7342969085075326
+  ],
+  "first_half": [
+   -0.018700781948828495,
+   -1.4178632349522322
+  ],
+  "second_half": [
+   -0.015615148293326667,
+   -1.035493697510957
+  ],
+  "winners": 4.436589820112548,
+  "losers": 4.930339175827144,
+  "winners_less_losers": [
+   -0.4937493557145964,
+   -0.47968149823455275
+  ],
+  "money": [
+   -0.4671062230494307,
+   -1.179031688803622
+  ],
+  "cost": 0.056605569146418816,
+  "exam": {
+   "order above zero in both halves, t 1.5": false,
+   "more big winners than big losers": false,
+   "adds 0.10 to the two legs": false
+  },
+  "pass": false
+ },
+ "2 by age": {
+  "0 to 5 sessions old": [
+   0.021227670774279228,
+   0.8535045573926073,
+   134
+  ],
+  "6 to 20 sessions old": [
+   0.04044678772388996,
+   2.6231353215033497,
+   230
+  ],
+  "21 to 60 sessions old": [
+   -0.0035595092265759205,
+   -0.3306243435436171,
+   354
+  ]
+ }
+}

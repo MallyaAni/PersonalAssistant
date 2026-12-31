@@ -4,8 +4,12 @@
   python3 free_check.py selftest
   python3 free_check.py bars    --archive pystock-data --out bars.npz              prices, volume and quarter ends, 2009 to March 2017, from the public archive of #145
   python3 free_check.py days    --bars bars.npz --sec sed.whl --out DIR            audit of the results days. Reads no return
-  python3 free_check.py old     --bars bars.npz --sec sed.whl --out DIR            questions 1 and 2, old years only
+  python3 free_check.py old     --bars bars.npz --sec sed.whl --out DIR            questions 1 and 2, old years only. With --older google.npz (from test-154/thirty_years.py)
+                                                                                   also the large companies from 2004 on
+  python3 free_check.py after   --bars bars.npz --out DIR                          looked at after the exam, no bar: a deliberate leak, monthly books, fresh news only, year by year
   python3 free_check.py chance  --bars bars.npz --out DIR                          question 3: made-up sentiment beside the two real legs of #160
+  python3 free_check.py chance  ... --hold 20    or    --news slow | plain         the same with monthly books, or with friendlier made-up sentiment. Shown only
+  python3 free_check.py chance  ... --times 5,10 --label strong                    can the check say yes at all? Shown only
   python3 free_check.py sources --bars bars.npz --events events.csv.gz --shorts shorts.npz --out DIR      question 4, when pull_events.py and pull_shorts.py have run
 
 sed.whl is the file of the public package stocks-earnings-dates 0.1.9 (pip download --no-deps stocks-earnings-dates==0.1.9). Only its table of dates is read, its code is not run.
@@ -30,6 +34,7 @@ from scipy.special import ndtri
 from scipy.stats import rankdata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.environ.get("WORK") or os.path.expanduser("~/test-165-work")       # big files stay outside the repository
 sys.path[:0] = [os.path.join(HERE, "..", d) for d in ("test-160", "test-158", "test-155", "test-145")]
 import grade_model as gm  # noqa: E402
 import pick_model as pm  # noqa: E402
@@ -113,8 +118,13 @@ def calendar(path):
 
 
 def old_world(bars):
-    w = gm.bare(pm.load(bars, os.path.join(HERE, "..", "test-160", "vix.csv")))
     z = np.load(bars)
+    z = {k: z[k] for k in ("days", "names", "c", "v", "total", "lookalike") if k in z.files}
+    if "total" not in z:                                                     # the thirty-year file: adjusted closes, and the board's companies are still in it
+        graded = {n for line in open(os.path.join(HERE, "..", "test-145", "graded_names.txt")) if not line.startswith("#") for n in line.split()}
+        c = z["c"].astype(float)
+        z |= {"total": np.vstack([np.full((1, c.shape[1]), np.nan), c[1:] / c[:-1] - 1]), "lookalike": np.isin(z["names"].astype(str), list(graded))}
+    w = gm.bare(pm.world(z, pm.vix_series(os.path.join(HERE, "..", "test-160", "vix.csv"), z["days"].astype(str))))
     v = np.where(np.isfinite(z["v"]), z["v"], 0).astype(float)
     usual = np.vstack([np.full((1, v.shape[1]), np.nan), pd.DataFrame(np.where(v > 0, v, np.nan)).rolling(60, min_periods=40).median().to_numpy()[:-1]])
     with np.errstate(all="ignore"):
@@ -256,15 +266,38 @@ def ends_of(d):
     return p > 0.95, p <= 0.05
 
 
-def book(w, P, base):
-    """Daily lead of the best fifth over its group in points per 20 sessions, before cost, and the cost."""
-    r, cost = gm.track(w["R"], P, "best")
-    return 100 * AHEAD * (r - base), cost
+def top(names, score, tie):
+    """Positions of the best fifth. Equal scores: a fixed random order of the companies."""
+    return np.lexsort((tie[names], -score))[: max(1, int(round(0.20 * len(names))))]
 
 
-def fifth(names, score, tie):
-    n = max(1, int(round(0.20 * len(names))))
-    return names[np.lexsort((tie[names], -score))[:n]]
+class Books:
+    """Weekly books of one row of groups. Gives what #160's track() gives, faster, because every member's path is kept. The self-test compares the two."""
+
+    def __init__(self, w, at, groups, hold=HOLD):
+        self.T, self.at, self.groups, self.hold, self.grown = len(w["R"]), at, groups, hold, []
+        for i, g in zip(at, groups):
+            self.grown.append(np.cumprod(1 + np.nan_to_num(np.clip(w["R"][i + 2:i + 2 + hold][:, g], -0.95, 5)), axis=0))       # decided at close i, bought at close i+1
+        self.base = self.run([np.arange(len(g)) for g in groups])[0]
+
+    def run(self, picked):
+        """Average daily return of the books of the picked positions, and the cost in points per 20 sessions."""
+        total, count, traded, sets, back = np.zeros(self.T), np.zeros(self.T), [], [], self.hold // EVERY
+        for k, (i, g, x, p) in enumerate(zip(self.at, self.groups, self.grown, picked)):
+            sets.append(set(g[p].tolist()))
+            if not len(x):
+                continue
+            path = np.concatenate([[1.0], x[:, p].mean(axis=1)])
+            total[i + 2:i + 1 + len(path)] += np.diff(path) / path[:-1]
+            count[i + 2:i + 1 + len(path)] += 1
+            if k >= back:
+                traded.append(2 * (1 - len(sets[k] & sets[k - back]) / len(sets[k])))
+        return np.where(count > 0, total / np.maximum(count, 1), np.nan), gm.COST * float(np.mean(traded)) * AHEAD / self.hold if traded else 0.0
+
+    def lead(self, picked):
+        """Daily lead over the group after cost, in points per 20 sessions, the daily return before cost, and the cost."""
+        r, cost = self.run(picked)
+        return 100 * AHEAD * (r - self.base) - cost, r, cost
 
 
 def sectors(names):
@@ -276,8 +309,9 @@ def sectors(names):
 
 
 def legs(which, w=None):
-    """The two real legs of #160, rebuilt with its own code and kept in a file beside this one. which: old (January 2013 to February 2017) or later (April 2017 to November 2026)."""
-    kept = os.path.join(HERE, f"legs-{which}.pkl")
+    """The two real legs of #160, rebuilt with its own code and kept in the work folder. which: old (January 2013 to February 2017) or later (April 2017 to November 2026)."""
+    os.makedirs(WORK, exist_ok=True)
+    kept = os.path.join(WORK, f"legs-{which}.pkl")
     if os.path.exists(kept):
         return pickle.load(open(kept, "rb"))
     at = lambda *p: os.path.join(HERE, "..", *p)                             # noqa: E731
@@ -305,37 +339,36 @@ def followed(w, S):
 
 
 # ---------------------------------------------------------------- the exam of the plan
-def exam(w, W, score, S=None, after=None, tie=None):
-    """score(i, names) gives the news. W: weekly dates. S: the two real legs on old years. after: only dates from there on count (for an input whose direction came from the first half)."""
+def exam(w, W, score, S=None, after=None, tie=None, kept=None, hold=HOLD):
+    """score(i, names) gives the news. W: weekly dates. S: the two real legs on old years. after: only dates from there on count (for an input whose direction came from the first half).
+    kept: a dictionary that keeps the books of W and S between calls."""
     tie = np.random.default_rng(165).random(w["R"].shape[1]) if tie is None else tie
-    use = [d for d in W if after is None or w["days"][d["i"]] >= after]
-    order, held, P = [], [], []
-    for d in use:
+    kept = {} if kept is None else kept
+    late = lambda D: [d for d in D if after is None or w["days"][d["i"]] >= after]      # noqa: E731
+    if "W" not in kept:
+        kept["W"] = late(W)
+        kept["books"] = Books(w, [d["i"] for d in kept["W"]], [d["list"][d["jumpy"]] for d in kept["W"]], hold)
+        kept["ends"] = [ends_of(d) for d in kept["W"]]
+        if S is not None:
+            kept["S"] = late(S)
+            kept["pair"] = Books(w, [d["i"] for d in kept["S"]], [d["list"][d["jumpy"]] for d in kept["S"]], hold)
+            kept["two"] = kept["pair"].lead([top(d["list"][d["jumpy"]], (d["learned"] + d["price"])[d["jumpy"]], tie) for d in kept["S"]])[0]
+    order, held, picked = [], [], []
+    for d, (up, down) in zip(kept["W"], kept["ends"]):
         s = place(score(d["i"], d["list"]))
         order.append(corr(s, d["after"]))
-        g, x = d["list"][d["jumpy"]], s[d["jumpy"]]
-        best = fifth(g, x, tie)
-        up, down = ends_of(d)
-        in_best = np.isin(g, best)
-        held.append((up[in_best].mean(), down[in_best].mean(), d["plain"][d["jumpy"]][in_best].mean() - d["plain"][d["jumpy"]].mean()))
-        P.append({"i": d["i"], "list": g, "best": best})
-    order, held, h = np.array(order), 100 * np.array(held), len(use) // 2
-    base = gm.track(w["R"], P, "list", cost=False)[0]
-    lead, cost = book(w, P, base)
-    out = {"dates": len(use), "names": int(np.median([len(d["list"]) for d in use])), "order": (float(order.mean()), offset_t(order)), "first_half": (float(order[:h].mean()), offset_t(order[:h])),
+        p = top(d["list"][d["jumpy"]], s[d["jumpy"]], tie)
+        held.append((up[p].mean(), down[p].mean()))
+        picked.append(p)
+    order, held, h = np.array(order), 100 * np.array(held), len(kept["W"]) // 2
+    lead, _, cost = kept["books"].lead(picked)
+    out = {"dates": len(order), "names": int(np.median([len(d["list"]) for d in kept["W"]])), "order": (float(order.mean()), offset_t(order)), "first_half": (float(order[:h].mean()), offset_t(order[:h])),
            "second_half": (float(order[h:].mean()), offset_t(order[h:])), "winners": float(held[:, 0].mean()), "losers": float(held[:, 1].mean()),
-           "winners_less_losers": (float((held[:, 0] - held[:, 1]).mean()), offset_t(held[:, 0] - held[:, 1])), "money": tuple(map(float, gm.pm.g.tstat((lead - cost)[np.isfinite(lead)], HOLD)))}
+           "winners_less_losers": (float((held[:, 0] - held[:, 1]).mean()), offset_t(held[:, 0] - held[:, 1])), "money": tuple(map(float, gm.pm.g.tstat(lead[np.isfinite(lead)], hold))), "cost": cost}
     if S is not None:
-        S = [d for d in S if after is None or w["days"][d["i"]] >= after]
-        two, three = [], []
-        for d in S:
-            m, s = d["jumpy"], place(score(d["i"], d["list"]))
-            two.append({"i": d["i"], "list": d["list"][m], "best": fifth(d["list"][m], (d["learned"] + d["price"])[m], tie)})
-            three.append({"i": d["i"], "list": d["list"][m], "best": fifth(d["list"][m], (d["learned"] + d["price"] + s)[m], tie)})
-        base = gm.track(w["R"], two, "list", cost=False)[0]
-        (a, ca), (b, cb) = book(w, two, base), book(w, three, base)
-        ok = np.isfinite(a) & np.isfinite(b)
-        out |= {"two_legs": float((a - ca)[ok].mean()), "with_it": float((b - cb)[ok].mean()), "adds": tuple(map(float, gm.pm.g.tstat(((b - cb) - (a - ca))[ok], HOLD)))}
+        with_it = kept["pair"].lead([top(d["list"][d["jumpy"]], (d["learned"] + d["price"] + place(score(d["i"], d["list"])))[d["jumpy"]], tie) for d in kept["S"]])[0]
+        ok = np.isfinite(with_it) & np.isfinite(kept["two"])
+        out |= {"two_legs": float(kept["two"][ok].mean()), "with_it": float(with_it[ok].mean()), "adds": tuple(map(float, gm.pm.g.tstat((with_it - kept["two"])[ok], hold)))}
     halves = out["order"][0] > 0 if after else out["first_half"][0] > 0 and out["second_half"][0] > 0
     out["exam"] = {"order above zero in both halves, t 1.5": bool(halves and out["order"][1] >= EXAM_T), "more big winners than big losers": bool(out["winners"] > out["losers"]),
                    "adds 0.10 to the two legs": bool("adds" in out and out["adds"][0] >= ADDS)}
@@ -394,8 +427,9 @@ def quiet_days(w, cal, windows):
 
 
 # ---------------------------------------------------------------- question 3: made-up sentiment
-def truth(w, sector):
-    """For every session and company: what the stock did over the next 60 sessions without the market and its sector, early sessions counting more, as a normal score in the list of the day."""
+def truth(w, sector, news="fading"):
+    """For every session and company: what the stock did over the next 60 sessions without the market and its sector, early sessions counting more, as a normal score in the list of the day.
+    Friendlier kinds, shown only. slow: all 60 sessions count the same, which suits books held that long. plain: the plain return, market, sector and swing left in, so it knows the big winners."""
     with np.errstate(all="ignore"):
         e = np.where(np.isfinite(w["R"]), w["log"] - np.nan_to_num(w["beta"], nan=1.0) * np.log1p(w["average"])[:, None], 0.0)
     e = np.clip(e, -0.7, 0.7)
@@ -404,11 +438,13 @@ def truth(w, sector):
         c = sector == s
         k = on[:, c].sum(axis=1)
         e[:, c] -= np.where(k >= 5, np.where(on[:, c], e[:, c], 0).sum(axis=1) / np.maximum(k, 1), 0.0)[:, None]
+    if news == "plain":
+        e = np.where(np.isfinite(w["R"]), w["log"], 0.0)
     F = np.zeros_like(e)
     for h in range(1, HOLD + 1):
-        F[:-h] += 0.5 ** (h / FADE) * e[h:]
+        F[:-h] += (1.0 if news == "slow" else 0.5 ** (h / FADE)) * e[h:]
     with np.errstate(all="ignore"):
-        F = np.where(on, F / w["x"]["swing"], np.nan)
+        F = np.where(on & np.isfinite(w["x"]["swing"]), F / (1.0 if news == "plain" else w["x"]["swing"]), np.nan)
     out = np.zeros_like(F)
     for t in range(len(F)):
         ok = np.isfinite(F[t])
@@ -474,24 +510,20 @@ def roles(d, s, use=("learned", "price")):
 class Meeting:
     """The two real legs on one stretch of years, and everything that stays the same from draw to draw."""
 
-    def __init__(self, w, S, start="0"):
+    def __init__(self, w, S, start="0", hold=HOLD):
         self.w, self.S = w, [d for d in followed(w, S) if w["days"][d["i"]] >= start]
         self.tie = np.random.default_rng(165).random(w["R"].shape[1])
-        self.group = [{"i": d["i"], "list": d["list"][d["jumpy"]]} for d in self.S]
+        self.books = Books(w, [d["i"] for d in self.S], [d["list"][d["jumpy"]] for d in self.S], hold)
         self.inside = [{k: d[k][d["jumpy"]] for k in ("learned", "price", "simple", "plain_price", "formula")} for d in self.S]
-        self.base = gm.track(w["R"], self.group, "list", cost=False)[0]
         self.year = np.array([x[:4] for x in w["days"]])
-        self.b = self.base
 
     def money(self, scores, full=False):
         """Best fifth of the jumpiest third by the given scores, one array per date. Points per 20 sessions after cost."""
-        P = [dict(g, best=fifth(g["list"], s, self.tie)) for g, s in zip(self.group, scores)]
-        r, cost = gm.track(self.w["R"], P, "best")
-        lead = 100 * AHEAD * (r - self.base) - cost
+        lead, r, cost = self.books.lead([top(g, s, self.tie) for g, s in zip(self.books.groups, scores)])
         ok = np.isfinite(lead)
         if not full:
             return float(lead[ok].mean())
-        x, b = lead[ok], self.base[ok]
+        x, b = lead[ok], self.books.base[ok]
         slope = np.cov(x, b)[0, 1] / b.var(ddof=1)
         return {"net": float(x.mean()), "to_2020": float(lead[ok & (self.year <= "2020")].mean()) if (ok & (self.year <= "2020")).any() else float("nan"),
                 "from_2021": float(lead[ok & (self.year > "2020")].mean()) if (ok & (self.year > "2020")).any() else float("nan"), "beyond": float((x - slope * b).mean()), "growth": pm.growth(r[ok], cost), "cost": cost, "days": ok}
@@ -499,6 +531,17 @@ class Meeting:
     def order(self, scores):
         v = np.array([corr(place(s), d["after"]) for s, d in zip(scores, self.S)])
         return float(v.mean()), offset_t(v)
+
+
+def worthless(m, draws, seed=165):
+    """Money before cost of scores that know nothing and stay with a company."""
+    r = np.random.default_rng(seed)
+    out = []
+    for _ in range(draws):
+        s = r.normal(size=m.w["R"].shape[1])
+        x = m.books.run([top(g, s[g], m.tie) for g in m.books.groups])[0]
+        out.append(np.nanmean(100 * AHEAD * (x - m.books.base)))
+    return np.array(out)
 
 
 def chance(old, new, Z_old, Z_new, share, draws, luck, fund, fixed, seed=0):
@@ -530,14 +573,15 @@ def chance(old, new, Z_old, Z_new, share, draws, luck, fund, fixed, seed=0):
                 "4 luck": float(np.mean(m["net"] > luck - m["cost"])) >= 0.975, "5 rivals": m["net"] > max(fixed["formula"], plain),
                 "6 every leg pays": all(less[n]["net"] > 0 for n in less) and less["sentiment"]["net"] >= ADDS and less["sentiment"]["to_2020"] > 0 and less["sentiment"]["from_2021"] > 0, "8 QQQ": m["growth"] >= fund}
         out.append({"winner": best, "may": rival if len(may) == 2 else "only B", "weights": [round(float(x), 2) for x in v], "alone": alone, "order": order, **{f"money_{n}": r["net"] for n, r in run.items()}, "net": m["net"],
-                    "sentiment_adds": less["sentiment"]["net"], "bars": {a: bool(b) for a, b in bars.items()}, "pass": all(bars.values())})
+                    "sentiment_adds": less["sentiment"]["net"], "money_plain": plain, "bars": {a: bool(b) for a, b in bars.items()}, "pass": all(bars.values()), "but_6": all(b for a, b in bars.items() if a[0] != "6")})
     return out
 
 
-def sharpness(w, W, S, Z, share, draws, seed=0):
+def sharpness(w, W, S, Z, share, draws, seed=0, hold=HOLD):
     """How often made-up sentiment of this strength passes the exam on old years."""
     tie = np.random.default_rng(165).random(w["R"].shape[1])
-    v = [exam(w, W, made_up(Z, share, np.random.default_rng([166, seed, k])), S, tie=tie) for k in range(draws)]
+    kept = {}
+    v = [exam(w, W, made_up(Z, share, np.random.default_rng([166, seed, k])), S, tie=tie, kept=kept, hold=hold) for k in range(draws)]
     return {"pass": float(np.mean([x["pass"] for x in v])), "order": float(np.mean([x["order"][0] for x in v])), "adds": float(np.mean([x["adds"][0] for x in v])),
             "adds_spread": float(np.std([x["adds"][0] for x in v])), "winners_less_losers": float(np.mean([x["winners_less_losers"][0] for x in v])),
             "each": {k: float(np.mean([x["exam"][k] for x in v])) for k in v[0]["exam"]}}
@@ -557,7 +601,7 @@ def cmd_days(x):
     v = audit_days(w, known, windows, dated(w, sec_dates(x.sec))[1])
     day = w["days"]
     use = [i for i in range(260, len(day), EVERY) if FIRST <= day[i] <= LAST]
-    v["share_of_the_list_with_strong_news"] = {y: round(float(np.mean([(known[i][w["on"][i]] >= max(0, i - FORGET)).mean() for i in use if day[i][:4] == y])), 3) for y in sorted({day[i][:4] for i in use})}
+    v["share_of_the_list_with_strong_news"] = {str(y): round(float(np.mean([(known[i][w["on"][i]] >= max(0, i - FORGET)).mean() for i in use if day[i][:4] == y])), 3) for y in sorted({day[i][:4] for i in use})}
     v["line"] = bool(min(v["right"], v["right_on_the_weekly_dates"]) >= 0.75)
     print(json.dumps(v, indent=1))
     json.dump(v, open(f"{x.out}/audit-days.json", "w"), indent=1)
@@ -587,6 +631,17 @@ def cmd_old(x):
     for name, k in (("SEC", by_sec), ("volume", known)):
         out[f"2 large companies, {name}"] = exam(w, keep(W), lambda i, n: strength(w, k, i, n), keep(S))
         show_exam(f"== shown only: large companies picked with hindsight, results days by {name}", out[f"2 large companies, {name}"])
+    if x.older:
+        q = old_world(x.older)
+        q["vix"] = np.nan_to_num(q["vix"], nan=1.0)                          # its file starts in 2010, and nothing here uses it
+        by_name = dict(zip(w["names"], sector))
+        k, events = dated(q, sec_dates(x.sec))
+        large = np.zeros(len(q["names"]), bool)
+        large[[n for n, *_ in events]] = True
+        E = [d for d in keep(weeks(q, np.array([by_name.get(n, 99) for n in q["names"]]), start="2004-10-01", stop="2009-12-31")) if d["jumpy"].sum() >= 20]
+        out["2 large companies 2004 to 2009, SEC"] = exam(q, E, lambda i, n: strength(q, k, i, n))
+        show_exam("== shown only: large companies picked with hindsight, October 2004 to 2009, results days by SEC", out["2 large companies 2004 to 2009, SEC"])
+        large = np.isin(w["names"], [n for n, *_ in dated(w, sec_dates(x.sec))[1]])
     out["2 by age"] = {}
     for a, b in ((0, 5), (6, 20), (21, 60)):                                 # how fast the news wears off
         def fresh(i, n):
@@ -596,34 +651,55 @@ def cmd_old(x):
         out["2 by age"][f"{a} to {b} sessions old"] = (float(np.mean(v)), offset_t(v), len(v))
     print("== order among companies whose results are that old:", {k: f"{v[0]:+.4f} (t {v[1]:+.1f}, {v[2]} dates)" for k, v in out["2 by age"].items()})
     json.dump(out, open(f"{x.out}/old.json", "w"), indent=1)
-    keep_rows(w, W, known, by_sec, x.out)
+    keep_rows(w, W, known, x.out)
 
 
-def keep_rows(w, W, known, by_sec, out):
+def cmd_after(x):
+    """Nothing here has a bar or changes the exam. It was looked at after the exam's result was known."""
+    w, cal = old_world(x.bars), calendar(os.path.join(HERE, "quarter-ends.csv.gz"))
+    W, S, out = weeks(w, sectors(len(w["names"]))), followed(w, legs("old", w)), {}
+    known = found_by_volume(w, cal)[0]
+    news = lambda i, n: strength(w, known, i, n)                             # noqa: E731
+    fresh = lambda i, n: np.where(i - known[i][n] <= AHEAD, news(i, n), np.nan)      # noqa: E731
+    out["leak: read five sessions early"] = exam(w, W, lambda i, n: strength(w, known, i, n) if i + 5 >= len(known) else np.where(known[i + 5][n] > i, w["news"][np.maximum(known[i + 5][n], 0), n], news(i, n)), S)
+    out["as in the exam, 60-session books"] = exam(w, W, news, S)
+    out["books held 20 sessions"] = exam(w, W, news, S, hold=20)
+    out["only news up to 20 sessions old, books held 20 sessions"] = exam(w, W, fresh, S, hold=20)
+    for k, v in out.items():
+        show_exam(f"== {k} (cost {v['cost']:.2f})", v)
+    year = {}
+    for d in W:
+        year.setdefault(w["days"][d["i"]][:4], []).append(corr(place(news(d["i"], d["list"])), d["after"]))
+    out["order by year"] = {y: round(float(np.mean(v)), 4) for y, v in year.items()}
+    print("order by year", out["order by year"])
+    json.dump(out, open(f"{x.out}/after.json", "w"), indent=1)
+
+
+def keep_rows(w, W, known, out):
     """One row per company and week, so that anyone can work the exam out again: the news, its age, and what followed."""
     small = lambda v, k: np.where(np.isfinite(v), np.round(np.clip(v * k, -32000, 32000)), -32768).astype("int16")      # noqa: E731
     age = lambda K: np.concatenate([np.where(K[d["i"]][d["list"]] >= 0, np.minimum(d["i"] - K[d["i"]][d["list"]], 250), -1) for d in W]).astype("int16")      # noqa: E731
     news = lambda K: small(np.concatenate([np.where(K[d["i"]][d["list"]] >= 0, w["news"][np.maximum(K[d["i"]][d["list"]], 0), d["list"]], np.nan) for d in W]), 1000)      # noqa: E731
     np.savez_compressed(f"{out}/rows-stand-in.npz", day=np.array([w["days"][d["i"]] for d in W]), at=np.repeat(np.arange(len(W)), [len(d["list"]) for d in W]).astype("int16"), names=w["names"],
-                        name=np.concatenate([d["list"] for d in W]).astype("int16"), news=news(known), age=age(known), sec_news=news(by_sec), sec_age=age(by_sec), swing=small(np.concatenate([d["swing"] for d in W]), 20000),
+                        name=np.concatenate([d["list"] for d in W]).astype("int16"), news=news(known), age=age(known), swing=small(np.concatenate([d["swing"] for d in W]), 20000),
                         size=small(np.concatenate([d["size"] for d in W]), 20000), beta=small(np.concatenate([d["beta"] for d in W]), 20000), sector=np.concatenate([d["sector"] for d in W]).astype("int8"),
                         plain=small(np.concatenate([d["plain"] for d in W]), 100), after=small(np.concatenate([d["after"] for d in W]), 20000))
 
 
 def cmd_chance(x):
-    w, draws = old_world(x.bars), int(x.draws or 300)
+    w, draws, hold, news = old_world(x.bars), int(x.draws or 300), int(x.hold or HOLD), x.news or "fading"
+    name = "chance" + (f"-hold-{hold}" if hold != HOLD else "") + (f"-{news}" if news != "fading" else "") + (f"-{x.label}" if x.label else "")
     v = enrich(gm.later_world(os.path.join(HERE, "..", "test-153", "later-prices.npz"), os.path.join(HERE, "..", "test-160", "board-returns.npz"), os.path.join(HERE, "..", "test-160", "vix.csv")))
-    old, new = Meeting(w, legs("old", w), "2014-01-01"), Meeting(v, legs("later"))
+    old, new = Meeting(w, legs("old", w), "2014-01-01", hold), Meeting(v, legs("later"), hold=hold)
     side = lambda m: np.array([dict((int(n), s) for d in m.S for n, s in zip(d["list"], d["sector"])).get(k, 99) for k in range(m.w["R"].shape[1])])      # noqa: E731
-    Z_old, Z_new = truth(w, side(old)), truth(v, side(new))
+    Z_old, Z_new = truth(w, side(old), news), truth(v, side(new), news)
     each = {k: new.order([d[k] for d in new.S]) for k in ("learned", "price")}
     theirs = (each["learned"][0] + each["price"][0]) / 2
-    out = {"order_of_the_two_legs": each, "theirs": theirs}
+    out = {"hold": hold, "news": news, "order_of_the_two_legs": each, "theirs": theirs}
     fund = v["R"][:, list(v["names"]).index("QQQ")]
     fixed = {"formula": new.money([d["formula"] for d in new.inside]), "two legs": new.money([d["learned"] + d["price"] for d in new.inside], full=True)}
     fund = pm.growth(fund[fixed["two legs"].pop("days") & np.isfinite(fund)], 0.0)
-    P = [dict(g, best=fifth(g["list"], d["learned"], new.tie)) for g, d in zip(new.group, new.inside)]
-    one = gm.worthless(v, P, new.base, draws=2000, seed=165)
+    one = worthless(new, 2000)
     luck = np.maximum(one[:1000], one[1000:])
     out |= {"fixed": fixed, "QQQ_growth": fund, "luck_97.5": float(np.quantile(luck, 0.975))}
     print(f"order of the two legs on 2017 to 2026: company figures {say(each['learned'])}, prices {say(each['price'])}, average {theirs:.4f}")
@@ -631,20 +707,21 @@ def cmd_chance(x):
     W = weeks(w, sectors(len(w["names"])))
     Sold = followed(w, legs("old", w))
     out["strengths"] = {}
-    for times in (0.0, 1.0, 1.5, 2.0, 3.0):
+    for times in map(float, (x.times or "0,1,1.5,2,3").split(",")):
         share, _ = share_for(Z_new, new.S, times * theirs) if times else (0.0, 0)
         r = chance(old, new, Z_old, Z_new, share, draws, luck, fund, fixed, seed=int(10 * times))
         m = lambda k: float(np.mean([a[k] for a in r]))                      # noqa: E731
-        s = {"share_of_truth": share, "order": float(np.mean([a["alone"][0] for a in r])), "pass": m("pass"), "draws": draws, **{k: m(k) for k in ("money_B", "money_C", "money_D", "net", "sentiment_adds")},
+        s = {"share_of_truth": share, "order": float(np.mean([a["alone"][0] for a in r])), "pass": m("pass"), "draws": draws, "pass_without_bar_6": m("but_6"), **{k: m(k) for k in ("money_B", "money_C", "money_D", "money_plain", "net", "sentiment_adds")},
              "spread_of_net": float(np.std([a["net"] for a in r])), "bars": {b: float(np.mean([a["bars"][b] for a in r])) for b in r[0]["bars"]}, "winner": pd.Series([a["winner"] for a in r]).value_counts(normalize=True).to_dict(),
-             "weights": np.mean([a["weights"] for a in r], axis=0).round(2).tolist(), "exam_on_old_years": sharpness(w, W, Sold, Z_old, share, max(60, draws // 3), seed=int(10 * times))}
+             "weights": np.mean([a["weights"] for a in r], axis=0).round(2).tolist(), "exam_on_old_years": sharpness(w, W, Sold, Z_old, share, max(30, draws // 3), seed=int(10 * times), hold=hold)}
         out["strengths"][str(times)] = s
-        print(f"{times:.1f} times theirs (order {s['order']:+.4f}): passes {s['pass']:.1%} of {draws}; money B {s['money_B']:+.2f}, C {s['money_C']:+.2f}, D {s['money_D']:+.2f}, winner {s['net']:+.2f} (spread {s['spread_of_net']:.2f}), "
+        print(f"{times:.1f} times theirs (order {s['order']:+.4f}): passes {s['pass']:.1%} of {draws}, without bar 6 {s['pass_without_bar_6']:.1%}; money B {s['money_B']:+.2f}, C {s['money_C']:+.2f}, D {s['money_D']:+.2f}, winner {s['net']:+.2f} (spread {s['spread_of_net']:.2f}), "
               f"sentiment adds {s['sentiment_adds']:+.2f}; bars", {k: f"{b:.0%}" for k, b in s["bars"].items()}, "winner", {k: f"{b:.0%}" for k, b in s["winner"].items()}, "weights", s["weights"],
               f"| exam on old years passed {s['exam_on_old_years']['pass']:.0%}, order there {s['exam_on_old_years']['order']:+.4f}, adds {s['exam_on_old_years']['adds']:+.2f} (spread {s['exam_on_old_years']['adds_spread']:.2f})", flush=True)
-    out["line"] = bool(out["strengths"]["2.0"]["pass"] >= 0.05)
-    print("a leg twice as good as theirs passes at least one time in twenty:", out["line"])
-    json.dump(out, open(f"{x.out}/chance.json", "w"), indent=1)
+    if "2.0" in out["strengths"]:
+        out["line"] = bool(out["strengths"]["2.0"]["pass"] >= 0.05)
+        print("a leg twice as good as theirs passes at least one time in twenty:", out["line"], "" if name == "chance" else "(shown only, the approved check is the one with 60-session books and fading news)")
+    json.dump(out, open(f"{x.out}/{name}.json", "w"), indent=1)
 
 
 # ---------------------------------------------------------------- question 4: the two free sources
@@ -663,7 +740,7 @@ def cmd_sources(x):
     W, S, at, out = weeks(w, sector), followed(w, legs("old", w)), {str(n): k for k, n in enumerate(w["names"])}, {}
     T, N = w["R"].shape
     year = np.array([d[:4] for d in w["days"]])
-    covered = lambda has: {y: round(float(np.mean([has[d["i"]][d["list"]].mean() for d in W if year[d["i"]] == y])), 3) for y in sorted({year[d["i"]] for d in W})}      # noqa: E731
+    covered = lambda has: {str(y): round(float(np.mean([has[d["i"]][d["list"]].mean() for d in W if year[d["i"]] == y])), 3) for y in sorted({year[d["i"]] for d in W})}      # noqa: E731
     if x.events:
         e = pd.read_csv(x.events, dtype={"items": str}, parse_dates=["accepted"])
         e = e[e.ticker.isin(at) & (e.accepted < pd.Timestamp(LAST) + pd.Timedelta(days=1))]
@@ -767,6 +844,11 @@ def selftest():
     assert not any(passed)
     w, ends, _ = fake(20, drift=0.6)
     W, k = weeks(w, sector, **span), found_by_volume(w, ends)[0]
+    P = [{"i": d["i"], "list": d["list"][d["jumpy"]], "best": d["list"][d["jumpy"]][:20]} for d in W]
+    b = Books(w, [p["i"] for p in P], [p["list"] for p in P])
+    (r, cost), (q, paid) = b.run([np.arange(20)] * len(P)), gm.track(w["R"], P, "best")
+    assert np.allclose(r, q, equal_nan=True) and np.isclose(cost, paid) and np.allclose(b.base, gm.track(w["R"], P, "list", cost=False)[0], equal_nan=True)
+    print("the books equal those of #160")
     v = exam(w, W, lambda i, n: strength(w, k, i, n), two(W, 5))
     print(f"planted drift: order {say(v['order'])}, big winners {v['winners']:.1f}%, big losers {v['losers']:.1f}%, adds {v['adds'][0]:+.2f}, pass {v['pass']}")
     assert v["pass"]
@@ -789,14 +871,14 @@ def selftest():
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("what", choices=["selftest", "bars", "days", "old", "chance", "sources"])
-    for k in ("--archive", "--bars", "--sec", "--events", "--shorts", "--draws"):
+    a.add_argument("what", choices=["selftest", "bars", "days", "old", "after", "chance", "sources"])
+    for k in ("--archive", "--bars", "--sec", "--events", "--shorts", "--draws", "--hold", "--news", "--times", "--older", "--label"):
         a.add_argument(k)
     a.add_argument("--out", default=".")
     x = a.parse_args()
     if x.what == "bars":
         return make_bars(x.archive, x.out)
-    return {"selftest": lambda _: selftest(), "days": cmd_days, "old": cmd_old, "chance": cmd_chance, "sources": cmd_sources}[x.what](x)
+    return {"selftest": lambda _: selftest(), "days": cmd_days, "old": cmd_old, "after": cmd_after, "chance": cmd_chance, "sources": cmd_sources}[x.what](x)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,247 @@
+{
+ "hold": 60,
+ "news": "fading",
+ "order_of_the_two_legs": {
+  "learned": [
+   0.012288080372981602,
+   2.5732608870664584
+  ],
+  "price": [
+   0.017006992789908783,
+   2.8387390609199694
+  ]
+ },
+ "theirs": 0.014647536581445193,
+ "fixed": {
+  "formula": 0.05620697988981241,
+  "two legs": {
+   "net": -0.04086687649245854,
+   "to_2020": 0.07688553548500274,
+   "from_2021": -0.11469701245970977,
+   "beyond": 0.07822799729581052,
+   "growth": 14.026169957997347,
+   "cost": 0.047246460464915124
+  }
+ },
+ "QQQ_growth": 19.0572323967813,
+ "luck_97.5": 0.2646165620960253,
+ "strengths": {
+  "0.0": {
+   "share_of_truth": 0.0,
+   "order": -0.0003128132002103323,
+   "pass": 0.0,
+   "draws": 300,
+   "pass_without_bar_6": 0.0,
+   "money_B": -0.057148484676984676,
+   "money_C": -0.04828325353454789,
+   "money_D": -0.05163039571065624,
+   "money_plain": 0.08840047562224003,
+   "net": -0.057148484676984676,
+   "sentiment_adds": -0.01628160818452614,
+   "spread_of_net": 0.05486603867478245,
+   "bars": {
+    "1 evidence": 0.006666666666666667,
+    "2 money": 0.0,
+    "3 both periods": 0.013333333333333334,
+    "4 luck": 0.0,
+    "5 rivals": 0.0033333333333333335,
+    "6 every leg pays": 0.006666666666666667,
+    "8 QQQ": 0.0
+   },
+   "winner": {
+    "B": 1.0
+   },
+   "weights": [
+    0.38,
+    0.4,
+    0.22
+   ],
+   "exam_on_old_years": {
+    "pass": 0.0,
+    "order": 0.00011980315680966605,
+    "adds": -0.09274241330949616,
+    "adds_spread": 0.07445010106999869,
+    "winners_less_losers": 0.016708120946174066,
+    "each": {
+     "order above zero in both halves, t 1.5": 0.04,
+     "more big winners than big losers": 0.51,
+     "adds 0.10 to the two legs": 0.0
+    }
+   }
+  },
+  "1.0": {
+   "share_of_truth": 0.04801255998254596,
+   "order": 0.014563859157782967,
+   "pass": 0.0,
+   "draws": 300,
+   "pass_without_bar_6": 0.0,
+   "money_B": -0.0011240454994002702,
+   "money_C": 0.02644572374415162,
+   "money_D": 0.003556474995441928,
+   "money_plain": 0.14039945012868768,
+   "net": -0.0011240454994002702,
+   "sentiment_adds": 0.03974283099305827,
+   "spread_of_net": 0.05594876930962869,
+   "bars": {
+    "1 evidence": 0.99,
+    "2 money": 0.0,
+    "3 both periods": 0.06,
+    "4 luck": 0.0,
+    "5 rivals": 0.013333333333333334,
+    "6 every leg pays": 0.05333333333333334,
+    "8 QQQ": 0.0
+   },
+   "winner": {
+    "B": 1.0
+   },
+   "weights": [
+    0.31,
+    0.33,
+    0.36
+   ],
+   "exam_on_old_years": {
+    "pass": 0.02,
+    "order": 0.014011989841649405,
+    "adds": -0.03468320933981294,
+    "adds_spread": 0.06305990879923513,
+    "winners_less_losers": 0.4128424079839189,
+    "each": {
+     "order above zero in both halves, t 1.5": 1.0,
+     "more big winners than big losers": 0.89,
+     "adds 0.10 to the two legs": 0.02
+    }
+   }
+  },
+  "1.5": {
+   "share_of_truth": 0.07201883997381894,
+   "order": 0.021956113299689117,
+   "pass": 0.0,
+   "draws": 300,
+   "pass_without_bar_6": 0.0,
+   "money_B": 0.02129941197651158,
+   "money_C": 0.06876540382576216,
+   "money_D": 0.04116044983972506,
+   "money_plain": 0.17051263152835514,
+   "net": 0.02129941197651158,
+   "sentiment_adds": 0.06216628846897013,
+   "spread_of_net": 0.053331098426806584,
+   "bars": {
+    "1 evidence": 1.0,
+    "2 money": 0.0,
+    "3 both periods": 0.10666666666666667,
+    "4 luck": 0.0,
+    "5 rivals": 0.0,
+    "6 every leg pays": 0.05333333333333334,
+    "8 QQQ": 0.0
+   },
+   "winner": {
+    "B": 1.0
+   },
+   "weights": [
+    0.28,
+    0.29,
+    0.42
+   ],
+   "exam_on_old_years": {
+    "pass": 0.06,
+    "order": 0.020784485206907316,
+    "adds": -0.013293878476589036,
+    "adds_spread": 0.06444441461496642,
+    "winners_less_losers": 0.5741785880521374,
+    "each": {
+     "order above zero in both halves, t 1.5": 1.0,
+     "more big winners than big losers": 0.98,
+     "adds 0.10 to the two legs": 0.06
+    }
+   }
+  },
+  "2.0": {
+   "share_of_truth": 0.09602511996509192,
+   "order": 0.02921157594221871,
+   "pass": 0.0,
+   "draws": 300,
+   "pass_without_bar_6": 0.0,
+   "money_B": 0.05269768383958921,
+   "money_C": 0.1089833115270569,
+   "money_D": 0.08532725736085837,
+   "money_plain": 0.20086310565190996,
+   "net": 0.05269768383958921,
+   "sentiment_adds": 0.09356456033204774,
+   "spread_of_net": 0.05821755995410033,
+   "bars": {
+    "1 evidence": 1.0,
+    "2 money": 0.0,
+    "3 both periods": 0.24333333333333335,
+    "4 luck": 0.006666666666666667,
+    "5 rivals": 0.0033333333333333335,
+    "6 every leg pays": 0.06333333333333334,
+    "8 QQQ": 0.0
+   },
+   "winner": {
+    "B": 1.0
+   },
+   "weights": [
+    0.27,
+    0.28,
+    0.46
+   ],
+   "exam_on_old_years": {
+    "pass": 0.09,
+    "order": 0.02799399948164037,
+    "adds": 0.01954982656289479,
+    "adds_spread": 0.06672128570333535,
+    "winners_less_losers": 0.8213349315848992,
+    "each": {
+     "order above zero in both halves, t 1.5": 1.0,
+     "more big winners than big losers": 1.0,
+     "adds 0.10 to the two legs": 0.09
+    }
+   }
+  },
+  "3.0": {
+   "share_of_truth": 0.1440376799476379,
+   "order": 0.043628573760593925,
+   "pass": 0.0,
+   "draws": 300,
+   "pass_without_bar_6": 0.0033333333333333335,
+   "money_B": 0.10315212187330704,
+   "money_C": 0.18906152472549834,
+   "money_D": 0.1785755026513571,
+   "money_plain": 0.25156991313544785,
+   "net": 0.10995956797257123,
+   "sentiment_adds": 0.15036714052643094,
+   "spread_of_net": 0.06818969417903417,
+   "bars": {
+    "1 evidence": 1.0,
+    "2 money": 0.01,
+    "3 both periods": 0.5533333333333333,
+    "4 luck": 0.06333333333333334,
+    "5 rivals": 0.016666666666666666,
+    "6 every leg pays": 0.016666666666666666,
+    "8 QQQ": 0.006666666666666667
+   },
+   "winner": {
+    "B": 0.9433333333333334,
+    "D": 0.056666666666666664
+   },
+   "weights": [
+    0.24,
+    0.25,
+    0.5
+   ],
+   "exam_on_old_years": {
+    "pass": 0.24,
+    "order": 0.04283436970308793,
+    "adds": 0.051180447419159746,
+    "adds_spread": 0.06997268888715322,
+    "winners_less_losers": 1.2121166106088692,
+    "each": {
+     "order above zero in both halves, t 1.5": 1.0,
+     "more big winners than big losers": 1.0,
+     "adds 0.10 to the two legs": 0.24
+    }
+   }
+  }
+ },
+ "line": false
+}

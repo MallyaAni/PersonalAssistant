@@ -1,0 +1,25 @@
+== leak: read five sessions early (cost 0.06): 358 dates, 887 companies
+  order +0.0624 (t +8.8), first half +0.0597 (t +6.0), second half +0.0651 (t +6.4)
+  best fifth of the jumpiest third: 5.9% big winners, 4.0% big losers, difference +1.90 (t +4.1), money +0.26 (t +1.6)
+  two legs +0.44, with it +0.46, adds +0.02 (t +0.3)
+  {"order above zero in both halves, t 1.5": true, "more big winners than big losers": true, "adds 0.10 to the two legs": false} not passed
+== as in the exam, 60-session books (cost 0.06): 358 dates, 887 companies
+  order +0.0061 (t +1.1), first half +0.0057 (t +0.7), second half +0.0065 (t +0.8)
+  best fifth of the jumpiest third: 4.7% big winners, 4.4% big losers, difference +0.22 (t +0.6), money -0.02 (t -0.1)
+  two legs +0.44, with it +0.33, adds -0.11 (t -1.2)
+  {"order above zero in both halves, t 1.5": false, "more big winners than big losers": true, "adds 0.10 to the two legs": false} not passed
+== books held 20 sessions (cost 0.10): 358 dates, 887 companies
+  order +0.0061 (t +1.1), first half +0.0057 (t +0.7), second half +0.0065 (t +0.8)
+  best fifth of the jumpiest third: 4.7% big winners, 4.4% big losers, difference +0.22 (t +0.6), money +0.07 (t +0.3)
+  two legs +0.46, with it +0.40, adds -0.05 (t -0.5)
+  {"order above zero in both halves, t 1.5": false, "more big winners than big losers": true, "adds 0.10 to the two legs": false} not passed
+== only news up to 20 sessions old, books held 20 sessions (cost 0.14): 358 dates, 887 companies
+  order +0.0071 (t +1.7), first half +0.0071 (t +1.1), second half +0.0071 (t +1.2)
+  best fifth of the jumpiest third: 4.8% big winners, 4.5% big losers, difference +0.35 (t +0.8), money -0.03 (t -0.2)
+  two legs +0.46, with it +0.52, adds +0.06 (t +1.2)
+  {"order above zero in both halves, t 1.5": true, "more big winners than big losers": true, "adds 0.10 to the two legs": false} not passed
+order by year {'2010': -0.0031, '2011': 0.004, '2012': 0.0124, '2013': 0.0199, '2014': 0.012, '2015': 0.0249, '2016': -0.0234, '2017': -0.0218}
+
+real	0m15.676s
+user	0m15.221s
+sys	0m0.327s
