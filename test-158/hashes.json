@@ -1,0 +1,25 @@
+{
+ "locked_utc": "2026-12-30T18:33:23Z",
+ "state": "no pick of this model after March 2017 scored",
+ "sha256": {
+  "test-158-registration.md": "3a84851c0750039f7202f7ce0ebce33bad289a2bdf6da21792cdc7e9355c7902",
+  "test-158/pick_model.py": "1b33addaad2342fe7bb9863208c4ee580ce338c53b95126b112d14401c550ca0",
+  "test-158/plan.json": "f618b192e3abc7848bbfecfefa1942f95ca492b89196d4ced2ecbb4b7eae1085",
+  "test-158/rows-2001-2009.npz": "79e756a819797d4a2600a5a67ee2f2235bf7fc043e57aad6a54cb8b90d569ff6",
+  "test-158/rows-2010-2017.npz": "33ab3d488c893364ae475fa390ab0b45e82b1f9b8e047571a19f1dbfa56766b3",
+  "test-158/qqq-2017-2020.npz": "53e3884d3438b975a0431dc9383d30daa400569bbd28adad82655b39a24f73bc",
+  "test-153/later-prices.npz": "7fe4267a17bc268c98db5ff56dc8b9e5ae2f992e93a3161c2bfe1e07bd0a7a44",
+  "test-155/leaders.py": "e97ecc055ed76ec441a6ce8d6b969ea93c5e42beaed35568334249b4b1816a54",
+  "test-155/worlds.py": "8cc1a0e4de26385d25ffd606023195ebd6f118063e19dd733b2f7590d71a0517",
+  "test-156/qlib_bars.py": "aaa39e61ca33918078d321faf775a9d7cf4acdc64c8f6cf16c2fbaa357262cd7"
+ },
+ "picks": {
+  "what": "printed by: pick_model.py picks --plan plan.json",
+  "jumpy": "09755fa235bf45fbf900507d187a90e97ba71f96f5b840a11d167efa7c9cc9f9",
+  "all": "9e39b6ee5ebb6b6f4e9ded662c4277e4726f0d994ec4b6bd2bf00b8fd552dc11"
+ },
+ "outside_the_repo": {
+  "qlib-bars-2016.npz (test-156/qlib_bars.py --start 2016-01-04)": "174ad01ae2f9533e82dac95ec71ac30408dbd55aa1dc26798028a5ec4eb59a86",
+  "vix-daily.csv (github.com/datasets/finance-vix b9b45d9)": "23f0929b84772154d98f2211936e573a6887f4a471be916727d37fef0c574246"
+ }
+}

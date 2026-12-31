@@ -1094,6 +1094,22 @@ Controls all PASS in-run (K1 satisfied): C1 +1,017.81% / 1.4330 / −36.21% on t
 - **Bars (unchanged):** forward >=30 triggers or 60 trading days (later), mean >0 after costs, win >=55%, worst decile no worse than holding, system-first >=80%, downside/MAE/false-positive/opportunity cost weighed (risk-adjusted, not mean alone), then Ani adoption. Nothing live.
 - **Files:** test-139-registration.md, test-139/SUMMARY.md, test-139/run.py, test-139/results.json.
 
+### #159 — When to buy during the day: a small model on five-minute bars since 2016 (registered + locked 2026-12-30, Claude; WAITING for a free data account, Ani's yes)
+
+- **Question:** once she has decided to buy a stock today, can a small model pick a better time than 09:45? #154 closed seven VWAP, EMA and level rules, but on 103 days of 2016 and none of her stocks.
+- **Model:** ten inputs (VWAP, 9/21 EMA, trend today, levels, gap, volume, QQQ against its VWAP, clock), straight lines or small trees, chosen on the old years only. 74 graded names, 101 look-alikes.
+- **Split:** 2016 to 2020 teaches and decides whether to go on. 2021 to December 2026 is unseen and read once.
+- **Bars:** board names save at least 0.02 of a typical daily range a purchase, t at least 2.2; both halves; as good as the best fixed way of the old years; above 97.5% of the same times dealt to the wrong stocks. **Kill:** nothing on the old years, or any miss.
+- **Predicted pass: 5%.** The final code saves nothing on the 2016 sample. **Status: LOCKED, no bar downloaded.** Files: test-159-registration.md, test-159/.
+
+### #158 — First model on old years: ranks stocks for the next 20 sessions (registered + run 2026-12-30, Claude; approved by Ani)
+
+- **Question:** can one small model, trained on old years, pick stocks that beat holding their own group after costs in years it never saw? Asked for jumpy stocks and for the whole list.
+- **Model:** 150 small trees, six inputs (twelve-month strength, 21-day trend, distance to the 52-week high, swing, market against its 200-day average, VIX against its ten-day average), 561,726 training rows on 811 dates (2001 to March 2017), retrained each January with a five-week gap. VWAP, volume and the grade added nothing on old years and were left out.
+- **RESULT: NOT A PASS, closed for these inputs.** April 2017 to November 2026: jumpy +0.26 points per 20 sessions after costs (t 1.1; bar 0.30 and 2.2), whole list +0.10 (t 0.4). To 2020 +0.86, **from 2021 -0.12**. No better than the best fixed rule among jumpy stocks. Confirmed with separate code.
+- **Also measured on old years, not registered:** buy at the open or the close is predictable (0.089, t 22) but worth 0.004% a purchase on the board's names; during the day VWAP, EMAs, levels and the clock together predict nothing (0.010, t 0.9); a new swing model adds almost nothing to the live one.
+- **Next:** #159, then a model that reads filings (desk/model-plan-2026-12-30.md). **Status: NOTHING LIVE.** Files: test-158-registration.md, test-158/SUMMARY.md.
+
 ### #157 — Jumpy stocks that earn overnight and give it back by day (registered + locked 2026-12-30, Claude; Buddy runs)
 
 - **Question:** among the jumpiest third of the list, does the fifth with the most overnight gains and daytime losses over 63 sessions lag the others over the next 20?

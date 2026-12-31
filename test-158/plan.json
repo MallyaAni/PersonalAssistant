@@ -1,0 +1,9 @@
+{
+ "vix": "~/158/vix-daily.csv",
+ "past": ["rows-2001-2009.npz", "rows-2010-2017.npz"],
+ "sources": [
+  {"bars": "~/158/qlib-bars-2016.npz", "start": "2017-04-03", "stop": "2020-10-09"},
+  {"bars": "../test-153/later-prices.npz", "start": "2020-10-12", "stop": "2026-12-31"}
+ ],
+ "fund": "qqq-2017-2020.npz"
+}
