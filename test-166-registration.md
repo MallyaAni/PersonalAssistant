@@ -87,3 +87,11 @@ Nothing after the same-move control: 3% that it leads, 1% that it passes. Short 
 ## Checks before the lock
 
 Self-test: 0 of 30 periods pass on six random markets, a planted lead is found, no flip and no control changes when later prices change. The events are fixed by these digests: daily `e6871091627feedb`, weekly `e788e887978eb990` (`test-166/locked.json`). The run stops if they differ.
+
+## Addendum after the run, Dec 31, 2026: one follow-up question, fixed before anyone looks
+
+The test is closed as registered. One of the versions shown without a bar, votes that held three sessions, had the best of forty figures. It is settled by one run on days that have only been read week by week so far:
+
+- **Question:** daily flips of never-graded companies, April 2017 to December 2026. The vote flipped and held three sessions. Bought at the next close after the third, sold five sessions later. One period, one version.
+- **Bars:** up less down against same-move companies of that day, t 2.0; both halves above zero; an up-flip after costs ahead of the list and ahead of QQQ. Any miss closes it for good.
+- **Who:** Buddy, `flips.py later`, if the filings and closes of #160 are still on his machine. Nothing needs to be bought. My guess: 3%.

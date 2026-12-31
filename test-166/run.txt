@@ -1,0 +1,190 @@
+== daily flips of never-graded companies, August 2011 to February 2017
+  flip                  1 sessions | n 1452 up, 1278 down | up less down -0.04 (t -0.7) | up -0.02 (t -0.3), down +0.03 (t +0.6) | bought on an up-flip, after costs: against the list -0.18 (t -3.3), against QQQ -0.18 (t -3.0) | against near-line +0.02 (t +0.3) | halves -0.08 / -0.02 | market above -0.03, below -0.09 | above 52.4% of shifted dates
+  flip                  3 sessions | n 1452 up, 1278 down | up less down -0.22 (t -1.9) | up -0.10 (t -1.2), down +0.13 (t +1.5) | bought on an up-flip, after costs: against the list -0.20 (t -2.1), against QQQ -0.23 (t -2.2) | against near-line +0.01 (t +0.1) | halves -0.12 / -0.31 | market above -0.14, below -0.54 | above 18.6% of shifted dates
+  flip                  5 sessions | n 1452 up, 1278 down | up less down -0.05 (t -0.3) | up +0.06 (t +0.5), down +0.11 (t +1.1) | bought on an up-flip, after costs: against the list -0.01 (t -0.1), against QQQ -0.10 (t -0.6) | against near-line +0.20 (t +1.5) | halves -0.25 / +0.11 | market above -0.05, below -0.08 | above 78.0% of shifted dates
+  flip                 10 sessions | n 1452 up, 1278 down | up less down -0.08 (t -0.3) | up +0.02 (t +0.1), down +0.10 (t +0.7) | bought on an up-flip, after costs: against the list +0.01 (t +0.0), against QQQ -0.19 (t -0.8) | against near-line +0.17 (t +0.9) | halves -0.10 / -0.07 | market above +0.00, below -0.36 | above 77.4% of shifted dates
+  flip                 20 sessions | n 1452 up, 1278 down | up less down -0.09 (t -0.3) | up -0.07 (t -0.3), down +0.01 (t +0.1) | bought on an up-flip, after costs: against the list -0.06 (t -0.2), against QQQ -0.41 (t -1.1) | against near-line +0.10 (t +0.4) | halves -0.34 / +0.11 | market above -0.02, below -0.34 | above 85.0% of shifted dates
+  every crossing        1 sessions | n 5195 up, 5139 down | up less down -0.04 (t -1.0) | up +0.00 (t +0.1), down +0.04 (t +1.5) | bought on an up-flip, after costs: against the list -0.19 (t -7.5), against QQQ -0.20 (t -6.5) | against near-line +0.01 (t +0.3)
+  every crossing        3 sessions | n 5195 up, 5139 down | up less down -0.10 (t -2.1) | up -0.01 (t -0.3), down +0.09 (t +2.2) | bought on an up-flip, after costs: against the list -0.20 (t -4.4), against QQQ -0.24 (t -3.7) | against near-line +0.01 (t +0.2)
+  every crossing        5 sessions | n 5195 up, 5139 down | up less down -0.07 (t -1.2) | up +0.03 (t +0.5), down +0.10 (t +1.8) | bought on an up-flip, after costs: against the list -0.15 (t -2.3), against QQQ -0.22 (t -2.2) | against near-line +0.06 (t +0.8)
+  every crossing       10 sessions | n 5195 up, 5139 down | up less down -0.04 (t -0.6) | up +0.05 (t +0.6), down +0.09 (t +1.1) | bought on an up-flip, after costs: against the list -0.11 (t -1.1), against QQQ -0.28 (t -1.6) | against near-line +0.06 (t +0.6)
+  every crossing       20 sessions | n 5195 up, 5139 down | up less down -0.05 (t -0.6) | up +0.05 (t +0.4), down +0.11 (t +0.8) | bought on an up-flip, after costs: against the list -0.07 (t -0.4), against QQQ -0.44 (t -1.3) | against near-line +0.10 (t +0.6)
+  held three sessions   1 sessions | n 833 up, 707 down | up less down +0.09 (t +0.9) | up +0.06 (t +0.9), down -0.02 (t -0.4) | bought on an up-flip, after costs: against the list -0.15 (t -2.1), against QQQ -0.15 (t -1.8) | against near-line +0.05 (t +0.6)
+  held three sessions   3 sessions | n 833 up, 707 down | up less down +0.48 (t +2.7) | up +0.32 (t +2.1), down -0.16 (t -1.7) | bought on an up-flip, after costs: against the list +0.14 (t +0.9), against QQQ +0.09 (t +0.5) | against near-line +0.35 (t +2.2)
+  held three sessions   5 sessions | n 833 up, 707 down | up less down +0.62 (t +3.0) | up +0.34 (t +1.9), down -0.28 (t -2.3) | bought on an up-flip, after costs: against the list +0.14 (t +0.8), against QQQ -0.00 (t -0.0) | against near-line +0.28 (t +1.5)
+  held three sessions  10 sessions | n 833 up, 707 down | up less down +0.51 (t +1.7) | up +0.11 (t +0.5), down -0.39 (t -2.2) | bought on an up-flip, after costs: against the list +0.06 (t +0.2), against QQQ -0.11 (t -0.4) | against near-line +0.16 (t +0.6)
+  held three sessions  20 sessions | n 833 up, 707 down | up less down +0.34 (t +0.9) | up +0.08 (t +0.3), down -0.25 (t -1.0) | bought on an up-flip, after costs: against the list +0.06 (t +0.2), against QQQ -0.25 (t -0.6) | against near-line +0.22 (t +0.7)
+  small                 1 sessions | n 1158 up, 1017 down | up less down -0.06 (t -0.7) | up -0.03 (t -0.5), down +0.03 (t +0.5) | bought on an up-flip, after costs: against the list -0.19 (t -3.0), against QQQ -0.19 (t -2.8) | against near-line +0.01 (t +0.2)
+  small                 3 sessions | n 1158 up, 1017 down | up less down -0.20 (t -1.5) | up -0.08 (t -0.9), down +0.12 (t +1.3) | bought on an up-flip, after costs: against the list -0.19 (t -1.8), against QQQ -0.23 (t -1.8) | against near-line +0.03 (t +0.3)
+  small                 5 sessions | n 1158 up, 1017 down | up less down -0.09 (t -0.6) | up +0.02 (t +0.2), down +0.11 (t +0.9) | bought on an up-flip, after costs: against the list -0.07 (t -0.5), against QQQ -0.17 (t -1.0) | against near-line +0.15 (t +1.0)
+  small                10 sessions | n 1158 up, 1017 down | up less down -0.13 (t -0.5) | up -0.03 (t -0.2), down +0.10 (t +0.6) | bought on an up-flip, after costs: against the list -0.09 (t -0.5), against QQQ -0.25 (t -1.0) | against near-line +0.06 (t +0.3)
+  small                20 sessions | n 1158 up, 1017 down | up less down +0.04 (t +0.1) | up -0.11 (t -0.5), down -0.14 (t -0.7) | bought on an up-flip, after costs: against the list -0.06 (t -0.3), against QQQ -0.38 (t -0.9) | against near-line +0.05 (t +0.2)
+  large                 1 sessions | n 294 up, 261 down | up less down -0.00 (t -0.0) | up +0.03 (t +0.3), down +0.03 (t +0.4) | bought on an up-flip, after costs: against the list -0.13 (t -1.3), against QQQ -0.11 (t -1.1) | against near-line +0.02 (t +0.2)
+  large                 3 sessions | n 294 up, 261 down | up less down -0.33 (t -1.2) | up -0.17 (t -0.8), down +0.15 (t +0.8) | bought on an up-flip, after costs: against the list -0.23 (t -1.2), against QQQ -0.23 (t -1.2) | against near-line -0.07 (t -0.4)
+  large                 5 sessions | n 294 up, 261 down | up less down +0.09 (t +0.2) | up +0.22 (t +0.7), down +0.13 (t +0.5) | bought on an up-flip, after costs: against the list +0.23 (t +0.8), against QQQ +0.17 (t +0.6) | against near-line +0.43 (t +1.5)
+  large                10 sessions | n 294 up, 261 down | up less down +0.11 (t +0.2) | up +0.23 (t +0.5), down +0.12 (t +0.3) | bought on an up-flip, after costs: against the list +0.41 (t +0.9), against QQQ +0.04 (t +0.1) | against near-line +0.57 (t +1.2)
+  large                20 sessions | n 294 up, 261 down | up less down -0.58 (t -0.8) | up +0.05 (t +0.1), down +0.63 (t +1.4) | bought on an up-flip, after costs: against the list -0.02 (t -0.0), against QQQ -0.52 (t -0.9) | against near-line +0.31 (t +0.6)
+  letter                1 sessions | n 916 up, 765 down | up less down +0.04 (t +0.5) | up +0.02 (t +0.3), down -0.02 (t -0.4) | bought on an up-flip, after costs: against the list -0.13 (t -1.9), against QQQ -0.14 (t -1.8) | against near-line +0.07 (t +0.9)
+  letter                3 sessions | n 916 up, 765 down | up less down -0.18 (t -1.1) | up -0.16 (t -1.4), down +0.02 (t +0.1) | bought on an up-flip, after costs: against the list -0.30 (t -2.6), against QQQ -0.34 (t -2.6) | against near-line -0.08 (t -0.7)
+  letter                5 sessions | n 916 up, 765 down | up less down -0.05 (t -0.3) | up +0.01 (t +0.1), down +0.07 (t +0.5) | bought on an up-flip, after costs: against the list -0.09 (t -0.6), against QQQ -0.19 (t -1.0) | against near-line +0.13 (t +0.8)
+  letter               10 sessions | n 916 up, 765 down | up less down -0.05 (t -0.2) | up +0.04 (t +0.2), down +0.08 (t +0.5) | bought on an up-flip, after costs: against the list -0.01 (t -0.1), against QQQ -0.26 (t -1.0) | against near-line +0.15 (t +0.7)
+  letter               20 sessions | n 916 up, 765 down | up less down -0.29 (t -0.7) | up -0.32 (t -1.0), down -0.03 (t -0.1) | bought on an up-flip, after costs: against the list -0.31 (t -1.0), against QQQ -0.68 (t -1.7) | against near-line -0.13 (t -0.4)
+  price alone           1 sessions | n 1317 up, 1163 down | up less down -0.06 (t -0.8) | up -0.02 (t -0.4), down +0.04 (t +0.8) | bought on an up-flip, after costs: against the list -0.17 (t -2.9), against QQQ -0.17 (t -2.7) | against near-line +0.03 (t +0.5)
+  price alone           3 sessions | n 1317 up, 1163 down | up less down -0.25 (t -2.0) | up -0.12 (t -1.3), down +0.13 (t +1.4) | bought on an up-flip, after costs: against the list -0.21 (t -2.1), against QQQ -0.24 (t -2.1) | against near-line +0.00 (t +0.0)
+  price alone           5 sessions | n 1317 up, 1163 down | up less down -0.11 (t -0.7) | up +0.03 (t +0.3), down +0.14 (t +1.3) | bought on an up-flip, after costs: against the list -0.02 (t -0.2), against QQQ -0.11 (t -0.7) | against near-line +0.19 (t +1.3)
+  price alone          10 sessions | n 1317 up, 1163 down | up less down -0.13 (t -0.5) | up -0.02 (t -0.1), down +0.11 (t +0.7) | bought on an up-flip, after costs: against the list -0.03 (t -0.1), against QQQ -0.22 (t -0.9) | against near-line +0.15 (t +0.7)
+  price alone          20 sessions | n 1317 up, 1163 down | up less down -0.08 (t -0.2) | up -0.18 (t -0.7), down -0.11 (t -0.5) | bought on an up-flip, after costs: against the list -0.12 (t -0.5), against QQQ -0.46 (t -1.1) | against near-line +0.03 (t +0.1)
+  new figures           1 sessions | n 135 up, 115 down | up less down +0.10 (t +0.6) | up +0.03 (t +0.3), down -0.06 (t -0.6) | bought on an up-flip, after costs: against the list -0.27 (t -2.6), against QQQ -0.21 (t -1.5) | against near-line -0.11 (t -0.9)
+  new figures           3 sessions | n 135 up, 115 down | up less down -0.01 (t -0.0) | up +0.12 (t +0.5), down +0.13 (t +0.5) | bought on an up-flip, after costs: against the list -0.08 (t -0.3), against QQQ -0.11 (t -0.4) | against near-line +0.09 (t +0.4)
+  new figures           5 sessions | n 135 up, 115 down | up less down +0.52 (t +1.1) | up +0.34 (t +1.1), down -0.18 (t -0.6) | bought on an up-flip, after costs: against the list +0.15 (t +0.5), against QQQ -0.01 (t -0.0) | against near-line +0.34 (t +1.0)
+  new figures          10 sessions | n 135 up, 115 down | up less down +0.40 (t +0.7) | up +0.48 (t +1.2), down +0.08 (t +0.2) | bought on an up-flip, after costs: against the list +0.34 (t +0.8), against QQQ +0.09 (t +0.2) | against near-line +0.33 (t +0.7)
+  new figures          20 sessions | n 135 up, 115 down | up less down -0.23 (t -0.2) | up +0.98 (t +1.5), down +1.21 (t +1.6) | bought on an up-flip, after costs: against the list +0.59 (t +1.0), against QQQ +0.05 (t +0.1) | against near-line +0.79 (t +1.2)
+  bought at the own close (not possible, shown only): {1: '+0.09 (t +1.2)', 3: '-0.11 (t -1.0)', 5: '+0.02 (t +0.1)', 10: '+0.09 (t +0.4)', 20: '+0.02 (t +0.1)'}
+  bought at the next open: {1: '+0.12 (t +1.7)', 3: '-0.09 (t -0.7)', 5: '+0.05 (t +0.3)', 10: '+0.12 (t +0.5)', 20: '+0.04 (t +0.1)'}
+== weekly flips of never-graded companies, April 2017 to December 2025
+  flip                  1 sessions | n 1976 up, 1925 down | up less down +0.09 (t +1.2) | up +0.10 (t +2.1), down +0.01 (t +0.2) | bought on an up-flip, after costs: against the list -0.15 (t -2.7), against QQQ -0.20 (t -2.3) | halves +0.03 / +0.16 | market above +0.08, below +0.10
+  flip                  3 sessions | n 1976 up, 1925 down | up less down -0.00 (t -0.0) | up +0.15 (t +1.7), down +0.15 (t +1.3) | bought on an up-flip, after costs: against the list -0.07 (t -0.5), against QQQ -0.23 (t -1.1) | halves -0.06 / +0.06 | market above -0.13, below +0.44
+  flip                  5 sessions | n 1976 up, 1925 down | up less down +0.09 (t +0.5) | up +0.23 (t +2.0), down +0.13 (t +0.8) | bought on an up-flip, after costs: against the list +0.02 (t +0.2), against QQQ -0.10 (t -0.5) | halves -0.09 / +0.30 | market above -0.08, below +0.68
+  flip                 10 sessions | n 1976 up, 1925 down | up less down +0.17 (t +0.6) | up +0.35 (t +2.3), down +0.18 (t +0.7) | bought on an up-flip, after costs: against the list +0.08 (t +0.4), against QQQ -0.18 (t -0.6) | halves +0.04 / +0.33 | market above -0.08, below +1.02
+  flip                 20 sessions | n 1976 up, 1925 down | up less down +0.24 (t +0.7) | up +0.55 (t +2.5), down +0.31 (t +1.0) | bought on an up-flip, after costs: against the list +0.39 (t +1.3), against QQQ -0.10 (t -0.2) | halves +0.14 / +0.35 | market above -0.18, below +1.64
+  letter                1 sessions | n 1195 up, 1122 down | up less down -0.04 (t -0.3) | up +0.03 (t +0.4), down +0.06 (t +0.8) | bought on an up-flip, after costs: against the list -0.21 (t -3.3), against QQQ -0.25 (t -2.8)
+  letter                3 sessions | n 1195 up, 1122 down | up less down -0.23 (t -1.3) | up -0.12 (t -1.1), down +0.11 (t +0.9) | bought on an up-flip, after costs: against the list -0.32 (t -2.4), against QQQ -0.42 (t -2.0)
+  letter                5 sessions | n 1195 up, 1122 down | up less down -0.08 (t -0.4) | up -0.06 (t -0.5), down +0.02 (t +0.1) | bought on an up-flip, after costs: against the list -0.29 (t -2.0), against QQQ -0.35 (t -1.7)
+  letter               10 sessions | n 1195 up, 1122 down | up less down +0.08 (t +0.3) | up +0.09 (t +0.5), down +0.02 (t +0.1) | bought on an up-flip, after costs: against the list -0.13 (t -0.7), against QQQ -0.27 (t -0.9)
+  letter               20 sessions | n 1195 up, 1122 down | up less down +0.08 (t +0.2) | up +0.14 (t +0.6), down +0.06 (t +0.2) | bought on an up-flip, after costs: against the list -0.08 (t -0.3), against QQQ -0.37 (t -0.8)
+== the same, January to September 2026
+  flip                  1 sessions | n 181 up, 175 down | up less down -0.01 (t -0.0) | up +0.26 (t +1.2), down +0.28 (t +0.9) | bought on an up-flip, after costs: against the list +0.10 (t +0.6), against QQQ -0.01 (t -0.0) | halves -0.31 / +0.39
+  flip                  3 sessions | n 181 up, 175 down | up less down -0.21 (t -0.6) | up +0.07 (t +0.2), down +0.27 (t +0.8) | bought on an up-flip, after costs: against the list -0.35 (t -1.3), against QQQ -0.29 (t -0.6) | halves -0.12 / -0.33
+  flip                  5 sessions | n 181 up, 175 down | up less down -0.25 (t -0.6) | up -0.05 (t -0.1), down +0.20 (t +0.6) | bought on an up-flip, after costs: against the list -0.36 (t -1.0), against QQQ -0.83 (t -1.3) | halves -0.19 / -0.33
+  flip                 10 sessions | n 181 up, 175 down | up less down -1.00 (t -1.6) | up -0.66 (t -1.7), down +0.34 (t +0.6) | bought on an up-flip, after costs: against the list -0.97 (t -2.3), against QQQ -1.88 (t -2.4) | halves -1.37 / -0.49
+  flip                 20 sessions | n 181 up, 175 down | up less down -0.76 (t -0.7) | up -1.00 (t -1.6), down -0.24 (t -0.3) | bought on an up-flip, after costs: against the list -1.25 (t -2.5), against QQQ -2.29 (t -1.5) | halves -0.99 / -0.44
+  letter                1 sessions | n 109 up, 102 down | up less down +0.02 (t +0.0) | up +0.41 (t +1.3), down +0.40 (t +1.1) | bought on an up-flip, after costs: against the list +0.18 (t +0.7), against QQQ -0.00 (t -0.0)
+  letter                3 sessions | n 109 up, 102 down | up less down -0.14 (t -0.3) | up -0.01 (t -0.0), down +0.14 (t +0.3) | bought on an up-flip, after costs: against the list -0.47 (t -1.3), against QQQ -0.52 (t -1.0)
+  letter                5 sessions | n 109 up, 102 down | up less down -0.26 (t -0.4) | up -0.01 (t -0.0), down +0.25 (t +0.5) | bought on an up-flip, after costs: against the list -0.44 (t -0.9), against QQQ -0.97 (t -1.2)
+  letter               10 sessions | n 109 up, 102 down | up less down -1.54 (t -1.5) | up -0.76 (t -1.2), down +0.78 (t +0.9) | bought on an up-flip, after costs: against the list -1.31 (t -2.1), against QQQ -2.33 (t -2.8)
+  letter               20 sessions | n 109 up, 102 down | up less down -2.31 (t -1.6) | up -1.58 (t -1.9), down +0.73 (t +0.6) | bought on an up-flip, after costs: against the list -2.37 (t -2.7), against QQQ -3.12 (t -2.0)
+== the same, October 1 to November 24, 2026
+  flip                  1 sessions | n 37 up, 37 down | up less down -0.09 (t -0.1) | up +0.51 (t +0.9), down +0.60 (t +1.4) | bought on an up-flip, after costs: against the list +0.22 (t +0.3), against QQQ +1.97 (t +2.4) | halves -1.01 / +1.03
+  flip                  3 sessions | n 37 up, 37 down | up less down +0.51 (t +0.8) | up +0.67 (t +1.9), down +0.16 (t +0.4) | bought on an up-flip, after costs: against the list +0.86 (t +1.2), against QQQ +3.08 (t +2.6) | halves +0.97 / +0.01
+  flip                  5 sessions | n 37 up, 37 down | up less down +1.36 (t +1.2) | up +1.28 (t +1.6), down -0.08 (t -0.2) | bought on an up-flip, after costs: against the list +1.79 (t +1.8), against QQQ +3.99 (t +2.8) | halves +2.28 / +0.21
+  flip                 10 sessions | n 37 up, 37 down | up less down -0.74 (t -0.6) | up +0.80 (t +0.6), down +1.55 (t +2.2) | bought on an up-flip, after costs: against the list +0.61 (t +0.5), against QQQ +5.30 (t +3.1) | halves -0.99 / -0.50
+  flip                 20 sessions | n 37 up, 37 down | up less down +0.59 (t +0.4) | up +0.69 (t +0.8), down +0.10 (t +0.1) | bought on an up-flip, after costs: against the list +0.94 (t +1.0), against QQQ +7.56 (t +2.3) | halves +0.74 / +0.30
+  letter                1 sessions | n 25 up, 22 down | up less down +0.27 (t +0.2) | up +0.60 (t +0.8), down +0.32 (t +0.7) | bought on an up-flip, after costs: against the list +0.23 (t +0.2), against QQQ +1.79 (t +1.8)
+  letter                3 sessions | n 25 up, 22 down | up less down +0.80 (t +1.1) | up +0.72 (t +1.3), down -0.08 (t -0.1) | bought on an up-flip, after costs: against the list +1.02 (t +1.0), against QQQ +2.92 (t +2.7)
+  letter                5 sessions | n 25 up, 22 down | up less down +0.54 (t +0.4) | up +0.67 (t +0.9), down +0.13 (t +0.2) | bought on an up-flip, after costs: against the list +1.68 (t +1.6), against QQQ +3.24 (t +2.4)
+  letter               10 sessions | n 25 up, 22 down | up less down -1.63 (t -0.8) | up +0.03 (t +0.0), down +1.66 (t +1.9) | bought on an up-flip, after costs: against the list -0.54 (t -0.4), against QQQ +3.85 (t +2.5)
+  letter               20 sessions | n 25 up, 22 down | up less down -0.56 (t -0.3) | up -0.72 (t -0.5), down -0.16 (t -0.1) | bought on an up-flip, after costs: against the list -0.87 (t -0.6), against QQQ +4.50 (t +1.8)
+== {
+ "by_horizon": {
+  "1": {
+   "lead": {
+    "leads: up less down against same-move companies, t 2.58": false,
+    "same direction in both halves": false,
+    "same direction above and below the 200-day average": false,
+    "above 97.5% of shifted dates": false,
+    "beats companies that stayed close to the line": true,
+    "again on 2017 to 2025, t 2.0": false,
+    "right direction in January to September 2026": false,
+    "right direction from October 2026": false
+   },
+   "money": {
+    "pays after costs against the list, daily years": false,
+    "pays after costs against the list, 2017 to 2025": false,
+    "pays after costs against the list, from October 2026": true,
+    "pays after costs against QQQ, 2017 to 2025": false
+   },
+   "leads": false,
+   "pass": false
+  },
+  "3": {
+   "lead": {
+    "leads: up less down against same-move companies, t 2.58": false,
+    "same direction in both halves": false,
+    "same direction above and below the 200-day average": false,
+    "above 97.5% of shifted dates": false,
+    "beats companies that stayed close to the line": true,
+    "again on 2017 to 2025, t 2.0": false,
+    "right direction in January to September 2026": false,
+    "right direction from October 2026": true
+   },
+   "money": {
+    "pays after costs against the list, daily years": false,
+    "pays after costs against the list, 2017 to 2025": false,
+    "pays after costs against the list, from October 2026": true,
+    "pays after costs against QQQ, 2017 to 2025": false
+   },
+   "leads": false,
+   "pass": false
+  },
+  "5": {
+   "lead": {
+    "leads: up less down against same-move companies, t 2.58": false,
+    "same direction in both halves": false,
+    "same direction above and below the 200-day average": false,
+    "above 97.5% of shifted dates": false,
+    "beats companies that stayed close to the line": true,
+    "again on 2017 to 2025, t 2.0": false,
+    "right direction in January to September 2026": false,
+    "right direction from October 2026": true
+   },
+   "money": {
+    "pays after costs against the list, daily years": false,
+    "pays after costs against the list, 2017 to 2025": true,
+    "pays after costs against the list, from October 2026": true,
+    "pays after costs against QQQ, 2017 to 2025": false
+   },
+   "leads": false,
+   "pass": false
+  },
+  "10": {
+   "lead": {
+    "leads: up less down against same-move companies, t 2.58": false,
+    "same direction in both halves": false,
+    "same direction above and below the 200-day average": false,
+    "above 97.5% of shifted dates": false,
+    "beats companies that stayed close to the line": true,
+    "again on 2017 to 2025, t 2.0": false,
+    "right direction in January to September 2026": false,
+    "right direction from October 2026": false
+   },
+   "money": {
+    "pays after costs against the list, daily years": true,
+    "pays after costs against the list, 2017 to 2025": true,
+    "pays after costs against the list, from October 2026": true,
+    "pays after costs against QQQ, 2017 to 2025": false
+   },
+   "leads": false,
+   "pass": false
+  },
+  "20": {
+   "lead": {
+    "leads: up less down against same-move companies, t 2.58": false,
+    "same direction in both halves": false,
+    "same direction above and below the 200-day average": false,
+    "above 97.5% of shifted dates": false,
+    "beats companies that stayed close to the line": true,
+    "again on 2017 to 2025, t 2.0": false,
+    "right direction in January to September 2026": false,
+    "right direction from October 2026": true
+   },
+   "money": {
+    "pays after costs against the list, daily years": false,
+    "pays after costs against the list, 2017 to 2025": true,
+    "pays after costs against the list, from October 2026": true,
+    "pays after costs against QQQ, 2017 to 2025": false
+   },
+   "leads": false,
+   "pass": false
+  }
+ },
+ "2026_split": {
+  "chosen_on_january_to_september": null,
+  "passes_from_october": false
+ },
+ "PASS": false,
+ "LEADS_BUT_DOES_NOT_PAY": false
+}
+
+real	0m31.368s
+user	0m20.496s
+sys	0m0.172s

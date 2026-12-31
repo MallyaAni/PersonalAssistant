@@ -4,6 +4,7 @@
   python3 flips.py selftest
   python3 flips.py events --value value-old.npz --bars bars.npz   who flipped and when, daily 2011 to 2017 and weekly 2017 to 2026. Reads no return after a flip. Writes events-*.csv.gz here
   python3 flips.py run    --value value-old.npz --bars bars.npz --out DIR         the verdict, once. Stops if the flips are not the locked ones
+  python3 flips.py after  --value value-old.npz --bars bars.npz --out DIR         looked at after the verdict, no bar: votes that held, with the control matched on the day that is known
   python3 flips.py later  --value value-later.npz --out DIR        Buddy, if his files of #160 are still there: daily flips of 2017 to 2026
   python3 flips.py board  --value board-value-daily.csv --out DIR  Buddy: the board's companies in 2026 (columns date, ticker, value_pct). Shown only, the formula was tuned on them
 
@@ -98,12 +99,13 @@ def weekly(rows):
 class Sample:
     """One stretch of days: events, the list of each day, and the controls. Everything a control uses is known at the close of the flip."""
 
-    def __init__(self, w, events, listed, P=None, opens=None):
+    def __init__(self, w, events, listed, P=None, opens=None, crossed=None):
         self.w, self.e, self.listed, self.P, self.opens = w, events.reset_index(drop=True), listed, P, opens
         self.path, self.q = np.cumsum(w["log"], axis=0), np.cumsum(fund(w["days"]))
         self.T = len(self.path)
         flipped = np.zeros(self.path.shape, bool)
-        flipped[events.t, events.n] = True
+        crossed = events if crossed is None else crossed
+        flipped[crossed.t, crossed.n] = True
         count = np.vstack([np.zeros((1, flipped.shape[1])), np.cumsum(flipped, axis=0)])
         self.recent = lambda t: count[t + 1] - count[max(0, t + 1 - QUIET)] > 0
         self.alike, self.near = [], []
@@ -360,6 +362,31 @@ def cmd_run(x):
     json.dump(out, open(f"{x.out}/results.json", "w"), indent=1)
 
 
+def cmd_after(x):
+    """The version that holds three sessions had the best figures of the forty shown without a bar. In the main run its control was matched on the day of the flip, two sessions too early.
+    Here it is matched on the day the held flip is known. And the same idea on the later years: a vote that is still there a week after it flipped."""
+    P, F, E, _, _, w = load_old(x.value, x.bars)
+    e, listed = daily_events(P, F, E)
+    h = e[e["held three sessions"]].assign(t=lambda d: d.t + 2, flip=True)
+    h = h[[t in listed and n in listed[t] for t, n in zip(h.t, h.n)]].reset_index(drop=True)
+    out = {"daily": judge(Sample(w, h, listed, P, crossed=e), "daily years: the vote flipped and held three sessions, control matched on the third", luck=500)}
+    v = later_world()
+    rows = gm.load_rows(at("test-160", "rows-later"))
+    ew, lw = weekly(rows)
+    dates = np.array(sorted(lw))
+    nxt = dict(zip(dates[:-1], dates[1:]))
+    turned = {(t, n) for t, n in zip(ew.t, ew.n)}
+    k = ew.assign(t0=ew.t, t=ew.t.map(nxt)).dropna(subset=["t"]).astype({"t": int})
+    k = k[[n in lw[t] and (t, n) not in turned for t, n in zip(k.t, k.n)]].reset_index(drop=True)
+    L, day = Sample(v, k, lw, crossed=ew), v["days"]
+    for key, name, a, b in (("weeks", "2017 to 2025: the vote flipped and was still there a week later", "2017-01-01", "2025-12-31"), ("tune", "the same, January to September 2026", "2026-01-01", "2026-09-30"),
+                            ("last", "the same, from October 2026", "2026-10-01", "2026-12-31")):
+        out[key] = judge(L, name, keep=lambda e, a=a, b=b: (day[e.t] >= a) & (day[e.t] <= b), market=key == "weeks")
+    for j in out.values():
+        show(j)
+    json.dump(out, open(f"{x.out}/after-flips.json", "w"), indent=1)
+
+
 def cmd_later(x):
     """Daily flips on 2017 to 2026, for Buddy. The same rules, three stretches."""
     v = later_world()
@@ -377,6 +404,15 @@ def cmd_later(x):
     for name, a, b in (("April 2017 to December 2025", "2017-01-01", "2025-12-31"), ("January to September 2026", "2026-01-01", "2026-09-30"), ("October to December 2026", "2026-10-01", "2026-12-31")):
         out[name] = judge(S, "daily flips of never-graded companies, " + name, ("flip", "small", "letter"), keep=lambda e, a=a, b=b: (day[e.t] >= a) & (day[e.t] <= b), market="2025" in name)
         show(out[name], ("flip", "small", "letter"))
+    h = e[e["held three sessions"]].assign(t=lambda d: d.t + 2, flip=True)      # the one follow-up question, fixed in the registration's addendum
+    h = h[[t in listed and n in listed[t] for t, n in zip(h.t, h.n)]].reset_index(drop=True)
+    out["held"] = judge(Sample(v, h, listed, P, crossed=e), "follow-up: votes that held three sessions, April 2017 to December 2026", market=True)
+    show(out["held"])
+    x5 = out["held"]["flip|5"]
+    bars = {"t 2.0 over five sessions": x5["up_less_down"][1] >= T_AGAIN, "both halves": min(q[0] for q in x5["halves"]) > 0, "pays after costs against the list": x5["up_after_cost_vs_list"][0] > 0,
+            "pays after costs against QQQ": x5["up_after_cost_vs_qqq"][0] > 0}
+    out["held_bars"] = {k: bool(b) for k, b in bars.items()}
+    print("follow-up:", out["held_bars"], "PASS" if all(bars.values()) else "not passed, closed")
     json.dump(out, open(f"{x.out}/later.json", "w"), indent=1)
 
 
@@ -468,12 +504,12 @@ def selftest():
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("what", choices=["selftest", "events", "run", "later", "board"])
+    a.add_argument("what", choices=["selftest", "events", "run", "after", "later", "board"])
     for k in ("--value", "--bars", "--opens"):
         a.add_argument(k)
     a.add_argument("--out", default=".")
     x = a.parse_args()
-    return {"selftest": lambda _: selftest(), "events": cmd_events, "run": cmd_run, "later": cmd_later, "board": cmd_board}[x.what](x)
+    return {"selftest": lambda _: selftest(), "events": cmd_events, "run": cmd_run, "after": cmd_after, "later": cmd_later, "board": cmd_board}[x.what](x)
 
 
 if __name__ == "__main__":
