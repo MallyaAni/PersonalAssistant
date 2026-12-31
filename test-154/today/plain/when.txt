@@ -1,0 +1,11 @@
+{"stock_days": 38671, "days": 58, "names": 698, "typical_range_pct": 2.9860522598028183, "perfect_hindsight": 0.4163556114089463, "perfect_hindsight_pct": 1.3444812361106349, "decisions": "0263086b4041a53df1dab017e6792e8228189584869671c5b5c8a50239681047"}
+wait for VWAP        vs open -0.012 (t -1.1, -0.033%)  vs same times +0.001 (t +0.7)  halves -0.016 -0.007  wild -0.009  fail
+dip                  vs open +0.002 (t +0.1, +0.012%)  vs same times +0.001 (t +0.3)  halves -0.015 +0.019  wild +0.005  fail
+dip+trend+level      vs open +0.006 (t +0.2, +0.025%)  vs same times +0.001 (t +0.7)  halves -0.011 +0.022  wild +0.010  fail
+dip, then reclaim    vs open +0.018 (t +0.6, +0.065%)  vs same times +0.000 (t +0.1)  halves -0.004 +0.040  wild +0.019  fail
+do not chase         vs open -0.004 (t -0.2, -0.016%)  vs same times +0.002 (t +1.9)  halves -0.004 -0.003  wild -0.008  fail
+EMA turn             vs open +0.014 (t +0.6, +0.059%)  vs same times +0.002 (t +0.5)  halves -0.012 +0.040  wild +0.022  fail
+level, then reclaim  vs open +0.017 (t +0.5, +0.068%)  vs same times -0.000 (t -0.2)  halves -0.014 +0.047  wild +0.021  fail
+10:30                vs open +0.020 (t +0.9, +0.070%)  vs same times +0.000 (t +2.1)  halves +0.026 +0.014  wild +0.024  fail
+close                vs open +0.024 (t +0.6, +0.098%)  vs same times +0.000 (t +0.5)  halves -0.023 +0.072  wild +0.029  fail
+gap rule             vs open +0.013 (t +0.8, +0.034%)  vs same times +0.006 (t +1.3)  halves -0.006 +0.032  wild +0.001  fail

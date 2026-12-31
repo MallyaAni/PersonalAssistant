@@ -1,0 +1,85 @@
+{
+ "stock_days": 38671,
+ "days": 58,
+ "typical_range_pct": 2.9860522598028183,
+ "gap up": {
+  "events": 6340,
+  "opening print to 10:15": {
+   "ranges_beyond_the_day": 0.03274104744195938,
+   "t": 2.363064497004697,
+   "pct_paid": 0.09183637797832489,
+   "days": 58
+  },
+  "opening print to 11:30": {
+   "ranges_beyond_the_day": 0.014066249132156372,
+   "t": 0.8639277189537388,
+   "pct_paid": 0.0035456011537462473,
+   "days": 58
+  },
+  "opening print to 15:55": {
+   "ranges_beyond_the_day": 0.019598422572016716,
+   "t": 1.0467431836665197,
+   "pct_paid": 0.06185467541217804,
+   "days": 58
+  },
+  "09:35 to 10:15": {
+   "ranges_beyond_the_day": -0.009927446022629738,
+   "t": -0.9683776668029221,
+   "pct_paid": 0.0095177898183465,
+   "days": 58
+  },
+  "09:35 to 11:30": {
+   "ranges_beyond_the_day": -0.028583252802491188,
+   "t": -2.025949376013034,
+   "pct_paid": -0.07863011956214905,
+   "days": 58
+  },
+  "09:35 to 15:55": {
+   "ranges_beyond_the_day": -0.02302388660609722,
+   "t": -1.3416795879533747,
+   "pct_paid": -0.020342959091067314,
+   "days": 58
+  }
+ },
+ "gap down": {
+  "events": 6315,
+  "opening print to 10:15": {
+   "ranges_beyond_the_day": -0.06132713332772255,
+   "t": -3.652465523440183,
+   "pct_paid": -0.12471724301576614,
+   "days": 58
+  },
+  "opening print to 11:30": {
+   "ranges_beyond_the_day": -0.051598478108644485,
+   "t": -2.534146765788206,
+   "pct_paid": -0.08614673465490341,
+   "days": 58
+  },
+  "opening print to 15:55": {
+   "ranges_beyond_the_day": -0.06397252529859543,
+   "t": -3.066511996507661,
+   "pct_paid": -0.06377746909856796,
+   "days": 58
+  },
+  "09:35 to 10:15": {
+   "ranges_beyond_the_day": -0.007754504680633545,
+   "t": -0.6553876937093607,
+   "pct_paid": 0.054693739861249924,
+   "days": 58
+  },
+  "09:35 to 11:30": {
+   "ranges_beyond_the_day": 0.0019434420391917229,
+   "t": 0.11843103908310497,
+   "pct_paid": 0.09333868324756622,
+   "days": 58
+  },
+  "09:35 to 15:55": {
+   "ranges_beyond_the_day": -0.010411998257040977,
+   "t": -0.5850282671714165,
+   "pct_paid": 0.11568659543991089,
+   "days": 58
+  }
+ },
+ "still there from the opening print": false,
+ "still there from 09:35": false
+}
