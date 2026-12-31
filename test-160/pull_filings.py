@@ -27,8 +27,14 @@ BASE = "https://www.sec.gov/files/dera/data/financial-statement-data-sets/{}q{}.
 FIRST = 2015                                                                 # growth on the year needs two years before April 2017
 TAGS = """Revenues RevenueFromContractWithCustomerExcludingAssessedTax RevenueFromContractWithCustomerIncludingAssessedTax SalesRevenueNet
 SalesRevenueGoodsNet SalesRevenueServicesNet RevenuesNetOfInterestExpense OperatingIncomeLoss NetIncomeLoss ProfitLoss
-NetIncomeLossAvailableToCommonStockholdersBasic EarningsPerShareBasic EarningsPerShareBasicAndDiluted Assets
+NetIncomeLossAvailableToCommonStockholdersBasic EarningsPerShareBasic EarningsPerShareBasicAndDiluted Assets StockholdersEquity
+StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest CashAndCashEquivalentsAtCarryingValue
+CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents Cash AssetsCurrent LiabilitiesCurrent
 NetCashProvidedByUsedInOperatingActivities NetCashProvidedByUsedInOperatingActivitiesContinuingOperations
+NetCashProvidedByUsedInInvestingActivities NetCashProvidedByUsedInInvestingActivitiesContinuingOperations
+NetCashProvidedByUsedInFinancingActivities NetCashProvidedByUsedInFinancingActivitiesContinuingOperations GrossProfit CostOfRevenue
+ResearchAndDevelopmentExpense PaymentsToAcquirePropertyPlantAndEquipment LongTermDebt LongTermDebtNoncurrent LongTermDebtCurrent
+InterestExpense PaymentsForRepurchaseOfCommonStock PaymentsOfDividends PaymentsOfDividendsCommonStock InventoryNet AccountsReceivableNetCurrent
 WeightedAverageNumberOfSharesOutstandingBasic WeightedAverageNumberOfShareOutstandingBasicAndDiluted""".split()
 FORMS = ("10-Q", "10-K")                                                     # amended filings are left out, as in Test #145
 KEEP = ("cik", "sic", "form", "period", "filed", "tag", "qtrs", "value")

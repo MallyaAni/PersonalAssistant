@@ -2,9 +2,9 @@
  "vix": "vix.csv",
  "prices": "../test-153/later-prices.npz",
  "returns": "board-returns.npz",
- "rows": "rows-later.npz",
+ "rows": "rows-later",
  "past": [
-  "rows-old.npz"
+  "rows-old"
  ],
  "past_prices": [
   "../test-158/rows-2001-2009.npz",

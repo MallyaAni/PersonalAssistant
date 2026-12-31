@@ -13,6 +13,6 @@ python3 pull_filings.py --pack FILINGS --out filings.csv.gz
 python3 ../test-153/pull_prices.py --names ../test-153/names.txt --out "$A"
 python3 ../test-153/pull_prices.py --names board.txt --out "$A"
 python3 pack_closes.py --answers "$A" --prices ../test-153/later-prices.npz --board board.txt --out closes.npz --returns board-returns.npz
-python3 grade_model.py later --prices ../test-153/later-prices.npz --filings filings.csv.gz --closes closes.npz --returns board-returns.npz --ciks FILINGS/ciks-used.csv --out rows-later.npz
+python3 grade_model.py later --prices ../test-153/later-prices.npz --filings filings.csv.gz --closes closes.npz --returns board-returns.npz --ciks FILINGS/ciks-used.csv --out rows-later
 python3 grade_model.py picks --plan plan.json | tee picks.txt
-echo "Now commit rows-later.npz, board-returns.npz and picks.txt. Then, once: python3 grade_model.py run --plan plan.json --out ."
+echo "Now commit rows-later-1.npz, rows-later-2.npz, board-returns.npz and picks.txt. Then, once: python3 grade_model.py run --plan plan.json --out ."

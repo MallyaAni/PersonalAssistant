@@ -27,7 +27,7 @@ def hindsight(w, S, boards=60):
             "25 of the best fifth, 25 at random": lambda: np.union1d(draw(risen[: len(risen) // 5], 25), draw(there, 25))}
     print(f"== order within a board of 50, {len(there)} companies to choose from, average of {boards} boards")
     for name, way in ways.items():
-        found = {k: [] for k in ("full", "company", "price", "formula")}
+        found = {k: [] for k in ("simple", "learned", "full", "formula")}
         for _ in range(boards):
             board = way()
             for k in found:
@@ -45,7 +45,7 @@ def main():
     a.add_argument("--bars", required=True)
     x = a.parse_args()
     w = gm.bare(gm.pm.load(x.bars, os.path.join(HERE, "vix.csv")))
-    q = np.load(os.path.join(HERE, "rows-old.npz"))
+    q = gm.load_rows(os.path.join(HERE, "rows-old"))
     L, first = gm.prepare(w, {k: q[k] for k in gm.COLUMNS}), "2013-01-02"
     prices = [gm.past_price_rows(os.path.join(HERE, "..", "test-158", f"rows-{y}.npz")) for y in ("2001-2009", "2010-2017")]
     prices[1] = {k: v[prices[1]["made"] < first] for k, v in prices[1].items()}        # from here on the walk makes its own rows
@@ -57,7 +57,7 @@ def main():
     hindsight(w, S)
     for name, how in gm.WAYS:
         T = gm.scores([], prices, w, L, first, "2017-03-01", kept=kept, **how)
-        print(f"company half, {name}:", {s: f"{m['net']:+.2f} (t {m['t']:+.1f})" for s in gm.SCOPES for m in [gm.pm.measure(gm.pm.series(w, gm.picks(T, "company", s)), "best")]}, flush=True)
+        print(f"learned grade, {name}:", {s: f"{m['net']:+.2f} (t {m['t']:+.1f})" for s in gm.SCOPES for m in [gm.measure(gm.series(w, gm.picks(T, "learned", s)))]}, flush=True)
 
 
 if __name__ == "__main__":

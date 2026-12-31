@@ -5,8 +5,8 @@ Written by Claude as lead, for Buddy and Ani. The gate is Ani's: an unseen backt
 ## Short answer
 
 - **To pick stocks from prices: no.** A proper model, taught on 561,726 examples over 16 years, worked to 2020 and not since. A plain fixed rule did as well.
-- **To grade companies: worth one real test, approved by Ani.** One learned grade from the raw figures behind today's grade plus price and market state. On old years it picked better
-  than its group (+0.43 points per 20 sessions, t 1.6) where today's formula did nothing (-0.04). #160 is locked and needs one public download.
+- **To grade companies: worth one real test, but learning is not the point.** Six sensible groups of raw figures, simply averaged, did as well on old years as a trained model (+0.41 and +0.40
+  points per 20 sessions, t 1.6 and 1.7), and today's formula did less (+0.11). Both are locked in #160 and need one public download.
 - **To follow the market's mood: no.** The best of 15 ways to adapt was tried on 2017 to 2026 and did no better than plain learning. A model taught only the last three years did worse
   (`../test-161/SUMMARY.md`).
 - **To time a purchase during the day: not settled on the board's own stocks.** The only minute prices I could test cover 103 days of 2016, and hold nothing to learn. The second model
@@ -21,7 +21,7 @@ Old years only. "Order" is the correlation between forecast and outcome, always 
 | Rank | What to predict | Order, small model | Order, simple yardstick | What it is worth | Decision |
 |---|---|---|---|---|---|
 | 1 | Which stocks do better over 20 sessions | 0.041 (t 3.0) | 0.007, twelve-month strength | 0.4 points per 20 sessions, jumpy stocks | **First model, #158. Run. Not a pass** |
-| 2 | Which companies do better over 20 sessions, from raw company figures, with and without price | 0.031 (t 2.0), figures alone | 0.004, today's formula | 0.4 points per 20 sessions, jumpy stocks | **#160. Approved by Ani, locked. Needs one download** |
+| 2 | Which companies do better over 20 sessions, from raw company figures, with and without price | 0.015 (t 2.2), clean returns | 0.016 (t 1.9), six groups averaged | 0.4 points per 20 sessions, jumpy stocks | **#160. Approved by Ani, locked. Needs one download** |
 | 3 | When to buy during the day | 0.010 (t 0.9) | 0.002, VWAP alone | nothing on 103 days of 2016 | **Second model, #159. Locked. Needs data** |
 | 4 | Whether a rewritten filing warns of a laggard | not measured | plain word overlap | 0 to 0.3 points per 20 sessions, as a veto | **Third. Spec below** |
 | 5 | Buy at the open or at the close | 0.089 (t 22) | the gap rule | 0.016% a purchase since 2010, 0.004% on board names | No model. #156 tests the fixed rule |
@@ -61,25 +61,26 @@ Full registrations: `../test-158-registration.md`, `../test-159-registration.md`
 Earlier models that tried to pick, size or time stocks also missed (#18, #24, #42, #43, #64, #65, #69). Most learned from about 54 board names and a few years, so this was the fair try.
 The models that passed describe risk (#63), setups (#59) and exits (#66). Keep those.
 
-## The learned grade, #160
+## The grade, #160
 
-- **What is new:** the figures themselves, not three-way votes. Twelve from filings (earnings, sales, operating income and cash flow over market value; growth and its acceleration;
-  margins; profit and assets; new shares), plus the six price and market inputs of #158. No tone.
-- **How it is put together:** two small models, one per half, each trained on all the years it has. The grade is the plain average of the two places in the list.
+Ani asked for a proper look at the data before any model. It changed the design. Full report: `../test-160/analysis.md`.
 
 | Old years, 2013 to February 2017, always predicting ahead, companies the grade never touched | Jumpiest third after costs | Growth a year |
 |---|---|---|
-| **Full grade** | **+0.43 (t 1.6)** | 14.4% |
-| Company half alone | +0.37 (t 1.6) | 13.9% |
-| Price and market half alone | +0.49 (t 1.4) | 14.4% |
-| Both without learning | +0.30 (t 1.0) | 12.7% |
-| Today's formula | -0.04 (t -0.1) | 7.2% |
-| Holding the group | 0 | 8.0% |
+| **Simple: six groups averaged, nothing learned** | **+0.41 (t 1.6)** | 14.4% |
+| Learned from the same 22 figures | +0.40 (t 1.7) | 14.5% |
+| Learned, with price and market | +0.44 (t 1.7) | 14.8% |
+| Today's formula | +0.11 (t 0.5) | 9.7% |
+| Holding the group | 0 | 8.3% |
 
-- **Price and market state gained nothing measurable** (+0.06, t 0.3), and that half has earned nothing since 2021. The test runs with and without it, so it stays only if it pays.
-- **The board cannot judge a grade.** It was picked knowing who won. Doing the same with companies the system never graded makes a working grade look wrong (order +0.02 becomes -0.04, and
-  the real board shows -0.05) and lifts today's formula. So the letter follows the result on the wide list.
-- **Next:** one script that downloads from the SEC and Yahoo, one commit, one run on 2017 to 2026, one recheck. Chance I give it: 8% full, 17% company half. `../test-160-registration.md`
+- **The data are sound and nothing leaks.** The signal is weak: two of 31 inputs stand clearly above luck, and 12 change direction between the halves.
+- **Nothing fancy helped:** no pairs of inputs, no sector or size neutral forms, no other scalings.
+- **Holdings are renewed every 60 sessions instead of 20.** That almost halves trading at the same result before costs.
+- **Three grades are tested, and the simplest that passes goes to Ani.** The learned one has to beat the simple one, and price has to earn its place.
+- **The board cannot judge a grade,** because it was picked knowing who won. The letter follows the result on the wide list.
+- **Next:** one script that downloads from the SEC and Yahoo, one commit, one run on 2017 to 2026, one recheck. It asks for evidence (the right order in the whole list) and for money (+0.30
+  after costs). Chance that a grade passes both: 6% simple, 4% learned, 3% with price. Evidence alone: about one in eight.
+  `../test-160-registration.md`
 
 ## Second model: what it needs
 
@@ -122,6 +123,7 @@ history for #156 and for the live dip-buy alert.
 ## What I would not build
 
 - A model taught only the newest years, or one model per kind of market, on the same daily prices (#161).
+- Pairs of inputs, sector-neutral or size-neutral versions of the company figures. The analysis for #160 found nothing there.
 - A larger network on the same daily prices. The pattern stopped paying after 2020, and a bigger model was no better even while it paid.
 - A model on the 34 days of live VWAP and EMA logs. That is 34 examples of a market day. They are used to check the rebuilt bars.
 - A market-direction model.
