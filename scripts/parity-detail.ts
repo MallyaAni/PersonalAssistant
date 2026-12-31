@@ -24,7 +24,6 @@ import {
   buildZonesTrendlinesPayload,
   computeZonesTrendlines,
   dedupePeriodBars,
-  deriveDeskTransitions,
   intradayMarkerBarKey,
   levelsForTicker,
   mondayOf,
@@ -186,8 +185,15 @@ for (const row of allSnaps) {
     return d >= 1 && d <= 5;
   });
   chk(ownSoon ? block != null : true, `${ticker} earningsBlock missing despite earnings within 5d`);
-  // Markers: sleeve + desk transitions resolve on every timeframe.
-  const merged = [...(input.sleeveMarkers ?? []), ...deriveDeskTransitions(dash.desk?.transitions?.[ticker] ?? [], bars)]
+  // Markers: sleeve + uniform daily grade-change markers resolve on
+  // every timeframe (Ani Dec 31: change dates only, new grade only,
+  // no strip, no Desk overlay). Counts locked for three names.
+  const _expChanges: Record<string, number> = { IREN: 3, CRDO: 35, NVDA: 17 };
+  if (ticker in _expChanges)
+    chk((input.historyMarkers ?? []).length === _expChanges[ticker],
+      `${ticker} historyMarkers ${(input.historyMarkers ?? []).length} != ${_expChanges[ticker]} daily changes`);
+  chk(!(input as { gradeTimeline?: unknown }).gradeTimeline, `${ticker} gradeTimeline strip payload still present`);
+  const merged = [...(input.sleeveMarkers ?? []), ...(input.historyMarkers ?? [])]
     .sort((a, b) => a.date.localeCompare(b.date));
   const resolved = resolveMarkerBars(merged, bars, weekly, monthly);
   for (const m of resolved) {
@@ -209,8 +215,7 @@ for (const row of allSnaps) {
     if (intradayMarkerBarKey(m.date, intraBars, (ts) => ts.slice(0, 10))) markerCounts.intraday++;
   }
   if (["IREN", "SNDK"].includes(ticker)) {
-    const transitions = dash.desk?.transitions?.[ticker] ?? [];
-    chk(transitions.length > 0, `${ticker} desk transitions missing`);
+    chk((input.historyMarkers ?? []).length > 0, `${ticker} history markers missing`);
     const last = resolved.filter((m) => m.type === "GradeChange").pop();
     chk(last?.weekBarDate != null && last?.monthBarDate != null, `${ticker} latest transition not on weekly/monthly`);
   }

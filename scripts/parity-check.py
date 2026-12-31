@@ -381,8 +381,18 @@ _app = open(f"{ROOT}/dashboard/shared/DashboardApp.tsx").read()
 for _needle in ("gradeMarkers={detail.gradeMarkers}", "intraMarkers", "intradayMarkerBarKey",
                 "resolveMarkerBars(arrowMarkers"):
     chk(_needle in _app, f"DashboardApp missing marker wiring {_needle}")
-for _needle in ("Grade changed", "gradeMarkers"):
+# Ani Dec 31: markers only at daily grade-change dates, new grade
+# only, no strip. Marker text arrives in snapshot; bundle carries
+# the chip/aria rendering ("changed to <grade>").
+for _needle in ("changed to", "gradeMarkers", "GradeChange"):
     chk(_needle in bundle_js, f"bundle missing marker code {_needle}")
+chk("Grade history" not in bundle_js, "grade strip label still in bundle")
+chk("gradeTimeline" not in bundle_js, "gradeTimeline strip payload still in bundle")
+for _t, _n in (("IREN", 3), ("CRDO", 35), ("NVDA", 17)):
+    _hm = (snap.get("detailInputs") or {}).get(_t, {}).get("historyMarkers") or []
+    chk(len(_hm) == _n, f"{_t} historyMarkers {len(_hm)} != {_n} daily changes")
+    chk(all(m.get("source") == "Uniform daily current-formula backfill" for m in _hm),
+        f"{_t} historyMarkers not labelled uniform daily backfill")
 
 # --- Phase 2 trader UX (Ani Dec 13): positions first, best buys ranked,
 # donut = #72 rotation only, tracker/rotation-vs-QQQ graphs off main UI,

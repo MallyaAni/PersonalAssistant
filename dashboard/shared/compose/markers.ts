@@ -1,23 +1,22 @@
 // Grade markers — one composition path for artifact + desk.
 //
-// Three sources merge: the daily sleeve's actual trades
-// (grade_markers_daily.json — Buy/Hold/Sell, READ ONLY, never computed
-// here) enriched with session grades from grade_actions_daily.json,
-// Desk grade-transition markers derived from the tracker snapshot
-// history (one neutral GradeChange chip per recorded change, never a
-// trade action), and historical grade-change chips derived from the
-// uniform current-formula backfill file (grade_actions_uniform.json, reset cadence —
-// one chip per session where the recorded grade letter changed).
-// The tracker only ever carried 32 names from its 2026-11-11
-// baseline, so without the history chips 38 of 56 graded names
-// showed no grade history at all (2026-12-15 fix, Ani: "historical
-// grades dont show"). History chips fill exactly the span the
-// tracker cannot speak for: before the baseline for tracked names,
-// every date for merged names the tracker never carried. On/after
-// the baseline a tracked name's chips are the Desk transitions
-// alone — post-baseline chips are the live record; uniform backfill
-// chips are labelled as such and never presented as the frozen
-// historical letters (grade_actions_daily.json, kept as record).
+// Ani Dec 31, 2026: chart grade markers ONLY at grade-change dates,
+// new grade letter only — no grade strip/blocks. Grade-change markers
+// come from ONE series: the uniform DAILY current-formula backfill
+// (grade_actions_uniform.json — 57 tickers x 1065 days,
+// 2022-10-03..2026-12-30, stored as transitions only: first day +
+// each change, 984 entries). Every entry after the first is a change,
+// so markers are exactly those dates (IREN 3, CRDO 35, NVDA 17).
+// No Desk-baseline splice and no Desk-transition overlay on the chart:
+// the daily uniform series already covers the post-baseline span under
+// today's formula, and splicing live old-formula transitions in would
+// double-mark and contradict it. Desk transitions still drive the
+// board/Today/last-change text (desk-doc), just not chart markers.
+// Sleeve trades (grade_markers_daily.json — Buy/Hold/Sell, READ ONLY)
+// merge in as trade markers, enriched with the uniform grade in force.
+// Frozen historical letters (grade_actions_daily.json) stay record
+// only, never displayed. Backfill markers are labelled uniform daily
+// current-formula backfill (worked out later), never live record.
 //
 // Placement is BY DATE on every timeframe: daily = the session's own
 // bar, weekly = the week containing the session, monthly = the
@@ -210,17 +209,15 @@ export function deriveDeskTransitions(
   return out;
 }
 
-// Historical grade-change chips from the completed-grades history
-// file: one GradeChange marker per session whose recorded grade
-// differs from the prior session's, carrying the new letter.
-// `before` bounds the span (tracked names: strictly before the Desk
-// baseline, where tracker transitions take over; merged names: no
-// bound — the tracker never carried them, so this file is their
-// whole grade history). Priced at the session's Adj Close from the
-// history row itself (reference only, like sleeve markers; placement
-// is by date). A name whose grade never changed in the record
-// (COST / HD / JPM / QQQ … C at every session) honestly gets no
-// chips — its header grade is the whole story.
+// Grade-change markers from the uniform daily backfill transitions:
+// one GradeChange marker per entry after the first (entries are
+// first-day + changes only, so each is a real daily change), carrying
+// the NEW grade letter only as its label. `before` is kept only as an
+// optional bound for tests; both surfaces pass no bound — the daily
+// series is the whole chart grade history. Priced at the session's
+// Adj Close from the transition row itself (reference only, like
+// sleeve markers; placement is by date). A name whose grade never
+// changed honestly gets no markers.
 export function deriveHistoryGradeChanges(
   entries: HistoryEntry[],
   before?: string,
@@ -243,8 +240,8 @@ export function deriveHistoryGradeChanges(
       sharesAfter: null,
       pctBefore: 0,
       pctAfter: 0,
-      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate} (uniform current-formula backfill)${why ? ` — ${why}` : ""}`,
-      source: "Uniform current-formula backfill",
+      reason: `Grade changed ${prev.grade} → ${cur.grade} on ${cur.resetDate} (uniform daily current-formula backfill)${why ? ` — ${why}` : ""}`,
+      source: "Uniform daily current-formula backfill",
       origin: "history",
       grade: cur.grade,
       fromGrade: prev.grade,
@@ -256,38 +253,10 @@ export function deriveHistoryGradeChanges(
   return out;
 }
 
-// The one marker merge both surfaces run: sleeve trades + Desk
-// transitions + history chips, sorted by date. A GradeChange chip
-// recorded by both the Desk doc and the history file (same date,
-// same new grade — a merged name's accumulated transition) draws
-// once, as the Desk chip.
-export type GradeTimelineEntry = {
-  date: string;
-  grade: string;
-  origin: "history" | "desk";
-};
-
-// Every backfilled reset (not only changes), then the live Desk
-// record. Ani Dec 31, 2026: change-only chips made the backfill look
-// missing/unclear. Tracked names use history strictly before the
-// Desk baseline; untracked names use all 54 resets. Current live
-// grade is appended at its start date when no transition records it.
-export function deriveGradeTimeline(
-  entries: HistoryEntry[],
-  before: string | undefined,
-  transitions: { from: string; to: string; date: string }[],
-  current?: { grade: string; date: string } | null,
-): GradeTimelineEntry[] {
-  const out: GradeTimelineEntry[] = entries
-    .filter((e) => before == null || e.resetDate < before)
-    .map((e) => ({ date: e.resetDate, grade: e.grade, origin: "history" as const }));
-  for (const t of transitions) out.push({ date: t.date, grade: t.to, origin: "desk" });
-  if (current && !out.some((e) => e.date === current.date && e.grade === current.grade && e.origin === "desk")) {
-    out.push({ date: current.date, grade: current.grade, origin: "desk" });
-  }
-  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-}
-
+// The one marker merge both surfaces run: sleeve trades + uniform
+// daily grade-change markers, sorted by date. (Desk transitions are
+// not chart markers — see header; the desk arg stays for dedupe
+// safety if a caller ever passes them.)
 export function mergeGradeMarkers(
   sleeve: ChartMarker[],
   desk: ChartMarker[],
@@ -304,8 +273,8 @@ export function mergeGradeMarkers(
 }
 
 export function enrichSleeveMarkers(sleeve: GradeMarker[], entries: HistoryEntry[]): ChartMarker[] {
-  // Uniform backfill is reset-cadence: enrich with the latest reset
-  // on/before the trade date (exact-date match was daily-file era).
+  // Uniform daily backfill is stored as transitions: enrich with the
+  // latest transition on/before the trade date (grade in force).
   return sleeve.map((m) => {
     let k: number | undefined;
     for (let i = 0; i < entries.length; i++) { if (entries[i]!.resetDate <= m.date) k = i; else break; }

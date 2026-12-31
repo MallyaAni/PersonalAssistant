@@ -225,17 +225,11 @@ function CandleShape(props: {
 //   the held state lives in the grades view, and a long hold (MU: a
 //   year) otherwise buries the chart in dots that carry no new
 //   information. Only Buy / Sell / Trim arrows render.
-// - GRADE-CHANGE markers (type "GradeChange") — one per recorded
-//   grade change for the name, drawn as a small neutral chip
-//   carrying the NEW grade letter in a strip along the bottom of
-//   the plot, aligned by date. No arrows: a grade change is the
-//   grading itself, not an entry or exit. Origin "desk" = a Desk
-//   tracker transition (tracked names, from the 2026-11-11
-//   baseline); origin "history" = a completed-grades history change
-//   filling the span the tracker cannot speak for (before the
-//   baseline, or merged names it never carried) — 2026-12-15, so
-//   every graded name's history shows, not only the 18 with a
-//   recorded Desk change. A / A+ chips keep a green tint; other
+// - GRADE-CHANGE markers (type "GradeChange") — Ani Dec 31, 2026:
+//   ONLY at uniform daily backfill grade-change dates, small neutral
+//   chip carrying the NEW grade letter only, aligned by date. No
+//   grade strip/blocks, no arrows, no Desk-transition overlay. A / A+
+//   chips keep a green tint; other
 //   grades are neutral. On weekly / monthly bars DetailView passes
 //   at most one chip per bar — the last transition in the bar.
 // Markers are positioned BY DATE (barDate resolved server-side per
@@ -448,73 +442,6 @@ function gradeInk(grade: string): { bg: string; fg: string } {
   if (grade === "A") return { bg: "#4ade80", fg: "#052e16" };
   if (grade === "B") return { bg: "#f59e0b", fg: "#1c1005" };
   return { bg: "#475569", fg: "#ffffff" };
-}
-
-type GradeTimelineEntry = Detail["gradeTimeline"][number];
-// Grade history strip under the price chart: EVERY backfilled reset
-// is in the payload; consecutive resets with the same grade merge
-// into one block, so the letter in force at any date reads at a
-// glance instead of only at changes. Dashed edge = uniform
-// current-formula backfill (worked out later); solid edge = live
-// Desk record. Frozen old-formula letters are kept as record only
-// and are not shown.
-function GradeTimeline({ entries, start, end }: { entries: GradeTimelineEntry[]; start: string; end: string }) {
-  const t0 = Date.parse(start);
-  const t1 = Math.max(Date.parse(end), t0 + 86400000);
-  if (!entries.length || !Number.isFinite(t0) || !Number.isFinite(t1)) return null;
-  const segs: { grade: string; origin: string; from: string; to: string }[] = [];
-  for (let i = 0; i < entries.length; i++) {
-    const e = entries[i]!;
-    const next = entries[i + 1]?.date ?? end;
-    if (next <= start || e.date > end) continue;
-    const from = e.date < start ? start : e.date;
-    const to = next > end ? end : next;
-    const last = segs[segs.length - 1];
-    if (last && last.grade === e.grade && last.origin === e.origin && last.to >= from) last.to = to;
-    else segs.push({ grade: e.grade, origin: e.origin, from, to });
-  }
-  if (!segs.length) return null;
-  const pct = (d: string) => ((Date.parse(d) - t0) / (t1 - t0)) * 100;
-  const years: number[] = [];
-  for (let y = new Date(t0).getUTCFullYear() + 1; Date.UTC(y, 0, 1) < t1; y++) years.push(y);
-  return (
-    <div className="px-2 pt-3" aria-label="Grade history">
-      <div className="mono pb-1 text-[12px] font-bold">Grade history</div>
-      <div className="relative flex h-9 w-full overflow-hidden rounded-lg" role="img" aria-label={segs.map((x) => `${x.grade} from ${x.from}`).join(", ")}>
-        {segs.map((seg, i) => {
-          const w = Math.max(0, pct(seg.to) - pct(seg.from));
-          const ink = gradeInk(seg.grade);
-          return (
-            <div
-              key={i}
-              title={`${seg.grade} · ${seg.from} to ${seg.to} · ${seg.origin === "history" ? "uniform backfill, today's formula worked out later" : "live record"}`}
-              style={{
-                width: `${w}%`,
-                background: ink.bg,
-                color: ink.fg,
-                borderRight: "2px solid var(--bg)",
-                outline: seg.origin === "history" ? "2px dashed rgba(255,255,255,.75)" : "2px solid rgba(255,255,255,.9)",
-                outlineOffset: -2,
-              }}
-              className="mono flex min-w-0 items-center justify-center overflow-hidden whitespace-nowrap text-[15px] font-extrabold leading-none"
-            >
-              {w >= 13 ? `${seg.grade} · ${shortDateMY(seg.from)}` : w >= 4.5 ? seg.grade : ""}
-            </div>
-          );
-        })}
-      </div>
-      <div className="mono relative h-5 text-[11px] font-semibold text-[var(--dim)]">
-        <span className="absolute left-0">{shortDateMY(start)}</span>
-        {years.map((y) => (
-          <span key={y} className="absolute -translate-x-1/2" style={{ left: `${pct(`${y}-01-01`)}%` }}>{y}</span>
-        ))}
-        <span className="absolute right-0">{shortDateMY(end)}</span>
-      </div>
-      <p className="mono text-[11.5px] leading-snug text-[var(--dim)]">
-        Each block = grade in force from that date. Dashed edge: uniform backfill — today's formula worked out later for every reset. Solid edge: live record. Old frozen letters kept as record, not shown.
-      </p>
-    </div>
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -2875,9 +2802,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
             </div>
           )
         )}
-        {tf !== "15m" && chartBars.length > 0 && (
-          <GradeTimeline entries={detail.gradeTimeline ?? []} start={chartBars[0]!.date} end={chartBars[chartBars.length - 1]!.date} />
-        )}
+        {/* Ani Dec 31: no grade strip/blocks. Chart markers only at grade-change dates, new grade letter only. */}
         {zt && (
           <p className="mono px-2 pt-2 text-[11px] leading-snug text-[var(--dim)]">
             Price floors and ceilings are past turning points, not proven to hold · as of {shortDate(zt.asOf)}

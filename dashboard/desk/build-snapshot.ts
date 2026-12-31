@@ -33,8 +33,6 @@ import {
   buildDeskDoc,
   displayGradeChangeWhy,
   deriveHistoryGradeChanges,
-  deriveGradeTimeline,
-  DESK_BASELINE_DATE,
   deskDocSchema,
   mergeDeskHistory,
   isCompletedGradeRun,
@@ -730,24 +728,13 @@ for (const ticker of ALL_TICKERS) {
         : null,
     toneRec,
     sleeveMarkers: enrichSleeveMarkers(markerDoc?.markersByTicker[ticker] ?? [], historyDoc?.actionsByTicker[ticker] ?? []),
-    // Historical grade-change chips, same rule as the artifact:
-    // before the Desk baseline for tracked names, every date for
-    // merged names the tracker never carried. Ticker passed so
-    // documented legacy whys annotate here exactly as the artifact
-    // server does (2026-12-29 parity fix — the artifact call gained
-    // the arg Dec 25, this builder never did).
+    // Grade-change markers, same rule as the artifact (Ani Dec 31):
+    // uniform DAILY backfill transitions only, every date, new grade
+    // letter only — no strip, no Desk-baseline splice/overlay.
     historyMarkers: deriveHistoryGradeChanges(
       historyDoc?.actionsByTicker[ticker] ?? [],
-      desk?.tracked == null || desk.tracked.includes(ticker) ? DESK_BASELINE_DATE : undefined,
+      undefined,
       ticker,
-    ),
-    gradeTimeline: deriveGradeTimeline(
-      historyDoc?.actionsByTicker[ticker] ?? [],
-      desk?.tracked == null || desk.tracked.includes(ticker) ? DESK_BASELINE_DATE : undefined,
-      desk?.transitions?.[ticker] ?? [],
-      desk?.grades?.[ticker] && (desk.gradeSince?.[ticker] || desk.capturedAt)
-        ? { grade: desk.grades[ticker], date: desk.gradeSince?.[ticker] ?? desk.capturedAt!.slice(0, 10) }
-        : null,
     ),
   };
 }

@@ -41,7 +41,6 @@ import {
   dedupePeriodBars,
   deriveDeskTransitions,
   deriveHistoryGradeChanges,
-  deriveGradeTimeline,
   mergeDeskHistory,
   displayGradeChangeWhy,
   mergeGradeMarkers,
@@ -715,7 +714,7 @@ describe("grade markers every timeframe", () => {
     expect(withWhy[0]!.reason).toContain("value turned negative");
     expect(markers[0]!.why).toBeNull();
   });
-  test("history grade chips: pre-baseline for tracked, all dates for merged, dedupe vs desk", () => {
+  test("history grade markers: daily transitions only, new grade label, all dates", () => {
     const entry = (resetDate: string, grade: string) => ({
       resetDate, grade, conviction: 1, action: "Wait" as const, actionOccupancy: "Wait" as const, resetCloseAdj: 10,
     });
@@ -723,26 +722,18 @@ describe("grade markers every timeframe", () => {
       entry("2026-08-06", "A"), entry("2026-08-07", "A+"),
       entry("2026-11-13", "A+"), entry("2026-11-24", "B"),
     ];
-    // Tracked name: only the pre-baseline change chips; the Desk
-    // transitions own the baseline-onward span.
+    // Optional bound still works (tests only); both surfaces pass none.
     expect(deriveHistoryGradeChanges(entries, "2026-11-11").map((m) => [m.date, m.fromGrade, m.gradeLabel]))
       .toEqual([["2026-08-07", "A", "A+"]]);
-    // Merged name: the whole history chips.
-    expect(deriveHistoryGradeChanges(entries).map((m) => m.date)).toEqual(["2026-08-07", "2026-11-24"]);
-    expect(deriveHistoryGradeChanges(entries)[0]!.source).toBe("Uniform current-formula backfill");
-    expect(deriveHistoryGradeChanges(entries)[0]!.reason).toContain("uniform current-formula backfill");
+    // Change-only: unchanged entries never mark; label is new grade only.
+    expect(deriveHistoryGradeChanges(entries).map((m) => [m.date, m.gradeLabel]))
+      .toEqual([["2026-08-07", "A+"], ["2026-11-24", "B"]]);
+    expect(deriveHistoryGradeChanges(entries)[0]!.source).toBe("Uniform daily current-formula backfill");
+    expect(deriveHistoryGradeChanges(entries)[0]!.reason).toContain("uniform daily current-formula backfill");
     // A change recorded by both draws once, as the Desk chip.
     const desk = deriveDeskTransitions([{ from: "A+", to: "B", date: "2026-11-24" }], []);
     const merged = mergeGradeMarkers([], desk, deriveHistoryGradeChanges(entries));
     expect(merged.map((m) => [m.date, m.origin])).toEqual([["2026-08-07", "history"], ["2026-11-24", "desk"]]);
-    // Timeline carries EVERY reset (incl. unchanged), then live record.
-    expect(deriveGradeTimeline(entries, "2026-11-11", [{ from: "A+", to: "B", date: "2026-11-24" }], { grade: "B", date: "2026-11-24" }))
-      .toEqual([
-        { date: "2026-08-06", grade: "A", origin: "history" },
-        { date: "2026-08-07", grade: "A+", origin: "history" },
-        { date: "2026-11-24", grade: "B", origin: "desk" },
-      ]);
-    expect(deriveGradeTimeline(entries, undefined, [], null)).toHaveLength(4);
   });
   test("desk history accumulates across syncs; fresh grades always win", () => {
     const latest = (grades: Record<string, string>, asOf: string) =>

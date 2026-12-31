@@ -32,7 +32,6 @@ import {
   buildZonesTrendlinesPayload,
   computeZonesTrendlines,
   dedupePeriodBars,
-  deriveDeskTransitions,
   emaSeries,
   mergeGradeMarkers,
   levelsForTicker,
@@ -101,7 +100,6 @@ interface DetailInput {
   // Historical grade-change chips (2026-12-15); optional so a
   // snapshot published before this field still renders.
   historyMarkers?: ChartMarker[];
-  gradeTimeline?: { date: string; grade: string; origin: "history" | "desk" }[];
 }
 
 interface DeskSnapshot {
@@ -455,7 +453,6 @@ export const deskApi: DashboardApi = {
         liveDowngrade: null,
         earningsBlock: null,
         gradeMarkers: [],
-        gradeTimeline: [],
         gradeState: dash.grades ? { lastReset: dash.grades.lastReset, nextReset: dash.grades.nextReset } : null,
         valuationPeerGroup: null,
         chartLevels: [],
@@ -559,7 +556,7 @@ export const deskApi: DashboardApi = {
     });
     const mergedMarkers: ChartMarker[] = mergeGradeMarkers(
       input?.sleeveMarkers ?? [],
-      deriveDeskTransitions(dash.desk?.transitions?.[ticker] ?? [], bars),
+      [], // no Desk-transition overlay: daily uniform markers only (Ani Dec 31)
       input?.historyMarkers ?? [],
     );
     const gradeMarkers = resolveMarkerBars(mergedMarkers, bars, weeklyBars, monthlyBars);
@@ -581,7 +578,6 @@ export const deskApi: DashboardApi = {
       liveDowngrade,
       earningsBlock: buildEarningsBlock({ ticker, nameBlocks: inputs.nameBlocks, earnRows: inputs.earnRows, now }),
       gradeMarkers,
-      gradeTimeline: input?.gradeTimeline ?? [],
       gradeState: dash.grades ? { lastReset: dash.grades.lastReset, nextReset: dash.grades.nextReset } : null,
       valuationPeerGroup,
       chartLevels: buildChartLevels(levels),
