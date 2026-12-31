@@ -80,6 +80,7 @@ import {
   dedupePeriodBars,
   deriveDeskTransitions,
   deriveHistoryGradeChanges,
+  deriveGradeTimeline,
   DESK_BASELINE_DATE,
   enrichSleeveMarkers,
   mergeDeskHistory,
@@ -1832,6 +1833,7 @@ export const Actions = {
         }),
       ),
       gradeState: z.object({ lastReset: z.string().nullable(), nextReset: z.string().nullable() }).nullable(),
+      gradeTimeline: z.array(z.object({ date: z.string(), grade: z.string(), origin: z.enum(["history", "desk"]) })),
       // This name's sector (peer group) with the sector median
       // multiples and every peer's multiples — the sector read for the
       // valuation section. Null for ETFs / ungrouped names.
@@ -2025,6 +2027,7 @@ export const Actions = {
           liveDowngrade: null,
           earningsBlock: null,
           gradeMarkers: [],
+          gradeTimeline: [],
           gradeState,
           desk,
           valuationPeerGroup: null,
@@ -2564,6 +2567,14 @@ export const Actions = {
         liveDowngrade,
         earningsBlock,
         gradeMarkers,
+        gradeTimeline: deriveGradeTimeline(
+          historyEntries,
+          isTracked ? DESK_BASELINE_DATE : undefined,
+          deskDoc?.transitions?.[ticker] ?? [],
+          deskGrade && (deskSince || deskDoc?.capturedAt)
+            ? { grade: deskGrade, date: deskSince ?? deskDoc!.capturedAt!.slice(0, 10) }
+            : null,
+        ),
         gradeState,
         desk,
         valuationPeerGroup,

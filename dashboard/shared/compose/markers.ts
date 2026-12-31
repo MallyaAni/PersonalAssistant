@@ -261,6 +261,33 @@ export function deriveHistoryGradeChanges(
 // recorded by both the Desk doc and the history file (same date,
 // same new grade — a merged name's accumulated transition) draws
 // once, as the Desk chip.
+export type GradeTimelineEntry = {
+  date: string;
+  grade: string;
+  origin: "history" | "desk";
+};
+
+// Every backfilled reset (not only changes), then the live Desk
+// record. Ani Dec 31, 2026: change-only chips made the backfill look
+// missing/unclear. Tracked names use history strictly before the
+// Desk baseline; untracked names use all 54 resets. Current live
+// grade is appended at its start date when no transition records it.
+export function deriveGradeTimeline(
+  entries: HistoryEntry[],
+  before: string | undefined,
+  transitions: { from: string; to: string; date: string }[],
+  current?: { grade: string; date: string } | null,
+): GradeTimelineEntry[] {
+  const out: GradeTimelineEntry[] = entries
+    .filter((e) => before == null || e.resetDate < before)
+    .map((e) => ({ date: e.resetDate, grade: e.grade, origin: "history" as const }));
+  for (const t of transitions) out.push({ date: t.date, grade: t.to, origin: "desk" });
+  if (current && !out.some((e) => e.date === current.date && e.grade === current.grade && e.origin === "desk")) {
+    out.push({ date: current.date, grade: current.grade, origin: "desk" });
+  }
+  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
 export function mergeGradeMarkers(
   sleeve: ChartMarker[],
   desk: ChartMarker[],

@@ -33,6 +33,7 @@ import {
   buildDeskDoc,
   displayGradeChangeWhy,
   deriveHistoryGradeChanges,
+  deriveGradeTimeline,
   DESK_BASELINE_DATE,
   deskDocSchema,
   mergeDeskHistory,
@@ -739,6 +740,14 @@ for (const ticker of ALL_TICKERS) {
       historyDoc?.actionsByTicker[ticker] ?? [],
       desk?.tracked == null || desk.tracked.includes(ticker) ? DESK_BASELINE_DATE : undefined,
       ticker,
+    ),
+    gradeTimeline: deriveGradeTimeline(
+      historyDoc?.actionsByTicker[ticker] ?? [],
+      desk?.tracked == null || desk.tracked.includes(ticker) ? DESK_BASELINE_DATE : undefined,
+      desk?.transitions?.[ticker] ?? [],
+      desk?.grades?.[ticker] && (desk.gradeSince?.[ticker] || desk.capturedAt)
+        ? { grade: desk.grades[ticker], date: desk.gradeSince?.[ticker] ?? desk.capturedAt!.slice(0, 10) }
+        : null,
     ),
   };
 }

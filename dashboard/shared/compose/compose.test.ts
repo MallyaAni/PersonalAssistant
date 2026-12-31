@@ -41,6 +41,7 @@ import {
   dedupePeriodBars,
   deriveDeskTransitions,
   deriveHistoryGradeChanges,
+  deriveGradeTimeline,
   mergeDeskHistory,
   displayGradeChangeWhy,
   mergeGradeMarkers,
@@ -734,6 +735,14 @@ describe("grade markers every timeframe", () => {
     const desk = deriveDeskTransitions([{ from: "A+", to: "B", date: "2026-11-24" }], []);
     const merged = mergeGradeMarkers([], desk, deriveHistoryGradeChanges(entries));
     expect(merged.map((m) => [m.date, m.origin])).toEqual([["2026-08-07", "history"], ["2026-11-24", "desk"]]);
+    // Timeline carries EVERY reset (incl. unchanged), then live record.
+    expect(deriveGradeTimeline(entries, "2026-11-11", [{ from: "A+", to: "B", date: "2026-11-24" }], { grade: "B", date: "2026-11-24" }))
+      .toEqual([
+        { date: "2026-08-06", grade: "A", origin: "history" },
+        { date: "2026-08-07", grade: "A+", origin: "history" },
+        { date: "2026-11-24", grade: "B", origin: "desk" },
+      ]);
+    expect(deriveGradeTimeline(entries, undefined, [], null)).toHaveLength(4);
   });
   test("desk history accumulates across syncs; fresh grades always win", () => {
     const latest = (grades: Record<string, string>, asOf: string) =>
