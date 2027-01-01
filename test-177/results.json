@@ -1,0 +1,242 @@
+{
+ "dates": 394,
+ "first": "2017-04-03",
+ "last": "2025-06-12",
+ "median_companies": 258,
+ "prices": 381,
+ "names": 679,
+ "tries": {
+  "piece1, 20": {
+   "order": 0.0019463200423300228,
+   "t": 0.26380693568211805,
+   "luck": 0.83,
+   "halves": [
+    -0.010069588120138325,
+    0.013962228204798371
+   ],
+   "best_worst": 0.07125799786916573,
+   "best_worst_t": 0.02145145771162345,
+   "best_worst_halves": [
+    -6.8523887537591115,
+    7.418801489393052
+   ],
+   "best_vs_list_25": -0.7707743915361482,
+   "best_vs_list_10": -0.00964079128156759,
+   "best_vs_qqq": -6.492021636523631,
+   "growth_best": 11.138143184418169,
+   "growth_list": 12.012784053416814,
+   "growth_qqq": 19.8265859446926,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": false,
+    "best>worst both halves": false,
+    "best beats list after 0.25%/side": false
+   },
+   "pass_": false
+  },
+  "piece1, 60": {
+   "order": 0.0023062877808739356,
+   "t": 0.23026357817654394,
+   "luck": 0.8395,
+   "halves": [
+    -0.02123341359655401,
+    0.025845989158301882
+   ],
+   "best_worst": 1.753758786077313,
+   "best_worst_t": 0.5611584791914596,
+   "best_worst_halves": [
+    -5.955201132395919,
+    9.610967933751954
+   ],
+   "best_vs_list_25": 0.3219949593893601,
+   "best_vs_list_10": 0.7948035932973976,
+   "best_vs_qqq": -6.336166283998139,
+   "growth_best": 12.480784463771988,
+   "growth_list": 12.110199297805524,
+   "growth_qqq": 20.026885302984866,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": false,
+    "best>worst both halves": false,
+    "best beats list after 0.25%/side": true
+   },
+   "pass_": false
+  },
+  "chart, 5": {
+   "order": 0.009766236891195301,
+   "t": 2.4209816254369363,
+   "luck": 0.063,
+   "halves": [
+    0.01054928505404731,
+    0.008983188728343292
+   ],
+   "best_worst": 9.220036651620447,
+   "best_worst_t": 2.5167505831695,
+   "best_worst_halves": [
+    9.709179838526259,
+    8.681874851101473
+   ],
+   "best_vs_list_25": -6.756514203568338,
+   "best_vs_list_10": -0.8432483948881332,
+   "best_vs_qqq": -12.766119543014991,
+   "growth_best": 3.342716368951182,
+   "growth_list": 10.731887469687873,
+   "growth_qqq": 19.175824708145207,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": true,
+    "best>worst both halves": true,
+    "best beats list after 0.25%/side": false
+   },
+   "pass_": false
+  },
+  "chart, 20": {
+   "order": 0.02125648884512382,
+   "t": 2.6348360848028394,
+   "luck": 0.0405,
+   "halves": [
+    0.02118190301569847,
+    0.021331074674549158
+   ],
+   "best_worst": 6.814036508745981,
+   "best_worst_t": 2.2090625452378925,
+   "best_worst_halves": [
+    3.944521087207945,
+    9.859236547929203
+   ],
+   "best_vs_list_25": -0.13009634316159138,
+   "best_vs_list_10": 2.1921055374831395,
+   "best_vs_qqq": -6.042870660573916,
+   "growth_best": 11.596892026429305,
+   "growth_list": 11.681342584320697,
+   "growth_qqq": 19.8265859446926,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": true,
+    "best>worst both halves": true,
+    "best beats list after 0.25%/side": false
+   },
+   "pass_": false
+  },
+  "avoid, 20": {
+   "order": 0.007160244319498282,
+   "t": 0.49067392383074365,
+   "luck": 0.74525,
+   "halves": [
+    -0.013747269405667074,
+    0.026157426841349033
+   ],
+   "best_worst": 1.1678536531767572,
+   "best_worst_t": 0.13843681134027136,
+   "best_worst_halves": [
+    -15.981536070308048,
+    17.7922620585957
+   ],
+   "best_vs_list_25": -2.1412322820317833,
+   "best_vs_list_10": -0.5964435411583683,
+   "best_vs_qqq": -5.755787838978767,
+   "growth_best": 10.3726777401423,
+   "growth_list": 12.638398849497978,
+   "growth_qqq": 19.8265859446926,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": false,
+    "best>worst both halves": false,
+    "best beats list after 0.25%/side": false
+   },
+   "pass_": false
+  },
+  "avoid, 60": {
+   "order": -0.003956965050366614,
+   "t": -0.18122008862950223,
+   "luck": 0.93875,
+   "halves": [
+    -0.044239742615843305,
+    0.03264515263603099
+   ],
+   "best_worst": 1.840160113361421,
+   "best_worst_t": 0.26267922121887183,
+   "best_worst_halves": [
+    -15.135121102330237,
+    17.672874324150758
+   ],
+   "best_vs_list_25": -2.229954436364003,
+   "best_vs_list_10": -1.4085517043044653,
+   "best_vs_qqq": -6.148739448578111,
+   "growth_best": 11.219861003418675,
+   "growth_list": 13.69510328142578,
+   "growth_qqq": 20.026885302984866,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": false,
+    "best>worst both halves": false,
+    "best beats list after 0.25%/side": false
+   },
+   "pass_": false
+  },
+  "combo, 20": {
+   "order": 0.003434116376043089,
+   "t": 0.382579976601105,
+   "luck": 0.78875,
+   "halves": [
+    -0.005452255931361761,
+    0.012320488683447938
+   ],
+   "best_worst": 4.191762524162281,
+   "best_worst_t": 0.9396580812394936,
+   "best_worst_halves": [
+    -6.977380878109095,
+    16.04473103269517
+   ],
+   "best_vs_list_25": 1.8974550514793946,
+   "best_vs_list_10": 2.698200911536635,
+   "best_vs_qqq": -3.072470044881089,
+   "growth_best": 14.910373757682272,
+   "growth_list": 12.899672029249265,
+   "growth_qqq": 19.8265859446926,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": false,
+    "best>worst both halves": false,
+    "best beats list after 0.25%/side": true
+   },
+   "pass_": false
+  },
+  "combo, 60": {
+   "order": 0.0010830022581598783,
+   "t": 0.08133711988655308,
+   "luck": 0.88375,
+   "halves": [
+    -0.017695715849153793,
+    0.019861720365473547
+   ],
+   "best_worst": 4.742444623251697,
+   "best_worst_t": 1.058770968076842,
+   "best_worst_halves": [
+    -6.402685407368256,
+    16.10190407753742
+   ],
+   "best_vs_list_25": 2.8474626924169404,
+   "best_vs_list_10": 3.3177766431711646,
+   "best_vs_qqq": -2.93587101971023,
+   "growth_best": 16.3256010601337,
+   "growth_list": 13.132481276687225,
+   "growth_qqq": 20.026885302984866,
+   "bars": {
+    "knows luck<=2.5% (8 tries)": false,
+    "knows both halves": false,
+    "best>worst both halves": false,
+    "best beats list after 0.25%/side": true
+   },
+   "pass_": false
+  }
+ },
+ "piece4_20": {
+  "order": 0.008913017084531301,
+  "t": 0.9927216183799437
+ },
+ "piece4_60": {
+  "order": 0.009453178386053798,
+  "t": 0.66920871821696
+ }
+}
