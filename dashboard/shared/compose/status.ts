@@ -103,7 +103,7 @@ export function buildStatusPill(
   // eligible destination — all holds, none a move to cash.
   const held = heldTransferReason(riskDoc, today, gateOpts);
   if (held === "guard") {
-    return { kind: "wait", label: "Hold — big event ahead, wait to buy", stale, asOf: riskDoc?.asOf ?? null };
+    return { kind: "wait", label: "Hold — big event window, wait to buy", stale, asOf: riskDoc?.asOf ?? null };
   }
   if (held === "destinations-off") {
     return { kind: "wait", label: "Hold — no proven destination yet", stale, asOf: riskDoc?.asOf ?? null };

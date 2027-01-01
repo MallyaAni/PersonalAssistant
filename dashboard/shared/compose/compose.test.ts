@@ -84,6 +84,7 @@ import {
   type Snapshot,
   MAJOR_EVENT_SEEDS,
   buildGuard,
+  buildMajorEvents,
   buildLiveGuard,
   evaluateChangeGate,
   changeProposalSchema,
@@ -293,6 +294,16 @@ describe("congestion-support gap downside framing (2026-12-17 SNDK)", () => {
     const box = buildActionable(snap, levels, null, false);
     expect(box.lines.join("\n")).toContain("Falls below 90.48 — weak · next floor 88.38");
     expect(box.lines.join("\n")).not.toContain("Falls below 64.62");
+  });
+
+  test("actionable verb: WAIT for non-holders above the pivot, HOLD only when held", () => {
+    const snap = { price: 110, swingLow20: null, ema9: null, ema21: null, ret5d: null, volRatio: null } as never;
+    const levels = [
+      { label: "Middle price line (calculated)", price: 100, kind: "pivot" as const },
+      { label: "First price ceiling (calculated)", price: 120, kind: "resistance" as const },
+    ];
+    expect(buildActionable(snap, levels, null, false).headline).toStartWith("WAIT — above the middle price line");
+    expect(buildActionable(snap, levels, null, true).headline).toStartWith("HOLD — above the middle price line");
   });
 
   test("IREN (normal name, floor ~8% below close) is unchanged", () => {
@@ -1057,13 +1068,16 @@ describe("best-buys ranking (newest upgrades first, Ani 2026-12-25)", () => {
     expect(buyPillText("waiting", ["Wait — buy only if it closes above $181.15"])).toBe("WAIT");
     expect(buyPillText("waiting", ["Wait — buy only if it closes above $181.15", "Market weak — rotation paused"]))
       .toBe("WAIT · Market weak");
-    expect(buyPillText("waiting", ["Big event soon — wait to buy"])).toBe("WAIT · Big event soon");
+    expect(buyPillText("waiting", ["Big event window — wait to buy"])).toBe("WAIT · Big event window");
     // Not proven is binding and stands alone, even beside the guard:
     // never "buy once the event passes".
-    expect(buyPillText("waiting", [NOT_PROVEN_BLOCKER, "Big event soon — wait to buy"]))
+    expect(buyPillText("waiting", [NOT_PROVEN_BLOCKER, "Big event window — wait to buy"]))
       .toBe("WAIT · Not proven");
+    // Not-proven rows keep the plain Dec 25 wording — no "buy line".
     expect(buyTriggerLine({ confirmed: true, triggerPrice: 181.15, dispPrice: 183, dispDistPct: -1, belowTrigger: false, notProven: true }))
-      .toBe("Closed above buy line $181.15 ✓ · not a buy yet");
+      .toBe("Closed above $181.15 ✓ · not a buy yet");
+    expect(buyTriggerLine({ confirmed: false, triggerPrice: 181.15, dispPrice: 179.05, dispDistPct: 1.2, belowTrigger: false, notProven: true }))
+      .toBe("Needs close above $181.15 · 1.2% away · not a buy yet");
   });
   test("grade vs price: MU-shaped A+ drop is stated, calm names stay quiet", () => {
     // MU Dec 2026 shape: A+ while falling hard into Dec 29.
@@ -1603,6 +1617,25 @@ describe("catalyst guard seeds (finding 5: guard could not arm past Nov 2026)", 
     expect(guardAt("2027-01-05T17:00:00Z").active).toBe(false);
   });
 
+  test("guard event stays listed through its armed window, event day included", () => {
+    // Jan 1, 2027: the chip law is today and the guard is armed —
+    // Upcoming events must still name it (2027-01-01 audit).
+    const jan1 = buildMajorEvents(MAJOR_EVENT_SEEDS, new Date("2027-01-01T17:00:00Z"));
+    expect(jan1[0]?.eventDate).toBe("2027-01-01");
+    expect(jan1[0]?.guardEvent).toBe(true);
+    expect(jan1[0]?.daysAway).toBe(0);
+    // Jan 4 (trading day after, still armed): still listed.
+    const jan4 = buildMajorEvents(MAJOR_EVENT_SEEDS, new Date("2027-01-04T17:00:00Z"));
+    expect(jan4.some((m) => m.eventDate === "2027-01-01")).toBe(true);
+    // Jan 5 (window closed): gone; future FOMC context rows remain.
+    const jan5 = buildMajorEvents(MAJOR_EVENT_SEEDS, new Date("2027-01-05T17:00:00Z"));
+    expect(jan5.some((m) => m.eventDate === "2027-01-01")).toBe(false);
+    expect(jan5[0]?.eventDate).toBe("2027-01-27");
+    // Past context rows never list.
+    const jan28 = buildMajorEvents(MAJOR_EVENT_SEEDS, new Date("2027-01-28T17:00:00Z"));
+    expect(jan28.some((m) => m.eventDate === "2027-01-27")).toBe(false);
+  });
+
   test("FOMC context rows still never arm the guard (test #89)", () => {
     // Jan 26, 2027 is inside 5 trading days of the Jan 27 FOMC row.
     expect(guardAt("2027-01-26T17:00:00Z").active).toBe(false);
@@ -1667,7 +1700,7 @@ describe("best calls 2026-12-29: guard holds rotation, breakout destinations off
     expect(liveRiskTransfers(destRisk, "2026-12-29", opts)).toEqual([]);
     expect(heldTransferReason(destRisk, "2026-12-29", opts)).toBe("guard");
     const pill = buildStatusPill(destRisk, null, dec29, { zonesFile: floorZones, guardActive: true });
-    expect(pill.label).toBe("Hold — big event ahead, wait to buy");
+    expect(pill.label).toBe("Hold — big event window, wait to buy");
     // Even a strength strip on the source queues nothing beside the hold.
     expect(queue({ guardActive: true })).toEqual([]);
   });

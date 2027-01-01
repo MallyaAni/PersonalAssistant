@@ -180,7 +180,7 @@ export function buildBuyCandidates(args: {
     if (args.buySignalOff ?? BUY_SIGNAL_OFF_UNTIL_PROVEN) blockers.push(NOT_PROVEN_BLOCKER);
     if (!confirmed) blockers.push(`Wait — buy only if it closes above $${fmt(triggerPrice)}`);
     if (!args.regimeOn) blockers.push("Market weak — rotation paused");
-    if (args.guard.eventActive) blockers.push("Big event soon — wait to buy");
+    if (args.guard.eventActive) blockers.push("Big event window — wait to buy");
     const move = recentPriceMove(points, now);
     out.push({
       ticker: c.ticker, grade: c.grade, price: snap.price, changePercent: snap.changePercent,
@@ -283,12 +283,12 @@ export function buyTriggerLine(args: {
   const level = `$${fmt(args.triggerPrice)}`;
   if (args.notProven) {
     if (args.confirmed) {
-      return `Closed above buy line ${level} ✓${args.belowTrigger ? " · now back below it" : ""} · not a buy yet`;
+      return `Closed above ${level} ✓${args.belowTrigger ? " · now back below it" : ""} · not a buy yet`;
     }
     if (args.dispPrice > args.triggerPrice) {
-      return `Above buy line ${level} intraday · not a buy yet`;
+      return `Above ${level} intraday · not a buy yet`;
     }
-    return `Buy line ${level} · ${Math.abs(args.dispDistPct).toFixed(1)}% away · not a buy yet`;
+    return `Needs close above ${level} · ${Math.abs(args.dispDistPct).toFixed(1)}% away · not a buy yet`;
   }
   if (args.confirmed) {
     return `Closed above ${level} ✓${args.belowTrigger ? " · now back below it" : ""}`;
@@ -311,7 +311,7 @@ export function buyPillText(state: "buy" | "waiting", blockers: string[]): strin
   const short = blockers
     .filter((b) => !/^Wait — buy only if it closes above/.test(b))
     .map((b) =>
-      b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event soon") ? "Big event soon" : b,
+      b.startsWith("Market weak") ? "Market weak" : b.startsWith("Big event window") ? "Big event window" : b,
     );
   return ["WAIT", ...short].join(" · ");
 }

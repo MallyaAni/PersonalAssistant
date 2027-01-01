@@ -2548,6 +2548,14 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
   // New grades, bar by bar. One without a bar of its own (a missing
   // session) goes to the next bar, one older than the chart opens it.
   const grades = resolvedMarkers.filter((m) => m.type === "GradeChange");
+  // Tap-panel close comes from the chart's own daily bar, never the
+  // marker payload: history/sleeve marker prices are adjusted closes
+  // (SNDK's read 8x the traded close after its split). Daily view
+  // only — a weekly/monthly bar close is the period's, not the day's.
+  const tappedClose =
+    tappedMarker && tf === "1d"
+      ? (dailyBars.find((b) => b.date === tappedMarker.date)?.close ?? null)
+      : null;
   const gradeSteps = gradeStepsByBar(grades.map((m) => ({ ...m, barDate: onThisChart(m) ?? barAtOrNext(m.date, chartBars) })), chartBars);
   // The still-open position's entry: the last Buy not followed by a full
   // exit (Sell). When that Buy predates the DAILY series (barDate null —
@@ -2737,7 +2745,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
         )}
         {detail.liveGuard && (
           <div className="mt-3 rounded-xl border px-3 py-2 text-sm font-medium" style={{ borderColor: AMBER, color: AMBER }} role="status">
-            Big event ahead — wait to buy: {detail.liveGuard}
+            Big event window — wait to buy: {detail.liveGuard}
           </div>
         )}
         {detail.liveDowngrade && (
@@ -2864,6 +2872,9 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
               ▭ New grade, on the day it changed, pale: already in force where the view begins{tf === "1w" || tf === "1mo" ? `. Several in one ${tf === "1w" ? "week" : "month"}: the last on top, a lower or higher one on the way below it. Tap for dates` : ""}
             </span>
           )}
+          {detail.desk && grades.length === 0 && (
+            <span>Grade {detail.desk.grade} from its holdings — no daily grade history to mark on this chart</span>
+          )}
           {tf !== "15m" && gradeCounts.buy + gradeCounts.sell + gradeCounts.trim > 0 && (
             <>
               <span>Paper-test trades:</span>
@@ -2956,7 +2967,7 @@ function DetailView({ ticker, onBack, liveAt, liveStale }: { ticker: string; onB
           <div className="mono text-sm text-[var(--dim)]">
             {/* With the year: monthly charts reach back to 2021. */}
             {tappedMarker.bar?.opening ? `since ${shortDate(tappedMarker.date)}` : shortDate(tappedMarker.date)}
-            {tappedMarker.price > 0 && <> · close ${fmt(tappedMarker.price)}</>}
+            {tappedClose != null && tappedClose > 0 && <> · close ${fmt(tappedClose)}</>}
             {tappedMarker.anchored ? " · before daily bars" : ""}
             {tappedMarker.type !== "GradeChange" && tappedMarker.grade != null ? ` · grade ${tappedMarker.grade}` : ""}
           </div>
@@ -3747,14 +3758,11 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
             : sup.state === "inside"
               ? `in its price floor $${fmt(sup.lo)}–${fmt(sup.hi)}`
               : `price floor $${fmt(sup.lo)}–${fmt(sup.hi)} · ${strip?.distPct != null ? `${strip.distPct.toFixed(1)}% ${sup.state === "below" ? "above the price: it fell through" : "below the price"}` : ""}${strip?.distAtr != null && strip.distAtr >= 0.05 ? ` (${strip.distAtr.toFixed(1)}× its usual daily swing)` : ""}`;
-          return (
-            <button
-              key={ticker}
-              type="button"
-              onClick={() => onOpen(ticker)}
-              className="flex min-h-[56px] w-full items-center gap-3 py-2.5 text-left"
-              aria-label={`${ticker}${grade ? `, Desk ${grade}` : ""} — open chart`}
-            >
+          // A held name outside the board universe (ASTS sold puts)
+          // has no detail view: its row is information only, never a
+          // button into a "No data yet" page Refresh cannot fix.
+          const rowInner = (
+            <>
               <span className="min-w-0 flex-1">
                 <span className="mono text-base font-bold">
                   {ticker}
@@ -3774,8 +3782,23 @@ function PositionsPanel({ dash, byTicker, onOpen }: { dash: Dash; byTicker: Map<
                   {pct(lp?.pctVsPrev ?? snap?.changePercent)}
                 </span>
               </span>
-              <span className="shrink-0 text-lg text-[var(--dim)]" aria-hidden="true">›</span>
+              {snap && <span className="shrink-0 text-lg text-[var(--dim)]" aria-hidden="true">›</span>}
+            </>
+          );
+          return snap ? (
+            <button
+              key={ticker}
+              type="button"
+              onClick={() => onOpen(ticker)}
+              className="flex min-h-[56px] w-full items-center gap-3 py-2.5 text-left"
+              aria-label={`${ticker}${grade ? `, Desk ${grade}` : ""} — open chart`}
+            >
+              {rowInner}
             </button>
+          ) : (
+            <div key={ticker} className="flex min-h-[56px] w-full items-center gap-3 py-2.5 text-left">
+              {rowInner}
+            </div>
           );
         })}
       </div>
@@ -4737,7 +4760,9 @@ function DashboardBoard() {
   // while the board below it showed the live −0.3%).
   const qqqLp = qqq ? livePriceOf(qqq) : null;
   const vixyLp = vixy ? livePriceOf(vixy) : null;
-  const guardDates = (dash?.majorEvents ?? []).filter((m) => m.guardEvent && m.eventDate >= ET_KEY_FMT.format(new Date()));
+  // Guard rows stay while the armed window is open, event day
+  // included (buildMajorEvents already drops them after it).
+  const guardDates = (dash?.majorEvents ?? []).filter((m) => m.guardEvent);
   const state = marketState();
 
   return (

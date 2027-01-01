@@ -113,9 +113,15 @@ export function guardNotice(majorRows: MajorEventRow[], now: Date = new Date()):
 }
 
 export function buildMajorEvents(rows: MajorEventRow[], now: Date = new Date()) {
+  const today = todayET(now);
   return rows
     .map((m) => ({ eventDate: m.eventDate, endDate: m.endDate, label: m.label, daysAway: daysUntil(m.eventDate, now), guardEvent: isGuardEvent(m) }))
-    .filter((m) => m.daysAway > 0)
+    // A guard event stays listed while its armed window is open,
+    // including the event day itself and the session after it
+    // (2027-01-01 audit: the chip law vanished from Upcoming
+    // events on Jan 1 while it was still holding back buys).
+    // Context rows (FOMC) remain future-only.
+    .filter((m) => m.daysAway > 0 || (m.guardEvent && guardArmedWindow(m.eventDate, m.endDate ?? m.eventDate).end >= today))
     .sort((a, b) => a.daysAway - b.daysAway);
 }
 

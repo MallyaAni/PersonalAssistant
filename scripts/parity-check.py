@@ -344,7 +344,13 @@ for c in buy:
         f"buy candidate {c['ticker']} distPct arithmetic")
 major = dash.get("majorEvents") or []
 chk(len(major) > 0, "majorEvents empty")
-chk(all(m["daysAway"] > 0 for m in major), "majorEvents non-future entry")
+# Guard events stay listed while armed, event day included
+# (2027-01-01 audit); every other row must be future.
+chk(all(m["daysAway"] > 0 or m.get("guardEvent") for m in major),
+    "majorEvents non-future non-guard entry")
+chk(not (dash.get("guard") or {}).get("eventActive")
+    or any(m.get("guardEvent") for m in major),
+    "guard armed but no guard event in majorEvents")
 chk([m["daysAway"] for m in major] == sorted(m["daysAway"] for m in major), "majorEvents not soonest-first")
 chk(bool((snap.get("parityNotes") or {}).get("catalysts")) or bool(dash.get("catalysts")),
     "catalysts empty without honest reason")

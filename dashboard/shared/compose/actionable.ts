@@ -119,7 +119,7 @@ export function buildActionable(
   if ((snap.ret5d ?? 0) > 0) signals++;
   if ((snap.volRatio ?? 0) > 1.2) signals++;
   let strength = signals >= 2 ? `Strong setup — ${signals} signs agree` : signals === 1 ? "Weak setup — only one sign" : "Weak setup — no confirming signs";
-  if (guardLabel) strength = `Wait — big event ahead (${guardLabel})`;
+  if (guardLabel) strength = `Wait — big event window (${guardLabel})`;
   else if (downgradeLabel) strength = `Wait — downgraded (${downgradeLabel})`;
 
   // Verdict-first lines (Ani, 2026-11-13: clear, concise, confident —
@@ -139,7 +139,7 @@ export function buildActionable(
   else if (lowestSupport != null && price < lowestSupport)
     headline = `${isHolding ? "HOLD" : "WAIT"} — below its lowest price floor ${fmt(lowestSupport)}`;
   else if (pivot != null && price >= pivot)
-    headline = `HOLD — above the middle price line ${fmt(pivot)} · ${breakeven != null ? `next break-even ${fmt(breakeven)}` : resistance != null ? `next price ceiling ${fmt(resistance)}` : "above all levels"}`;
+    headline = `${isHolding ? "HOLD" : "WAIT"} — above the middle price line ${fmt(pivot)} · ${breakeven != null ? `next break-even ${fmt(breakeven)}` : resistance != null ? `next price ceiling ${fmt(resistance)}` : "above all levels"}`;
   // A held name below its pivot is a HOLD with an exit trigger, not a
   // WAIT — WAIT is the non-holder's verb, and the action panel's chip
   // for the same position already says HOLD; the two must never
@@ -161,7 +161,7 @@ export function buildActionable(
   if (lowestSupport != null && price != null && price < lowestSupport)
     lines.push(`Below ${fmt(lowestSupport)} — under every price floor`);
   if (guardLabel)
-    lines.push(`Big event ahead (${guardLabel}) — wait to buy until it passes, even if price recovers`);
+    lines.push(`Big event window (${guardLabel}) — wait to buy until it passes, even if price recovers`);
   else if (downgradeLabel)
     lines.push(`Downgraded (${downgradeLabel}) — wait until this clears`);
   return { headline, strength, lines };
