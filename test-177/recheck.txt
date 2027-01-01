@@ -1,0 +1,5 @@
+recheck dates 394 2017-04-03..2025-06-12
+piece1 20: raw order +0.0161 halves -0.006 +0.039
+piece1 60: raw order +0.0237 halves -0.014 +0.061
+combo 20: raw order +0.0190 halves -0.004 +0.042
+combo 60: raw order +0.0258 halves -0.013 +0.065

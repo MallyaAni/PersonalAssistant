@@ -54,3 +54,11 @@ is not "close" — survivorship does not rescue order ~0.
 
 Files: `run177.py`, `run.txt`, `results.json`, `amendment-2027-01-01.md`.
 Data outside repo: `~/test-177-work/`.
+
+## Independent recheck (Jan 1, `recheck.py`)
+
+Separate code path, raw Spearman with no sector/size/swing cleaning, filing
+known-date asserted ≤ formation day on every date: combo order +0.019 (20)
+and +0.026 (60), piece 1 +0.016/+0.024 — but first halves still negative
+(combo -0.004/-0.013). The raw ranking is mostly exposure the cleaning
+removes; either way the both-halves bar fails. Verdict unchanged.
