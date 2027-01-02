@@ -85,7 +85,7 @@ for tick, p in exp_hold.items():
         chk(x.get("avgCost") is None, f"header {tick}.avgCost {x.get('avgCost')} != None (no recorded cost)")
     chk(x.get("close") == close, f"header {tick}.close mismatch")
     if close and COSTS.get(tick) and p.get("kind") == "shares":
-        chk(abs(x.get("pctVsCost", 1e9) - (close/COSTS[tick]-1)*100) < 1e-6, f"header {tick}.pctVsCost mismatch")
+        chk(abs((x.get("pctVsCost") if x.get("pctVsCost") is not None else 1e9) - (close/COSTS[tick]-1)*100) < 1e-6, f"header {tick}.pctVsCost mismatch")
     if p.get("kind") != "shares":
         chk(x.get("pctVsCost") is None, f"header {tick}.pctVsCost must be null for options (credit vs underlying)")
     if p.get("kind") == "shares" and close:
